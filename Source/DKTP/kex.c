@@ -1,4 +1,4 @@
-﻿#include "kex.h"
+#include "kex.h"
 #include "acp.h"
 #include "encoding.h"
 #include "intutils.h"
@@ -10,6 +10,9 @@
 #include "timestamp.h"
 
 #define DKTP_KEX_SEQTIME_SIZE 16U
+
+/** Maximum handshake receive inactivity, in milliseconds. */
+#define DKTP_KEX_RECEIVE_TIMEOUT 30000
 
 #define KEX_CONNECT_REQUEST_MESSAGE_SIZE (DKTP_KEYID_SIZE + DKTP_CONFIG_SIZE + DKTP_HASH_SIZE + DKTP_ASYMMETRIC_SIGNATURE_SIZE)
 #define KEX_CONNECT_REQUEST_PACKET_SIZE (DKTP_HEADER_SIZE + KEX_CONNECT_REQUEST_MESSAGE_SIZE)
@@ -879,6 +882,8 @@ dktp_errors dktp_kex_client_key_exchange(dktp_kex_client_state* kcs, dktp_connec
 
 	if (kcs != NULL && cns != NULL)
 	{
+		qsc_socket_set_option(&cns->target, qsc_socket_protocol_socket, qsc_socket_option_receive_time_out, DKTP_KEX_RECEIVE_TIMEOUT);
+
 		brqt = (uint8_t*)qsc_memutils_malloc(lrqt);
 
 		if (brqt != NULL)
@@ -1043,6 +1048,9 @@ dktp_errors dktp_kex_client_key_exchange(dktp_kex_client_state* kcs, dktp_connec
 			qsc_memutils_alloc_free(brqt);
 		}
 
+		/* restore the established-session blocking receive behavior. */
+		qsc_socket_set_option(&cns->target, qsc_socket_protocol_socket, qsc_socket_option_receive_time_out, 0);
+
 		if (qerr != dktp_error_none)
 		{
 			if (cns->target.connection_status == qsc_socket_state_connected)
@@ -1051,7 +1059,6 @@ dktp_errors dktp_kex_client_key_exchange(dktp_kex_client_state* kcs, dktp_connec
 				qsc_socket_shut_down(&cns->target, qsc_socket_shut_down_flag_both);
 			}
 
-			dktp_connection_state_dispose(cns);
 		}
 	}
 	else
@@ -1081,6 +1088,8 @@ dktp_errors dktp_kex_server_key_exchange(dktp_kex_server_state* kss, dktp_connec
 
 	if (kss != NULL && cns != NULL)
 	{
+		qsc_socket_set_option(&cns->target, qsc_socket_protocol_socket, qsc_socket_option_receive_time_out, DKTP_KEX_RECEIVE_TIMEOUT);
+
 		brqt = (uint8_t*)qsc_memutils_malloc(lrqt);
 
 		if (brqt != NULL)
@@ -1231,6 +1240,9 @@ dktp_errors dktp_kex_server_key_exchange(dktp_kex_server_state* kss, dktp_connec
 			qerr = dktp_error_memory_allocation;
 		}
 
+		/* restore the established-session blocking receive behavior. */
+		qsc_socket_set_option(&cns->target, qsc_socket_protocol_socket, qsc_socket_option_receive_time_out, 0);
+
 		if (qerr != dktp_error_none)
 		{
 			if (cns->target.connection_status == qsc_socket_state_connected)
@@ -1239,7 +1251,6 @@ dktp_errors dktp_kex_server_key_exchange(dktp_kex_server_state* kss, dktp_connec
 				qsc_socket_shut_down(&cns->target, qsc_socket_shut_down_flag_both);
 			}
 
-			dktp_connection_state_dispose(cns);
 		}
 	}
 	else

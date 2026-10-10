@@ -167,10 +167,10 @@ void dktp_connection_close(dktp_connection_state* cns, dktp_errors err, bool not
 				qsc_async_mutex_unlock(cns->txlock);
 #endif
 			}
-
-			/* close the socket */
-			qsc_socket_close_socket(&cns->target);
 		}
+
+		/* Close a valid native handle even when the peer already disconnected. */
+		(void)qsc_socket_close_socket(&cns->target);
 	}
 }
 

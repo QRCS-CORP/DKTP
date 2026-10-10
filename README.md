@@ -13,6 +13,15 @@
 [![Standard](https://img.shields.io/static/v1?label=Security%20Standard&message=MISRA&color=blue)](https://misra.org.uk/)
 [![Target](https://img.shields.io/static/v1?label=Target%20Industry&message=Communications&color=brightgreen)](#)
 
+> [!IMPORTANT]
+> **Protocol Demonstration — DKTP Secure Gateway Available**
+>
+> This repository contains the DKTP protocol library and Sender/Listener demonstrations for **key exchange (KEX) and protocol evaluation only**.
+>
+> The commercial **DKTP Secure Gateway** adds protected IPv4/IPv6 routing on Windows and Linux, managed peer provisioning, encrypted persistent state, graphical administration, authenticated audit, service management, signed offline updates, and recovery controls.
+>
+> **[Explore DKTP Secure Gateway and request a 14-day evaluation](https://qrcscorp.ca/technology/dktp.html).**
+
 **DKTP is a next-generation tunnel protocol achieving 512-bit post-quantum cryptographic security by fusing asymmetric key exchange with directional pre-shared secrets. It provides mutually authenticated, high-assurance communications between peers without requiring PKI or persistent root trust.**
 
 ---

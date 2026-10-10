@@ -304,10 +304,7 @@ static void server_kex_reset(dktp_kex_server_state* kss)
 static void client_connection_dispose(client_receiver_state* prcv)
 {
 	/* send a close notification to the server */
-	if (qsc_socket_is_connected(&prcv->pcns->target) == true)
-	{
-		dktp_connection_close(prcv->pcns, dktp_error_none, true);
-	}
+	dktp_connection_close(prcv->pcns, dktp_error_none, false);
 
 	/* dispose of resources */
 	dktp_connection_state_dispose(prcv->pcns);
@@ -339,6 +336,7 @@ static void client_receive_loop(void* prcv)
 			slen = 0U;
 			qsc_memutils_clear(rbuf, DKTP_HEADER_SIZE);
 
+			qsc_socket_set_last_error(qsc_socket_exception_success);
 			plen = qsc_socket_peek(&pprcv->pcns->target, rbuf, DKTP_HEADER_SIZE);
 
 			if (plen == DKTP_HEADER_SIZE)
@@ -356,9 +354,10 @@ static void client_receive_loop(void* prcv)
 					{
 						rbuf = rtmp;
 						qsc_memutils_clear(rbuf, plen);
+						qsc_socket_set_last_error(qsc_socket_exception_success);
 						mlen = qsc_socket_receive(&pprcv->pcns->target, rbuf, plen, qsc_socket_receive_flag_wait_all);
 
-						if (mlen > 0U)
+						if (mlen == plen)
 						{
 							dktp_packet_header_deserialize(rbuf, &pkt);
 							pkt.pmessage = rbuf + DKTP_HEADER_SIZE;
@@ -463,6 +462,10 @@ static void client_receive_loop(void* prcv)
 					break;
 				}
 			}
+			else if (plen != 0U && plen < DKTP_HEADER_SIZE)
+			{
+				qsc_async_thread_sleep(1U);
+			}
 			else
 			{
 				dktp_log_write(dktp_messages_receive_fail, cadd);
@@ -503,6 +506,7 @@ static void listener_receive_loop(listener_receiver_state* prcv)
 			slen = 0U;
 			qsc_memutils_clear(rbuf, DKTP_HEADER_SIZE);
 
+			qsc_socket_set_last_error(qsc_socket_exception_success);
 			plen = qsc_socket_peek(&prcv->pcns->target, rbuf, DKTP_HEADER_SIZE);
 
 			if (plen == DKTP_HEADER_SIZE)
@@ -520,9 +524,10 @@ static void listener_receive_loop(listener_receiver_state* prcv)
 					{
 						rbuf = rtmp;
 						qsc_memutils_clear(rbuf, plen);
+						qsc_socket_set_last_error(qsc_socket_exception_success);
 						mlen = qsc_socket_receive(&prcv->pcns->target, rbuf, plen, qsc_socket_receive_flag_wait_all);
 
-						if (mlen > 0U)
+						if (mlen == plen)
 						{
 							dktp_packet_header_deserialize(rbuf, &pkt);
 							pkt.pmessage = rbuf + DKTP_HEADER_SIZE;
@@ -630,6 +635,10 @@ static void listener_receive_loop(listener_receiver_state* prcv)
 					break;
 				}
 			}
+			else if (plen != 0U && plen < DKTP_HEADER_SIZE)
+			{
+				qsc_async_thread_sleep(1U);
+			}
 			else
 			{
 				dktp_log_write(dktp_messages_receive_fail, cadd);
@@ -706,15 +715,21 @@ static dktp_errors listener_start(dktp_local_peer_key* lpk,
 #if defined(DKTP_ASYMMETRIC_RATCHET)
 			prcv->pcns->txlock = qsc_async_mutex_create();
 #endif
-			/* initialize the receiver loop on a new thread */
+			/* Keep the receiver argument alive through the thread join. */
 			largs.prcv = prcv;
 			trcv = qsc_async_thread_create(&listener_receive_loop_wrapper, &largs);
 
-			/* start the send loop on the *main* thread */
-			send_func(prcv->pcns);
-
-			/* terminate the receiver thread */
-			(void)qsc_async_thread_terminate(trcv);
+			if (trcv != 0)
+			{
+				send_func(prcv->pcns);
+				(void)qsc_socket_shut_down(&prcv->pcns->target, qsc_socket_shut_down_flag_both);
+				qsc_async_thread_wait(trcv);
+			}
+			else
+			{
+				err = dktp_error_memory_allocation;
+				dktp_log_message(dktp_messages_allocate_fail);
+			}
 
 #if defined(DKTP_ASYMMETRIC_RATCHET)
 			/* update the pre-shared secrets */
@@ -902,14 +917,20 @@ dktp_errors dktp_client_connect_ipv4(dktp_local_peer_key* lpk,
 								qsc_memutils_copy(prcv->pcns->pssr, rpk->pss, DKTP_SECRET_SIZE);
 								prcv->pcns->txlock = qsc_async_mutex_create();
 #endif
-								/* start the receive loop on a new thread */
+								/* The caller owns the final socket close after the receiver exits. */
 								trcv = qsc_async_thread_create(&client_receive_loop, prcv);
 
-								/* start the send loop on the main thread */
-								send_func(prcv->pcns);
-
-								/* terminate the receiver thread */
-								(void)qsc_async_thread_terminate(trcv);
+								if (trcv != 0)
+								{
+									send_func(prcv->pcns);
+									(void)qsc_socket_shut_down(&prcv->pcns->target, qsc_socket_shut_down_flag_both);
+									qsc_async_thread_wait(trcv);
+								}
+								else
+								{
+									err = dktp_error_memory_allocation;
+									dktp_log_message(dktp_messages_allocate_fail);
+								}
 
 #if defined(DKTP_ASYMMETRIC_RATCHET)
 								/* update the pre-shared secrets */
@@ -933,6 +954,7 @@ dktp_errors dktp_client_connect_ipv4(dktp_local_peer_key* lpk,
 						{
 							dktp_log_write(dktp_messages_kex_fail, (const char*)prcv->pcns->target.address);
 							err = dktp_error_connection_failure;
+							(void)qsc_socket_close_socket(&prcv->pcns->target);
 						}
 
 						qsc_memutils_secure_erase(prcv->pcns, sizeof(dktp_connection_state));
@@ -1061,14 +1083,20 @@ dktp_errors dktp_client_connect_ipv6(dktp_local_peer_key* lpk,
 								qsc_memutils_copy(prcv->pcns->pssr, rpk->pss, DKTP_SECRET_SIZE);
 								prcv->pcns->txlock = qsc_async_mutex_create();
 #endif
-								/* start the receive loop on a new thread */
+								/* The caller owns the final socket close after the receiver exits. */
 								trcv = qsc_async_thread_create(&client_receive_loop, prcv);
 
-								/* start the send loop on the main thread */
-								send_func(prcv->pcns);
-
-								/* terminate the receiver thread */
-								(void)qsc_async_thread_terminate(trcv);
+								if (trcv != 0)
+								{
+									send_func(prcv->pcns);
+									(void)qsc_socket_shut_down(&prcv->pcns->target, qsc_socket_shut_down_flag_both);
+									qsc_async_thread_wait(trcv);
+								}
+								else
+								{
+									err = dktp_error_memory_allocation;
+									dktp_log_message(dktp_messages_allocate_fail);
+								}
 
 #if defined(DKTP_ASYMMETRIC_RATCHET)
 								/* update the pre-shared secrets */
@@ -1093,6 +1121,7 @@ dktp_errors dktp_client_connect_ipv6(dktp_local_peer_key* lpk,
 						{
 							dktp_log_write(dktp_messages_kex_fail, (const char*)prcv->pcns->target.address);
 							err = dktp_error_connection_failure;
+							(void)qsc_socket_close_socket(&prcv->pcns->target);
 						}
 
 						qsc_memutils_secure_erase(prcv->pcns, sizeof(dktp_connection_state));
@@ -1195,6 +1224,9 @@ dktp_errors dktp_client_listen_ipv4(dktp_local_peer_key* lpk,
 						err = dktp_error_connection_failure;
 					}
 
+					/* The listener owns its accepted and listening sockets. */
+					dktp_connection_close(prcv->pcns, dktp_error_none, false);
+					(void)qsc_socket_close_socket(&srvs);
 					qsc_memutils_secure_erase(prcv->pcns, sizeof(dktp_connection_state));
 					qsc_memutils_alloc_free(prcv->pcns);
 					prcv->pcns = NULL;
@@ -1283,6 +1315,9 @@ dktp_errors dktp_client_listen_ipv6(dktp_local_peer_key* lpk,
 						err = dktp_error_connection_failure;
 					}
 
+					/* The listener owns its accepted and listening sockets. */
+					dktp_connection_close(prcv->pcns, dktp_error_none, false);
+					(void)qsc_socket_close_socket(&srvs);
 					qsc_memutils_secure_erase(prcv->pcns, sizeof(dktp_connection_state));
 					qsc_memutils_alloc_free(prcv->pcns);
 					prcv->pcns = NULL;
