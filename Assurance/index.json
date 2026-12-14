@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "repository": "QRCS-CORP/DKTP",
+  "publication_id": "DKTP-ASSURANCE-20261213",
+  "publication_status": "scoped_historical_evidence_integrated_final_acceptance_held",
+  "path_base": "Assurance/",
+  "source_commit": null,
+  "reconciled_repository_commit": "9586b3a37c9040e015f8496d38576f38588ac9d6",
+  "components": [
+    {
+      "id": "DKTP",
+      "name": "Dual Key Tunneling Protocol",
+      "aliases": "DKTP, post-quantum tunneling, authenticated directional ratchets",
+      "scope": "Native protocol regression; seven profiles, four Linux x86-64 ISA tiers",
+      "readme": "Components/DKTP/README.md",
+      "results": "Components/DKTP/Results/results.json",
+      "test_index": "Components/DKTP/Results/README.md",
+      "claims": "Components/DKTP/Results/claims.json",
+      "coverage": "Components/DKTP/Results/coverage.json",
+      "artifacts": "Components/DKTP/Results/artifacts.json",
+      "applicability": "Components/DKTP/Results/applicability.json",
+      "analysis": "Components/DKTP/Analysis/README.md",
+      "design": "Components/DKTP/Design/README.md"
+    }
+  ],
+  "metrics": {
+    "test_ids": 9,
+    "functional_group_executions": 252,
+    "ctest_executions": 28,
+    "new_runtime_tests": 0
+  }
+}

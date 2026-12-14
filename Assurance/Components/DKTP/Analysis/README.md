@@ -1,0 +1,3 @@
+# Analysis and residual obligations
+
+The retained native regression is evidence of observed functional behavior. It is not a complete code-coverage study or a cryptographic proof. The historical integrated sanitizer campaign is unfinished, including a timing-related connection finding under full instrumentation. No production timing change is justified by the available evidence. The public subset does not publish private SDK diagnostic harnesses or internal logs. Windows/ARM64 execution, full instrumented qualification, formal stateful composition and semantic machine-code assessment remain outstanding. See [applicability](../Results/applicability.json) and [design assessment](../Design/README.md).

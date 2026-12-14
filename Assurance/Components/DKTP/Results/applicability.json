@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "component": "DKTP",
+  "disciplines": [
+    {
+      "discipline": "native functional",
+      "applicability": "required",
+      "status": "pass",
+      "passed": 252,
+      "expected": 252
+    },
+    {
+      "discipline": "Windows and ARM64",
+      "applicability": "required",
+      "status": "blocked",
+      "rationale": "No native runtime evidence in historical campaign."
+    },
+    {
+      "discipline": "ASan/UBSan",
+      "applicability": "required",
+      "status": "inconclusive",
+      "rationale": "Extended historical campaign contains unfinished instrumented cases; not accepted by this public subset."
+    },
+    {
+      "discipline": "statistical timing and semantic machine code",
+      "applicability": "required",
+      "status": "planned",
+      "rationale": "Complete transitive assessment not established."
+    },
+    {
+      "discipline": "protocol formal design",
+      "applicability": "required",
+      "status": "inconclusive",
+      "rationale": "Conditional original formal analysis; full implementation correspondence not accepted."
+    },
+    {
+      "discipline": "commercial SDK bindings",
+      "applicability": "not_applicable",
+      "status": "not_applicable",
+      "rationale": "Separate commercial SDK distribution."
+    },
+    {
+      "discipline": "performance",
+      "applicability": "selective",
+      "status": "deferred",
+      "rationale": "Existing reference workflow measurements are SDK-based and not included in this native-only catalogue."
+    }
+  ]
+}

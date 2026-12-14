@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "artifacts": [
+    {
+      "artifact_id": "core-release-logs",
+      "path": "Components/DKTP/Results/Archives/core-release-logs.zip",
+      "sha256": "e6bb80be476c40f47d6bb6db3a914ef997dbfb781541b92e01315d58de4ea3ac",
+      "bytes": 6339,
+      "media_type": "application/zip",
+      "retention": "durable repository archive",
+      "members": [
+        {
+          "path": "scalar.log",
+          "original_path": "Qualification/DKTP-10A/core-ctest.log",
+          "sha256": "3a6aacf48c46effea64c9d43b1dce2ee40edeea1769877a8ef0d70ce40eff996",
+          "bytes": 9360,
+          "campaign": "DKTP-10A"
+        },
+        {
+          "path": "avx-aesni.log",
+          "original_path": "Qualification/DKTP-10C/avx-aesni/Tests-ctest.log",
+          "sha256": "ebb78189d58b15647f0454253eb010a7825f5bbd30cc9331e2d7571c084b2ea4",
+          "bytes": 9668,
+          "campaign": "DKTP-10C"
+        },
+        {
+          "path": "avx2-aesni.log",
+          "original_path": "Qualification/DKTP-10C/avx2-aesni/Tests-ctest.log",
+          "sha256": "cbcb6b22990013a6e8df21e537a74a09520a894229b7b76ce453e73cbf1fbe8e",
+          "bytes": 9676,
+          "campaign": "DKTP-10C"
+        },
+        {
+          "path": "avx512-aesni.log",
+          "original_path": "Qualification/DKTP-10C/avx512-aesni/Tests-ctest.log",
+          "sha256": "57fe6643df319009f354f813cdf55e66ac42dbfc89bfe2b4d722f298ab77e85d",
+          "bytes": 9706,
+          "campaign": "DKTP-10C"
+        }
+      ]
+    }
+  ]
+}

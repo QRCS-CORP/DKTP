@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "native_functional": {
+    "test_ids": 9,
+    "profiles": 7,
+    "isa_configurations": 4,
+    "executions_passed": 252,
+    "executions_expected": 252
+  },
+  "source_line_coverage": null,
+  "branch_coverage": null,
+  "limitations": "Named group coverage is not measured source or branch coverage."
+}

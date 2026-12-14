@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "component": "DKTP",
+  "dependency": "QSC",
+  "archive": "QSC 2026-12-10.zip",
+  "archive_sha256": "fa46687ab7dad22a6135d126c446ffa38b651a3972b17cc2a162fd524207e88f",
+  "source_manifest_sha256": "be248c2b66c8d5b6801fc6470b2d64884a51a43891595293fa1d4f509bd05eea",
+  "source_files": 355,
+  "source_commit": null,
+  "functions": [
+    "RCS",
+    "SHA-3/SHAKE/KMAC",
+    "random generation",
+    "ML-KEM",
+    "ML-DSA",
+    "SLH-DSA",
+    "Classic McEliece",
+    "HQC",
+    "FrodoKEM",
+    "memory and platform primitives"
+  ],
+  "evidence": "https://github.com/QRCS-CORP/QSC/tree/master/Assurance",
+  "status": "dependency_pending",
+  "invalidation": "Inherit only compatible revision, configuration and property evidence; current remote QSC commit equivalence is not established."
+}

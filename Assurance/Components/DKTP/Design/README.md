@@ -1,0 +1,5 @@
+# Protocol design evidence
+
+DKTP combines explicitly paired peer identities, signed asymmetric key establishment, persistent directional secrets and authenticated RCS communication. The architecture is designed for independently renewed directional state. The original protocol specification and formal analysis in [References](../References/README.md) establish the design reference and its assumptions.
+
+The tested native behavior supports credential round trip, profile consistency, packet bounds, authentication lifecycle and bidirectional ratchet operation in the admitted local fixtures. The confidentiality, authenticity and forward-secrecy objectives remain conditional on the selected primitive assumptions, identity provisioning, safe credential lifecycle, state synchronization and valid deployment. The formal paper is not a new verified proof of the current implementation. Exact source-to-model correspondence, complete stateful composition, compromise recovery bounds, inherited QSC evidence, and semantic constant-time assessment are outstanding. No unconditional security-bit, certification or blanket side-channel claim is made.

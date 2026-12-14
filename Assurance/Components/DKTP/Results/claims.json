@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "DKTP-CORE-FUNC-01",
+      "statement": "Existing native regression passed 252/252 named functional group executions across seven wire profiles and four Linux x86-64 ISA configurations.",
+      "component": "DKTP",
+      "evidence_class": "functional regression",
+      "status": "pass",
+      "scope": "historical local source and pinned QSC archive",
+      "source_commit": null,
+      "repository_reconciled_commit": "9586b3a37c9040e015f8496d38576f38588ac9d6",
+      "count": 252,
+      "expected": 252,
+      "test_ids": [
+        "QSA-DKTP-CORE-001",
+        "QSA-DKTP-CORE-002",
+        "QSA-DKTP-CORE-003",
+        "QSA-DKTP-CORE-004",
+        "QSA-DKTP-CORE-005",
+        "QSA-DKTP-CORE-006",
+        "QSA-DKTP-CORE-007",
+        "QSA-DKTP-CORE-008",
+        "QSA-DKTP-CORE-009"
+      ],
+      "evidence": "Components/DKTP/Results/results.json",
+      "limitations": "No formal proof, independent cryptanalytic certification, current hosted CI pass, or Windows/ARM64 runtime claim."
+    },
+    {
+      "claim_id": "DKTP-DESIGN-01",
+      "statement": "Integrated protocol security and dependency composition remain conditional on primitive assumptions and reconciled design-to-implementation obligations.",
+      "component": "DKTP",
+      "evidence_class": "design assessment",
+      "status": "inconclusive",
+      "evidence": "Components/DKTP/Design/README.md",
+      "limitations": "Full stateful security argument, machine-code noninterference, inherited evidence reconciliation and residual instrumented qualification remain open."
+    }
+  ]
+}

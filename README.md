@@ -4,6 +4,10 @@ DKTP is QRCS's authenticated post-quantum tunneling protocol. It combines mutual
 
 **Distribution status:** staging candidate; owner publication approval, authorized full license and final literature export remain required. The source notices have not been replaced. See [licensing status](LICENSE-NOTICE.md).
 
+## Cryptographic assurance and verification
+
+[DKTP Assurance catalogue](Assurance/README.md) provides the native design assessment, nine stable test identifiers, 252 historical functional group executions, original logs, reproducible configurations and scoped claims. The evidence is specific to the tested source and dependency; full design and platform acceptance remains open.
+
 ## Repository layout
 
 - `DKTP/`: native C implementation and headers, existing Visual Studio project, standalone Linux static-library CMake definition.

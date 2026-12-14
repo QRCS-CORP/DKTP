@@ -1,0 +1,93 @@
+{
+  "profiles": [
+    {
+      "id": "DILITHIUM_KYBER",
+      "variant": "ML-KEM-1024 / ML-DSA-87",
+      "define": "DKTP_CONFIG_DILITHIUM_KYBER"
+    },
+    {
+      "id": "DILITHIUM_MCELIECE",
+      "variant": "McEliece-6688128pc / ML-DSA-87",
+      "define": "DKTP_CONFIG_DILITHIUM_MCELIECE"
+    },
+    {
+      "id": "SPHINCS_MCELIECE",
+      "variant": "McEliece-6688128pc / SLH-DSA-SHAKE-256s",
+      "define": "DKTP_CONFIG_SPHINCS_MCELIECE"
+    },
+    {
+      "id": "DILITHIUM_HQC",
+      "variant": "HQC-5 / ML-DSA-87",
+      "define": "DKTP_CONFIG_DILITHIUM_HQC"
+    },
+    {
+      "id": "SPHINCS_HQC",
+      "variant": "HQC-5 / SLH-DSA-SHAKE-256s",
+      "define": "DKTP_CONFIG_SPHINCS_HQC"
+    },
+    {
+      "id": "DILITHIUM_FRODO",
+      "variant": "FrodoKEM-1344-SHAKE / ML-DSA-87",
+      "define": "DKTP_CONFIG_DILITHIUM_FRODO"
+    },
+    {
+      "id": "SPHINCS_FRODO",
+      "variant": "FrodoKEM-1344-SHAKE / SLH-DSA-SHAKE-256s",
+      "define": "DKTP_CONFIG_SPHINCS_FRODO"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "scalar",
+      "os": "Linux x86_64",
+      "compiler": "GCC 14.2.0",
+      "cmake": "3.31.6",
+      "cpu": "AMD EPYC 9V74",
+      "build": "Release",
+      "optimization": "-O3 -DNDEBUG",
+      "isa_flags": "",
+      "stack_kib": 8192,
+      "timeout_seconds": 600,
+      "execution": "historical local qualification; serial CTest suite; disposable loopback only"
+    },
+    {
+      "id": "avx-aesni",
+      "os": "Linux x86_64",
+      "compiler": "GCC 14.2.0",
+      "cmake": "3.31.6",
+      "cpu": "AMD EPYC 9V74",
+      "build": "Release",
+      "optimization": "-O3 -DNDEBUG",
+      "isa_flags": "-march=x86-64 -mavx -maes -mpclmul -mssse3 -msse4.1",
+      "stack_kib": 8192,
+      "timeout_seconds": 600,
+      "execution": "historical local qualification; serial CTest suite; disposable loopback only"
+    },
+    {
+      "id": "avx2-aesni",
+      "os": "Linux x86_64",
+      "compiler": "GCC 14.2.0",
+      "cmake": "3.31.6",
+      "cpu": "AMD EPYC 9V74",
+      "build": "Release",
+      "optimization": "-O3 -DNDEBUG",
+      "isa_flags": "-march=x86-64 -mavx2 -maes -mpclmul -mssse3 -msse4.1 -mbmi -mbmi2 -mpopcnt -mfma",
+      "stack_kib": 8192,
+      "timeout_seconds": 600,
+      "execution": "historical local qualification; serial CTest suite; disposable loopback only"
+    },
+    {
+      "id": "avx512-aesni",
+      "os": "Linux x86_64",
+      "compiler": "GCC 14.2.0",
+      "cmake": "3.31.6",
+      "cpu": "AMD EPYC 9V74",
+      "build": "Release",
+      "optimization": "-O3 -DNDEBUG",
+      "isa_flags": "-march=x86-64 -mavx2 -mavx512f -mavx512bw -mavx512dq -mavx512vl -mavx512cd -maes -mpclmul -mssse3 -msse4.1 -mbmi -mbmi2 -mpopcnt -mfma",
+      "stack_kib": 8192,
+      "timeout_seconds": 600,
+      "execution": "historical local qualification; serial CTest suite; disposable loopback only"
+    }
+  ]
+}
