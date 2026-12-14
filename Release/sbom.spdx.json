@@ -1,0 +1,55 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "DKTP-staging-20261213",
+  "documentNamespace": "https://www.qrcscorp.ca/spdx/dktp/staging-20261213-2d0fa4c1267cc6a6",
+  "creationInfo": {
+    "created": "2026-12-14T00:00:00Z",
+    "creators": [
+      "Tool: QRCS distribution staging inventory"
+    ]
+  },
+  "packages": [
+    {
+      "name": "DKTP",
+      "SPDXID": "SPDXRef-Product",
+      "versionInfo": "candidate-20261213",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "comment": "Existing per-file notices govern; complete authorized license pending."
+    },
+    {
+      "name": "QSC",
+      "SPDXID": "SPDXRef-QSC",
+      "versionInfo": "snapshot-20261210",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fa46687ab7dad22a6135d126c446ffa38b651a3972b17cc2a162fd524207e88f"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "comment": "External pinned native dependency, not bundled. Check Build/QSC-SHA256.txt."
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Product"
+    },
+    {
+      "spdxElementId": "SPDXRef-Product",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-QSC"
+    }
+  ]
+}
