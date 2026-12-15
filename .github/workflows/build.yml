@@ -1,37 +1,33 @@
 name: Build
-
 on:
   push:
-    branches: [ master, main ]
   pull_request:
-    branches: [ master, main ]
-
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   build:
-    name: Build DKTP on ${{ matrix.os }}
+    name: Canonical native link smoke (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-
+        os: [macos-latest, windows-2022]
     steps:
-    - name: Checkout source
-      uses: actions/checkout@v5
-
-    - name: Set up MSVC
-      if: runner.os == 'Windows'
-      uses: ilammy/msvc-dev-cmd@v1
-      with:
-        arch: x64
-
-    - name: Configure DKTP
-      run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-
-    - name: Build DKTP
-      run: cmake --build build
-
-    - name: Run Tests if available
-      if: always()
-      run: ctest --test-dir build --output-on-failure
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          path: project
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: QRCS-CORP/QSC
+          ref: 022145f53b96213353856b753f03fdccd5ca6945
+          persist-credentials: false
+          path: QSC
+      - name: Configure canonical library
+        shell: bash
+        run: cmake -S project -B project/build -DCMAKE_BUILD_TYPE=Release -DQSC_SOURCE_DIR="$GITHUB_WORKSPACE/QSC/Source/QSC" -DDKTP_PROFILE=DILITHIUM_KYBER
+      - name: Build
+        run: cmake --build project/build --config Release --parallel 2
+      - name: Run nonempty public link suite
+        run: ctest --test-dir project/build -C Release --no-tests=error --output-on-failure

@@ -25,7 +25,18 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v5
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+        path: project
+
+    - name: Checkout pinned QSC
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        repository: QRCS-CORP/QSC
+        ref: 022145f53b96213353856b753f03fdccd5ca6945
+        persist-credentials: false
+        path: QSC
 
     - name: Initialize CodeQL
       uses: github/codeql-action/init@v4
@@ -39,10 +50,11 @@ jobs:
         arch: x64
 
     - name: Configure build
-      run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      shell: bash
+      run: cmake -S project -B project/build -DCMAKE_BUILD_TYPE=Release -DQSC_SOURCE_DIR="$GITHUB_WORKSPACE/QSC/Source/QSC" -DDKTP_PROFILE=DILITHIUM_KYBER
 
-    - name: Build DKTP Library, Listener, and Sender
-      run: cmake --build build
+    - name: Build canonical DKTP library and link check
+      run: cmake --build project/build --config Release --parallel 2
 
     - name: Perform CodeQL Analysis
       uses: github/codeql-action/analyze@v4

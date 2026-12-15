@@ -13,7 +13,8 @@ DKTP is QRCS's authenticated post-quantum tunneling protocol. It combines mutual
 - `DKTP/`: native C implementation and headers, existing Visual Studio project, standalone Linux static-library CMake definition.
 - `Tests/`: core regression suite, nine groups per profile, and native qualification instructions.
 - `Documentation/`: the revised original specification (editable Word source) and formal paper PDF, included for owner review before publication. Do not treat the editable specification as a final typeset release.
-- `Build/`: pinned dependency checks and Linux build runner.
+- `scripts/`: pinned dependency checks and Linux build runner.
+- `Source/`: historical demonstrations and source tree; excluded from the supported root build pending compatibility reconciliation.
 
 ## Cryptographic configurations
 
@@ -31,19 +32,21 @@ Both endpoints must select the same wire profile and valid current credential pa
 
 ## Build and test
 
-QSC is the only third-party native library dependency. Use the authorized QSC snapshot corresponding to `QSC 2026-12-10.zip` (SHA-256 `fa46687ab7dad22a6135d126c446ffa38b651a3972b17cc2a162fd524207e88f`). No dependency is bundled or automatically downloaded. The source directory containing `QSC.vcxproj` must match `Build/QSC-SHA256.txt` (353 compilation inputs, including `.inc` files). IDE-local user settings and filter metadata are not required by this build. Obtain the pinned snapshot from QRCS; the corresponding repository commit must be confirmed by the owner before CI activation.
+QSC is the only third-party native library dependency. The hosted and local build use the public QSC commit `022145f53b96213353856b753f03fdccd5ca6945`, the dependency used in the December 14 engineering review. This is distinct from the historical December 10 archive; historical source hashes are retained with their original evidence. Use a clean Git checkout.
 
-Linux, with GCC, CMake 3.20+ and Python 3 for source hash verification:
+Linux, with GCC, Git and CMake 3.21+ (from the repository root):
 
 ```sh
-bash Build/run-linux.sh /absolute/path/to/QSC/QSC "$PWD/build/native" ALL
+git clone https://github.com/QRCS-CORP/QSC.git ../QSC-pinned
+git -C ../QSC-pinned checkout --detach 022145f53b96213353856b753f03fdccd5ca6945
+bash scripts/run-linux.sh "$(cd ../QSC-pinned/Source/QSC && pwd)" "$PWD/build/native" ALL
 ```
 
-Use `DILITHIUM_KYBER` instead of `ALL` for a quick default-profile run. The runner builds QSC and the existing tests, runs CTest, then builds the actual native static archives under `build/native/native/` from `client.c`, `dktp.c`, `kex.c` and `logger.c`, without the test bridge or SDK build definition. For CMake consumers use the matching `dktp_<selector-in-lowercase>` target and its propagated profile definition. Manually linking a static archive also requires the matching QSC archive and platform libraries. No new ABI or compatibility guarantee is introduced for the native C interface.
+Use `DILITHIUM_KYBER` instead of `ALL` for a quick default-profile run. The root build compiles the qualified `DKTP/` sources and existing test suite, and checks consumer linkage. Native archives are under `build/native/DKTP/`; use the matching `dktp_<selector-in-lowercase>` CMake target and its propagated profile definition. Manually linking requires matching QSC and platform libraries. The legacy Listener and Sender are not part of the supported build until compatibility is verified. The Windows/macOS root build checks canonical native linkage only, not full protocol execution.
 
 Windows: keep the QSC project at `../QSC/QSC/QSC.vcxproj`, open `DKTP.sln` in Visual Studio 2022 and use the existing project settings. See [native tests](Tests/README.md). Windows execution and ARM64 remain unqualified. Do not claim support solely because a project file or CI definition exists.
 
-The prior Linux x64 native core regression passed 63 groups on each of Scalar, AVX-AESNI, AVX2-AESNI and AVX512-AESNI. These are historical qualification results for the unchanged implementation, not new CI results or a commercial certification. Keep compiler features consistent across the dependency and library; accelerated builds require compatible CPU and OS support. The staged default-profile Linux build was checked independently. The provided CI workflow requires repository variable `QSC_COMMIT` containing an exact 40-character commit and rejects mismatching QSC source hashes. Hosted workflow execution is not yet verified.
+The prior Linux x64 native core regression passed 63 groups on each of Scalar, AVX-AESNI, AVX2-AESNI and AVX512-AESNI. These are historical qualification results for the unchanged implementation, not new CI results or a commercial certification. Keep compiler features consistent across the dependency and library; accelerated builds require compatible CPU and OS support. The staged default-profile Linux build was checked independently. The native Linux CI uses the same pinned checkout and runner; hosted qualification of this repair candidate is pending.
 
 ## Literature and contact
 

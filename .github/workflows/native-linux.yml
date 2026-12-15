@@ -22,15 +22,7 @@ jobs:
           ref: 022145f53b96213353856b753f03fdccd5ca6945
           persist-credentials: false
           path: QSC
-      - name: Build and test all profiles
+      - name: Build and test all profiles using README command
+        working-directory: project
         shell: bash
-        run: |
-          set -euo pipefail
-          ulimit -s 8192
-          qsc="$GITHUB_WORKSPACE/QSC/Source/QSC"
-          out="$RUNNER_TEMP/dktp-build"
-          cmake -S project/Tests -B "$out/core" -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DQSC_SOURCE_DIR="$qsc" -DDKTP_TEST_PROFILE=ALL
-          cmake --build "$out/core" --parallel 2
-          ctest --test-dir "$out/core" --output-on-failure -j1
-          cmake -S project/DKTP -B "$out/native" -DCMAKE_BUILD_TYPE=Release -DQSC_SOURCE_DIR="$qsc" -DDKTP_QSC_LIBRARY="$out/core/libqsc_test_dependency.a" -DDKTP_PROFILE=ALL
-          cmake --build "$out/native" --parallel 2
+        run: bash scripts/run-linux.sh "$GITHUB_WORKSPACE/QSC/Source/QSC" "$PWD/build/native" ALL

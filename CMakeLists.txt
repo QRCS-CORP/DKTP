@@ -1,57 +1,47 @@
-cmake_minimum_required(VERSION 3.15)
+cmake_minimum_required(VERSION 3.21)
+project(DKTP LANGUAGES C)
 
-project(DKTP_Complete C)
-
+# The supported source tree is DKTP/, not the historical Source/DKTP/ tree.
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
-set(CMAKE_C_EXTENSIONS OFF)
-
-# Build-type default for single-config generators
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+set(QSC_SOURCE_DIR "" CACHE PATH "Absolute pinned QSC Source/QSC directory")
+set(DKTP_PROFILE "ALL" CACHE STRING "ALL or one of the seven profile selectors")
 if(NOT CMAKE_CONFIGURATION_TYPES AND NOT CMAKE_BUILD_TYPE)
-  set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
 endif()
+include(scripts/verify-qsc.cmake)
+enable_testing()
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    # Use the exact native test dependency manifest from the qualified component build.
+    set(DKTP_TEST_PROFILE "${DKTP_PROFILE}" CACHE STRING "Root-selected test profile" FORCE)
+    if(DKTP_TEST_QSC_LIBRARY)
+        message(FATAL_ERROR "The root build compiles the pinned QSC dependency; use the standalone component for a prebuilt archive.")
+    endif()
+    add_subdirectory(Tests)
+else()
+    # Native compile/link smoke gate only; not full Windows/macOS qualification.
+    if(MSVC)
+        set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+    endif()
+    set(QSC_INSTALL_SDK OFF CACHE BOOL "Do not install the dependency" FORCE)
+    set(QSC_BUILD_SHARED OFF CACHE BOOL "Static QSC dependency" FORCE)
+    set(BUILD_SHARED_LIBS OFF CACHE BOOL "Static dependency" FORCE)
+    set(QSC_PROFILE FULL CACHE STRING "Full QSC dependency" FORCE)
+    add_subdirectory("${_qsc_root}" "${CMAKE_BINARY_DIR}/qsc")
+endif()
+add_subdirectory(DKTP)
 
-# Output dirs
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
-
-# Download and build QSC
-include(FetchContent)
-FetchContent_Declare(
-  QSC
-  GIT_REPOSITORY https://github.com/QRCS-CORP/QSC.git
-  GIT_TAG master
-)
-FetchContent_MakeAvailable(QSC)
-
-# DKTP Static Library
-file(GLOB_RECURSE DKTP_SOURCES "Source/DKTP/*.c")
-file(GLOB_RECURSE DKTP_HEADERS "Source/DKTP/*.h")
-
-add_library(dktp STATIC ${DKTP_SOURCES} ${DKTP_HEADERS})
-target_include_directories(dktp PUBLIC "Source/DKTP")
-target_link_libraries(dktp PUBLIC qsc)
-
-# DKTP Listener
-file(GLOB_RECURSE DKTP_LISTENER_SOURCES "Source/Listener/*.c")
-
-add_executable(dktp_listener ${DKTP_LISTENER_SOURCES})
-target_include_directories(dktp_listener PRIVATE "Source/Listener")
-target_link_libraries(dktp_listener PRIVATE dktp)
-
-# DKTP Sender
-file(GLOB_RECURSE DKTP_SENDER_SOURCES "Source/Sender/*.c")
-
-add_executable(dktp_sender ${DKTP_SENDER_SOURCES})
-target_include_directories(dktp_sender PRIVATE "Source/Sender")
-target_link_libraries(dktp_sender PRIVATE dktp)
-
-# Warnings
-foreach(target dktp dktp_listener dktp_sender)
-  if (MSVC)
-    target_compile_options(${target} PRIVATE /W4 /WX)
-  else()
-    target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic -Werror)
-  endif()
+set(_profiles DILITHIUM_KYBER DILITHIUM_MCELIECE SPHINCS_MCELIECE DILITHIUM_HQC SPHINCS_HQC DILITHIUM_FRODO SPHINCS_FRODO)
+if(NOT DKTP_PROFILE STREQUAL "ALL")
+    set(_profiles "${DKTP_PROFILE}")
+endif()
+foreach(_profile IN LISTS _profiles)
+    string(TOLOWER "${_profile}" _suffix)
+    add_executable(dktp_link_${_suffix} scripts/native-link-check.c)
+    target_link_libraries(dktp_link_${_suffix} PRIVATE dktp_${_suffix})
+    add_test(NAME PUBLIC_LINK_${_profile} COMMAND dktp_link_${_suffix})
 endforeach()
+if(TARGET dktp_dilithium_kyber)
+    add_library(dktp ALIAS dktp_dilithium_kyber)
+endif()
