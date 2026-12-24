@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "stage": "PA-00",
+  "evidence_class": "synthetic_control and hosted infrastructure",
+  "retention_status": "hosted artifact metadata verified; durable archival pending",
+  "runs": [
+    {
+      "run": 51510382485,
+      "jobs": [
+        {
+          "id": 159190117089,
+          "name": "native (macos-15)",
+          "conclusion": "success"
+        },
+        {
+          "id": 159190117278,
+          "name": "native (ubuntu-24.04)",
+          "conclusion": "success"
+        },
+        {
+          "id": 159190117351,
+          "name": "inventory",
+          "conclusion": "success"
+        },
+        {
+          "id": 159190117373,
+          "name": "native (windows-2022)",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17737792552,
+          "name": "native-windows-2022",
+          "digest": "sha256:0cb97fa48a22d846edb7f7dfa13483c9656462a89eb1a09866f3359366da2e65",
+          "expired": false,
+          "expires_at": "2027-03-24T04:35:43Z"
+        },
+        {
+          "id": 17737521776,
+          "name": "hosted-inventory",
+          "digest": "sha256:3a823d90f9be667907880c17735e4d1d7e756dc309948756a511cdda5bb4a3b6",
+          "expired": false,
+          "expires_at": "2027-03-24T04:35:43Z"
+        },
+        {
+          "id": 17736654492,
+          "name": "native-ubuntu-24.04",
+          "digest": "sha256:6f366bfd2b78169a23fcb7824162269f8657ffec6fdc96e867581d2e4c57aeeb",
+          "expired": false,
+          "expires_at": "2027-03-24T04:35:43Z"
+        },
+        {
+          "id": 17735969860,
+          "name": "native-macos-15",
+          "digest": "sha256:8d7c4509f775b3214b27ffa37d407230e9683658b74243c81fa8e90670543138",
+          "expired": false,
+          "expires_at": "2027-03-24T04:35:43Z"
+        }
+      ]
+    },
+    {
+      "run": 51516242439,
+      "jobs": [
+        {
+          "id": 159209135766,
+          "name": "controls (analyzer)",
+          "conclusion": "success"
+        },
+        {
+          "id": 159209136076,
+          "name": "controls (address)",
+          "conclusion": "success"
+        },
+        {
+          "id": 159209136079,
+          "name": "controls (coverage)",
+          "conclusion": "success"
+        },
+        {
+          "id": 159209136201,
+          "name": "controls (undefined)",
+          "conclusion": "success"
+        },
+        {
+          "id": 159209136254,
+          "name": "controls (leak)",
+          "conclusion": "success"
+        },
+        {
+          "id": 159209136256,
+          "name": "controls (fuzz)",
+          "conclusion": "success"
+        },
+        {
+          "id": 159209136419,
+          "name": "controls (thread)",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17740235184,
+          "name": "controls-fuzz",
+          "digest": "sha256:e8b613594c2a6f4decce7952b2f5dda368c050f77a19486b619013453d968ef2",
+          "expired": false,
+          "expires_at": "2027-03-24T05:16:40Z"
+        },
+        {
+          "id": 17740111716,
+          "name": "controls-address",
+          "digest": "sha256:7b63d7d738f17b1f51b65ce9a15e16ada6c6fa55ea0c1d4680fdbaf381fbcffe",
+          "expired": false,
+          "expires_at": "2027-03-24T05:16:40Z"
+        },
+        {
+          "id": 17739907195,
+          "name": "controls-thread",
+          "digest": "sha256:bb71abe69bd9782e10483edc3730228388302840f4bf17c017e653f964df3b78",
+          "expired": false,
+          "expires_at": "2027-03-24T05:16:40Z"
+        },
+        {
+          "id": 17739576541,
+          "name": "controls-coverage",
+          "digest": "sha256:899e94971f34d35b6962f05b2f9493ef9ad29e12071f8946d9bbb222e57f0521",
+          "expired": false,
+          "expires_at": "2027-03-24T05:16:40Z"
+        },
+        {
+          "id": 17739546505,
+          "name": "controls-undefined",
+          "digest": "sha256:c50898fb893f1f4c6abb568cc67b74fa498936b269bf740565d271c276013ee3",
+          "expired": false,
+          "expires_at": "2027-03-24T05:16:40Z"
+        },
+        {
+          "id": 17739257916,
+          "name": "controls-analyzer",
+          "digest": "sha256:07b67944648b85ef2c164e745f0cbcfea6327ec23a6b4b7da6e65559b93fc4c1",
+          "expired": false,
+          "expires_at": "2027-03-24T05:16:40Z"
+        },
+        {
+          "id": 17738693250,
+          "name": "controls-leak",
+          "digest": "sha256:9cada55591e103ae223aad7530cd9788bf4d03d0f6e3cbf0f21600ba99021e4c",
+          "expired": false,
+          "expires_at": "2027-03-24T05:16:40Z"
+        }
+      ]
+    },
+    {
+      "run": 51518957973,
+      "jobs": [
+        {
+          "id": 159217931824,
+          "name": "formal",
+          "conclusion": "success"
+        },
+        {
+          "id": 159217932279,
+          "name": "binary",
+          "conclusion": "success"
+        },
+        {
+          "id": 159217932281,
+          "name": "timing",
+          "conclusion": "success"
+        },
+        {
+          "id": 159217932296,
+          "name": "cbmc",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17741121365,
+          "name": "dudect-installation-inventory",
+          "digest": "sha256:827754ff49ad3a8d21ba06bbdf2ce4b38ed82565e7dd0eda886a54155417ba91",
+          "expired": false,
+          "expires_at": "2027-03-24T05:35:19Z"
+        },
+        {
+          "id": 17740611889,
+          "name": "cbmc-controls",
+          "digest": "sha256:f94a233a6752dd396fbb2f6095d78a155f87f836de9f8b7fdda6bbfc9dd453a7",
+          "expired": false,
+          "expires_at": "2027-03-24T05:35:19Z"
+        },
+        {
+          "id": 17739848455,
+          "name": "tamarin-installation-inventory",
+          "digest": "sha256:72b1d1db9ae239adfd414245c5bdd13b336a941b59f0b030dccda3d05b1cc5ac",
+          "expired": false,
+          "expires_at": "2027-03-24T05:35:19Z"
+        },
+        {
+          "id": 17739708850,
+          "name": "binsec-installation-inventory",
+          "digest": "sha256:30acbef2b42241806cb3afcc93ecb816ca4b292bb90694fafab34e57327392d6",
+          "expired": false,
+          "expires_at": "2027-03-24T05:35:19Z"
+        }
+      ]
+    },
+    {
+      "run": 51522765023,
+      "jobs": [
+        {
+          "id": 159230225107,
+          "name": "dudect",
+          "conclusion": "success"
+        },
+        {
+          "id": 159230225500,
+          "name": "tamarin",
+          "conclusion": "success"
+        },
+        {
+          "id": 159230225501,
+          "name": "binsec",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17742487382,
+          "name": "dudect-build",
+          "digest": "sha256:a7594791eb381f6432a0939f59f7cbd377c628964a70b0292c910cb3e8e54a6b",
+          "expired": false,
+          "expires_at": "2027-03-24T06:01:33Z"
+        },
+        {
+          "id": 17741393680,
+          "name": "tamarin-controls",
+          "digest": "sha256:d6779608f6d489211c338b545c04815f54dccc2145e8503e5bbffad880e35c4e",
+          "expired": false,
+          "expires_at": "2027-03-24T06:01:33Z"
+        },
+        {
+          "id": 17741384168,
+          "name": "binsec-build",
+          "digest": "sha256:02a7242131242b9c98a5f19a25a742d6fb11ebdddf052954c990174fa5c0db24",
+          "expired": false,
+          "expires_at": "2027-03-24T06:01:33Z"
+        }
+      ]
+    },
+    {
+      "run": 51525540171,
+      "jobs": [
+        {
+          "id": 159239294328,
+          "name": "timing",
+          "conclusion": "success"
+        },
+        {
+          "id": 159239294899,
+          "name": "evidence",
+          "conclusion": "success"
+        },
+        {
+          "id": 159239294928,
+          "name": "binary",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17744035144,
+          "name": "pa00-archive-verification",
+          "digest": "sha256:2c1a69daaeb58cd1140381e89189157813d62bb36ddbe03c1efb8846b43c37bf",
+          "expired": false,
+          "expires_at": "2027-03-24T06:19:53Z"
+        },
+        {
+          "id": 17743981151,
+          "name": "binary-relational-interface",
+          "digest": "sha256:040965202ef2845b018f0ed2e0ce7102d59024e80826c9f5d90099c45c3d3bd6",
+          "expired": false,
+          "expires_at": "2027-03-24T06:19:53Z"
+        },
+        {
+          "id": 17742748251,
+          "name": "timing-control-observations",
+          "digest": "sha256:1ea08f19dd7b1cd723c65656a4d1e6a52c807aacb71284c77343f7349b2e5422",
+          "expired": false,
+          "expires_at": "2027-03-24T06:19:53Z"
+        }
+      ]
+    },
+    {
+      "run": 51527609273,
+      "jobs": [
+        {
+          "id": 159246012079,
+          "name": "interoperability",
+          "conclusion": "success"
+        },
+        {
+          "id": 159246012532,
+          "name": "codeql",
+          "conclusion": "success"
+        },
+        {
+          "id": 159246012697,
+          "name": "analytical-evidence",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17744985192,
+          "name": "codeql-closure",
+          "digest": "sha256:310c3c2cd9a3dc8ab64ba8b3c31b8a3255b8ac584129b16e1cc4d39c6a6a3a14",
+          "expired": false,
+          "expires_at": "2027-03-24T06:33:25Z"
+        },
+        {
+          "id": 17743749057,
+          "name": "analytical-review-inputs",
+          "digest": "sha256:3b6aef584e853279fadb0ec5220b3ac4f7c0e6d066050771f0298fd9e752d2d1",
+          "expired": false,
+          "expires_at": "2027-03-24T06:33:25Z"
+        },
+        {
+          "id": 17743314116,
+          "name": "native-endpoint-evidence",
+          "digest": "sha256:042213fb393afc9c1a5238e7a77f9073aca5f2b9d4a62e2b35e4fb08b983a513",
+          "expired": false,
+          "expires_at": "2027-03-24T06:33:25Z"
+        }
+      ]
+    },
+    {
+      "run": 51663611556,
+      "jobs": [
+        {
+          "id": 159698600216,
+          "name": "relational",
+          "conclusion": "success"
+        },
+        {
+          "id": 159698600645,
+          "name": "timing",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17799801787,
+          "name": "synthetic-timing",
+          "digest": "sha256:1bde2c91b0b060dc539c22300f3acb7408ac539baf396de067047297331ed4f2",
+          "expired": false,
+          "expires_at": "2027-03-24T20:42:14Z"
+        },
+        {
+          "id": 17799679433,
+          "name": "synthetic-relational",
+          "digest": "sha256:59482a5c5a0efbf31e73dc8fb2a9d7d2caae90e553f8e358eea12149a9bf7161",
+          "expired": false,
+          "expires_at": "2027-03-24T20:42:14Z"
+        }
+      ]
+    }
+  ]
+}
