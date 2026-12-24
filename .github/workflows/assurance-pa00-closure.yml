@@ -1,0 +1,70 @@
+name: DKTP PA-00 closure controls
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  codeql:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: c-cpp
+          build-mode: manual
+      - run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: pa00-closure
+          output: evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: codeql-closure
+          path: evidence/
+  interoperability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build
+      - name: Execute registered native tests and inventory endpoint programs
+        run: |
+          mkdir -p evidence
+          ctest --test-dir build --show-only=json-v1 > evidence/test-inventory.json
+          ctest --test-dir build --output-on-failure --no-tests=error --output-junit "$PWD/evidence/ctest.xml"
+          find build -type f -executable | sort > evidence/executables.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-endpoint-evidence
+          path: evidence/
+  analytical-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Retrieve timing and relational evidence
+        run: |
+          mkdir -p evidence
+          gh run download 51525540171 --repo "$GITHUB_REPOSITORY" --name timing-control-observations --dir evidence/timing
+          gh run download 51525540171 --repo "$GITHUB_REPOSITORY" --name binary-relational-interface --dir evidence/binary
+          find evidence/timing -name 'timing-*.log' -exec cat {} + > evidence/timing-transcript.txt
+          test -s evidence/timing-transcript.txt
+          cat evidence/timing-transcript.txt
+          cat evidence/binary/relational-examples.txt
+          find evidence -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > evidence/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: analytical-review-inputs
+          path: evidence/
