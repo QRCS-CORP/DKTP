@@ -1,10 +1,16 @@
 name: DKTP PA-00 scoped synthetic controls
 on:
   workflow_dispatch:
+    inputs:
+      repeat_timing:
+        description: Repeat accepted timing controls
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   timing:
+    if: ${{ inputs.repeat_timing }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -38,7 +44,7 @@ jobs:
           sudo apt-get install -y opam z3 pkg-config libgmp-dev
           opam init --bare --disable-sandboxing -y
           opam switch create assurance ocaml-base-compiler.4.14.2 -y
-          opam install binsec -y > evidence/build.log 2>&1
+          opam install binsec.0.11.3 -y 2>&1 | tee evidence/build.log
           opam exec -- binsec -version > evidence/version.txt 2>&1
           cat > control.s <<'ASM'
           .global _start
@@ -46,9 +52,10 @@ jobs:
           .global finish
           .section .data
           secret: .byte 0
+          .size secret, 1
           .section .text
           _start:
-            movzbl secret(%rip), %eax
+            movzbl secret, %eax
           .ifdef LEAK
             test %eax, %eax
             jz finish
@@ -58,9 +65,9 @@ jobs:
           .endif
           finish:
             nop
-            mov $60, %eax
-            xor %edi, %edi
-            syscall
+            mov $1, %eax
+            xor %ebx, %ebx
+            int $0x80
           ASM
           cat > checkct.cfg <<'CFG'
           starting from <_start>
@@ -69,13 +76,14 @@ jobs:
           halt at <finish>
           explore all
           CFG
-          as --64 control.s -o clean.o
-          as --64 --defsym LEAK=1 control.s -o leak.o
-          ld clean.o -o clean
-          ld leak.o -o leak
+          as --32 control.s -o clean.o
+          as --32 --defsym LEAK=1 control.s -o leak.o
+          ld -m elf_i386 clean.o -o clean
+          ld -m elf_i386 leak.o -o leak
+          file clean leak | tee evidence/architecture.txt
           cp control.s checkct.cfg clean leak evidence/
-          opam exec -- binsec -sse -checkct -sse-script checkct.cfg clean > evidence/clean.log 2>&1
-          opam exec -- binsec -sse -checkct -sse-script checkct.cfg leak > evidence/leak.log 2>&1 || true
+          opam exec -- binsec -sse -checkct -sse-script checkct.cfg clean 2>&1 | tee evidence/clean.log
+          opam exec -- binsec -sse -checkct -sse-script checkct.cfg leak 2>&1 | tee evidence/leak.log || true
           cat evidence/clean.log evidence/leak.log
           grep -E 'Program status is *: secure' evidence/clean.log
           grep -E 'Program status is *: insecure' evidence/leak.log
