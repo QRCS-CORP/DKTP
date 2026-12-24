@@ -1,57 +1,51 @@
-cmake_minimum_required(VERSION 3.15)
+cmake_minimum_required(VERSION 3.21)
+project(DKTP_Complete LANGUAGES C)
 
-project(DKTP_Complete C)
-
-set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 
-# Build-type default for single-config generators
 if(NOT CMAKE_CONFIGURATION_TYPES AND NOT CMAKE_BUILD_TYPE)
-  set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+if(MSVC)
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 endif()
 
-# Output dirs
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
-
-# Download and build QSC
 include(FetchContent)
 FetchContent_Declare(
-  QSC
-  GIT_REPOSITORY https://github.com/QRCS-CORP/QSC.git
-  GIT_TAG master
+    QSC
+    GIT_REPOSITORY https://github.com/QRCS-CORP/QSC.git
+    GIT_TAG master
 )
 FetchContent_MakeAvailable(QSC)
 
-# DKTP Static Library
-file(GLOB_RECURSE DKTP_SOURCES "Source/DKTP/*.c")
-file(GLOB_RECURSE DKTP_HEADERS "Source/DKTP/*.h")
-
-add_library(dktp STATIC ${DKTP_SOURCES} ${DKTP_HEADERS})
-target_include_directories(dktp PUBLIC "Source/DKTP")
+set(DKTP_CORE_SOURCES DKTP/dktp.c DKTP/kex.c DKTP/logger.c)
+add_library(dktp STATIC DKTP/client.c ${DKTP_CORE_SOURCES})
+target_include_directories(dktp PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/DKTP")
+target_compile_definitions(dktp PUBLIC DKTP_CONFIG_DILITHIUM_KYBER)
 target_link_libraries(dktp PUBLIC qsc)
 
-# DKTP Listener
-file(GLOB_RECURSE DKTP_LISTENER_SOURCES "Source/Listener/*.c")
+# The public distribution contains the native regression harness, not the
+# former standalone Listener and Sender applications.
+enable_testing()
+add_executable(dktptest Tests/dktptest.c Tests/dktptest_client.c ${DKTP_CORE_SOURCES})
+target_include_directories(dktptest PRIVATE DKTP Tests)
+target_compile_definitions(dktptest PRIVATE DKTP_CONFIG_DILITHIUM_KYBER)
+target_link_libraries(dktptest PRIVATE qsc)
+if(MSVC)
+    target_link_options(dktptest PRIVATE /STACK:16777216)
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    target_compile_definitions(dktp PRIVATE _GNU_SOURCE)
+    target_compile_definitions(dktptest PRIVATE _GNU_SOURCE)
+endif()
+add_test(NAME DILITHIUM_KYBER COMMAND dktptest)
+set_tests_properties(DILITHIUM_KYBER PROPERTIES TIMEOUT 600 RUN_SERIAL TRUE)
 
-add_executable(dktp_listener ${DKTP_LISTENER_SOURCES})
-target_include_directories(dktp_listener PRIVATE "Source/Listener")
-target_link_libraries(dktp_listener PRIVATE dktp)
-
-# DKTP Sender
-file(GLOB_RECURSE DKTP_SENDER_SOURCES "Source/Sender/*.c")
-
-add_executable(dktp_sender ${DKTP_SENDER_SOURCES})
-target_include_directories(dktp_sender PRIVATE "Source/Sender")
-target_link_libraries(dktp_sender PRIVATE dktp)
-
-# Warnings
-foreach(target dktp dktp_listener dktp_sender)
-  if (MSVC)
-    target_compile_options(${target} PRIVATE /W4 /WX)
-  else()
-    target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic -Werror)
-  endif()
+foreach(target dktp dktptest)
+    if(MSVC)
+        target_compile_options(${target} PRIVATE /W4 /WX)
+    else()
+        target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    endif()
 endforeach()
