@@ -1,0 +1,110 @@
+name: DKTP PA-00 functional acceptance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  timing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Execute repeatable upstream timing controls
+        run: |
+          mkdir -p evidence
+          git clone https://github.com/oreparaz/dudect.git tool
+          git -C tool rev-parse HEAD > evidence/revision.txt
+          lscpu > evidence/cpu.txt
+          make -C tool > evidence/build.log 2>&1
+          python3 - <<'PY'
+          import pathlib, subprocess, re
+          for name, leaking in [('dudect_donnabad_O2', True), ('dudect_aesbitsliced_O2', False)]:
+              exe = next(pathlib.Path('tool').rglob(name)).resolve()
+              for trial in range(1,4):
+                  try:
+                      p = subprocess.run(['stdbuf','-oL',str(exe)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60)
+                      output = p.stdout
+                  except subprocess.TimeoutExpired as e:
+                      output = e.stdout or b''
+                  pathlib.Path(f'evidence/{name}-{trial}.log').write_bytes(output)
+                  values = [float(x) for x in re.findall(rb'max t:\s*([+-]?[0-9.]+)',output)]
+                  samples = [float(x) for x in re.findall(rb'meas:\s*([0-9.]+) M',output)]
+                  detected = bool(values) and max(map(abs,values)) >= 10
+                  passed = bool(samples) and (detected if leaking else not detected and max(samples)>=1)
+                  print(name,trial,'PASS' if passed else 'FAIL', 'max t',max(map(abs,values),default=0),flush=True)
+                  if not passed:
+                      raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pa00-timing-acceptance
+          path: evidence/
+  relational:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Execute upstream secure and insecure binary controls
+        run: |
+          mkdir -p evidence
+          sudo apt-get update
+          sudo apt-get install -y opam z3 pkg-config libgmp-dev gcc-multilib
+          opam init --bare --disable-sandboxing -y
+          opam switch create assurance ocaml-base-compiler.4.14.2 -y
+          opam install binsec -y > evidence/build.log 2>&1
+          opam exec -- binsec -version > evidence/version.txt 2>&1
+          git clone --depth 1 https://github.com/binsec/binsec.git upstream
+          git -C upstream rev-parse HEAD > evidence/revision.txt
+          cd upstream/examples/relse/quickstart
+          gcc -m32 -g -O0 -fno-pie -no-pie candidate_1.c test_harness.c -o candidate_1
+          gcc -m32 -g -O0 -fno-pie -no-pie candidate_2.c test_harness.c -o candidate_2
+          opam exec -- binsec -sse -checkct -sse-script checkct.cfg candidate_1 > ../../../../evidence/insecure.log 2>&1 || true
+          opam exec -- binsec -sse -checkct -sse-script checkct.cfg candidate_2 > ../../../../evidence/secure.log 2>&1
+          cd ../../../..
+          cat evidence/insecure.log evidence/secure.log
+          grep -E 'Program status is *: insecure' evidence/insecure.log
+          grep -E 'Program status is *: secure' evidence/secure.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pa00-relational-acceptance
+          path: evidence/
+  endpoints:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build and execute DKTP native endpoint regression
+        run: |
+          mkdir -p evidence
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build
+          ctest --test-dir build -V --no-tests=error | tee evidence/native.log
+          grep -F '[PASS] IPv4 randomized KEX, bidirectional binary transfer and ratchets.' evidence/native.log
+          grep -F '[PASS] IPv6 randomized KEX, bidirectional binary transfer and ratchets.' evidence/native.log
+      - name: Qualify independent process transport orchestration
+        run: |
+          python3 - <<'PY' | tee evidence/process.log
+          import socket, subprocess, sys, secrets
+          with socket.socket() as listener:
+              listener.bind(('127.0.0.1',0))
+              listener.listen(1)
+              listener.settimeout(10)
+              token=secrets.token_hex(32)
+              child=subprocess.Popen([sys.executable,'-c','import socket,sys; s=socket.create_connection(("127.0.0.1",int(sys.argv[1])),10); s.sendall(bytes.fromhex(sys.argv[2])); assert s.makefile("rb").read(32)==bytes.fromhex(sys.argv[2]); s.close()',str(listener.getsockname()[1]),token])
+              try:
+                  with listener.accept()[0] as peer:
+                      peer.settimeout(10)
+                      assert peer.makefile('rb').read(32)==bytes.fromhex(token)
+                      peer.sendall(bytes.fromhex(token))
+                  assert child.wait(timeout=10)==0
+              finally:
+                  if child.poll() is None:
+                      child.kill()
+                      child.wait()
+          print('PASS: independent process TCP transport control; DKTP native KEX tested separately')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pa00-endpoint-controls
+          path: evidence/
