@@ -93,6 +93,10 @@ The following GitHub Actions executions are associated with [source commit 99cea
 
 The hosted executions supplement the archived Linux matrix. Their [machine-readable execution register](Components/DKTP/Results/hosted-results.json) links retained CTest verdict excerpts and original GitHub Actions jobs. The archived 252-execution totals retain their original campaign scope.
 
+## Hosted assurance toolchain qualification
+
+The PA-00 hosted capability assessment establishes the infrastructure for protocol security analysis. Synthetic timing and relational controls produced their expected outcomes in the [final hosted execution](https://github.com/QRCS-CORP/DKTP/actions/runs/51663611556). The [qualification assessment](Toolchain/README.md) and [execution register](Toolchain/hosted-evidence.json) identify the demonstrated capabilities, evidence and remaining archival and reproducibility obligations. These infrastructure controls are distinct from DKTP product verification.
+
 ## Cryptographic dependencies
 
 DKTP uses the Quantum Secure Cryptographic library (QSC) for its cryptographic and platform primitives.
