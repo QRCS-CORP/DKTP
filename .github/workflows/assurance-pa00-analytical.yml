@@ -1,0 +1,101 @@
+name: DKTP PA-00 analytical tool preflight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cbmc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Install and record CBMC
+        run: |
+          mkdir -p evidence
+          curl -fL --retry 3 https://github.com/diffblue/cbmc/releases/download/cbmc-6.6.0/ubuntu-24.04-cbmc-6.6.0-Linux.deb -o cbmc.deb
+          sha256sum cbmc.deb > evidence/package.sha256
+          sudo apt-get update
+          sudo apt-get install -y ./cbmc.deb
+          cbmc --version | tee evidence/version.txt
+      - name: Verify bounded safety controls
+        run: |
+          cat > evidence/control.c <<'EOF'
+          #include <assert.h>
+          unsigned int nondet_uint(void);
+          int main(void)
+          {
+              unsigned int n = nondet_uint();
+              __CPROVER_assume(n <= 4);
+              unsigned char buffer[4] = {0};
+              for (unsigned int i = 0; i < n; ++i)
+              {
+                  buffer[i] = 1;
+              }
+              assert(n <= 4);
+              return 0;
+          }
+          EOF
+          cbmc evidence/control.c --bounds-check --pointer-check --unwind 5 --unwinding-assertions > evidence/pass.log 2>&1
+          grep 'VERIFICATION SUCCESSFUL' evidence/pass.log
+          sed 's/i < n/i <= n/' evidence/control.c > evidence/negative.c
+          set +e
+          cbmc evidence/negative.c --bounds-check --pointer-check --unwind 6 --unwinding-assertions > evidence/fail.log 2>&1
+          rc=$?
+          set -e
+          test "$rc" -eq 10
+          grep 'VERIFICATION FAILED' evidence/fail.log
+          grep -E 'array.*upper bound.*FAILURE' evidence/fail.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cbmc-controls
+          path: evidence/
+  formal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Discover pinned Tamarin release assets
+        run: |
+          mkdir -p evidence
+          curl -fL --retry 3 https://api.github.com/repos/tamarin-prover/tamarin-prover/releases/tags/1.10.0 > evidence/release.json
+          python3 -c 'import json; d=json.load(open("evidence/release.json")); print("\n".join(a["browser_download_url"] for a in d["assets"]))' | tee evidence/assets.txt
+          sudo apt-get update
+          apt-cache policy maude graphviz > evidence/dependencies.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tamarin-installation-inventory
+          path: evidence/
+  binary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Discover binary analysis dependencies
+        run: |
+          mkdir -p evidence
+          lscpu > evidence/cpu.txt
+          sudo apt-get update
+          apt-cache policy binsec opam z3 boolector > evidence/dependencies.txt
+          curl -fL --retry 3 https://api.github.com/repos/binsec/binsec/releases/latest > evidence/release.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: binsec-installation-inventory
+          path: evidence/
+  timing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Record timing environment and dudect source revision
+        run: |
+          mkdir -p evidence
+          lscpu > evidence/cpu.txt
+          gcc --version > evidence/compiler.txt
+          git clone https://github.com/oreparaz/dudect.git dudect
+          git -C dudect rev-parse HEAD > evidence/source-revision.txt
+          git -C dudect ls-files > evidence/source-files.txt
+          cat /proc/sys/kernel/perf_event_paranoid > evidence/perf-event-paranoid.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dudect-installation-inventory
+          path: evidence/
