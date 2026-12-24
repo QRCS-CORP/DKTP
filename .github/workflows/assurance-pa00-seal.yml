@@ -1,0 +1,50 @@
+name: DKTP PA-00 evidence seal
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Verify and retain registered evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess, zipfile
+          root = pathlib.Path("Assurance/Toolchain")
+          archive = root / "Archives"
+          archive.mkdir(exist_ok=True)
+          register = json.loads((root / "hosted-evidence.json").read_text())
+          records = []
+          for run in register["runs"]:
+              for artifact in run["artifacts"]:
+                  ident = artifact["id"]
+                  target = archive / f"{ident}.zip"
+                  with target.open("wb") as output:
+                      subprocess.run(["gh", "api", f"repos/QRCS-CORP/DKTP/actions/artifacts/{ident}/zip"], stdout=output, check=True)
+                  digest = hashlib.sha256(target.read_bytes()).hexdigest()
+                  if "sha256:" + digest != artifact["digest"]:
+                      raise RuntimeError(f"Digest mismatch: {ident}")
+                  with zipfile.ZipFile(target) as z:
+                      if z.testzip() is not None:
+                          raise RuntimeError(f"Invalid archive: {ident}")
+                  records.append({"id": ident, "run": run["run"], "name": artifact["name"], "sha256": digest, "path": str(target.relative_to(root))})
+                  print(f"PASS {ident}: {digest}", flush=True)
+          if len(records) != 26:
+              raise RuntimeError("Unexpected archive count")
+          (root / "archive-verification.json").write_text(json.dumps({"verified_count":len(records),"archives":records}, indent=2)+"\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Assurance/Toolchain/Archives Assurance/Toolchain/archive-verification.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Retain verified PA-00 qualification archives"
+            git push origin HEAD:main
+          fi
