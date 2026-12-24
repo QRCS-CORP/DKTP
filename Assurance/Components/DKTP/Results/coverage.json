@@ -9,5 +9,15 @@
   },
   "source_line_coverage": null,
   "branch_coverage": null,
-  "limitations": "Named group coverage is not measured source or branch coverage."
+  "limitations": "Named group coverage is not measured source or branch coverage.",
+  "hosted_functional": {
+    "ctest_executions": 10,
+    "passed": 10,
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "evidence": "Components/DKTP/Results/hosted-results.json"
+  }
 }

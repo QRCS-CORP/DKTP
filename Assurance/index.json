@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "repository": "QRCS-CORP/DKTP",
   "publication_id": "DKTP-ASSURANCE-20261213",
-  "publication_status": "scoped_historical_evidence_integrated_final_acceptance_held",
+  "publication_status": "native_functional_and_hosted_regression_evidence_integrated",
   "path_base": "Assurance/",
   "source_commit": null,
   "reconciled_repository_commit": "9586b3a37c9040e015f8496d38576f38588ac9d6",
@@ -20,13 +20,17 @@
       "artifacts": "Components/DKTP/Results/artifacts.json",
       "applicability": "Components/DKTP/Results/applicability.json",
       "analysis": "Components/DKTP/Analysis/README.md",
-      "design": "Components/DKTP/Design/README.md"
+      "design": "Components/DKTP/Design/README.md",
+      "hosted_results": "Components/DKTP/Results/hosted-results.json"
     }
   ],
   "metrics": {
     "test_ids": 9,
     "functional_group_executions": 252,
     "ctest_executions": 28,
-    "new_runtime_tests": 0
+    "new_runtime_tests": 0,
+    "hosted_ctest_executions": 10,
+    "hosted_ctest_passed": 10,
+    "hosted_jobs_passed": 4
   }
 }

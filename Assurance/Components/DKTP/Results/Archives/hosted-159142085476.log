@@ -1,0 +1,8 @@
+2026-12-24T02:56:28.3995209Z 1/7 Test #1: DILITHIUM_KYBER ..................   Passed    0.20 sec
+2026-12-24T02:56:32.8650967Z 2/7 Test #2: DILITHIUM_MCELIECE ...............   Passed    4.46 sec
+2026-12-24T02:57:09.3676598Z 3/7 Test #3: SPHINCS_MCELIECE .................   Passed   36.50 sec
+2026-12-24T02:57:10.0846421Z 4/7 Test #4: DILITHIUM_HQC ....................   Passed    0.72 sec
+2026-12-24T02:57:37.6430658Z 5/7 Test #5: SPHINCS_HQC ......................   Passed   27.56 sec
+2026-12-24T02:57:38.0480108Z 6/7 Test #6: DILITHIUM_FRODO ..................   Passed    0.40 sec
+2026-12-24T02:58:05.3679748Z 7/7 Test #7: SPHINCS_FRODO ....................   Passed   27.32 sec
+2026-12-24T02:58:05.3684548Z 100% tests passed, 0 tests failed out of 7

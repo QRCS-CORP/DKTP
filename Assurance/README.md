@@ -91,7 +91,7 @@ The following GitHub Actions executions are associated with [source commit 99cea
 
 [Build workflow](https://github.com/QRCS-CORP/DKTP/actions/runs/51495737008) · [Native Linux qualification](https://github.com/QRCS-CORP/DKTP/actions/runs/51495737011)
 
-The hosted executions supplement the archived Linux matrix. Their evidence is linked directly to GitHub Actions; the archived machine-readable catalogue and its 252-execution totals retain their original campaign scope.
+The hosted executions supplement the archived Linux matrix. Their [machine-readable execution register](Components/DKTP/Results/hosted-results.json) links retained CTest verdict excerpts and original GitHub Actions jobs. The archived 252-execution totals retain their original campaign scope.
 
 ## Cryptographic dependencies
 

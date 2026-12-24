@@ -27,4 +27,15 @@ Nine stable catalogue identifiers, 28 CTest executable runs, 252 named group exe
 | FrodoKEM-1344-SHAKE / SLH-DSA-SHAKE-256s | 9/9 | 9/9 | 9/9 | 9/9 |
 | Total | 63/63 | 63/63 | 63/63 | 63/63 |
 
-Each per-test JSON links its campaign, profile, ISA and exact original log archive member. The CTest executable elapsed time belongs to the entire group of nine and must not be summed as independent group durations. No new runtime execution took place during packaging.
+Each per-test JSON links its campaign, profile, ISA and exact original log archive member. The CTest executable elapsed time belongs to the entire group of nine and must not be summed as independent group durations. The archived matrix retains its original execution scope.
+
+## Supplemental hosted regression
+
+| Platform | CTest verdict |
+|---|---:|
+| Ubuntu | 1/1 PASS |
+| macOS | 1/1 PASS |
+| Windows | 1/1 PASS |
+| Linux x64, all profiles | 7/7 PASS |
+
+[Hosted execution register](hosted-results.json) links each job to its retained CTest verdict excerpt and original workflow. These ten executable runs are recorded separately from the archived 252 group executions.

@@ -10,10 +10,18 @@
       "expected": 252
     },
     {
-      "discipline": "Windows and ARM64",
+      "discipline": "Hosted platform regression",
       "applicability": "required",
-      "status": "blocked",
-      "rationale": "No native runtime evidence in historical campaign."
+      "status": "pass",
+      "passed": 10,
+      "expected": 10,
+      "evidence": "Components/DKTP/Results/hosted-results.json"
+    },
+    {
+      "discipline": "Extended platform qualification",
+      "applicability": "required",
+      "status": "planned",
+      "rationale": "ARM64-specific qualification and all-profile Windows/macOS execution remain outstanding."
     },
     {
       "discipline": "ASan/UBSan",

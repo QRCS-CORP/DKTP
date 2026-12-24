@@ -38,6 +38,38 @@
           "campaign": "DKTP-10C"
         }
       ]
+    },
+    {
+      "artifact_id": "hosted-ctest-159142085425",
+      "path": "Components/DKTP/Results/Archives/hosted-159142085425.log",
+      "sha256": "a042e0c58899826152b06303463d2cbf3ffd68d948f2483802fb2ab8343bb55f",
+      "media_type": "text/plain",
+      "retention": "durable verbatim CTest verdict excerpts",
+      "source_url": "https://github.com/QRCS-CORP/DKTP/actions/runs/51495737008/job/159142085425"
+    },
+    {
+      "artifact_id": "hosted-ctest-159142085597",
+      "path": "Components/DKTP/Results/Archives/hosted-159142085597.log",
+      "sha256": "ebf77976e45d500a03477c7f2889a7973fa72b64f32a780e34c7f1ea02c45bd9",
+      "media_type": "text/plain",
+      "retention": "durable verbatim CTest verdict excerpts",
+      "source_url": "https://github.com/QRCS-CORP/DKTP/actions/runs/51495737008/job/159142085597"
+    },
+    {
+      "artifact_id": "hosted-ctest-159142085685",
+      "path": "Components/DKTP/Results/Archives/hosted-159142085685.log",
+      "sha256": "406e0fe928d98711cb911d0a8beaad78ca162bee4e1e07296bb9850488775505",
+      "media_type": "text/plain",
+      "retention": "durable verbatim CTest verdict excerpts",
+      "source_url": "https://github.com/QRCS-CORP/DKTP/actions/runs/51495737008/job/159142085685"
+    },
+    {
+      "artifact_id": "hosted-ctest-159142085476",
+      "path": "Components/DKTP/Results/Archives/hosted-159142085476.log",
+      "sha256": "f36550f24547a94568a4f689ce4f0d59b519ea9e318dcf6e5143a105526ccc43",
+      "media_type": "text/plain",
+      "retention": "durable verbatim CTest verdict excerpts",
+      "source_url": "https://github.com/QRCS-CORP/DKTP/actions/runs/51495737011/job/159142085476"
     }
   ]
 }

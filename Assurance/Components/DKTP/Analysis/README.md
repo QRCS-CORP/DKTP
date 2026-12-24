@@ -1,3 +1,14 @@
-# Analysis and residual obligations
+# Technical analysis and qualification obligations
 
-The retained native regression is evidence of observed functional behavior. It is not a complete code-coverage study or a cryptographic proof. The historical integrated sanitizer campaign is unfinished, including a timing-related connection finding under full instrumentation. No production timing change is justified by the available evidence. The public subset does not publish private SDK diagnostic harnesses or internal logs. Windows/ARM64 execution, full instrumented qualification, formal stateful composition and semantic machine-code assessment remain outstanding. See [applicability](../Results/applicability.json) and [design assessment](../Design/README.md).
+The archived native regression passed 252/252 functional group executions. Supplemental hosted regression passed 10/10 CTest executions, including default-profile execution on Windows, macOS and Linux.
+
+| Discipline | Remaining activity |
+|---|---|
+| Instrumented qualification | Complete ASan/UBSan cases and investigate the recorded instrumented connection timing finding |
+| Coverage | Measure source line and branch coverage |
+| Extended platforms | ARM64-specific qualification and all-profile Windows/macOS execution |
+| Protocol design | Stateful composition, source-to-model correspondence and compromise recovery bounds |
+| Side-channel assessment | Statistical timing and semantic machine-code analysis |
+| Dependencies | Establish historical QSC Git equivalence and reconcile inherited evidence |
+
+[Design assessment](../Design/README.md) · [Applicability](../Results/applicability.json) · [Hosted results](../Results/hosted-results.json)

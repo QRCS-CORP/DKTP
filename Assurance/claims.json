@@ -24,7 +24,7 @@
         "QSA-DKTP-CORE-009"
       ],
       "evidence": "Components/DKTP/Results/results.json",
-      "limitations": "No formal proof, independent cryptanalytic certification, current hosted CI pass, or Windows/ARM64 runtime claim."
+      "limitations": "Archived Linux x86-64 functional regression scope."
     },
     {
       "claim_id": "DKTP-DESIGN-01",
@@ -34,6 +34,17 @@
       "status": "inconclusive",
       "evidence": "Components/DKTP/Design/README.md",
       "limitations": "Full stateful security argument, machine-code noninterference, inherited evidence reconciliation and residual instrumented qualification remain open."
+    },
+    {
+      "claim_id": "DKTP-HOSTED-FUNC-01",
+      "statement": "Default profile passed on Ubuntu, macOS and Windows; all seven profiles passed in hosted Linux qualification.",
+      "component": "DKTP",
+      "evidence_class": "hosted functional regression",
+      "status": "pass",
+      "count": 10,
+      "expected": 10,
+      "source_commit": "99cea0d066253b541ef4b0f7c78a67d5b955fc14",
+      "evidence": "Components/DKTP/Results/hosted-results.json"
     }
   ]
 }
