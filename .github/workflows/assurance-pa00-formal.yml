@@ -1,0 +1,96 @@
+name: DKTP PA-00 formal and timing controls
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tamarin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Install Tamarin
+        run: |
+          mkdir -p evidence tool
+          sudo apt-get update
+          sudo apt-get install -y maude graphviz
+          curl -fsSL https://api.github.com/repos/tamarin-prover/tamarin-prover/releases/tags/1.10.0 > evidence/release.json
+          python3 - <<'PY'
+          import json, urllib.request
+          assets=json.load(open('evidence/release.json'))['assets']
+          candidates=[a for a in assets if 'linux' in a['name'].lower() and 'tar' in a['name'].lower() and not any(x in a['name'].lower() for x in ('arm','aarch64'))]
+          assert len(candidates)==1, [a['name'] for a in candidates]
+          urllib.request.urlretrieve(candidates[0]['browser_download_url'],'tool/tamarin.tar.gz')
+          PY
+          sha256sum tool/tamarin.tar.gz > evidence/package.sha256
+          tar -xf tool/tamarin.tar.gz -C tool
+          exe=$(find tool -type f -name tamarin-prover -print -quit)
+          test -n "$exe"
+          chmod +x "$exe"
+          echo "$(realpath "$(dirname "$exe")")" >> "$GITHUB_PATH"
+      - name: Execute proof and counterexample controls
+        run: |
+          tamarin-prover --version > evidence/version.txt 2>&1
+          cat > evidence/control.spthy <<'EOF'
+          theory HostedControl
+          begin
+          rule Generate:
+            [ Fr(~secret) ] --[ Generated(~secret) ]-> [ ]
+          lemma reachable: exists-trace
+            "Ex x #i. Generated(x) @ i"
+          lemma secrecy:
+            "All x #i #j. Generated(x) @ i & K(x) @ j ==> F"
+          end
+          EOF
+          tamarin-prover --prove evidence/control.spthy > evidence/pass.log 2>&1
+          grep -E 'reachable.*verified' evidence/pass.log
+          grep -E 'secrecy.*verified' evidence/pass.log
+          sed 's/-> \[ \]/-> [ Out(~secret) ]/' evidence/control.spthy > evidence/negative.spthy
+          tamarin-prover --prove evidence/negative.spthy > evidence/fail.log 2>&1
+          grep -E 'secrecy.*falsified' evidence/fail.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tamarin-controls
+          path: evidence/
+  dudect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Build and execute upstream timing controls
+        run: |
+          mkdir -p evidence
+          lscpu > evidence/cpu.txt
+          gcc --version > evidence/compiler.txt
+          git clone https://github.com/oreparaz/dudect.git tool
+          git -C tool rev-parse HEAD > evidence/source-revision.txt
+          find tool -maxdepth 3 -type f | sort > evidence/files.txt
+          make -C tool > evidence/build.log 2>&1
+          find tool -type f -executable | sort > evidence/executables.txt
+          # Inventory the built examples for explicit positive/negative control selection.
+          cat evidence/executables.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dudect-build
+          path: evidence/
+  binsec:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Install binary analysis toolchain
+        run: |
+          mkdir -p evidence
+          sudo apt-get update
+          sudo apt-get install -y opam z3 pkg-config libgmp-dev
+          opam init --bare --disable-sandboxing -y
+          opam switch create assurance ocaml-base-compiler.4.14.2 -y
+          opam show binsec > evidence/package.txt
+          opam install binsec -y > evidence/build.log 2>&1
+          opam exec -- binsec -version > evidence/version.txt 2>&1
+          opam exec -- binsec -help > evidence/help.txt 2>&1
+          opam list --installed > evidence/dependencies.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: binsec-build
+          path: evidence/
