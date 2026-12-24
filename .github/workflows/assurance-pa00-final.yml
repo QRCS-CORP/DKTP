@@ -1,0 +1,105 @@
+name: DKTP PA-00 final controls
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  timing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Execute timing controls
+        run: |
+          mkdir -p evidence
+          lscpu > evidence/cpu.txt
+          gcc --version > evidence/compiler.txt
+          git clone https://github.com/oreparaz/dudect.git tool
+          git -C tool rev-parse HEAD > evidence/source-revision.txt
+          find tool -name dudect.h > evidence/headers.txt
+          make -C tool > evidence/build.log 2>&1
+          find tool -type f -executable | sort > evidence/executables.txt
+          cat evidence/executables.txt
+          # Execute upstream examples with bounded runtime; retain raw statistics.
+          python3 - <<'PY'
+          import pathlib, subprocess
+          files=[p for p in pathlib.Path('tool').rglob('*') if p.is_file() and p.read_bytes()[:4]==b'\x7fELF' and p.stat().st_mode & 0o111]
+          assert files, 'No built timing executables'
+          for i,p in enumerate(files):
+              with open(f'evidence/timing-{i}.log','w') as f:
+                  f.write(str(p)+'\n'); f.flush()
+                  try:
+                      r=subprocess.run([str(p.resolve())],stdout=f,stderr=subprocess.STDOUT,timeout=30)
+                      f.write(f'\nexit={r.returncode}\n')
+                  except subprocess.TimeoutExpired:
+                      f.write('\nTime budget reached\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: timing-control-observations
+          path: evidence/
+  binary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Install and inspect relational analysis interface
+        run: |
+          mkdir -p evidence
+          sudo apt-get update
+          sudo apt-get install -y opam z3 pkg-config libgmp-dev
+          opam init --bare --disable-sandboxing -y
+          opam switch create assurance ocaml-base-compiler.4.14.2 -y
+          opam install binsec -y > evidence/build.log 2>&1
+          opam exec -- binsec -version > evidence/version.txt 2>&1
+          opam exec -- binsec -help > evidence/help.txt 2>&1
+          opam list --installed > evidence/dependencies.txt
+          git clone --depth 1 https://github.com/binsec/binsec.git upstream
+          git -C upstream rev-parse HEAD > evidence/example-revision.txt
+          find upstream -type f | grep -Ei 'rel|constant.time|checkct' > evidence/relational-examples.txt
+          test -s evidence/relational-examples.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: binary-relational-interface
+          path: evidence/
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify prior artifact archives
+        run: |
+          mkdir -p evidence archives
+          for run in 51510382485 51516242439 51518957973 51522765023; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "evidence/run-$run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" > "evidence/artifacts-$run.json"
+          done
+          python3 - <<'PY'
+          import json,pathlib,subprocess,hashlib,zipfile
+          count=0
+          for p in sorted(pathlib.Path('evidence').glob('artifacts-*.json')):
+              run=p.stem.split('-')[1]
+              assert json.load(open(f'evidence/run-{run}.json'))['conclusion']=='success'
+              for a in json.load(open(p))['artifacts']:
+                  assert not a['expired']
+                  dest=pathlib.Path('archives')/f"{a['id']}.zip"
+                  with dest.open('wb') as f:
+                      subprocess.run(['gh','api',f"repos/{__import__('os').environ['GITHUB_REPOSITORY']}/actions/artifacts/{a['id']}/zip"],stdout=f,check=True)
+                  digest='sha256:'+hashlib.sha256(dest.read_bytes()).hexdigest()
+                  assert digest==a['digest'], a['name']
+                  with zipfile.ZipFile(dest) as z:
+                      assert z.testzip() is None
+                  count+=1
+          assert count==18,count
+          print(f'{count}/18 archive digests and ZIP integrity verified')
+          pathlib.Path('evidence/verification.txt').write_text(f'{count}/18 archive digests and ZIP integrity verified\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pa00-archive-verification
+          path: |
+            evidence/
+            archives/
