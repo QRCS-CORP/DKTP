@@ -1,0 +1,101 @@
+name: DKTP PA-00 runtime controls
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [address, undefined, leak, thread, coverage, fuzz, analyzer]
+    steps:
+      - name: Install compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 llvm-18
+      - name: Execute isolated tool controls
+        shell: bash
+        env:
+          TOOL: ${{ matrix.tool }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          clang-18 --version > evidence/compiler.txt
+          dpkg-query -W clang-18 llvm-18 >> evidence/compiler.txt
+          lscpu > evidence/cpu.txt
+          # Synthetic fixtures only; no production source is changed.
+          printf 'int main(void) { return 0; }\n' > clean.c
+          case "$TOOL" in
+            address)
+              printf '#include <stdlib.h>\nint main(void) { volatile int i=8; char *p=malloc(4); p[i]=1; free(p); return 0; }\n' > bad.c
+              pattern='AddressSanitizer: heap-buffer-overflow'
+              ;;
+            undefined)
+              printf '#include <limits.h>\nint main(void) { volatile int x=INT_MAX; return x+1; }\n' > bad.c
+              pattern='runtime error: signed integer overflow'
+              ;;
+            leak)
+              printf '#include <stdlib.h>\nint main(void) { void *volatile p=malloc(32); p=0; return 0; }\n' > bad.c
+              pattern='LeakSanitizer: detected memory leaks'
+              ;;
+            thread)
+              printf '#include <pthread.h>\nint x; void *worker(void *p) { (void)p; x++; return 0; }\nint main(void) { pthread_t t; if(pthread_create(&t,0,worker,0)!=0) return 2; x++; return pthread_join(t,0); }\n' > bad.c
+              pattern='ThreadSanitizer: data race'
+              ;;
+            coverage)
+              printf 'int main(int argc,char **argv) { (void)argv; if(argc==1) return 0; return 1; }\n' > coverage.c
+              clang-18 -fprofile-instr-generate -fcoverage-mapping coverage.c -o target
+              LLVM_PROFILE_FILE=evidence/default.profraw ./target
+              llvm-profdata-18 merge -sparse evidence/default.profraw -o evidence/merged.profdata
+              llvm-cov-18 export ./target -instr-profile=evidence/merged.profdata > evidence/coverage.json
+              python3 -c 'import json; d=json.load(open("evidence/coverage.json"))["data"][0]["totals"]["branches"]; assert 0 < d["covered"] < d["count"]'
+              exit 0
+              ;;
+            fuzz)
+              printf '#include <stddef.h>\n#include <stdint.h>\n#include <stdlib.h>\nint LLVMFuzzerTestOneInput(const uint8_t *d,size_t n) { if(n && d[0]==65) abort(); return 0; }\n' > fuzz.c
+              clang-18 -g -fsanitize=fuzzer,address fuzz.c -o target
+              mkdir corpus
+              printf B > corpus/seed
+              ./target -runs=1 corpus > evidence/clean.log 2>&1
+              printf A > evidence/control-input
+              set +e
+              ./target evidence/control-input > evidence/control.log 2>&1
+              rc=$?
+              set -e
+              test "$rc" -ne 0
+              grep -F 'ERROR: libFuzzer: deadly signal' evidence/control.log
+              exit 0
+              ;;
+            analyzer)
+              printf 'int main(void) { int *p=0; return *p; }\n' > bad.c
+              clang-18 --analyze clean.c 2> evidence/clean.log
+              test ! -s evidence/clean.log
+              clang-18 --analyze bad.c 2> evidence/control.log
+              grep -F 'Dereference of null pointer' evidence/control.log
+              exit 0
+              ;;
+          esac
+          clang-18 -O0 -g -pthread -fsanitize="$TOOL" -fno-sanitize-recover=all clean.c -o clean
+          ./clean > evidence/clean.log 2>&1
+          clang-18 -O0 -g -pthread -fsanitize="$TOOL" -fno-sanitize-recover=all bad.c -o bad
+          set +e
+          ./bad > evidence/control.log 2>&1
+          rc=$?
+          set -e
+          test "$rc" -ne 0
+          grep -F "$pattern" evidence/control.log
+      - name: Retain evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          cp -f *.c evidence/ 2>/dev/null || true
+          find evidence -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > evidence/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: controls-${{ matrix.tool }}
+          path: evidence/
+          if-no-files-found: error
