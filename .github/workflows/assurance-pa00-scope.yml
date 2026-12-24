@@ -1,0 +1,86 @@
+name: DKTP PA-00 scoped synthetic controls
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  timing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Synthetic timing detector controls
+        run: |
+          mkdir -p evidence
+          git clone https://github.com/oreparaz/dudect.git tool
+          git -C tool rev-parse HEAD > evidence/revision.txt
+          lscpu > evidence/cpu.txt
+          gcc --version > evidence/compiler.txt
+          gcc -O2 -Itool/src Assurance/Toolchain/pa00_timing.c -lm -o clean
+          gcc -O2 -DPA00_LEAK -Itool/src Assurance/Toolchain/pa00_timing.c -lm -o leak
+          for trial in 1 2 3; do
+            ./leak | tee "evidence/leak-$trial.log"
+            ./clean | tee "evidence/clean-$trial.log"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-timing
+          path: evidence/
+  relational:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Install verifier and execute synthetic relational controls
+        run: |
+          mkdir -p evidence
+          sudo apt-get update
+          sudo apt-get install -y opam z3 pkg-config libgmp-dev
+          opam init --bare --disable-sandboxing -y
+          opam switch create assurance ocaml-base-compiler.4.14.2 -y
+          opam install binsec -y > evidence/build.log 2>&1
+          opam exec -- binsec -version > evidence/version.txt 2>&1
+          cat > control.s <<'ASM'
+          .global _start
+          .global secret
+          .global finish
+          .section .data
+          secret: .byte 0
+          .section .text
+          _start:
+            movzbl secret(%rip), %eax
+          .ifdef LEAK
+            test %eax, %eax
+            jz finish
+            nop
+          .else
+            xor $1, %eax
+          .endif
+          finish:
+            nop
+            mov $60, %eax
+            xor %edi, %edi
+            syscall
+          ASM
+          cat > checkct.cfg <<'CFG'
+          starting from <_start>
+          with concrete stack pointer
+          secret global secret
+          halt at <finish>
+          explore all
+          CFG
+          as --64 control.s -o clean.o
+          as --64 --defsym LEAK=1 control.s -o leak.o
+          ld clean.o -o clean
+          ld leak.o -o leak
+          cp control.s checkct.cfg clean leak evidence/
+          opam exec -- binsec -sse -checkct -sse-script checkct.cfg clean > evidence/clean.log 2>&1
+          opam exec -- binsec -sse -checkct -sse-script checkct.cfg leak > evidence/leak.log 2>&1 || true
+          cat evidence/clean.log evidence/leak.log
+          grep -E 'Program status is *: secure' evidence/clean.log
+          grep -E 'Program status is *: insecure' evidence/leak.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-relational
+          path: evidence/
