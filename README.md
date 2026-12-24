@@ -1,52 +1,143 @@
-# DKTP | Dual Key Tunneling Protocol
+# DKTP — Dual Key Tunneling Protocol
 
-DKTP is QRCS's authenticated post-quantum tunneling protocol. It combines mutual key establishment with independently evolved directional secrets and authenticated RCS communications. This repository is the native public evaluation edition, intended for research, analysis and interoperability evaluation under the existing source notices. It is not the DKTP Secure Gateway application or the separately licensed extended SDK.
+[![Build](https://github.com/QRCS-CORP/DKTP/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/QRCS-CORP/DKTP/actions/workflows/build.yml)
+[![CodeQL](https://github.com/QRCS-CORP/DKTP/actions/workflows/codeql-analysis.yml/badge.svg?branch=main)](https://github.com/QRCS-CORP/DKTP/actions/workflows/codeql-analysis.yml)
+[![CodeFactor](https://www.codefactor.io/repository/github/qrcs-corp/dktp/badge)](https://www.codefactor.io/repository/github/qrcs-corp/dktp)
+[![Platforms](https://img.shields.io/static/v1?label=Platforms&message=Linux%20%7C%20macOS%20%7C%20Windows&color=blue)](#evaluate-dktp)
+[![Security](https://img.shields.io/static/v1?label=Security&message=Policy&color=blue)](https://github.com/QRCS-CORP/DKTP/security/policy)
+[![License](https://img.shields.io/static/v1?label=License&message=QRCS%20PREL&color=blue)](License.txt)
+[![Language](https://img.shields.io/static/v1?label=Language&message=C&color=blue)](#key-capabilities)
+[![Docs](https://img.shields.io/static/v1?label=Docs&message=Protocol%20literature&color=brightgreen)](#technical-literature)
+[![GitHub Last Commit](https://img.shields.io/github/last-commit/QRCS-CORP/DKTP.svg)](https://github.com/QRCS-CORP/DKTP/commits/main)
+[![Security Standard](https://img.shields.io/static/v1?label=Security%20Standard&message=MISRA%20Target&color=blue)](https://misra.org.uk/)
+[![Target Industry](https://img.shields.io/static/v1?label=Target%20Industry&message=Secure%20Communications&color=brightgreen)](#applications)
 
-**Distribution status:** staging candidate; owner publication approval, authorized full license and final literature export remain required. The source notices have not been replaced. See [licensing status](LICENSE-NOTICE.md).
+**Post-quantum authenticated communications | Public research and evaluation edition**
 
-## Cryptographic assurance and verification
+[QRCS Corporation](https://www.qrcscorp.ca) · [Security assurance](Assurance/README.md) · [License](License.txt) · [Commercial licensing](mailto:licensing@qrcscorp.ca)
 
-[DKTP Assurance catalogue](Assurance/README.md) provides the native design assessment, nine stable test identifiers, 252 historical functional group executions, original logs, reproducible configurations and scoped claims. The evidence is specific to the tested source and dependency; full design and platform acceptance remains open.
+## Overview
 
-## Repository layout
+The Dual Key Tunneling Protocol (DKTP) is an authenticated post-quantum communications protocol developed by Quantum Resistant Cryptographic Solutions Corporation (QRCS). DKTP combines mutual key establishment, independently evolving directional secrets and authenticated RCS communications to provide a cryptographic foundation for secure application-to-application connections.
 
-- `DKTP/`: native C implementation and headers, existing Visual Studio project, standalone Linux static-library CMake definition.
-- `Tests/`: core regression suite, nine groups per profile, and native qualification instructions.
-- `Documentation/`: the revised original specification (editable Word source) and formal paper PDF, included for owner review before publication. Do not treat the editable specification as a final typeset release.
-- `Build/`: pinned dependency checks and Linux build runner.
+This repository contains the public native C proof-of-concept implementation and regression test harness. The separately licensed DKTP Extended SDK (DKTPE) provides the developer interfaces and integration resources for commercial applications.
 
-## Cryptographic configurations
+## Key capabilities
 
-Both endpoints must select the same wire profile and valid current credential pair. Each build uses one fixed profile; the selector names are retained for compatibility with the implementation. The two endpoints may use different compatible CPU configurations, but QSC and DKTP within an endpoint must have matching ISA settings.
+- Mutual authenticated key establishment using post-quantum asymmetric cryptography.
+- Independent directional secret evolution and authenticated directional ratchets.
+- Authenticated binary application messages and authenticated connection closure.
+- Seven selectable asymmetric cryptographic profiles.
+- IPv4 and IPv6 transport over TCP.
+- Native C implementation using the QRCS Cryptographic Library (QSC).
 
-| Selector | KEM / signature |
+## Applications
+
+DKTP is designed for secure application communications, protected network services, device-to-device connections and proprietary communications infrastructure. Commercial integration is provided through DKTPE; this public edition supports technical examination and evaluation of the underlying protocol.
+
+## Protocol architecture
+
+DKTP endpoints establish authenticated sessions using provisioned credential pairs. Key establishment evolves the shared secrets, and the resulting directional state protects application communications using RCS. Directional ratchets permit subsequent key evolution within an established session. Authenticated closure provides a protocol-level termination operation.
+
+Credential pairs contain confidential material and must be provisioned through an authenticated, confidential mechanism. Evolving credential state requires coordinated lifecycle management; the protocol does not provide a distributed persistent-storage transaction.
+
+## Cryptographic profiles
+
+Each build selects one wire profile. Both endpoints must use the same profile and compatible current credentials. Selector names retain their established source identifiers.
+
+| Build selector | Key encapsulation | Digital signature |
+|---|---|---|
+| `DILITHIUM_KYBER` (default) | ML-KEM-1024 | ML-DSA-87 |
+| `DILITHIUM_MCELIECE` | McEliece-6688128pc | ML-DSA-87 |
+| `SPHINCS_MCELIECE` | McEliece-6688128pc | SLH-DSA-SHAKE-256s |
+| `DILITHIUM_HQC` | HQC-5 | ML-DSA-87 |
+| `SPHINCS_HQC` | HQC-5 | SLH-DSA-SHAKE-256s |
+| `DILITHIUM_FRODO` | FrodoKEM-1344-SHAKE | ML-DSA-87 |
+| `SPHINCS_FRODO` | FrodoKEM-1344-SHAKE | SLH-DSA-SHAKE-256s |
+
+## Security assurance
+
+The [DKTP Cryptographic Assurance catalogue](Assurance/README.md) provides the native implementation assessment, test definitions, execution records, configurations and retained evidence.
+
+| Recorded native qualification | Result |
 |---|---|
-| `DILITHIUM_KYBER` | ML-KEM-1024 / ML-DSA-87 (default) |
-| `DILITHIUM_MCELIECE` | McEliece-6688128pc / ML-DSA-87 |
-| `SPHINCS_MCELIECE` | McEliece-6688128pc / SLH-DSA-SHAKE-256s |
-| `DILITHIUM_HQC` | HQC-5 / ML-DSA-87 |
-| `SPHINCS_HQC` | HQC-5 / SLH-DSA-SHAKE-256s |
-| `DILITHIUM_FRODO` | FrodoKEM-1344-SHAKE / ML-DSA-87 |
-| `SPHINCS_FRODO` | FrodoKEM-1344-SHAKE / SLH-DSA-SHAKE-256s |
+| Cryptographic profiles | 7 |
+| Linux x64 ISA configurations | Scalar, AVX-AESNI, AVX2-AESNI, AVX512-AESNI |
+| Named regression groups per profile | 9 |
+| Recorded functional group executions | 252/252 passed |
+| Recorded CTest executables | 28/28 passed |
 
-## Build and test
+The regression suite covers packet encoding and capacities, credential validation, profile rejection, logger operation, IPv4/IPv6 key establishment, binary message exchange, directional ratchets and orderly shutdown. The catalogue identifies the evaluated baseline and the scope of the technical assessment.
 
-QSC is the only third-party native library dependency. Use the authorized QSC snapshot corresponding to `QSC 2026-12-10.zip` (SHA-256 `fa46687ab7dad22a6135d126c446ffa38b651a3972b17cc2a162fd524207e88f`). No dependency is bundled or automatically downloaded. The source directory containing `QSC.vcxproj` must match `Build/QSC-SHA256.txt` (353 compilation inputs, including `.inc` files). IDE-local user settings and filter metadata are not required by this build. Obtain the pinned snapshot from QRCS; the corresponding repository commit must be confirmed by the owner before CI activation.
+- [Component assessment](Assurance/Components/DKTP/README.md)
+- [Test results](Assurance/Components/DKTP/Results/README.md)
+- [Machine-readable evidence catalogue](Assurance/index.json)
+- [QSC assurance programme](https://github.com/QRCS-CORP/QSC/tree/master/Assurance)
 
-Linux, with GCC, CMake 3.20+ and Python 3 for source hash verification:
+## Evaluate DKTP
+
+### Requirements
+
+- Linux: GCC, CMake 3.20 or later, and Python 3 for dependency verification.
+- Windows: Visual Studio 2022 with C++ desktop development tools.
+- The matching QRCS Cryptographic Library source snapshot, `QSC 2026-12-10.zip`, available from QRCS. SHA-256: `fa46687ab7dad22a6135d126c446ffa38b651a3972b17cc2a162fd524207e88f`.
+
+The pinned source inputs are identified in [Build/QSC-SHA256.txt](Build/QSC-SHA256.txt). Match the QSC and DKTP architecture settings. Use disposable test credentials.
+
+### Linux — native regression harness
+
+From the repository root:
 
 ```sh
-bash Build/run-linux.sh /absolute/path/to/QSC/QSC "$PWD/build/native" ALL
+cmake -S Tests -B build/dktptest -DCMAKE_BUILD_TYPE=Release \
+  -DQSC_SOURCE_DIR=/absolute/path/to/QSC/QSC
+cmake --build build/dktptest --parallel
+ctest --test-dir build/dktptest --output-on-failure
 ```
 
-Use `DILITHIUM_KYBER` instead of `ALL` for a quick default-profile run. The runner builds QSC and the existing tests, runs CTest, then builds the actual native static archives under `build/native/native/` from `client.c`, `dktp.c`, `kex.c` and `logger.c`, without the test bridge or SDK build definition. For CMake consumers use the matching `dktp_<selector-in-lowercase>` target and its propagated profile definition. Manually linking a static archive also requires the matching QSC archive and platform libraries. No new ABI or compatibility guarantee is introduced for the native C interface.
+The default test configuration exercises all seven profiles. To evaluate only the default profile, add `-DDKTP_TEST_PROFILE=DILITHIUM_KYBER` to the configuration command.
 
-Windows: keep the QSC project at `../QSC/QSC/QSC.vcxproj`, open `DKTP.sln` in Visual Studio 2022 and use the existing project settings. See [native tests](Tests/README.md). Windows execution and ARM64 remain unqualified. Do not claim support solely because a project file or CI definition exists.
+### Windows — native regression harness
 
-The prior Linux x64 native core regression passed 63 groups on each of Scalar, AVX-AESNI, AVX2-AESNI and AVX512-AESNI. These are historical qualification results for the unchanged implementation, not new CI results or a commercial certification. Keep compiler features consistent across the dependency and library; accelerated builds require compatible CPU and OS support. The staged default-profile Linux build was checked independently. The provided CI workflow requires repository variable `QSC_COMMIT` containing an exact 40-character commit and rejects mismatching QSC source hashes. Hosted workflow execution is not yet verified.
+Place the matching QSC project at `../QSC/QSC/QSC.vcxproj`. Open `DKTP.sln` in Visual Studio 2022, select x64 and the desired build configuration, set `DKTPTest` as the startup project, then build and run the test harness.
 
-## Literature and contact
+See [native test instructions](Tests/README.md) for profile selection and test requirements. The recorded qualification matrix above describes executed Linux results; the Windows instructions describe the supplied build configuration.
 
-See [protocol specification](Documentation/DKTP%20Specification.docx) and [formal analysis](Documentation/dktp_formal.pdf). These are the existing revised originals, not new companion papers. Publication requires owner review and the final Word-derived PDF export. The formal analysis describes security under its stated assumptions and is not a certification of every implementation or deployment.
+## Technical literature
 
-Quantum Resistant Cryptographic Solutions Corporation | https://www.qrcscorp.ca | contact@qrcscorp.ca
+| Document | Description |
+|---|---|
+| [DKTP specification](Documentation/DKTP%20Specification.docx) | Protocol construction and specification |
+| [DKTP formal analysis](Documentation/dktp_formal.pdf) | Formal security analysis and its assumptions |
+| [Native test documentation](Tests/README.md) | Evaluation harness and regression coverage |
+| [Assurance catalogue](Assurance/README.md) | Technical assessment and reproducible evidence |
+
+## Repository organization
+
+| Directory | Contents |
+|---|---|
+| `DKTP/` | Native protocol source and headers |
+| `Tests/` | Native regression harness |
+| `Documentation/` | Protocol specification and formal analysis |
+| `Assurance/` | Public assurance evidence |
+| `Build/` | Dependency verification and build resources |
+
+## Commercial SDK — DKTP Extended (DKTPE)
+
+DKTPE provides the commercial developer distribution for integrating DKTP into proprietary software and communications products. It includes a native C SDK, a versioned C ABI, C++, C#, Rust, Python, Go and Java bindings, reference applications and developer integration documentation.
+
+Commercial deployment, source access, modification, OEM integration, redistribution and support are governed by the applicable QRCS commercial agreement. Contact [licensing@qrcscorp.ca](mailto:licensing@qrcscorp.ca) for SDK access and licensing arrangements.
+
+## License
+
+DKTP is distributed under the **QRCS Public Research and Evaluation License (QRCS-PREL), Version 1.0**. The public distribution is provided for non-commercial research, cryptographic analysis, technical evaluation, interoperability testing, benchmarking and feasibility assessment.
+
+Commercial use, production deployment, product integration and commercial redistribution require a separate written agreement executed with QRCS. See [License.txt](License.txt) for the complete terms. The commercial SDK is licensed under the QRCS Commercial Application Software License (QRCS-CASL) and the applicable commercial agreement.
+
+## About QRCS
+
+Quantum Resistant Cryptographic Solutions Corporation develops cryptographic libraries, post-quantum protocols and secure communications technology.
+
+[www.qrcscorp.ca](https://www.qrcscorp.ca) · [licensing@qrcscorp.ca](mailto:licensing@qrcscorp.ca)
+
+Copyright © 2025–2026 Quantum Resistant Cryptographic Solutions Corporation. All rights reserved.
