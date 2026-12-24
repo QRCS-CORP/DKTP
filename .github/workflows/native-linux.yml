@@ -1,7 +1,15 @@
 name: Native Linux qualification
 on:
   push:
+    paths-ignore:
+      - '**/*.md'
+      - 'Assurance/**'
+      - 'Documentation/**'
   pull_request:
+    paths-ignore:
+      - '**/*.md'
+      - 'Assurance/**'
+      - 'Documentation/**'
   workflow_dispatch:
 permissions:
   contents: read
