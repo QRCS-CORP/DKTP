@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "stage": "PA-01",
+  "status": "review_open",
+  "source_selection": {
+    "native_linux_qsc": "022145f53b96213353856b753f03fdccd5ca6945",
+    "cmake_qsc": "master",
+    "observed_master": "afa3f060f58397181ecb115b35e7ce38d414e0d4",
+    "historical_archive_equivalence": "unestablished"
+  },
+  "claims": [
+    {
+      "id": "DKTP-PA01-C01",
+      "property": "Mutual authentication",
+      "source": "kex_client_exchange_request; kex_server_connect_response",
+      "method": "Tamarin and negative regression",
+      "status": "verification_required"
+    },
+    {
+      "id": "DKTP-PA01-C02",
+      "property": "Session agreement and transcript binding",
+      "source": "kex_client_establish_request; kex_server_establish_response",
+      "method": "Tamarin",
+      "status": "verification_required"
+    },
+    {
+      "id": "DKTP-PA01-C03",
+      "property": "Directional key separation",
+      "source": "kex_client_establish_request; kex_server_exchange_response",
+      "method": "Tamarin and derivation correspondence",
+      "status": "verification_required"
+    },
+    {
+      "id": "DKTP-PA01-C04",
+      "property": "Replay and freshness",
+      "source": "dktp_header_validate; dktp_packet_time_valid; dktp_packet_decrypt",
+      "method": "Tamarin and regression",
+      "status": "verification_required"
+    },
+    {
+      "id": "DKTP-PA01-C05",
+      "property": "Credential identity and configuration binding",
+      "source": "dktp_peer_keys_validate; dktp_credential_metadata_validate",
+      "method": "Negative regression and Tamarin",
+      "status": "verification_required"
+    },
+    {
+      "id": "DKTP-PA01-C06",
+      "property": "Persistent secret evolution and compromise containment",
+      "source": "kex_client_establish_request; kex_server_exchange_response",
+      "method": "Stateful Tamarin",
+      "status": "verification_required"
+    },
+    {
+      "id": "DKTP-PA01-C07",
+      "property": "Authenticated packet processing",
+      "source": "dktp_packet_encrypt_owned; dktp_packet_decrypt_checked",
+      "method": "Adversarial regression and Tamarin",
+      "status": "verification_required"
+    },
+    {
+      "id": "DKTP-PA01-C08",
+      "property": "Bounds and ownership",
+      "source": "dktp_stream_to_packet_checked; dktp_packet_decrypt_checked",
+      "method": "CBMC, fuzzing, sanitizers",
+      "status": "verification_required"
+    },
+    {
+      "id": "DKTP-PA01-C09",
+      "property": "Secret disposal and concurrency",
+      "source": "dktp_connection_state_dispose; dktp_send_message",
+      "method": "Source audit, TSan, fault injection",
+      "status": "verification_required"
+    },
+    {
+      "id": "DKTP-PA01-C10",
+      "property": "Protocol timing behavior",
+      "source": "credential comparison and key exchange error paths",
+      "method": "dudect, BINSEC where architecture applicable",
+      "status": "verification_required"
+    }
+  ],
+  "threats": [
+    {
+      "id": "DKTP-TM-01",
+      "threat": "Network interception",
+      "status": "assessment_required"
+    },
+    {
+      "id": "DKTP-TM-02",
+      "threat": "Active message substitution",
+      "status": "assessment_required"
+    },
+    {
+      "id": "DKTP-TM-03",
+      "threat": "Replay and reordering",
+      "status": "assessment_required"
+    },
+    {
+      "id": "DKTP-TM-04",
+      "threat": "Peer or profile substitution",
+      "status": "assessment_required"
+    },
+    {
+      "id": "DKTP-TM-05",
+      "threat": "Long-term credential compromise",
+      "status": "assessment_required"
+    },
+    {
+      "id": "DKTP-TM-06",
+      "threat": "Persistent secret compromise",
+      "status": "assessment_required"
+    },
+    {
+      "id": "DKTP-TM-07",
+      "threat": "Session state compromise",
+      "status": "assessment_required"
+    },
+    {
+      "id": "DKTP-TM-08",
+      "threat": "State rollback or desynchronization",
+      "status": "assessment_required"
+    },
+    {
+      "id": "DKTP-TM-09",
+      "threat": "Malformed input",
+      "status": "assessment_required"
+    },
+    {
+      "id": "DKTP-TM-10",
+      "threat": "Concurrent shutdown and send",
+      "status": "assessment_required"
+    },
+    {
+      "id": "DKTP-TM-11",
+      "threat": "Resource exhaustion",
+      "status": "assessment_required"
+    },
+    {
+      "id": "DKTP-TM-12",
+      "threat": "Timing observation",
+      "status": "assessment_required"
+    }
+  ]
+}
