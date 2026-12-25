@@ -178,6 +178,16 @@ The completed functional matrix supports DKTP's authenticated tunneling and dire
 
 [Component assessment](Components/DKTP/README.md) · [Design evidence](Components/DKTP/Design/README.md) · [Analytical obligations](Components/DKTP/Analysis/README.md)
 
+## Consolidated technical assessment
+
+The retained native protocol evidence establishes successful authenticated IPv4 and IPv6 key establishment, bidirectional binary transfer, ratcheting, credential serialization and profile rejection across the seven profiles and four recorded ISA configurations. Source inspection confirms directional cSHAKE derivation, transcript confirmation under RCS, authenticated serialized headers, credential identity validation and explicit secret disposal. The configuration field is 36 bytes, the packet header 21 bytes and the timestamp tolerance 60 seconds.
+
+The QSC dependency comparison between [the pinned hosted Linux revision](https://github.com/QRCS-CORP/QSC/tree/022145f53b96213353856b753f03fdccd5ca6945) and [the reviewed QSC revision](https://github.com/QRCS-CORP/QSC/tree/afa3f060f58397181ecb115b35e7ce38d414e0d4) identified 331 identical C/header blobs out of 362 baseline files. RCS and the Keccak family retain identical source identities in this comparison; ML-KEM, ML-DSA and SLH-DSA include changed implementation files. The [QSC assurance catalogue](https://github.com/QRCS-CORP/QSC/tree/master/Assurance) provides the component evidence; the [design register](Components/DKTP/Design/pa01-register.json) records revision applicability.
+
+The hosted toolchain campaign retained 26 verified archives. Its Tamarin, CBMC, dudect and BINSEC control results establish tool operation on the recorded fixtures. Protocol design analysis is separately documented in the [formal analysis](../Documentation/dktp_formal.pdf). The retained control results are classified separately from protocol-specific proof and implementation results.
+
+The native functional evidence and hosted archive retention are accepted for their recorded scope. This consolidation introduces no new test execution and does not require repetition of accepted evidence. Protocol-specific analytical acceptance is recorded only against identified primary results.
+
 ## Evidence catalogue
 
 | Evidence | Human-readable record | Machine-readable record |
