@@ -24,6 +24,8 @@ The archived and hosted results are separately identified below, with direct lin
 
 ## Protocol security architecture
 
+[Design and composition assessment](Components/DKTP/Design/README.md) · [Security objectives, threat model and dependency provenance register](Components/DKTP/Design/pa01-register.json)
+
 | Security objective | DKTP mechanism |
 |---|---|
 | Peer authentication | Explicitly paired identities and signed asymmetric key establishment |
