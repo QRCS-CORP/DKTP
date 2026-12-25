@@ -141,5 +141,40 @@
       "threat": "Timing observation",
       "status": "assessment_required"
     }
-  ]
+  ],
+  "source_comparison": {
+    "baseline": "022145f53b96213353856b753f03fdccd5ca6945",
+    "comparison": "afa3f060f58397181ecb115b35e7ce38d414e0d4",
+    "scope": "Source/QSC baseline C and header blobs",
+    "compared": 362,
+    "identical": 331,
+    "different": 31,
+    "changed_dktp_algorithm_families": [
+      "ML-KEM",
+      "ML-DSA",
+      "SLH-DSA"
+    ],
+    "status": "source_comparison_complete_evidence_applicability_open"
+  },
+  "specification_correspondence": {
+    "revision": "1.0a July 30 2025",
+    "observations": [
+      {
+        "clause": "5.1–5.3",
+        "result": "36 byte configuration confirmed; 384-bit table entry inconsistent"
+      },
+      {
+        "clause": "5.7",
+        "result": "21 byte header, 60 second tolerance, 65536 byte maximum confirmed"
+      },
+      {
+        "clause": "6.5–6.7",
+        "result": "Direct transcript encryption with serialized header as associated data confirmed"
+      },
+      {
+        "clause": "7",
+        "result": "Directional cSHAKE and secret evolution present; full correspondence review open"
+      }
+    ]
+  }
 }
