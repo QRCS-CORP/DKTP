@@ -93,9 +93,54 @@ The following GitHub Actions executions are associated with [source commit 99cea
 
 The hosted executions supplement the archived Linux matrix. Their [machine-readable execution register](Components/DKTP/Results/hosted-results.json) links retained CTest verdict excerpts and original GitHub Actions jobs. The archived 252-execution totals retain their original campaign scope.
 
-## Hosted assurance toolchain qualification
+## Hosted security verification infrastructure
 
-The PA-00 hosted capability assessment establishes the infrastructure for protocol security analysis. Synthetic timing and relational controls produced their expected outcomes in the [final hosted execution](https://github.com/QRCS-CORP/DKTP/actions/runs/51663611556). The [qualification assessment](Toolchain/README.md) and [execution register](Toolchain/hosted-evidence.json) identify the demonstrated capabilities, evidence and remaining archival and reproducibility obligations. These infrastructure controls are distinct from DKTP product verification.
+The hosted assurance toolchain campaign (PA-00) established the execution environment for runtime instrumentation, static analysis, coverage, fuzzing, bounded verification, statistical timing analysis, relational binary verification and symbolic protocol modelling. Seven registered qualification workflows completed 26/26 jobs. The [evidence seal](https://github.com/QRCS-CORP/DKTP/actions/runs/51694721938) verified and retained 26 artifact archives against their original SHA-256 digests.
+
+These results describe toolchain controls; the subsequent protocol campaigns apply the qualified methods to DKTP-specific security properties.
+
+| Verification discipline | Method and observed outcome | Primary evidence |
+|---|---|---|
+| AddressSanitizer (ASan) | Clean fixture and intentional memory-access defect controls | [Archive](Toolchain/Archives/17740111716.zip) |
+| UndefinedBehaviorSanitizer (UBSan) | Clean and intentionally undefined arithmetic/operation controls | [Archive](Toolchain/Archives/17739546505.zip) |
+| LeakSanitizer (LSan) | Clean and intentionally leaking allocation controls | [Archive](Toolchain/Archives/17738693250.zip) |
+| ThreadSanitizer (TSan) | Clean and intentional data-race controls | [Archive](Toolchain/Archives/17739907195.zip) |
+| Clang Static Analyzer | Known-defect diagnostic control | [Archive](Toolchain/Archives/17739257916.zip) |
+| CodeQL | C/C++ database construction, analysis and SARIF generation on DKTP | [Archive](Toolchain/Archives/17744985192.zip) |
+| LLVM coverage | Measurement of exercised and unexercised fixture paths | [Archive](Toolchain/Archives/17739576541.zip) |
+| libFuzzer | Seeded execution and deliberate crash detection | [Archive](Toolchain/Archives/17740235184.zip) |
+| CBMC 6.6.0 | Bounded safe buffer control and unsafe out-of-bounds counterexample | [Archive](Toolchain/Archives/17740611889.zip) |
+| dudect | Three repetitions each of fixed-workload and deliberately leaking synthetic controls | [Archive](Toolchain/Archives/17799801787.zip) |
+| BINSEC 0.11.3 | Relational analysis of secure and deliberately secret-dependent ELF32 binaries | [Archive](Toolchain/Archives/17799679433.zip) |
+| Tamarin 1.10.0 | Reachable honest trace, verified secrecy lemma and deliberate disclosure counterexample | [Archive](Toolchain/Archives/17741393680.zip) |
+| Native platform qualification | CMake/CTest execution on Linux, Windows and macOS | [Execution](https://github.com/QRCS-CORP/DKTP/actions/runs/51510382485) |
+| Evidence integrity | 26 registered archives retrieved, digest checked and ZIP integrity verified | [Verification register](Toolchain/archive-verification.json) |
+
+### Statistical timing verification — dudect
+
+dudect uses statistical comparison of execution-time distributions to detect secret-dependent timing behavior. The hosted control campaign used GCC -O2 and synthetic computations with a fixed workload or a deliberately input-dependent workload. The fixed workload was exercised with up to 20 batches of 100,000 measurements per trial.
+
+| Trial | Deliberately leaking maximum t | Fixed workload peak t | Observed discrimination |
+|---|---:|---:|---|
+| 1 | 23545.24 | 2.77 | Expected |
+| 2 | 26704.59 | 2.69 | Expected |
+| 3 | 27771.16 | 2.70 | Expected |
+
+All three leaking controls produced a leakage verdict; the fixed-workload controls completed without a leakage verdict. These establish detector functionality for the recorded fixtures. Protocol-specific timing analysis is assigned to PA-03.
+
+### Relational machine-code verification — BINSEC
+
+BINSEC 0.11.3, using OCaml 4.14.2, analyzed two synthetic Intel 80386 ELF32 binaries. The fixed control returned secure, completing one path and three instructions. The secret-dependent control returned insecure, identifying a control-flow leak and completing two paths and five instructions. Both controls completed without pending paths. This establishes relational verifier functionality for the qualified architecture.
+
+### Symbolic protocol verification — Tamarin
+
+Tamarin evaluates security properties over symbolic protocol traces and adversarial interactions. The hosted qualification established honest-trace reachability, verification of a secrecy lemma and detection of a deliberate disclosure counterexample. DKTP-specific models will evaluate authenticated key establishment, session binding, directional state evolution and compromise properties during PA-04.
+
+### Bounded implementation verification — CBMC
+
+CBMC checks C-model assertions over bounded executions and produces counterexamples for violated properties. The hosted controls exercised a safe bounded buffer operation and an intentional out-of-bounds access. DKTP-specific verification will target packet bounds, state transitions and selected memory contracts during PA-03.
+
+[Detailed toolchain assessment](Toolchain/README.md) · [Machine-readable execution register](Toolchain/hosted-evidence.json) · [Verified archive register](Toolchain/archive-verification.json)
 
 ## Cryptographic dependencies
 
