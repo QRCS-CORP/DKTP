@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "repository": "QRCS-CORP/DKTP",
   "publication_id": "DKTP-ASSURANCE-20261213",
-  "publication_status": "native_and_hosted_evidence_integrated_design_review_open",
+  "publication_status": "consolidated_scoped_evidence_published",
   "path_base": "Assurance/",
   "source_commit": null,
   "reconciled_repository_commit": "9586b3a37c9040e015f8496d38576f38588ac9d6",
@@ -46,5 +46,13 @@
     "status": "open",
     "claims": 10,
     "threats": 12
+  },
+  "consolidation": {
+    "assessment": "README.md",
+    "new_test_executions": 0,
+    "native_functional_acceptance": "accepted_recorded_scope",
+    "toolchain_archive_retention": "verified_26",
+    "protocol_analytical_acceptance": "primary_protocol_results_not_recovered",
+    "integrity_manifest": "refresh_required"
   }
 }
