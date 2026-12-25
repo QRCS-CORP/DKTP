@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "repository": "QRCS-CORP/DKTP",
   "publication_id": "DKTP-ASSURANCE-20261213",
-  "publication_status": "native_functional_and_hosted_regression_evidence_integrated",
+  "publication_status": "native_and_hosted_evidence_integrated_design_review_open",
   "path_base": "Assurance/",
   "source_commit": null,
   "reconciled_repository_commit": "9586b3a37c9040e015f8496d38576f38588ac9d6",
@@ -21,7 +21,8 @@
       "applicability": "Components/DKTP/Results/applicability.json",
       "analysis": "Components/DKTP/Analysis/README.md",
       "design": "Components/DKTP/Design/README.md",
-      "hosted_results": "Components/DKTP/Results/hosted-results.json"
+      "hosted_results": "Components/DKTP/Results/hosted-results.json",
+      "design_register": "Components/DKTP/Design/pa01-register.json"
     }
   ],
   "metrics": {
@@ -32,5 +33,18 @@
     "hosted_ctest_executions": 10,
     "hosted_ctest_passed": 10,
     "hosted_jobs_passed": 4
+  },
+  "toolchain": {
+    "readme": "Toolchain/README.md",
+    "execution_register": "Toolchain/hosted-evidence.json",
+    "archive_register": "Toolchain/archive-verification.json",
+    "jobs_passed": 26,
+    "archives_verified": 26,
+    "analytical_acceptance": "reconciliation_open"
+  },
+  "design_review": {
+    "status": "open",
+    "claims": 10,
+    "threats": 12
   }
 }
