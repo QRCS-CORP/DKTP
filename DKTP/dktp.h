@@ -1195,16 +1195,17 @@ DKTP_EXPORT_API const char* dktp_error_to_string(dktp_errors error);
 DKTP_EXPORT_API void dktp_header_create(dktp_network_packet* packetout, dktp_flags flag, uint64_t sequence, uint32_t msglen);
 
 /*!
- * \brief Validate a packet header and timestamp
+ * \brief Validate a received handshake header against the current exchange step.
  *
- * \param cns: A pointer to the connection state structure
- * \param packetin: A pointer to the input packet structure
- * \param kexflag: The packet flag
- * \param pktflag: The packet flag
- * \param sequence: The packet sequence number
- * \param msglen: The length of the message array
+ * \param cns: Caller-owned connection state. Requires exclusive access during validation.
+ * \param packetin: Borrowed packet. An error payload must be readable for DKTP_ERROR_MESSAGE_SIZE bytes.
+ * \param kexflag: Expected local exchange state before receiving this packet.
+ * \param pktflag: Expected incoming packet type for this step, independent of the received flag.
+ * \param sequence: Expected receive sequence number.
+ * \param msglen: Expected payload length in bytes, excluding the header.
  *
- * \return: Returns the function error state
+ * \return The header validation result or the reported peer error for a valid error packet.
+ * \note Only a successful ordinary header check increments the receive sequence.
  */
 DKTP_EXPORT_API dktp_errors dktp_header_validate(dktp_connection_state* cns, const dktp_network_packet* packetin, dktp_flags kexflag, dktp_flags pktflag, uint64_t sequence, uint32_t msglen);
 

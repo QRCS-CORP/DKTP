@@ -89,7 +89,7 @@
  * \details
  * This structure holds the state information required by a client participating in a Duplex key exchange.
  * It includes:
- * - \c keyid: A unique key identity string (of size \c DKTP_KEYID_SIZE) that identifies the key exchange session.
+ * - \c keyid: The intended responder key identifier sent in the signed Connect Request.
  * - \c schash: A session token hash (of size \c DKTP_HASH_SIZE) used to verify session integrity.
  * - \c deckey: The client's asymmetric cipher private key (of size \c DKTP_ASYMMETRIC_DECAPSULATION_KEY_SIZE).
  * - \c enckey: The client's asymmetric cipher public key (of size \c DKTP_ASYMMETRIC_ENCAPSULATION_KEY_SIZE).
@@ -103,7 +103,7 @@
  */
 typedef struct dktp_kex_client_state
 {
-	uint8_t keyid[DKTP_KEYID_SIZE];							/*!< The key identity string */
+	uint8_t keyid[DKTP_KEYID_SIZE];							/*!< The remote responder key identifier sent in the Connect Request. */
 	uint8_t schash[DKTP_HASH_SIZE];							/*!< The session token hash */
 	uint8_t deckey[DKTP_ASYMMETRIC_DECAPSULATION_KEY_SIZE];	/*!< The asymmetric cipher decapsulation key */
 	uint8_t enckey[DKTP_ASYMMETRIC_ENCAPSULATION_KEY_SIZE];	/*!< The asymmetric cipher encapsulation key */
@@ -122,13 +122,12 @@ typedef struct dktp_kex_client_state
  *
  * \details
  * This structure holds the state information required by a server participating in a Duplex key exchange.
- * It contains cryptographic parameters including key identities, session hashes, asymmetric keys, and an expiration
- * timestamp. In addition, it includes a callback function (\c key_query) that is used to retrieve the appropriate
- * public key during the key exchange process.
+ * The caller supplies the credential pair before the exchange. The server verifies the Connect Request
+ * with the initiator verification key in \c rverkey. The signed key identifier names the responder.
  */
 typedef struct dktp_kex_server_state
 {
-	uint8_t keyid[DKTP_KEYID_SIZE];							/*!< The key identity string */
+	uint8_t keyid[DKTP_KEYID_SIZE];							/*!< The local responder key identifier. */
 	uint8_t schash[DKTP_HASH_SIZE];							/*!< The session token hash */
 	uint8_t deckey[DKTP_ASYMMETRIC_DECAPSULATION_KEY_SIZE];	/*!< The asymmetric cipher private key */
 	uint8_t enckey[DKTP_ASYMMETRIC_ENCAPSULATION_KEY_SIZE];	/*!< The asymmetric cipher public key */

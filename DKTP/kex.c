@@ -142,7 +142,7 @@ cprrx		-A receive channels symmetric cipher instance
 cprtx		-A transmit channels symmetric cipher instance
 cpt			-The symmetric ciphers cipher-text
 cpta		-The asymmetric ciphers cipher-text
-kid			-The peering keys unique identity array
+kid			-The intended responder key identifier
 dk, ek		-Asymmetric cipher decapsulation and encapsulation keys
 pssl, pssr	-The local and remote pre-shared symmetric keys
 secl, secr	-The shared secret derived from asymmetric encapsulation and decapsulation
@@ -155,7 +155,7 @@ tckl, tckr	-The tunnel channel keys for the transmit/receive symmetric cipher in
 
 /*
 Connect Request:
-The client hashes the key id, configuration string and serialized packet header.
+The client hashes the serialized packet header, the responder key identifier and the configuration string.
 hm = H(sph || kid || cfg)
 The client signs the hm hash.
 shm = Ssk(hm)
@@ -194,7 +194,7 @@ static dktp_errors kex_client_connect_request(dktp_kex_client_state* kcs, dktp_c
 			uint8_t sph[DKTP_HEADER_SIZE] = { 0U };
 			size_t mlen;
 
-			/* copy the key-id and configuration string to the message */
+			/* The client signs the intended responder key identifier and configuration with the header. */
 			qsc_memutils_copy(packetout->pmessage, kcs->keyid, DKTP_KEYID_SIZE);
 			qsc_memutils_copy(((uint8_t*)packetout->pmessage + DKTP_KEYID_SIZE), DKTP_CONFIG_STRING, DKTP_CONFIG_SIZE);
 			/* assemble the connection-request packet */
@@ -627,13 +627,11 @@ The server responds with either an error message, or a connect response packet.
 Any error during the key exchange will generate an error-packet sent to the remote host, which will trigger a tear down of the exchange, 
 and the network connection on both sides.
 The server first checks the packet header including the valid-time timestamp.
-The server then verifies that it has the requested asymmetric signature verification key,corresponding to the kid sent by the client. 
-The server verifies that it has a compatible protocol configuration. 
-The server loads the client's signature verification key, and checks the signature of the message:
-hm = Vvk(smh)
-If the signature is verified, the server hashes the key id, config string and serialized packet header and compares the signed hash:
+The server checks the configuration and verifies the signature with the client's preselected verification key.
+hm = Vvk(shm)
+The server compares the signed hash with the hash of the header, responder key identifier and configuration.
 hm ?= H(sph || kid || cfg)
-The server stores a hash of the key identity and onfiguration string in the transcript hash.
+The server initializes the transcript from the verified hash.
 sch = H(hm)
 The server then generates an asymmetric encryption key-pair, stores the private key.
 ek,sk = G(r)
@@ -1148,7 +1146,7 @@ dktp_errors dktp_kex_client_key_exchange(dktp_kex_client_state* kcs, dktp_connec
 							/* convert server response to packet */
 							dktp_packet_header_deserialize(brsp, &resp);
 							/* validate the packet header including the timestamp */
-							qerr = dktp_header_validate(cns, &resp, dktp_flag_connect_request, resp.flag, cns->rxseq, KEX_CONNECT_RESPONSE_MESSAGE_SIZE);
+							qerr = dktp_header_validate(cns, &resp, dktp_flag_connect_request, dktp_flag_connect_response, cns->rxseq, KEX_CONNECT_RESPONSE_MESSAGE_SIZE);
 
 							/* 2. exchange stage */
 							if (qerr == dktp_error_none)
@@ -1180,7 +1178,7 @@ dktp_errors dktp_kex_client_key_exchange(dktp_kex_client_state* kcs, dktp_connec
 											/* convert server response to packet */
 											dktp_packet_header_deserialize(brsp, &resp);
 											/* validate the header and timestamp */
-											qerr = dktp_header_validate(cns, &resp, dktp_flag_exchange_request, resp.flag, cns->rxseq, KEX_EXCHANGE_RESPONSE_MESSAGE_SIZE);
+											qerr = dktp_header_validate(cns, &resp, dktp_flag_exchange_request, dktp_flag_exchange_response, cns->rxseq, KEX_EXCHANGE_RESPONSE_MESSAGE_SIZE);
 
 											/* 3. establish stage */
 											if (qerr == dktp_error_none)
@@ -1210,7 +1208,7 @@ dktp_errors dktp_kex_client_key_exchange(dktp_kex_client_state* kcs, dktp_connec
 															dktp_packet_header_deserialize(brsp, &resp);
 
 															/* validate the header */
-															qerr = dktp_header_validate(cns, &resp, dktp_flag_establish_request, resp.flag, cns->rxseq, KEX_ESTABLISH_RESPONSE_MESSAGE_SIZE);
+															qerr = dktp_header_validate(cns, &resp, dktp_flag_establish_request, dktp_flag_establish_response, cns->rxseq, KEX_ESTABLISH_RESPONSE_MESSAGE_SIZE);
 
 															if (qerr == dktp_error_none)
 															{
@@ -1352,7 +1350,7 @@ dktp_errors dktp_kex_server_key_exchange(dktp_kex_server_state* kss, dktp_connec
 				{
 					/* convert server response to packet */
 					dktp_packet_header_deserialize(brqt, &reqt);
-					qerr = dktp_header_validate(cns, &reqt, dktp_flag_none, reqt.flag, cns->rxseq, KEX_CONNECT_REQUEST_MESSAGE_SIZE);
+					qerr = dktp_header_validate(cns, &reqt, dktp_flag_none, dktp_flag_connect_request, cns->rxseq, KEX_CONNECT_REQUEST_MESSAGE_SIZE);
 
 					if (qerr == dktp_error_none)
 					{
@@ -1379,7 +1377,7 @@ dktp_errors dktp_kex_server_key_exchange(dktp_kex_server_state* kss, dktp_connec
 									if (rlen == KEX_EXCHANGE_REQUEST_PACKET_SIZE)
 									{
 										dktp_packet_header_deserialize(brqt, &reqt);
-										qerr = dktp_header_validate(cns, &reqt, dktp_flag_connect_response, reqt.flag, cns->rxseq, KEX_EXCHANGE_REQUEST_MESSAGE_SIZE);
+										qerr = dktp_header_validate(cns, &reqt, dktp_flag_connect_response, dktp_flag_exchange_request, cns->rxseq, KEX_EXCHANGE_REQUEST_MESSAGE_SIZE);
 
 										if (qerr == dktp_error_none)
 										{
@@ -1408,7 +1406,7 @@ dktp_errors dktp_kex_server_key_exchange(dktp_kex_server_state* kss, dktp_connec
 														if (rlen == KEX_ESTABLISH_REQUEST_PACKET_SIZE)
 														{
 															dktp_packet_header_deserialize(brqt, &reqt);
-															qerr = dktp_header_validate(cns, &reqt, dktp_flag_exchange_response, reqt.flag, cns->rxseq, KEX_ESTABLISH_REQUEST_MESSAGE_SIZE);
+															qerr = dktp_header_validate(cns, &reqt, dktp_flag_exchange_response, dktp_flag_establish_request, cns->rxseq, KEX_ESTABLISH_REQUEST_MESSAGE_SIZE);
 
 															if (qerr == dktp_error_none)
 															{

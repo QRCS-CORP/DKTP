@@ -41,6 +41,8 @@ DKTP endpoints establish authenticated sessions using provisioned credential pai
 
 Credential pairs contain confidential material and must be provisioned through an authenticated, confidential mechanism. Evolving credential state requires coordinated lifecycle management; the protocol does not provide a distributed persistent-storage transaction.
 
+The initiator signs the first Connect Request (M1) with its own signing key. The request carries the intended responder's 16-byte key identifier from the initiator's remote peer record. The responder verifies the signature with the initiator verification key in the preselected peer record.
+
 ## Cryptographic profiles
 
 Each build selects one wire profile. Both endpoints must use the same profile and compatible current credentials. Selector names retain their established source identifiers.
@@ -54,6 +56,12 @@ Each build selects one wire profile. Both endpoints must use the same profile an
 | `SPHINCS_HQC` | HQC-5 | SLH-DSA-SHAKE-256s |
 | `DILITHIUM_FRODO` | FrodoKEM-1344-SHAKE | ML-DSA-87 |
 | `SPHINCS_FRODO` | FrodoKEM-1344-SHAKE | SLH-DSA-SHAKE-256s |
+
+### McEliece thread stacks
+
+For both McEliece profiles, size the thread calling `dktp_send_asymmetric_ratchet_request` for request generation. The native receive thread processes incoming requests on its own stack. Check the default stack size used by QSC for that thread on each target.
+
+In a Linux x86-64 scalar build with GCC 14.2 and `-O3 -fstack-usage`, the request function alone used just over 2 MiB and the response function alone used over 1 MiB. Allow additional stack space for the rest of each call chain and the runtime. Verify ratchets in both directions and subsequent application traffic with the intended thread settings.
 
 ## Security assurance
 

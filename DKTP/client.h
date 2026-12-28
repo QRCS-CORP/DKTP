@@ -109,6 +109,8 @@
  *
  * \warning Both peers must coordinate sequential ratchets. A successful send does not indicate completion; application sends through dktp_send_message are rejected until the response is processed. On failure, terminate the connection.
  * \note Callbacks must request shutdown with dktp_connection_shutdown; the session owner performs final socket closure after joining the receiver.
+ * \note For McEliece, size the calling thread for request generation and the native receive thread
+ * for response processing. Both paths use profile-dependent stack buffers.
  * \return Returns true if the ratchet request was successfully sent to the remote host, otherwise false.
  */
 DKTP_EXPORT_API bool dktp_send_asymmetric_ratchet_request(dktp_connection_state* cns);
@@ -177,8 +179,8 @@ DKTP_EXPORT_API dktp_errors dktp_client_connect_ipv6(dktp_local_peer_key* lpk,
  * \details
  * This function initiates a network listener on the IPv4 interface to accept an incoming connection for
  * the DKTP key exchange. The DKTP protocol facilitates mutual authentication and a bidirectional key exchange,
- * thereby establishing a secure communication channel. An additional key query callback is provided to identify
- * and retrieve the correct public key based on a received key identifier.
+ * thereby establishing a secure communication channel. The listener uses the client verification key
+ * supplied in \c rpk to verify the signed Connect Request, which carries the responder key identifier.
  *
  * \note Both credentials must match the active profile, remain within their validity period,
  * and satisfy the existing local peer-id to remote key-id binding. Failure returns an existing
@@ -203,8 +205,8 @@ DKTP_EXPORT_API dktp_errors dktp_client_listen_ipv4(dktp_local_peer_key* lpk,
  * \details
  * This function sets up a network listener on the IPv6 interface to accept an incoming connection for
  * the DKTP key exchange protocol. The DKTP protocol enables secure bidirectional communication through mutual
- * authentication and key exchange. A key query callback is provided to determine and return the correct public key
- * based on a given key identifier during the connection process.
+ * authentication and key exchange. The listener uses the client verification key supplied in \c rpk
+ * to verify the signed Connect Request, which carries the responder key identifier.
  *
  * \note Both credentials must match the active profile, remain within their validity period,
  * and satisfy the existing local peer-id to remote key-id binding. Failure returns an existing
