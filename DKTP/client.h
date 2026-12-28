@@ -84,6 +84,20 @@
  * All connection functions accept callback functions for sending and receiving data over the DKTP connection,
  * and they return a value of type 'dktp_errors' to indicate the success or failure of the operation.
  *
+ * \par Callback shutdown and credential retention
+ * The send callback runs on the calling thread and the receive callback runs on the receiver.
+ * Coordinate one closer. For orderly termination, call dktp_connection_shutdown(cns, dktp_error_none, true)
+ * from either callback and finish the send callback. Its return wakes the receiver and ends the session.
+ * The owner joins the receiver before updating either record. Both secrets are committed together only
+ * after a complete local success notification or an authenticated peer success notification, with no
+ * receive fault, outstanding request or unconfirmed peer ratchet. Confirm a peer ratchet with subsequent
+ * authenticated traffic under the new keys before initiating local shutdown.
+ *
+ * \warning Local transmission does not establish peer receipt. On failure the caller's records are
+ * unchanged and may be stale. Reconcile or reprovision them before reuse. Returning from the send
+ * callback without an orderly close, or interrupting the connection without notification, is insufficient
+ * to retain the evolved secrets.
+ *
  * \note This header file does not include any internal test functions.
  */
 
@@ -137,7 +151,7 @@ DKTP_EXPORT_API bool dktp_send_asymmetric_ratchet_request(dktp_connection_state*
  * \param send_func A pointer to the send callback function responsible for transmitting messages.
  * \param receive_callback A pointer to the receive callback function used to process incoming data.
  *
- * \return Returns a value of type \c dktp_errors indicating the success or failure of the connection and key exchange.
+ * \return dktp_error_none after orderly completion and credential update, otherwise the connection, exchange, worker or shutdown error.
  */
 DKTP_EXPORT_API dktp_errors dktp_client_connect_ipv4(dktp_local_peer_key* lpk, 
 	dktp_remote_peer_key* rpk, 
@@ -165,7 +179,7 @@ DKTP_EXPORT_API dktp_errors dktp_client_connect_ipv4(dktp_local_peer_key* lpk,
  * \param send_func A pointer to the send callback function responsible for message transmission.
  * \param receive_callback A pointer to the receive callback function used to process incoming data.
  *
- * \return Returns a value of type \c dktp_errors indicating the result of the connection and key exchange operation.
+ * \return dktp_error_none after orderly completion and credential update, otherwise the connection, exchange, worker or shutdown error.
  */
 DKTP_EXPORT_API dktp_errors dktp_client_connect_ipv6(dktp_local_peer_key* lpk, 
 	dktp_remote_peer_key* rpk,
@@ -192,7 +206,7 @@ DKTP_EXPORT_API dktp_errors dktp_client_connect_ipv6(dktp_local_peer_key* lpk,
  * \param send_func A pointer to the send callback function responsible for transmitting messages.
  * \param receive_callback A pointer to the receive callback function used to process incoming client data.
  *
- * \return Returns a value of type \c dktp_errors representing the outcome of the listener initialization and key exchange.
+ * \return dktp_error_none after orderly completion and credential update, otherwise the listener, exchange, worker or shutdown error.
  */
 DKTP_EXPORT_API dktp_errors dktp_client_listen_ipv4(dktp_local_peer_key* lpk, 
 	dktp_remote_peer_key* rpk, 
@@ -218,7 +232,7 @@ DKTP_EXPORT_API dktp_errors dktp_client_listen_ipv4(dktp_local_peer_key* lpk,
  * \param send_func A pointer to the send callback function that handles outgoing message transmission.
  * \param receive_callback A pointer to the receive callback function used to process incoming data from the connected host.
  *
- * \return Returns a value of type \c dktp_errors indicating the status of the listener setup and key exchange operation.
+ * \return dktp_error_none after orderly completion and credential update, otherwise the listener, exchange, worker or shutdown error.
  */
 DKTP_EXPORT_API dktp_errors dktp_client_listen_ipv6(dktp_local_peer_key* lpk,
 	dktp_remote_peer_key* rpk,

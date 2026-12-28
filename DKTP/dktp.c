@@ -202,15 +202,16 @@ static bool dktp_connection_shutdown_internal(dktp_connection_state* cns, dktp_e
 			cns->txseq += 1U;
 			resp.flag = dktp_flag_error_condition;
 			resp.sequence = cns->txseq;
-			resp.msglen = DKTP_MACTAG_SIZE + 1U;
+			resp.msglen = DKTP_ERROR_MESSAGE_SIZE;
 			dktp_packet_set_utc_time(&resp);
 
 			/* tunnel gets encrypted message */
 			if (cns->exflag == dktp_flag_session_established)
 			{
-				uint8_t spct[DKTP_HEADER_SIZE + DKTP_MACTAG_SIZE + 1U] = { 0U };
-				uint8_t pmsg[1U] = { 0U };
+				uint8_t spct[DKTP_HEADER_SIZE + DKTP_MACTAG_SIZE + DKTP_ERROR_MESSAGE_SIZE] = { 0U };
+				uint8_t pmsg[DKTP_ERROR_MESSAGE_SIZE] = { 0U };
 
+				resp.msglen += DKTP_MACTAG_SIZE;
 				resp.pmessage = spct + DKTP_HEADER_SIZE;
 				dktp_packet_header_serialize(&resp, spct);
 				/* the error is the message, error=none on disconnect */
@@ -228,7 +229,7 @@ static bool dktp_connection_shutdown_internal(dktp_connection_state* cns, dktp_e
 			else
 			{
 				/* pre-established phase */
-				uint8_t spct[DKTP_HEADER_SIZE + 1U] = { 0U };
+				uint8_t spct[DKTP_HEADER_SIZE + DKTP_ERROR_MESSAGE_SIZE] = { 0U };
 
 				dktp_packet_header_serialize(&resp, spct);
 				spct[DKTP_HEADER_SIZE] = (uint8_t)err;
@@ -252,6 +253,55 @@ static bool dktp_connection_shutdown_internal(dktp_connection_state* cns, dktp_e
 	return sent;
 }
 
+/*! \brief Shutdown outcome for the currently executing legacy callback. */
+typedef struct dktp_callback_scope
+{
+	dktp_connection_state* connection;	/*!< Borrowed connection, valid for this invocation only. */
+	dktp_errors status;	/*!< Local status or notification failure. */
+	bool requested;	/*!< True if the callback requested shutdown. */
+} dktp_callback_scope;
+
+/*! \brief Each thread observes only its own callback, including nested invocations. */
+#if defined(_MSC_VER)
+static __declspec(thread) dktp_callback_scope* m_callback_scope;
+#else
+static _Thread_local dktp_callback_scope* m_callback_scope;
+#endif
+
+/*! \brief Invoke one native callback and capture its local shutdown request.
+ * \param cns: Live connection borrowed by the selected callback.
+ * \param send_func: Send callback, or NULL for a receive invocation.
+ * \param receive_func: Receive callback, or NULL for a send invocation.
+ * \param message: Borrowed authenticated plaintext, or NULL for a send invocation.
+ * \param length: Plaintext length in bytes, zero for a send invocation.
+ * \param status: Writable shutdown status, valid only on a true return.
+ * \return True when this callback requested shutdown of the supplied connection.
+ */
+bool dktp_callback_invoke(dktp_connection_state* cns, void (*send_func)(dktp_connection_state*),
+	void (*receive_func)(dktp_connection_state*, const uint8_t*, size_t), const uint8_t* message, size_t length, dktp_errors* status)
+{
+	dktp_callback_scope scope = { 0 };
+	dktp_callback_scope* previous;
+
+	previous = m_callback_scope;
+	scope.connection = cns;
+	m_callback_scope = &scope;
+
+	if (send_func != NULL)
+	{
+		send_func(cns);
+	}
+	else
+	{
+		receive_func(cns, message, length);
+	}
+
+	m_callback_scope = previous;
+	*status = scope.status;
+
+	return scope.requested;
+}
+
 /*! \brief Request connection shutdown without releasing the native socket.
  * \param cns: Borrowed connection retained until the receiver and all callbacks return.
  * \param err: Existing DKTP error value to notify the peer, if requested.
@@ -260,7 +310,20 @@ static bool dktp_connection_shutdown_internal(dktp_connection_state* cns, dktp_e
  */
 void dktp_connection_shutdown(dktp_connection_state* cns, dktp_errors err, bool notify)
 {
-	(void)dktp_connection_shutdown_internal(cns, err, notify);
+	bool sent;
+
+	sent = dktp_connection_shutdown_internal(cns, err, notify);
+
+	if (m_callback_scope != NULL && m_callback_scope->connection == cns && !m_callback_scope->requested)
+	{
+		m_callback_scope->requested = true;
+		m_callback_scope->status = err;
+
+		if (err == dktp_error_none && !sent)
+		{
+			m_callback_scope->status = notify ? dktp_error_transmit_failure : dktp_error_receive_failure;
+		}
+	}
 }
 
 #if defined(DKTP_SDK_ENABLED)
@@ -1409,32 +1472,33 @@ void dktp_remote_peer_key_serialize(uint8_t srpk[DKTP_REMOTE_PEER_KEY_ENCODED_SI
 }
 
 /*!
- * \brief Deserialize a byte array to a packet
- *
- * \param pstream: [const] The header byte array to deserialize
- * \param packet: A pointer to the packet structure
+ * \brief Decode a complete legacy frame with at most DKTP_MESSAGE_MAX payload bytes.
+ * \param pstream: Borrowed complete frame, disjoint from the output.
+ * \param packet: Exclusive output with initialized, caller-owned payload storage.
+ * \note Oversized bodies or missing storage for a nonempty body leave the output unchanged.
+ * Use dktp_stream_to_packet_checked to validate lengths, capacity and packet class.
  */
 void dktp_stream_to_packet(const uint8_t* pstream, dktp_network_packet* packet)
 {
 	DKTP_ASSERT(packet != NULL);
 	DKTP_ASSERT(pstream != NULL);
 
-	size_t pos;
+	dktp_network_packet tmp = { 0U };
 
 	if (packet != NULL && pstream != NULL)
 	{
-		packet->flag = pstream[0U];
-		pos = DKTP_FLAG_SIZE;
-		packet->msglen = qsc_intutils_le8to32(pstream + pos);
-		pos += DKTP_MSGLEN_SIZE;
-		packet->sequence = qsc_intutils_le8to64(pstream + pos);
-		pos += DKTP_SEQUENCE_SIZE;
-		packet->utctime = qsc_intutils_le8to64(pstream + pos);
-		pos += DKTP_TIMESTAMP_SIZE;
+		dktp_packet_header_deserialize(pstream, &tmp);
 
-		if (packet->msglen > 0U && packet->msglen <= DKTP_MESSAGE_MAX)
+		if (tmp.msglen <= DKTP_MESSAGE_MAX && (tmp.msglen == 0U || packet->pmessage != NULL))
 		{
-			qsc_memutils_copy(packet->pmessage, pstream + pos, packet->msglen);
+			tmp.pmessage = packet->pmessage;
+
+			if (tmp.msglen != 0U)
+			{
+				qsc_memutils_copy(tmp.pmessage, pstream + DKTP_HEADER_SIZE, tmp.msglen);
+			}
+
+			*packet = tmp;
 		}
 	}
 }

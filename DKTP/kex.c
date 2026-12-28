@@ -103,6 +103,54 @@
 /*! \brief Establish response packet size in bytes. */
 #define KEX_ESTABLISH_RESPONSE_PACKET_SIZE (DKTP_HEADER_SIZE + KEX_ESTABLISH_RESPONSE_MESSAGE_SIZE)
 
+/*! \brief Read one bounded handshake frame before validating its header and advancing the sequence.
+ * \param sock: Borrowed connected socket with an exclusive reader.
+ * \param packet: Caller-owned packet with writable payload storage. Discard it on failure.
+ * \param capacity: Available payload bytes, excluding the header.
+ * \param flag: Expected ordinary packet type for the current stage.
+ * \param msglen: Fixed ordinary payload length for the active profile, in bytes.
+ * \return [dktp_errors] A framing or transport error, or dktp_error_none for a complete frame.
+ * \warning The caller must invoke dktp_header_validate before using the frame. A one-byte
+ * peer error is an unauthenticated diagnostic and can only terminate the exchange.
+ */
+static dktp_errors kex_receive_packet(const qsc_socket* sock, dktp_network_packet* packet, size_t capacity, dktp_flags flag, uint32_t msglen)
+{
+	uint8_t header[DKTP_HEADER_SIZE] = { 0U };
+	size_t length;
+
+	if (sock == NULL || packet == NULL || packet->pmessage == NULL || msglen < DKTP_ERROR_MESSAGE_SIZE || msglen > capacity)
+	{
+		return dktp_error_invalid_input;
+	}
+
+	if (qsc_socket_receive_all(sock, header, sizeof(header), qsc_socket_receive_flag_none) != sizeof(header))
+	{
+		return dktp_error_receive_failure;
+	}
+
+	dktp_packet_header_deserialize(header, packet);
+
+	if (packet->flag == dktp_flag_error_condition)
+	{
+		length = DKTP_ERROR_MESSAGE_SIZE;
+	}
+	else if (packet->flag == flag)
+	{
+		length = msglen;
+	}
+	else
+	{
+		return dktp_error_invalid_request;
+	}
+
+	if (packet->msglen != length || qsc_socket_receive_all(sock, packet->pmessage, length, qsc_socket_receive_flag_none) != length)
+	{
+		return dktp_error_receive_failure;
+	}
+
+	return dktp_error_none;
+}
+
 /*! \brief Send a best-effort pre-establishment error on a connected socket.
  * \param sock: Borrowed connected socket; caller retains ownership.
  * \param error: Existing DKTP error to report.
@@ -1078,7 +1126,8 @@ static dktp_errors kex_server_establish_response(dktp_kex_server_state* kss, dkt
 /*! \brief Execute the client key exchange on the supplied connected socket.
  * \param kcs: Caller-owned client exchange state.
  * \param cns: Caller-owned connection state; exclusive access required.
- * \return [dktp_errors] Operation status; discard exchange state on failure.
+ * \return [dktp_errors] Operation status. Discard exchange state on failure.
+ * \warning A reported peer error before establishment is an unauthenticated diagnostic.
  */
 dktp_errors dktp_kex_client_key_exchange(dktp_kex_client_state* kcs, dktp_connection_state* cns)
 {
@@ -1091,7 +1140,6 @@ dktp_errors dktp_kex_client_key_exchange(dktp_kex_client_state* kcs, dktp_connec
 	uint8_t* brsp;
 	const size_t lrqt = (KEX_EXCHANGE_REQUEST_PACKET_SIZE > KEX_CONNECT_REQUEST_PACKET_SIZE) ? KEX_EXCHANGE_REQUEST_PACKET_SIZE : KEX_CONNECT_REQUEST_PACKET_SIZE;
 	const size_t lrsp = (KEX_CONNECT_RESPONSE_PACKET_SIZE > KEX_EXCHANGE_RESPONSE_PACKET_SIZE) ? KEX_CONNECT_RESPONSE_PACKET_SIZE : KEX_EXCHANGE_RESPONSE_PACKET_SIZE;
-	size_t rlen;
 	size_t slen;
 	dktp_errors qerr;
 
@@ -1139,13 +1187,10 @@ dktp_errors dktp_kex_client_key_exchange(dktp_kex_client_state* kcs, dktp_connec
 						cns->txseq += 1U;
 
 						/* blocking receive waits for connect response */
-						rlen = qsc_socket_receive_all(&cns->target, brsp, KEX_CONNECT_RESPONSE_PACKET_SIZE, qsc_socket_receive_flag_none);
+						qerr = kex_receive_packet(&cns->target, &resp, lrsp - DKTP_HEADER_SIZE, dktp_flag_connect_response, KEX_CONNECT_RESPONSE_MESSAGE_SIZE);
 
-						if (rlen == KEX_CONNECT_RESPONSE_PACKET_SIZE)
+						if (qerr == dktp_error_none)
 						{
-							/* convert server response to packet */
-							dktp_packet_header_deserialize(brsp, &resp);
-							/* validate the packet header including the timestamp */
 							qerr = dktp_header_validate(cns, &resp, dktp_flag_connect_request, dktp_flag_connect_response, cns->rxseq, KEX_CONNECT_RESPONSE_MESSAGE_SIZE);
 
 							/* 2. exchange stage */
@@ -1170,14 +1215,10 @@ dktp_errors dktp_kex_client_key_exchange(dktp_kex_client_state* kcs, dktp_connec
 										cns->txseq += 1U;
 										
 										/* wait for exchange response */
-										rlen = qsc_socket_receive_all(&cns->target, brsp, KEX_EXCHANGE_RESPONSE_PACKET_SIZE, qsc_socket_receive_flag_none);
+										qerr = kex_receive_packet(&cns->target, &resp, lrsp - DKTP_HEADER_SIZE, dktp_flag_exchange_response, KEX_EXCHANGE_RESPONSE_MESSAGE_SIZE);
 
-										/* check the received size */
-										if (rlen == KEX_EXCHANGE_RESPONSE_PACKET_SIZE)
+										if (qerr == dktp_error_none)
 										{
-											/* convert server response to packet */
-											dktp_packet_header_deserialize(brsp, &resp);
-											/* validate the header and timestamp */
 											qerr = dktp_header_validate(cns, &resp, dktp_flag_exchange_request, dktp_flag_exchange_response, cns->rxseq, KEX_EXCHANGE_RESPONSE_MESSAGE_SIZE);
 
 											/* 3. establish stage */
@@ -1201,13 +1242,10 @@ dktp_errors dktp_kex_client_key_exchange(dktp_kex_client_state* kcs, dktp_connec
 														cns->txseq += 1U;
 
 														/* wait for the establish response */
-														rlen = qsc_socket_receive_all(&cns->target, brsp, KEX_ESTABLISH_RESPONSE_PACKET_SIZE, qsc_socket_receive_flag_none);
+														qerr = kex_receive_packet(&cns->target, &resp, lrsp - DKTP_HEADER_SIZE, dktp_flag_establish_response, KEX_ESTABLISH_RESPONSE_MESSAGE_SIZE);
 
-														if (rlen == KEX_ESTABLISH_RESPONSE_PACKET_SIZE)
+														if (qerr == dktp_error_none)
 														{
-															dktp_packet_header_deserialize(brsp, &resp);
-
-															/* validate the header */
 															qerr = dktp_header_validate(cns, &resp, dktp_flag_establish_request, dktp_flag_establish_response, cns->rxseq, KEX_ESTABLISH_RESPONSE_MESSAGE_SIZE);
 
 															if (qerr == dktp_error_none)
@@ -1215,14 +1253,6 @@ dktp_errors dktp_kex_client_key_exchange(dktp_kex_client_state* kcs, dktp_connec
 																/* verify the exchange  */
 																qerr = kex_client_establish_verify(kcs, cns, &resp);
 															}
-															else
-															{
-																qerr = dktp_error_packet_unsequenced;
-															}
-														}
-														else
-														{
-															qerr = dktp_error_receive_failure;
 														}
 													}
 													else
@@ -1232,10 +1262,6 @@ dktp_errors dktp_kex_client_key_exchange(dktp_kex_client_state* kcs, dktp_connec
 												}
 											}
 										}
-										else
-										{
-											qerr = dktp_error_receive_failure;
-										}
 									}
 									else
 									{
@@ -1244,19 +1270,11 @@ dktp_errors dktp_kex_client_key_exchange(dktp_kex_client_state* kcs, dktp_connec
 								}
 							}
 						}
-						else
-						{
-							qerr = dktp_error_receive_failure;
-						}
 					}
 					else
 					{
 						qerr = dktp_error_transmit_failure;
 					}
-				}
-				else
-				{
-					qerr = dktp_error_memory_allocation;
 				}
 
 				qsc_memutils_secure_erase(brsp, lrsp);
@@ -1270,6 +1288,10 @@ dktp_errors dktp_kex_client_key_exchange(dktp_kex_client_state* kcs, dktp_connec
 			qsc_memutils_secure_erase(brqt, lrqt);
 			qsc_memutils_alloc_free(brqt);
 		}
+		else
+		{
+			qerr = dktp_error_memory_allocation;
+		}
 
 		/* Restore the established-session blocking behavior after a successful exchange. */
 		if (qerr == dktp_error_none)
@@ -1282,8 +1304,12 @@ dktp_errors dktp_kex_client_key_exchange(dktp_kex_client_state* kcs, dktp_connec
 		{
 			if (cns->target.connection_status == qsc_socket_state_connected)
 			{
-				kex_send_network_error(&cns->target, qerr);
-				qsc_socket_shut_down(&cns->target, qsc_socket_shut_down_flag_both);
+				if (resp.flag != dktp_flag_error_condition)
+				{
+					kex_send_network_error(&cns->target, qerr);
+				}
+
+				(void)qsc_socket_shut_down(&cns->target, qsc_socket_shut_down_flag_both);
 			}
 
 		}
@@ -1299,7 +1325,8 @@ dktp_errors dktp_kex_client_key_exchange(dktp_kex_client_state* kcs, dktp_connec
 /*! \brief Execute the server key exchange on the supplied connected socket.
  * \param kss: Caller-owned server exchange state.
  * \param cns: Caller-owned connection state; exclusive access required.
- * \return [dktp_errors] Operation status; discard exchange state on failure.
+ * \return [dktp_errors] Operation status. Discard exchange state on failure.
+ * \warning A reported peer error before establishment is an unauthenticated diagnostic.
  */
 dktp_errors dktp_kex_server_key_exchange(dktp_kex_server_state* kss, dktp_connection_state* cns)
 {
@@ -1312,7 +1339,6 @@ dktp_errors dktp_kex_server_key_exchange(dktp_kex_server_state* kss, dktp_connec
 	uint8_t* brsp;
 	const size_t lrqt = (KEX_EXCHANGE_REQUEST_PACKET_SIZE > KEX_CONNECT_REQUEST_PACKET_SIZE) ? KEX_EXCHANGE_REQUEST_PACKET_SIZE : KEX_CONNECT_REQUEST_PACKET_SIZE;
 	const size_t lrsp = (KEX_CONNECT_RESPONSE_PACKET_SIZE > KEX_EXCHANGE_RESPONSE_PACKET_SIZE) ? KEX_CONNECT_RESPONSE_PACKET_SIZE : KEX_EXCHANGE_RESPONSE_PACKET_SIZE;
-	size_t rlen;
 	size_t slen;
 	dktp_errors qerr;
 
@@ -1344,12 +1370,10 @@ dktp_errors dktp_kex_server_key_exchange(dktp_kex_server_state* kss, dktp_connec
 				resp.pmessage = brsp + DKTP_HEADER_SIZE;
 
 				/* blocking receive waits for client connect request */
-				rlen = qsc_socket_receive_all(&cns->target, brqt, KEX_CONNECT_REQUEST_PACKET_SIZE, qsc_socket_receive_flag_none);
+				qerr = kex_receive_packet(&cns->target, &reqt, lrqt - DKTP_HEADER_SIZE, dktp_flag_connect_request, KEX_CONNECT_REQUEST_MESSAGE_SIZE);
 
-				if (rlen == KEX_CONNECT_REQUEST_PACKET_SIZE)
+				if (qerr == dktp_error_none)
 				{
-					/* convert server response to packet */
-					dktp_packet_header_deserialize(brqt, &reqt);
 					qerr = dktp_header_validate(cns, &reqt, dktp_flag_none, dktp_flag_connect_request, cns->rxseq, KEX_CONNECT_REQUEST_MESSAGE_SIZE);
 
 					if (qerr == dktp_error_none)
@@ -1372,11 +1396,10 @@ dktp_errors dktp_kex_server_key_exchange(dktp_kex_server_state* kss, dktp_connec
 									qsc_memutils_clear(brqt, lrqt);
 
 									/* wait for the exchange request */
-									rlen = qsc_socket_receive_all(&cns->target, brqt, KEX_EXCHANGE_REQUEST_PACKET_SIZE, qsc_socket_receive_flag_none);
+									qerr = kex_receive_packet(&cns->target, &reqt, lrqt - DKTP_HEADER_SIZE, dktp_flag_exchange_request, KEX_EXCHANGE_REQUEST_MESSAGE_SIZE);
 
-									if (rlen == KEX_EXCHANGE_REQUEST_PACKET_SIZE)
+									if (qerr == dktp_error_none)
 									{
-										dktp_packet_header_deserialize(brqt, &reqt);
 										qerr = dktp_header_validate(cns, &reqt, dktp_flag_connect_response, dktp_flag_exchange_request, cns->rxseq, KEX_EXCHANGE_REQUEST_MESSAGE_SIZE);
 
 										if (qerr == dktp_error_none)
@@ -1401,11 +1424,10 @@ dktp_errors dktp_kex_server_key_exchange(dktp_kex_server_state* kss, dktp_connec
 														qsc_memutils_clear(brqt, lrqt);
 
 														/* wait for the establish request */
-														rlen = qsc_socket_receive_all(&cns->target, brqt, KEX_ESTABLISH_REQUEST_PACKET_SIZE, qsc_socket_receive_flag_none);
+														qerr = kex_receive_packet(&cns->target, &reqt, lrqt - DKTP_HEADER_SIZE, dktp_flag_establish_request, KEX_ESTABLISH_REQUEST_MESSAGE_SIZE);
 
-														if (rlen == KEX_ESTABLISH_REQUEST_PACKET_SIZE)
+														if (qerr == dktp_error_none)
 														{
-															dktp_packet_header_deserialize(brqt, &reqt);
 															qerr = dktp_header_validate(cns, &reqt, dktp_flag_exchange_response, dktp_flag_establish_request, cns->rxseq, KEX_ESTABLISH_REQUEST_MESSAGE_SIZE);
 
 															if (qerr == dktp_error_none)
@@ -1431,10 +1453,6 @@ dktp_errors dktp_kex_server_key_exchange(dktp_kex_server_state* kss, dktp_connec
 																}
 															}
 														}
-														else
-														{
-															qerr = dktp_error_receive_failure;
-														}
 													}
 												}
 												else
@@ -1444,10 +1462,6 @@ dktp_errors dktp_kex_server_key_exchange(dktp_kex_server_state* kss, dktp_connec
 											}
 										}
 									}
-									else
-									{
-										qerr = dktp_error_receive_failure;
-									}
 								}
 							}
 							else
@@ -1456,10 +1470,6 @@ dktp_errors dktp_kex_server_key_exchange(dktp_kex_server_state* kss, dktp_connec
 							}
 						}
 					}
-				}
-				else
-				{
-					qerr = dktp_error_receive_failure;
 				}
 
 				qsc_memutils_secure_erase(brsp, lrsp);
@@ -1489,8 +1499,12 @@ dktp_errors dktp_kex_server_key_exchange(dktp_kex_server_state* kss, dktp_connec
 		{
 			if (cns->target.connection_status == qsc_socket_state_connected)
 			{
-				kex_send_network_error(&cns->target, qerr);
-				qsc_socket_shut_down(&cns->target, qsc_socket_shut_down_flag_both);
+				if (reqt.flag != dktp_flag_error_condition)
+				{
+					kex_send_network_error(&cns->target, qerr);
+				}
+
+				(void)qsc_socket_shut_down(&cns->target, qsc_socket_shut_down_flag_both);
 			}
 
 		}

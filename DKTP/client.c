@@ -64,23 +64,36 @@
 #include "timestamp.h"
 
 /** \cond */
+/*! \brief Invoke a legacy callback, recording shutdown on this thread only.
+ * \param cns: Borrowed connection, retained by the owner.
+ * \param send_func: Send callback, or NULL for a receive invocation.
+ * \param receive_func: Receive callback, or NULL for a send invocation.
+ * \param message: Borrowed authenticated plaintext or NULL for a send invocation.
+ * \param length: Plaintext byte count or zero for a send invocation.
+ * \param status: Writable shutdown result, valid only on a true return.
+ * \return True if the callback requested shutdown of this connection.
+ */
+extern bool dktp_callback_invoke(dktp_connection_state* cns, void (*send_func)(dktp_connection_state*),
+	void (*receive_func)(dktp_connection_state*, const uint8_t*, size_t), const uint8_t* message, size_t length, dktp_errors* status);
+
 /*! \struct client_receiver_state
- * \brief Client receive-thread context.
+ * \brief Receive context for either legacy role. The owner reads results only after joining.
  */
 typedef struct client_receiver_state
 {
 	dktp_connection_state* pcns;	/*!< Borrowed connection state owned by the enclosing connection routine. */
 	void (*callback)(dktp_connection_state*, const uint8_t*, size_t);	/*!< Receive callback; connection and message are borrowed for the invocation only; length is in bytes. */
+	dktp_errors result;	/*!< Terminal worker status. */
+	bool interrupted;	/*!< True for a shutdown or EOF before the first byte of a new record. */
+	bool peer_pending;	/*!< A new receive generation awaits authenticated peer traffic. */
+#if !defined(DKTP_ASYMMETRIC_RATCHET)
+	uint8_t pssl[DKTP_SECRET_SIZE];	/*!< Local post-exchange secret staged until orderly shutdown. */
+	uint8_t pssr[DKTP_SECRET_SIZE];	/*!< Remote post-exchange secret staged until orderly shutdown. */
+#endif
 } client_receiver_state;
 
-/*! \struct listener_receiver_state
- * \brief Listener receive-thread context.
- */
-typedef struct listener_receiver_state
-{
-	dktp_connection_state* pcns;	/*!< Borrowed connection state owned by the enclosing connection routine. */
-	void (*callback)(dktp_connection_state*, const uint8_t*, size_t);	/*!< Receive callback; connection and message are borrowed for the invocation only; length is in bytes. */
-} listener_receiver_state;
+/*! \brief The listener uses the same authenticated receive policy as the connecting peer. */
+typedef client_receiver_state listener_receiver_state;
 
 /*! \struct listener_receive_loop_args
  * \brief Borrowed listener receiver argument retained through thread join.
@@ -430,8 +443,8 @@ static bool asymmetric_ratchet_finalize(dktp_connection_state* cns, const dktp_n
  * \param message: Writable application message buffer of capacity bytes.
  * \param capacity: At least DKTP_APPLICATION_PLAINTEXT_MAX.
  * \param length: Writable message length, zero except on application success.
- * \param event: Writable native event, valid only on success.
- * \param remote: Writable authenticated peer status, valid only on disconnect event.
+ * \param event: Writable event distinguishing a record, a boundary EOF, socket shutdown or a fault.
+ * \param remote: Writable authenticated peer status, valid only on a successful disconnect event.
  * \return Native status; failure requires owner shutdown and join.
  */
 dktp_errors dktp_sdk_native_receive(dktp_connection_state* cns, uint8_t** frame, size_t* framecap, uint8_t* message, size_t capacity, size_t* length, dktp_sdk_native_event* event, dktp_errors* remote)
@@ -439,14 +452,34 @@ dktp_errors dktp_sdk_native_receive(dktp_connection_state* cns, uint8_t** frame,
 	dktp_network_packet pkt = { 0 };
 	uint8_t header[DKTP_HEADER_SIZE] = { 0U };
 	uint8_t* resized;
+	size_t received;
 	size_t total;
+	qsc_socket_exceptions status;
 	dktp_errors err;
 
 	*length = 0U;
-	if (qsc_socket_receive_all(&cns->target, header, sizeof(header), qsc_socket_receive_flag_none) != sizeof(header))
+	*event = dktp_sdk_native_fault;
+	*remote = dktp_error_none;
+	/* QSC maps both EOF and an explicit not-connected error to the same result. */
+	qsc_socket_set_last_error(qsc_socket_exception_success);
+	status = qsc_socket_receive_progress(&cns->target, header, sizeof(header), qsc_socket_receive_flag_none, &received);
+
+	if (status != qsc_socket_exception_success || received != sizeof(header))
 	{
+		/* Only an empty read between records can indicate an orderly end of input. */
+		if (received == 0U && status == qsc_socket_exception_not_connected &&
+			qsc_socket_get_last_error() != qsc_socket_exception_not_connected)
+		{
+			*event = dktp_sdk_native_eof;
+		}
+		else if (received == 0U && status == qsc_socket_exception_shut_down)
+		{
+			*event = dktp_sdk_native_shutdown;
+		}
+
 		return dktp_error_receive_failure;
 	}
+
 	dktp_packet_header_deserialize(header, &pkt);
 	if (!dktp_packet_payload_valid(pkt.flag, pkt.msglen) ||
 		(pkt.flag != dktp_flag_encrypted_message && pkt.flag != dktp_flag_error_condition &&
@@ -468,10 +501,13 @@ dktp_errors dktp_sdk_native_receive(dktp_connection_state* cns, uint8_t** frame,
 	}
 	qsc_memutils_copy(*frame, header, sizeof(header));
 	pkt.pmessage = *frame + DKTP_HEADER_SIZE;
-	if (qsc_socket_receive_all(&cns->target, pkt.pmessage, pkt.msglen, qsc_socket_receive_flag_none) != pkt.msglen)
+	status = qsc_socket_receive_progress(&cns->target, pkt.pmessage, pkt.msglen, qsc_socket_receive_flag_none, &received);
+
+	if (status != qsc_socket_exception_success || received != pkt.msglen)
 	{
 		return dktp_error_receive_failure;
 	}
+
 	err = dktp_error_invalid_request;
 	if (pkt.flag == dktp_flag_encrypted_message)
 	{
@@ -495,6 +531,11 @@ dktp_errors dktp_sdk_native_receive(dktp_connection_state* cns, uint8_t** frame,
 		*event = dktp_sdk_native_ratchet_local;
 	}
 #endif
+	if (err != dktp_error_none)
+	{
+		*event = dktp_sdk_native_fault;
+	}
+
 	return err;
 }
 #endif
@@ -556,384 +597,181 @@ static void client_connection_dispose(client_receiver_state* prcv)
 	dktp_connection_state_dispose(prcv->pcns);
 }
 
-/*! \brief Run the client receive worker.
- * \param prcv: Borrowed client receiver context, retained until the worker exits.
+/*! \brief Receive established records for either legacy role and publish a terminal result.
+ * \param prcv: Borrowed client_receiver_state, retained until the owner joins this worker.
  */
 static void client_receive_loop(void* prcv)
 {
 	DKTP_ASSERT(prcv != NULL);
 
 	dktp_network_packet pkt = { 0 };
-	char cadd[QSC_SOCKET_ADDRESS_MAX_SIZE] = { 0 };
-	client_receiver_state* pprcv;
-	uint8_t* rbuf;
-	size_t mlen;
-	size_t plen;
-	size_t slen;
+	uint8_t header[DKTP_HEADER_SIZE] = { 0U };
+	client_receiver_state* rcv;
+	dktp_connection_state* cns;
+	const char* cadd;
+	uint8_t* frame;
+	size_t capacity;
+	size_t received;
+	size_t total;
+	qsc_socket_exceptions serr;
 	dktp_errors err;
 
-	pprcv = (client_receiver_state*)prcv;
-	qsc_memutils_copy(cadd, (const char*)pprcv->pcns->target.address, sizeof(cadd));
+	rcv = (client_receiver_state*)prcv;
+	cns = rcv->pcns;
+	cadd = (const char*)cns->target.address;
+	rcv->interrupted = false;
+	rcv->peer_pending = false;
+	frame = NULL;
+	capacity = 0U;
+	err = dktp_error_receive_failure;
 
-	rbuf = (uint8_t*)qsc_memutils_malloc(DKTP_HEADER_SIZE);
-
-	if (rbuf != NULL)
+	while (cns->target.connection_status == qsc_socket_state_connected)
 	{
-		while (pprcv->pcns->target.connection_status == qsc_socket_state_connected)
+		qsc_socket_set_last_error(qsc_socket_exception_success);
+		serr = qsc_socket_receive_progress(&cns->target, header, sizeof(header), qsc_socket_receive_flag_none, &received);
+
+		if (serr != qsc_socket_exception_success || received != sizeof(header))
 		{
-			mlen = 0U;
-			slen = 0U;
-			qsc_memutils_clear(rbuf, DKTP_HEADER_SIZE);
+			rcv->interrupted = (received == 0U && (serr == qsc_socket_exception_shut_down ||
+				(serr == qsc_socket_exception_not_connected && qsc_socket_get_last_error() != qsc_socket_exception_not_connected)));
+			err = dktp_error_receive_failure;
+			break;
+		}
 
-			qsc_socket_set_last_error(qsc_socket_exception_success);
-			plen = qsc_socket_receive_all(&pprcv->pcns->target, rbuf, DKTP_HEADER_SIZE, qsc_socket_receive_flag_none);
+		dktp_packet_header_deserialize(header, &pkt);
 
-			if (plen == DKTP_HEADER_SIZE)
+		if (!dktp_packet_payload_valid(pkt.flag, pkt.msglen) ||
+			(pkt.flag != dktp_flag_encrypted_message && pkt.flag != dktp_flag_error_condition &&
+			pkt.flag != dktp_flag_asymmetric_ratchet_request && pkt.flag != dktp_flag_asymmetric_ratchet_response) ||
+			(pkt.flag == dktp_flag_error_condition && pkt.msglen != DKTP_MACTAG_SIZE + DKTP_ERROR_MESSAGE_SIZE))
+		{
+			err = dktp_error_invalid_request;
+			dktp_log_write(dktp_messages_receive_fail, cadd);
+			break;
+		}
+
+		total = DKTP_HEADER_SIZE + (size_t)pkt.msglen;
+
+		if (capacity < total)
+		{
+			uint8_t* resized;
+
+			resized = (frame == NULL) ? qsc_memutils_malloc(total) : qsc_memutils_realloc(frame, total);
+
+			if (resized == NULL)
 			{
-				dktp_packet_header_deserialize(rbuf, &pkt);
+				err = dktp_error_memory_allocation;
+				dktp_log_write(dktp_messages_allocate_fail, cadd);
+				break;
+			}
 
-				if (pkt.msglen > 0U && dktp_packet_payload_valid(pkt.flag, pkt.msglen) == true &&
-					(pkt.msglen <= DKTP_MESSAGE_MAX || pkt.flag == dktp_flag_asymmetric_ratchet_request || pkt.flag == dktp_flag_asymmetric_ratchet_response))
-				{
-					uint8_t* rtmp;
+			frame = resized;
+			capacity = total;
+		}
 
-					plen = (size_t)pkt.msglen + DKTP_HEADER_SIZE;
-					rtmp = (uint8_t*)qsc_memutils_realloc(rbuf, plen);
+		qsc_memutils_copy(frame, header, sizeof(header));
+		pkt.pmessage = frame + DKTP_HEADER_SIZE;
 
-					if (rtmp != NULL)
-					{
-						rbuf = rtmp;
-						/* The header has already been consumed; receive only the bounded body. */
-						qsc_memutils_clear(rbuf + DKTP_HEADER_SIZE, plen - DKTP_HEADER_SIZE);
-						mlen = qsc_socket_receive_all(&pprcv->pcns->target, rbuf + DKTP_HEADER_SIZE, plen - DKTP_HEADER_SIZE, qsc_socket_receive_flag_none);
-						mlen += DKTP_HEADER_SIZE;
+		if (qsc_socket_receive_all(&cns->target, pkt.pmessage, pkt.msglen, qsc_socket_receive_flag_none) != pkt.msglen)
+		{
+			err = dktp_error_receive_failure;
+			dktp_log_write(dktp_messages_receive_fail, cadd);
+			break;
+		}
 
-						if (mlen == plen)
-						{
-							dktp_packet_header_deserialize(rbuf, &pkt);
-							pkt.pmessage = rbuf + DKTP_HEADER_SIZE;
+		if (pkt.flag == dktp_flag_encrypted_message)
+		{
+			uint8_t* message;
+			size_t capacity_message;
+			size_t length;
+			bool requested;
 
-							if (pkt.msglen != mlen - DKTP_HEADER_SIZE || dktp_packet_payload_valid(pkt.flag, pkt.msglen) == false ||
-								(pkt.msglen > DKTP_MESSAGE_MAX && pkt.flag != dktp_flag_asymmetric_ratchet_request && pkt.flag != dktp_flag_asymmetric_ratchet_response))
-							{
-								dktp_log_write(dktp_messages_receive_fail, cadd);
-								break;
-							}
+			capacity_message = (size_t)pkt.msglen - DKTP_MACTAG_SIZE;
+			message = (uint8_t*)qsc_memutils_malloc(capacity_message);
 
-							if (pkt.flag == dktp_flag_encrypted_message)
-							{
-								uint8_t* rmsg;
+			if (message == NULL)
+			{
+				err = dktp_error_memory_allocation;
+				dktp_log_write(dktp_messages_allocate_fail, cadd);
+				break;
+			}
 
-								rmsg = NULL;
-								slen = pkt.msglen;
+			requested = false;
+			err = dktp_packet_decrypt_checked(cns, message, capacity_message, &length, &pkt, pkt.msglen);
 
-								if (slen > DKTP_MACTAG_SIZE)
-								{
-									slen -= DKTP_MACTAG_SIZE;
-									rmsg = (uint8_t*)qsc_memutils_malloc(slen);
-								}
+			if (err == dktp_error_none)
+			{
+				rcv->peer_pending = false;
+				requested = dktp_callback_invoke(cns, NULL, rcv->callback, message, length, &err);
+			}
+			else
+			{
+				dktp_log_write(dktp_messages_decryption_fail, cadd);
+			}
 
-								if (rmsg != NULL)
-								{
-									qsc_memutils_clear(rmsg, slen);
-									err = dktp_packet_decrypt_checked(pprcv->pcns, rmsg, slen, &mlen, &pkt, plen - DKTP_HEADER_SIZE);
+			qsc_memutils_secure_erase(message, capacity_message);
+			qsc_memutils_alloc_free(message);
 
-									if (err == dktp_error_none)
-									{
-										pprcv->callback(pprcv->pcns, rmsg, mlen);
-									}
-									else
-									{
-										/* close the connection on authentication failure */
-										dktp_log_write(dktp_messages_decryption_fail, cadd);
-										qsc_memutils_secure_erase(rmsg, slen);
-										qsc_memutils_alloc_free(rmsg);
-										break;
-									}
+			if (requested || err != dktp_error_none)
+			{
+				break;
+			}
+		}
+		else if (pkt.flag == dktp_flag_error_condition)
+		{
+			if (!dktp_decrypt_error_message(&err, cns, frame))
+			{
+				err = dktp_error_authentication_failure;
+				dktp_log_write(dktp_messages_decryption_fail, cadd);
+			}
+			else if (err == dktp_error_none)
+			{
+				rcv->peer_pending = false;
+				dktp_log_write(dktp_messages_disconnect, cadd);
+			}
+			else
+			{
+				dktp_log_system_error(err);
+			}
 
-									qsc_memutils_secure_erase(rmsg, slen);
-									qsc_memutils_alloc_free(rmsg);
-								}
-								else
-								{
-									/* close the connection on memory allocation failure */
-									dktp_log_write(dktp_messages_allocate_fail, cadd);
-									break;
-								}
-							}
-							else if (pkt.flag == dktp_flag_connection_terminate)
-							{
-								dktp_log_write(dktp_messages_disconnect, cadd);
-								break;
-							}
+			break;
+		}
 #if defined(DKTP_ASYMMETRIC_RATCHET)
-							else if (pkt.flag == dktp_flag_asymmetric_ratchet_request)
-							{
-								if (asymmetric_ratchet_response(pprcv->pcns, &pkt) == false)
-								{
-									dktp_log_write(dktp_messages_asymmetric_ratchet, (const char*)pprcv->pcns->target.address);
-									break;
-								}
-							}
-							else if (pkt.flag == dktp_flag_asymmetric_ratchet_response)
-							{
-								if (asymmetric_ratchet_finalize(pprcv->pcns, &pkt) == false)
-								{
-									dktp_log_write(dktp_messages_asymmetric_ratchet, (const char*)pprcv->pcns->target.address);
-									break;
-								}
-							}
-#endif
-							else
-							{
-								qsc_socket_exceptions serr = qsc_socket_get_last_error();
-
-								if (serr != qsc_socket_exception_success)
-								{
-									dktp_log_error(dktp_messages_receive_fail, serr, cadd);
-
-									/* fatal socket errors */
-									if (serr == qsc_socket_exception_circuit_reset ||
-										serr == qsc_socket_exception_circuit_terminated ||
-										serr == qsc_socket_exception_circuit_timeout ||
-										serr == qsc_socket_exception_dropped_connection ||
-										serr == qsc_socket_exception_network_failure ||
-										serr == qsc_socket_exception_shut_down)
-									{
-										dktp_log_write(dktp_messages_connection_fail, cadd);
-										break;
-									}
-								}
-							}
-						}
-						else
-						{
-							dktp_log_write(dktp_messages_receive_fail, cadd);
-							break;
-						}
-
-						qsc_memutils_clear(rbuf, plen);
-					}
-					else
-					{
-						dktp_log_write(dktp_messages_allocate_fail, cadd);
-						break;
-					}
-				}
-				else
-				{
-					/* reject an invalid frame length */
-					dktp_log_write(dktp_messages_receive_fail, cadd);
-					break;
-				}
-			}
-			else
-			{
-				dktp_log_write(dktp_messages_receive_fail, cadd);
-				break;
-			}
-		}
-
-		qsc_memutils_alloc_free(rbuf);
-	}
-	else
-	{
-		dktp_log_write(dktp_messages_allocate_fail, cadd);
-	}
-
-	/* Wake the sender without modifying the socket object owned by the enclosing session. */
-	(void)qsc_socket_shut_down(&pprcv->pcns->target, qsc_socket_shut_down_flag_both);
-}
-
-/*! \brief Run the listener receive worker.
- * \param prcv: Borrowed listener receiver context, retained until the worker exits.
- */
-static void listener_receive_loop(listener_receiver_state* prcv)
-{
-	DKTP_ASSERT(prcv != NULL);
-
-	dktp_network_packet pkt = { 0 };
-	char cadd[QSC_SOCKET_ADDRESS_MAX_SIZE] = { 0 };
-	uint8_t* rbuf;
-	size_t mlen;
-	size_t plen;
-	size_t slen;
-	dktp_errors err;
-
-	err = dktp_error_general_failure;
-	qsc_memutils_copy(cadd, (const char*)prcv->pcns->target.address, sizeof(cadd));
-
-	rbuf = (uint8_t*)qsc_memutils_malloc(DKTP_HEADER_SIZE);
-
-	if (rbuf != NULL)
-	{
-		while (prcv->pcns->target.connection_status == qsc_socket_state_connected)
+		else if (pkt.flag == dktp_flag_asymmetric_ratchet_request)
 		{
-			mlen = 0U;
-			slen = 0U;
-			qsc_memutils_clear(rbuf, DKTP_HEADER_SIZE);
-
-			qsc_socket_set_last_error(qsc_socket_exception_success);
-			plen = qsc_socket_receive_all(&prcv->pcns->target, rbuf, DKTP_HEADER_SIZE, qsc_socket_receive_flag_none);
-
-			if (plen == DKTP_HEADER_SIZE)
+			if (!asymmetric_ratchet_response(cns, &pkt))
 			{
-				dktp_packet_header_deserialize(rbuf, &pkt);
-
-				if (pkt.msglen > 0U && dktp_packet_payload_valid(pkt.flag, pkt.msglen) == true &&
-					(pkt.msglen <= DKTP_MESSAGE_MAX || pkt.flag == dktp_flag_asymmetric_ratchet_request || pkt.flag == dktp_flag_asymmetric_ratchet_response))
-				{
-					uint8_t* rtmp;
-
-					plen = (size_t)pkt.msglen + DKTP_HEADER_SIZE;
-					rtmp = (uint8_t*)qsc_memutils_realloc(rbuf, plen);
-
-					if (rtmp != NULL)
-					{
-						rbuf = rtmp;
-						/* The header has already been consumed; receive only the bounded body. */
-						qsc_memutils_clear(rbuf + DKTP_HEADER_SIZE, plen - DKTP_HEADER_SIZE);
-						mlen = qsc_socket_receive_all(&prcv->pcns->target, rbuf + DKTP_HEADER_SIZE, plen - DKTP_HEADER_SIZE, qsc_socket_receive_flag_none);
-						mlen += DKTP_HEADER_SIZE;
-
-						if (mlen == plen)
-						{
-							dktp_packet_header_deserialize(rbuf, &pkt);
-							pkt.pmessage = rbuf + DKTP_HEADER_SIZE;
-
-							if (pkt.msglen != mlen - DKTP_HEADER_SIZE || dktp_packet_payload_valid(pkt.flag, pkt.msglen) == false ||
-								(pkt.msglen > DKTP_MESSAGE_MAX && pkt.flag != dktp_flag_asymmetric_ratchet_request && pkt.flag != dktp_flag_asymmetric_ratchet_response))
-							{
-								dktp_log_write(dktp_messages_receive_fail, cadd);
-								break;
-							}
-
-							if (pkt.flag == dktp_flag_encrypted_message)
-							{
-								uint8_t* rmsg;
-
-								rmsg = NULL;
-								slen = pkt.msglen;
-
-								if (slen > DKTP_MACTAG_SIZE)
-								{
-									slen -= DKTP_MACTAG_SIZE;
-									rmsg = (uint8_t*)qsc_memutils_malloc(slen);
-								}
-
-								if (rmsg != NULL)
-								{
-									qsc_memutils_clear(rmsg, slen);
-									err = dktp_packet_decrypt_checked(prcv->pcns, rmsg, slen, &mlen, &pkt, plen - DKTP_HEADER_SIZE);
-
-									if (err == dktp_error_none)
-									{
-										prcv->callback(prcv->pcns, rmsg, mlen);
-									}
-									else
-									{
-										/* close the connection on authentication failure */
-										dktp_log_write(dktp_messages_decryption_fail, cadd);
-										qsc_memutils_secure_erase(rmsg, slen);
-										qsc_memutils_alloc_free(rmsg);
-										break;
-									}
-
-									qsc_memutils_secure_erase(rmsg, slen);
-									qsc_memutils_alloc_free(rmsg);
-								}
-								else
-								{
-									/* close the connection on memory allocation failure */
-									dktp_log_write(dktp_messages_allocate_fail, cadd);
-									break;
-								}
-							}
-							else if (pkt.flag == dktp_flag_error_condition)
-							{
-								/* anti-dos: break on error message is conditional
-								   on succesful authentication/decryption */
-								if (dktp_decrypt_error_message(&err, prcv->pcns, rbuf) == true)
-								{
-									dktp_log_system_error(err);
-									break;
-								}
-							}
-			#if defined(DKTP_ASYMMETRIC_RATCHET)
-							else if (pkt.flag == dktp_flag_asymmetric_ratchet_request)
-							{
-								if (asymmetric_ratchet_response(prcv->pcns, &pkt) == false)
-								{
-									dktp_log_write(dktp_messages_asymmetric_ratchet, (const char*)prcv->pcns->target.address);
-									break;
-								}
-							}
-							else if (pkt.flag == dktp_flag_asymmetric_ratchet_response)
-							{
-								if (asymmetric_ratchet_finalize(prcv->pcns, &pkt) == false)
-								{
-									dktp_log_write(dktp_messages_asymmetric_ratchet, (const char*)prcv->pcns->target.address);
-									break;
-								}
-							}
-			#endif
-							else
-							{
-								qsc_socket_exceptions serr = qsc_socket_get_last_error();
-
-								if (serr != qsc_socket_exception_success)
-								{
-									dktp_log_error(dktp_messages_receive_fail, serr, cadd);
-
-									/* fatal socket errors */
-									if (serr == qsc_socket_exception_circuit_reset ||
-										serr == qsc_socket_exception_circuit_terminated ||
-										serr == qsc_socket_exception_circuit_timeout ||
-										serr == qsc_socket_exception_dropped_connection ||
-										serr == qsc_socket_exception_network_failure ||
-										serr == qsc_socket_exception_shut_down)
-									{
-										dktp_log_write(dktp_messages_connection_fail, cadd);
-										break;
-									}
-								}
-							}
-						}
-						else
-						{
-							dktp_log_write(dktp_messages_receive_fail, cadd);
-							break;
-						}
-					}
-					else
-					{
-						dktp_log_write(dktp_messages_allocate_fail, cadd);
-						break;
-					}
-				}
-				else
-				{
-					/* reject an invalid frame length */
-					dktp_log_write(dktp_messages_receive_fail, cadd);
-					break;
-				}
-			}
-			else
-			{
-				dktp_log_write(dktp_messages_receive_fail, cadd);
+				err = dktp_error_keychain_fail;
+				dktp_log_write(dktp_messages_asymmetric_ratchet, cadd);
 				break;
 			}
+
+			rcv->peer_pending = true;
 		}
+		else if (pkt.flag == dktp_flag_asymmetric_ratchet_response)
+		{
+			if (!asymmetric_ratchet_finalize(cns, &pkt))
+			{
+				err = dktp_error_keychain_fail;
+				dktp_log_write(dktp_messages_asymmetric_ratchet, cadd);
+				break;
+			}
 
-		qsc_memutils_alloc_free(rbuf);
+			rcv->peer_pending = false;
+		}
+#endif
+
+		/* Falling out of the loop without a protected close is a transport failure. */
+		err = dktp_error_receive_failure;
 	}
-	else
+
+	if (frame != NULL)
 	{
-		dktp_log_write(dktp_messages_allocate_fail, cadd);
+		qsc_memutils_alloc_free(frame);
 	}
 
-	/* Wake the sender without modifying the socket object owned by the enclosing session. */
-	(void)qsc_socket_shut_down(&prcv->pcns->target, qsc_socket_shut_down_flag_both);
+	rcv->result = err;
+	(void)qsc_socket_shut_down(&cns->target, qsc_socket_shut_down_flag_both);
 }
 
 /*! \brief Adapt the listener receive worker to the thread callback.
@@ -945,8 +783,109 @@ static void listener_receive_loop_wrapper(void* state)
 
 	if (args != NULL)
 	{
-		listener_receive_loop(args->prcv);
+		client_receive_loop(args->prcv);
 	}
+}
+
+/*! \brief Stage post-exchange secrets privately until both callbacks have returned.
+ * \param rcv: Exclusively owned receiver state.
+ * \param pssl: Borrowed local secret of DKTP_SECRET_SIZE bytes.
+ * \param pssr: Borrowed remote secret of DKTP_SECRET_SIZE bytes.
+ */
+static void client_stage_secrets(client_receiver_state* rcv, const uint8_t* pssl, const uint8_t* pssr)
+{
+#if defined(DKTP_ASYMMETRIC_RATCHET)
+	qsc_memutils_copy(rcv->pcns->pssl, pssl, DKTP_SECRET_SIZE);
+	qsc_memutils_copy(rcv->pcns->pssr, pssr, DKTP_SECRET_SIZE);
+#else
+	qsc_memutils_copy(rcv->pssl, pssl, DKTP_SECRET_SIZE);
+	qsc_memutils_copy(rcv->pssr, pssr, DKTP_SECRET_SIZE);
+#endif
+}
+
+/*! \brief Run either callback role, join the receiver and commit only a completed session.
+ * \param rcv: Borrowed initialized receiver with staged post-exchange secrets.
+ * \param lpk: Exclusive local record, unchanged on failure.
+ * \param rpk: Exclusive remote record, unchanged on failure.
+ * \param send_func: Synchronous send callback, borrowing the established connection.
+ * \return Native worker or shutdown status, including an unfinished ratchet.
+ */
+static dktp_errors client_run_callbacks(client_receiver_state* rcv, dktp_local_peer_key* lpk, dktp_remote_peer_key* rpk,
+	void (*send_func)(dktp_connection_state*))
+{
+	listener_receive_loop_args args = { 0 };
+	dktp_connection_state* cns;
+	qsc_thread trcv;
+	dktp_errors err;
+	dktp_errors local;
+	bool requested;
+
+	cns = rcv->pcns;
+	args.prcv = rcv;
+	trcv = (qsc_thread)0;
+	err = dktp_error_memory_allocation;
+#if defined(DKTP_ASYMMETRIC_RATCHET)
+	qsc_memutils_copy(cns->sigkey, lpk->sigkey, DKTP_ASYMMETRIC_SIGNING_KEY_SIZE);
+	qsc_memutils_copy(cns->verkey, rpk->verkey, DKTP_ASYMMETRIC_VERIFY_KEY_SIZE);
+	cns->txlock = qsc_async_mutex_create();
+
+	if (cns->txlock != NULL)
+#endif
+	{
+		if (cns->receiver)
+		{
+			trcv = qsc_async_thread_create(&listener_receive_loop_wrapper, &args);
+		}
+		else
+		{
+			trcv = qsc_async_thread_create(&client_receive_loop, rcv);
+		}
+	}
+
+	if (trcv != (qsc_thread)0)
+	{
+		requested = dktp_callback_invoke(cns, send_func, NULL, NULL, 0U, &local);
+		(void)qsc_socket_shut_down(&cns->target, qsc_socket_shut_down_flag_both);
+		qsc_async_thread_wait(trcv);
+		err = rcv->result;
+
+		/* Only a record-boundary wake can be explained by a local shutdown. */
+		if (requested && (rcv->interrupted || err == dktp_error_none))
+		{
+			err = local;
+		}
+
+#if defined(DKTP_ASYMMETRIC_RATCHET)
+		if (err == dktp_error_none && (rcv->peer_pending || !qsc_memutils_zeroed(cns->enckey, sizeof(cns->enckey))))
+		{
+			err = dktp_error_keychain_fail;
+		}
+#endif
+
+		if (err == dktp_error_none)
+		{
+#if defined(DKTP_ASYMMETRIC_RATCHET)
+			qsc_memutils_copy(lpk->pss, cns->pssl, DKTP_SECRET_SIZE);
+			qsc_memutils_copy(rpk->pss, cns->pssr, DKTP_SECRET_SIZE);
+#else
+			qsc_memutils_copy(lpk->pss, rcv->pssl, DKTP_SECRET_SIZE);
+			qsc_memutils_copy(rpk->pss, rcv->pssr, DKTP_SECRET_SIZE);
+#endif
+		}
+	}
+	else
+	{
+		dktp_log_message(dktp_messages_allocate_fail);
+	}
+
+#if defined(DKTP_ASYMMETRIC_RATCHET)
+	qsc_memutils_secure_erase(cns->sigkey, DKTP_ASYMMETRIC_SIGNING_KEY_SIZE);
+	qsc_memutils_secure_erase(cns->verkey, DKTP_ASYMMETRIC_VERIFY_KEY_SIZE);
+	(void)qsc_async_mutex_destroy(cns->txlock);
+	cns->txlock = NULL;
+#endif
+
+	return err;
 }
 
 /*! \brief Perform the listener exchange and run the connection callbacks.
@@ -965,9 +904,7 @@ static dktp_errors listener_start(dktp_local_peer_key* lpk,
 	DKTP_ASSERT(prcv != NULL);
 	DKTP_ASSERT(send_func != NULL);
 
-	listener_receive_loop_args largs = { 0 };
 	dktp_kex_server_state* pkss;
-	qsc_thread trcv;
 	dktp_errors err;
 
 	err = dktp_error_invalid_input;
@@ -983,63 +920,16 @@ static dktp_errors listener_start(dktp_local_peer_key* lpk,
 
 		if (err == dktp_error_none)
 		{
-			/* update the pre-shared keys after the exchange */
-			qsc_memutils_copy(lpk->pss, pkss->pssl, DKTP_SECRET_SIZE);
-			qsc_memutils_copy(rpk->pss, pkss->pssr, DKTP_SECRET_SIZE);
-
-#if defined(DKTP_ASYMMETRIC_RATCHET)
-			/* store the local signing key and the remote verify key for asymmetyric ratchet option */
-			qsc_memutils_copy(prcv->pcns->sigkey, lpk->sigkey, DKTP_ASYMMETRIC_SIGNING_KEY_SIZE);
-			qsc_memutils_copy(prcv->pcns->verkey, pkss->rverkey, DKTP_ASYMMETRIC_VERIFY_KEY_SIZE);
-			/* copy the pre-shared secrets if ratchet enabled */
-			qsc_memutils_copy(prcv->pcns->pssl, pkss->pssl, DKTP_SECRET_SIZE);
-			qsc_memutils_copy(prcv->pcns->pssr, pkss->pssr, DKTP_SECRET_SIZE);
-#endif
+			client_stage_secrets(prcv, pkss->pssl, pkss->pssr);
 		}
 
-		/* dispose of the kex state */
 		server_kex_reset(pkss);
 		qsc_memutils_alloc_free(pkss);
 		pkss = NULL;
 
 		if (err == dktp_error_none)
 		{
-#if defined(DKTP_ASYMMETRIC_RATCHET)
-			prcv->pcns->txlock = qsc_async_mutex_create();
-#endif
-			/* Keep the receiver argument alive through the thread join. */
-			largs.prcv = prcv;
-			trcv = 0;
-#if defined(DKTP_ASYMMETRIC_RATCHET)
-			if (prcv->pcns->txlock != NULL)
-			{
-				trcv = qsc_async_thread_create(&listener_receive_loop_wrapper, &largs);
-			}
-#else
-			trcv = qsc_async_thread_create(&listener_receive_loop_wrapper, &largs);
-#endif
-
-			if (trcv != 0)
-			{
-				send_func(prcv->pcns);
-				(void)qsc_socket_shut_down(&prcv->pcns->target, qsc_socket_shut_down_flag_both);
-				qsc_async_thread_wait(trcv);
-			}
-			else
-			{
-				err = dktp_error_memory_allocation;
-				dktp_log_message(dktp_messages_allocate_fail);
-			}
-
-#if defined(DKTP_ASYMMETRIC_RATCHET)
-			/* update the pre-shared secrets */
-			qsc_memutils_copy(lpk->pss, prcv->pcns->pssl, DKTP_SECRET_SIZE);
-			qsc_memutils_copy(rpk->pss, prcv->pcns->pssr, DKTP_SECRET_SIZE);
-			qsc_memutils_secure_erase(prcv->pcns->sigkey, DKTP_ASYMMETRIC_SIGNING_KEY_SIZE);
-			qsc_memutils_secure_erase(prcv->pcns->verkey, DKTP_ASYMMETRIC_VERIFY_KEY_SIZE);
-			(void)qsc_async_mutex_destroy(prcv->pcns->txlock);
-			prcv->pcns->txlock = NULL;
-#endif
+			err = client_run_callbacks(prcv, lpk, rpk, send_func);
 		}
 	}
 	else
@@ -1171,7 +1061,6 @@ dktp_errors dktp_client_connect_ipv4(dktp_local_peer_key* lpk,
 
 	dktp_kex_client_state* kcs;
 	client_receiver_state* prcv;
-	qsc_thread trcv;
 	qsc_socket_exceptions serr;
 	dktp_errors err;
 	bool logging;
@@ -1214,62 +1103,19 @@ dktp_errors dktp_client_connect_ipv4(dktp_local_peer_key* lpk,
 							client_state_initialize(kcs, prcv->pcns, lpk, rpk);
 							/* perform the simplex key exchange */
 							err = dktp_kex_client_key_exchange(kcs, prcv->pcns);
-							
+
 							if (err == dktp_error_none)
 							{
-								/* update the pre-shared secrets */
-								qsc_memutils_copy(lpk->pss, kcs->pssl, DKTP_SECRET_SIZE);
-								qsc_memutils_copy(rpk->pss, kcs->pssr, DKTP_SECRET_SIZE);
+								client_stage_secrets(prcv, kcs->pssl, kcs->pssr);
 							}
 
-							/* clear the kex state */
 							client_kex_reset(kcs);
 							qsc_memutils_alloc_free(kcs);
 							kcs = NULL;
 
 							if (err == dktp_error_none)
 							{
-#if defined(DKTP_ASYMMETRIC_RATCHET)
-								/* store the local signing key and the remote verify key for asymmetyric ratchet option */
-								qsc_memutils_copy(prcv->pcns->sigkey, lpk->sigkey, DKTP_ASYMMETRIC_SIGNING_KEY_SIZE);
-								qsc_memutils_copy(prcv->pcns->verkey, rpk->verkey, DKTP_ASYMMETRIC_VERIFY_KEY_SIZE);
-								/* load the pre-shared keys for ratchet seeds and updates */
-								qsc_memutils_copy(prcv->pcns->pssl, lpk->pss, DKTP_SECRET_SIZE);
-								qsc_memutils_copy(prcv->pcns->pssr, rpk->pss, DKTP_SECRET_SIZE);
-								prcv->pcns->txlock = qsc_async_mutex_create();
-#endif
-								/* The caller owns the final socket close after the receiver exits. */
-								trcv = 0;
-#if defined(DKTP_ASYMMETRIC_RATCHET)
-								if (prcv->pcns->txlock != NULL)
-								{
-									trcv = qsc_async_thread_create(&client_receive_loop, prcv);
-								}
-#else
-								trcv = qsc_async_thread_create(&client_receive_loop, prcv);
-#endif
-
-								if (trcv != 0)
-								{
-									send_func(prcv->pcns);
-									(void)qsc_socket_shut_down(&prcv->pcns->target, qsc_socket_shut_down_flag_both);
-									qsc_async_thread_wait(trcv);
-								}
-								else
-								{
-									err = dktp_error_memory_allocation;
-									dktp_log_message(dktp_messages_allocate_fail);
-								}
-
-#if defined(DKTP_ASYMMETRIC_RATCHET)
-								/* update the pre-shared secrets */
-								qsc_memutils_copy(lpk->pss, prcv->pcns->pssl, DKTP_SECRET_SIZE);
-								qsc_memutils_copy(rpk->pss, prcv->pcns->pssr, DKTP_SECRET_SIZE);
-								qsc_memutils_secure_erase(prcv->pcns->sigkey, DKTP_ASYMMETRIC_SIGNING_KEY_SIZE);
-								qsc_memutils_secure_erase(prcv->pcns->verkey, DKTP_ASYMMETRIC_VERIFY_KEY_SIZE);
-								(void)qsc_async_mutex_destroy(prcv->pcns->txlock);
-								prcv->pcns->txlock = NULL;
-#endif
+								err = client_run_callbacks(prcv, lpk, rpk, send_func);
 							}
 							else
 							{
@@ -1367,7 +1213,6 @@ dktp_errors dktp_client_connect_ipv6(dktp_local_peer_key* lpk,
 
 	dktp_kex_client_state* kcs;
 	client_receiver_state* prcv;
-	qsc_thread trcv;
 	qsc_socket_exceptions serr;
 	dktp_errors err;
 	bool logging;
@@ -1410,63 +1255,19 @@ dktp_errors dktp_client_connect_ipv6(dktp_local_peer_key* lpk,
 							client_state_initialize(kcs, prcv->pcns, lpk, rpk);
 							/* perform the simplex key exchange */
 							err = dktp_kex_client_key_exchange(kcs, prcv->pcns);
-							
+
 							if (err == dktp_error_none)
 							{
-								/* update the pre-shared secrets */
-								qsc_memutils_copy(lpk->pss, kcs->pssl, DKTP_SECRET_SIZE);
-								qsc_memutils_copy(rpk->pss, kcs->pssr, DKTP_SECRET_SIZE);
+								client_stage_secrets(prcv, kcs->pssl, kcs->pssr);
 							}
 
-							/* clear the kex state */
 							client_kex_reset(kcs);
 							qsc_memutils_alloc_free(kcs);
 							kcs = NULL;
 
 							if (err == dktp_error_none)
 							{
-#if defined(DKTP_ASYMMETRIC_RATCHET)
-								/* store the local signing key and the remote verify key for asymmetyric ratchet option */
-								qsc_memutils_copy(prcv->pcns->sigkey, lpk->sigkey, DKTP_ASYMMETRIC_SIGNING_KEY_SIZE);
-								qsc_memutils_copy(prcv->pcns->verkey, rpk->verkey, DKTP_ASYMMETRIC_VERIFY_KEY_SIZE);
-								/* load the pre-shared keys for ratchet seeds and updates */
-								qsc_memutils_copy(prcv->pcns->pssl, lpk->pss, DKTP_SECRET_SIZE);
-								qsc_memutils_copy(prcv->pcns->pssr, rpk->pss, DKTP_SECRET_SIZE);
-								prcv->pcns->txlock = qsc_async_mutex_create();
-#endif
-								/* The caller owns the final socket close after the receiver exits. */
-								trcv = 0;
-#if defined(DKTP_ASYMMETRIC_RATCHET)
-								if (prcv->pcns->txlock != NULL)
-								{
-									trcv = qsc_async_thread_create(&client_receive_loop, prcv);
-								}
-#else
-								trcv = qsc_async_thread_create(&client_receive_loop, prcv);
-#endif
-
-								if (trcv != 0)
-								{
-									send_func(prcv->pcns);
-									(void)qsc_socket_shut_down(&prcv->pcns->target, qsc_socket_shut_down_flag_both);
-									qsc_async_thread_wait(trcv);
-								}
-								else
-								{
-									err = dktp_error_memory_allocation;
-									dktp_log_message(dktp_messages_allocate_fail);
-								}
-
-#if defined(DKTP_ASYMMETRIC_RATCHET)
-								/* update the pre-shared secrets */
-								qsc_memutils_copy(lpk->pss, prcv->pcns->pssl, DKTP_SECRET_SIZE);
-								qsc_memutils_copy(rpk->pss, prcv->pcns->pssr, DKTP_SECRET_SIZE);
-								qsc_memutils_secure_erase(prcv->pcns->sigkey, DKTP_ASYMMETRIC_SIGNING_KEY_SIZE);
-								qsc_memutils_secure_erase(prcv->pcns->verkey, DKTP_ASYMMETRIC_VERIFY_KEY_SIZE);
-								(void)qsc_async_mutex_destroy(prcv->pcns->txlock);
-								prcv->pcns->txlock = NULL;
-#endif
-
+								err = client_run_callbacks(prcv, lpk, rpk, send_func);
 							}
 							else
 							{

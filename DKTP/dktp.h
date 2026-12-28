@@ -1495,11 +1495,14 @@ DKTP_EXPORT_API dktp_errors dktp_remote_peer_key_deserialize_checked(dktp_remote
 DKTP_EXPORT_API void dktp_remote_peer_key_serialize(uint8_t srpk[DKTP_REMOTE_PEER_KEY_ENCODED_SIZE], const dktp_remote_peer_key* rpk);
 
 /*!
- * \brief Deserialize a byte array to a packet
- * \warning Legacy interface: caller guarantees readable and writable buffer sizes. Prefer dktp_stream_to_packet_checked for new code.
+ * \brief Decode a complete legacy frame with at most DKTP_MESSAGE_MAX payload bytes.
+ * \warning The caller guarantees buffer sizes. This interface cannot report a decoding error.
+ * Use dktp_stream_to_packet_checked for new code, untrusted lengths or larger control records,
+ * including McEliece key exchange and ratchet records.
+ * \note The packet and payload remain unchanged for an oversized body or missing storage for a nonempty body.
  *
  * \param pstream: Readable complete frame of DKTP_HEADER_SIZE plus the declared payload length.
- * \param packet: Writable packet with caller-provided payload storage sufficient for the declared length.
+ * \param packet: Exclusively owned output with initialized, disjoint payload storage sufficient for the declared length.
  */
 DKTP_EXPORT_API void dktp_stream_to_packet(const uint8_t* pstream, dktp_network_packet* packet);
 
