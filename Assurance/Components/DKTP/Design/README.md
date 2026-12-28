@@ -15,15 +15,28 @@ DKTP establishes authenticated bidirectional communication between explicitly pa
 | Authenticated packet processing | dktp.c: packet encrypt/decrypt and header validation | Integrity, replay rejection and bounds |
 | State disposal and synchronization | dktp.c: dktp_connection_state_dispose, dktp_send_message | Secret lifecycle and ownership |
 
-The original [specification and formal analysis](../References/README.md) are the authoritative design references. This inventory identifies source mechanisms; clause-level correspondence with those documents is a separate open review item.
+## Implementation correspondence · December 27, 2026
+
+The [specification](../../../../docs/pdf/dktp_specification.pdf) and [formal analysis](../../../../Documentation/dktp_formal.pdf) describe the following contracts. The register preserves its observations on the July 2025 edition.
+
+| Contract | Evidence and interpretation |
+|---|---|
+| Paired credentials | Each peer keeps a local record and imports the other peer’s remote record. The independently provisioned directional secrets may differ. Protect both records during transfer and storage. |
+| M1 authentication | [Key exchange](../../../../DKTP/kex.c) signs the digest of the serialized header, intended responder’s 16-byte key identifier and full 36-byte configuration, in that order. The responder uses the preselected initiator verification key. |
+| Framing | [Header serialization](../../../../DKTP/dktp.c) emits flag, length, sequence and UTC time in 1, 4, 8 and 8 bytes. Multibyte integers use little-endian order. Each receive stage supplies its expected message type. |
+| Directional state | The exchange uses cSHAKE512 with the corresponding persistent secret and fresh KEM material. Peers must agree on the RCS round policy separately from the wire name. |
+| Record bounds | [Core definitions](../../../../DKTP/dktp.h) allow up to 65,472 plaintext bytes plus a 64-byte tag for an application body. The 21-byte header is separate. Control capacities depend on the profile. |
+| Operational scope | [Native TCP transport](../../../../DKTP/client.c) supports IPv4 and IPv6. Applications manage trust, durable record replacement, rollback protection, recovery and reprovisioning. A local send cannot confirm remote persistence. |
+
+These observations establish source correspondence for the listed contracts. The formal analysis describes a model with explicit assumptions. Analytical acceptance of the complete implementation remains open.
 
 ## Threat model and verification
 
-The assessment includes active network interference, replay, peer and profile substitution, credential and session compromise, persistent-state rollback, malformed input, concurrent lifecycle operations, resource exhaustion and timing observation. Tamarin will evaluate symbolic authentication, secrecy, agreement and state evolution. Runtime instrumentation and targeted analytical verification will evaluate implementation contracts.
+The assessment includes active network interference, replay, peer and profile substitution, credential and session compromise, persistent-state rollback, malformed input, concurrent lifecycle operations, resource exhaustion and timing observation. The register distinguishes symbolic proof objectives from implementation checks and native regression.
 
 ## QSC inheritance
 
-The seven [wire profiles](../Configurations/profiles.json) share the protocol architecture. QSC evidence is inherited per exact revision, configuration and property. The Native Linux qualification selects QSC commit 022145f53b96213353856b753f03fdccd5ca6945; the ordinary CMake build selects master. The observed QSC master at review was afa3f060f58397181ecb115b35e7ce38d414e0d4. Historical archive equivalence and per-component assurance applicability require reconciliation. No primitive requalification is proposed here.
+The seven [wire profiles](../Configurations/profiles.json) share the protocol architecture. QSC evidence is inherited per exact revision, configuration and property. The Native Linux qualification selects QSC commit 022145f53b96213353856b753f03fdccd5ca6945; the ordinary CMake build selects master. The observed QSC master at review was afa3f060f58397181ecb115b35e7ce38d414e0d4. Historical archive equivalence and per-component assurance applicability require reconciliation. The [source inventory](../../../../Release/manifest.json) records the pinned configuration.
 
 ## Evidence and disposition
 

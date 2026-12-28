@@ -53,6 +53,8 @@
     "native_functional_acceptance": "accepted_recorded_scope",
     "toolchain_archive_retention": "verified_26",
     "protocol_analytical_acceptance": "primary_protocol_results_not_recovered",
-    "integrity_manifest": "refresh_required"
+    "integrity_manifest": "SHA256SUMS",
+    "integrity_scope": "All files under Assurance except SHA256SUMS itself",
+    "source_inventory": "../Release/manifest.json"
   }
 }

@@ -56,55 +56,35 @@
 
 /*!
  * \def DKTP_KEX_TEST_ENABLED
- * \brief Enable to manually test the kex
+ * \brief Include the optional in-memory key exchange test.
  */
 //#define DKTP_KEX_TEST_ENABLED
 
 /**
  * \file kex.h
- * \brief DKTP Key Exchange Functions.
+ * \brief Internal state and operations for the six-message duplex key exchange.
  *
  * \details
- * This header file contains the internal key exchange functions for the Dual Key Tunneling Protocol (DKTP).
- *
- * The file defines internal state structures for both the client and server roles in the key exchange.
- * These structures encapsulate various cryptographic parameters such as key identities, session token hashes,
- * asymmetric keys (for encryption, signing, and verification), shared secrets, and session expiration times.
- *
- * The following internal (non-exportable) functions are declared:
- *
- * - \c dktp_kex_server_key_exchange: Executes the server-side Duplex key exchange.
- * - \c dktp_kex_client_key_exchange: Executes the client-side Duplex key exchange.
- * - \c dktp_kex_simplex_server_key_exchange: Executes the server-side Simplex key exchange.
- * - \c dktp_kex_simplex_client_key_exchange: Executes the client-side Simplex key exchange.
- * - \c dktp_kex_test: Runs a suite of internal tests to validate the correctness of the key exchange operations.
- *
- * \note These functions and state structures are internal and are not part of the public DKTP API.
+ * Run \c dktp_kex_client_key_exchange or \c dktp_kex_server_key_exchange on a connected TCP socket.
+ * Each endpoint supplies its own credential and the credential received from the other endpoint.
+ * The client signs a Connect Request (M1) that identifies the intended responder. The server verifies
+ * the signed digest of the header, identifier and configuration with the preselected initiator key.
+ * Both endpoints derive separate transmit and receive keys and confirm the session transcript.
  */
 
 /**
  * \struct dktp_kex_client_state
- * \brief Internal state for the Duplex key exchange (client-side).
+ * \brief Client state for the duplex key exchange.
  *
  * \details
- * This structure holds the state information required by a client participating in a Duplex key exchange.
- * It includes:
- * - \c keyid: The intended responder key identifier sent in the signed Connect Request.
- * - \c schash: A session token hash (of size \c DKTP_HASH_SIZE) used to verify session integrity.
- * - \c deckey: The client's asymmetric cipher private key (of size \c DKTP_ASYMMETRIC_DECAPSULATION_KEY_SIZE).
- * - \c enckey: The client's asymmetric cipher public key (of size \c DKTP_ASYMMETRIC_ENCAPSULATION_KEY_SIZE).
- * - \c rverkey: The remote party's asymmetric signature verification key (of size \c DKTP_ASYMMETRIC_VERIFY_KEY_SIZE).
- * - \c sigkey: The client's asymmetric signature signing key (of size \c DKTP_ASYMMETRIC_SIGNING_KEY_SIZE).
- * - \c secl: The derived asymmetric shared secret (of size \c DKTP_SECRET_SIZE) computed during key exchange.
- * - \c tskl: The local tunnel key (of size \c DKTP_SYMMETRIC_KEY_SIZE) stored temporarily during the key exchange.
- * - \c tskr: The remote tunnel key (of size \c DKTP_SYMMETRIC_KEY_SIZE) stored temporarily during the key exchange.
- * - \c verkey: The client's local asymmetric signature verification key (of size \c DKTP_ASYMMETRIC_VERIFY_KEY_SIZE).
- * - \c expiration: A timestamp (in seconds from the epoch) indicating when the key exchange session expires.
+ * The client takes \c keyid and \c rverkey from the responder credential. Each endpoint's
+ * local secret (\c pssl) must match the other endpoint's remote secret (\c pssr) at entry.
+ * The exchange stages the updated secrets in this state for the connection owner.
  */
 typedef struct dktp_kex_client_state
 {
 	uint8_t keyid[DKTP_KEYID_SIZE];							/*!< The remote responder key identifier sent in the Connect Request. */
-	uint8_t schash[DKTP_HASH_SIZE];							/*!< The session token hash */
+	uint8_t schash[DKTP_HASH_SIZE];							/*!< The running handshake transcript hash. */
 	uint8_t deckey[DKTP_ASYMMETRIC_DECAPSULATION_KEY_SIZE];	/*!< The asymmetric cipher decapsulation key */
 	uint8_t enckey[DKTP_ASYMMETRIC_ENCAPSULATION_KEY_SIZE];	/*!< The asymmetric cipher encapsulation key */
 	uint8_t pssl[DKTP_SECRET_SIZE];							/*!< The local pre-shared secret */
@@ -118,7 +98,7 @@ typedef struct dktp_kex_client_state
 
 /**
  * \struct dktp_kex_server_state
- * \brief Internal state for the Duplex key exchange (server-side).
+ * \brief Server state for the duplex key exchange.
  *
  * \details
  * This structure holds the state information required by a server participating in a Duplex key exchange.
@@ -128,7 +108,7 @@ typedef struct dktp_kex_client_state
 typedef struct dktp_kex_server_state
 {
 	uint8_t keyid[DKTP_KEYID_SIZE];							/*!< The local responder key identifier. */
-	uint8_t schash[DKTP_HASH_SIZE];							/*!< The session token hash */
+	uint8_t schash[DKTP_HASH_SIZE];							/*!< The running handshake transcript hash. */
 	uint8_t deckey[DKTP_ASYMMETRIC_DECAPSULATION_KEY_SIZE];	/*!< The asymmetric cipher private key */
 	uint8_t enckey[DKTP_ASYMMETRIC_ENCAPSULATION_KEY_SIZE];	/*!< The asymmetric cipher public key */
 	uint8_t pssl[DKTP_SECRET_SIZE];							/*!< The local pre-shared secret */
@@ -175,21 +155,8 @@ dktp_errors dktp_kex_client_key_exchange(dktp_kex_client_state* kcs, dktp_connec
 
 #if defined(DKTP_KEX_TEST_ENABLED)
 /**
- * \brief Run internal tests for the key exchange functions.
- *
- * \details
- * This function executes a suite of internal tests designed to validate the correct operation of the DKTP
- * key exchange mechanisms. The tests include:
- *
- * - Verifying the proper initialization and management of state structures.
- * - Testing the cryptographic operations involved in key generation, shared secret derivation, and session token hashing.
- * - Ensuring that the key exchange functions correctly update the DKTP connection state.
- *
- * The function returns true if all internal tests pass, confirming the reliability and correctness of the key exchange implementation.
- *
- * \return Returns true if the key exchange tests succeed; otherwise, false.
- *
- * \note This is an internal non-exportable API.
+ * \brief Exercise one client and server key exchange in memory.
+ * \return True if the exchange completes successfully, otherwise false.
  */
 bool dktp_kex_test(void);
 #endif

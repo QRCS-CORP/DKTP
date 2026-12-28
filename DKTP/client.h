@@ -58,31 +58,13 @@
 
 /**
  * \file client.h
- * \brief DKTP Client Functions
+ * \brief Synchronous TCP connections, listeners and ratchet requests.
  *
  * \details
- * This header file defines the client-side functions for the Dual Key Tunneling Protocol (DKTP).
- * DKTP is a post-quantum secure messaging protocol that supports a Duplex key exchange
- * mechanism over IPv4 and IPv6 networks. These functions enable DKTP clients to initiate secure connections,
- * perform key exchanges, and manage cryptographic ratchet operations during an active session.
- *
- * The DKTP client functionality provided in this header includes:
- *
- * - **Key Ratchet Requests:**
- *   - **Asymmetric Key Ratchet Request:** (conditionally available when DKTP_ASYMMETRIC_RATCHET is defined)
- *     Initiates an asymmetric key ratchet to update session keys using asymmetric cryptographic operations,
- *     thereby enhancing forward secrecy.
- *
- * - **Duplex Key Exchange Connections:**
- *   - Establishes secure, bi-directional (mutually authenticated) communication channels using the DKTP protocol.
- *   - Supports connection establishment over both IPv4 and IPv6.
- *
- * - **Listener Functions:**
- *   - Functions that start a network listener (acting as a server) to accept incoming connections and perform
- *     either the DKTP key exchange.
- *
- * All connection functions accept callback functions for sending and receiving data over the DKTP connection,
- * and they return a value of type 'dktp_errors' to indicate the success or failure of the operation.
+ * Each connect or listen call serves one duplex session over IPv4 or IPv6. The caller
+ * supplies both credentials in advance. The Connect Request (M1) identifies the responder.
+ * The listener uses the initiator verification key already present in the remote credential.
+ * Keep both records writable and under exclusive control until the call returns.
  *
  * \par Callback shutdown and credential retention
  * The send callback runs on the calling thread and the receive callback runs on the receiver.
@@ -97,16 +79,6 @@
  * unchanged and may be stale. Reconcile or reprovision them before reuse. Returning from the send
  * callback without an orderly close, or interrupting the connection without notification, is insufficient
  * to retain the evolved secrets.
- *
- * \note This header file does not include any internal test functions.
- */
-
-/**
- * \def DKTP_EXPORT_API
- * \brief Macro for exporting DKTP API functions.
- *
- * This macro ensures proper symbol visibility when building or linking the DKTP library. It is used to
- * control the export and import of functions in shared library builds.
  */
 
 #if defined(DKTP_ASYMMETRIC_RATCHET)
@@ -114,10 +86,8 @@
  * \brief Send an asymmetric key-ratchet request to the remote host.
  *
  * \details
- * This function sends a request to initiate an asymmetric key ratchet in an active DKTP session.
- * The asymmetric ratchet mechanism employs asymmetric cryptographic operations to update the session keys,
- * thereby providing enhanced forward secrecy. This function is only available when the DKTP_ASYMMETRIC_RATCHET
- * macro is defined.
+ * Call this function on an established session when DKTP_ASYMMETRIC_RATCHET is enabled.
+ * The receiver processes the response before application sends can resume.
  *
  * \param cns A pointer to the current DKTP connection state structure.
  *
@@ -226,7 +196,7 @@ DKTP_EXPORT_API dktp_errors dktp_client_listen_ipv4(dktp_local_peer_key* lpk,
  * and satisfy the existing local peer-id to remote key-id binding. Failure returns an existing
  * DKTP error before socket setup. Callers retain exclusive writable access throughout the call.
  *
- * \param lpk A pointer to the DKTP server signature key used for signing messages.
+ * \param lpk A pointer to the writable local peer credential.
  * \param rpk A pointer to the DKTP remote peer key.
  * \note Callbacks borrow connection state only during invocation. Use dktp_send_message for live application traffic and dktp_connection_shutdown to request termination; the enclosing routine joins the receiver and closes the socket.
  * \param send_func A pointer to the send callback function that handles outgoing message transmission.

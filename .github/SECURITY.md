@@ -1,47 +1,13 @@
-# Security Policy
+# DKTP security policy
 
-## Supported Versions
+QRCS maintains the latest DKTP 1.x release. Releases before 1.0 are outside the maintained series.
 
-We support the latest release of DKTP. Older versions are not maintained and may be vulnerable.
+## Private reporting
 
-| Version | Supported |
-|---------|-----------|
-| 1.x     | ✅ Yes     |
-| < 1.0   | ❌ No      |
+Send reports to [contact@qrcscorp.ca](mailto:contact@qrcscorp.ca). Include the source revision, profile, operating system, observed behavior, steps to reproduce with disposable data and any proposed correction. Keep reports private and omit production credentials, customer traffic and confidential material.
 
-## Reporting a Vulnerability
+QRCS will respond within 72 hours and aims to provide a patch within seven days, depending on severity. The engineering team assesses the report, tests the correction and coordinates release with the reporter. Public disclosure may follow the update. QRCS credits reporters with their permission.
 
-If you discover a security vulnerability in DKTP, **please report it privately** and responsibly.
+## Engineering evidence
 
-- **Do not** file public GitHub issues.
-- Contact us at: [contact@qrcscorp.ca](mailto:contact@qrcscorp.ca)
-- Include:
-  - A clear description of the issue
-  - Steps to reproduce
-  - A proposed fix if available
-
-We will respond within 72 hours and aim to provide a patch within 7 days, depending on severity.
-
-## Disclosure Policy
-
-We follow a coordinated disclosure approach:
-
-1. The reporter contacts us privately.
-2. We assess, fix, and test internally.
-3. We release an update and optionally credit the reporter.
-4. You may publicly disclose the issue after the fix is released.
-
-## Our Commitments
-
-- All code is reviewed for **MISRA C 2023**, **CERT C**, and **FIPS 140-3** compliance.
-- All cryptographic operations are designed to be **constant-time** and **side-channel resistant**.
-- Static and dynamic analysis tools such as **CodeQL** and **Cppcheck** are used regularly.
-- Dependencies are scanned and updated proactively.
-
-## Hall of Fame
-
-If you responsibly disclose a severe issue, we’d be happy to include your name here with your permission.
-
----
-
-Thank you for helping us keep DKTP secure.
+The [assurance catalogue](../Assurance/README.md) identifies the exact scope of native regression, hosted analysis and retained toolchain controls. The [source inventory](../Release/README.md) identifies the dependency, build configuration and verification procedure for the evaluation edition.

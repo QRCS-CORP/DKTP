@@ -2,7 +2,7 @@
   "schema_version": 1,
   "stage": "PA-00",
   "evidence_class": "synthetic_control and hosted infrastructure",
-  "retention_status": "hosted artifact metadata verified; durable archival pending",
+  "retention_status": "26 archives retained and verified against hosted SHA-256 metadata and ZIP integrity checks",
   "runs": [
     {
       "run": 51510382485,

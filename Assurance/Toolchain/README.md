@@ -2,11 +2,11 @@
 
 ## Qualification disposition
 
-Functional hosted execution is established across the recorded capabilities. Formal closure remains open pending evidence retention and configuration reconciliation under QRCS-PSAAS-1.0-A01.
+All 26 hosted jobs completed successfully. QRCS retained all 26 archives and verified them against their registered SHA-256 digests. Configuration and analytical acceptance remain separate decisions.
 
 [Hosted execution and artifact register](hosted-evidence.json)
 
-The register identifies seven successful hosted runs, comprising 26 successful jobs and 26 artifact records. These are infrastructure execution counts, not product security test counts. The initial 18 artifact archives were verified by the hosted evidence job in run 51525540171. All registered artifact digests are recorded from GitHub metadata; durable archival and independent verification of the remaining archives are pending.
+The register identifies seven successful hosted runs, comprising 26 successful jobs and 26 artifact records. These counts measure infrastructure execution. Run 51525540171 checked the initial 18 archives. The [evidence seal](https://github.com/QRCS-CORP/DKTP/actions/runs/51694721938) covers the [complete register](archive-verification.json). The December 27 review matched each archive to its hosted metadata and checked every ZIP member.
 
 | ID | Capability | Disposition | Evidence run |
 |---|---|---|---|
@@ -22,7 +22,7 @@ The register identifies seven successful hosted runs, comprising 26 successful j
 | H-10 | Tamarin | Reachability, secrecy and counterexample controls executed | 51522765023 |
 | H-11 | ProVerif | Not selected; Tamarin is primary | — |
 | H-12 | Hosted platform | Native platform execution established; capability inventory to reconcile | 51510382485 |
-| H-13 | Evidence pipeline | Initial 18 archive integrity checks completed; durable retention pending | 51525540171 |
+| H-13 | Evidence pipeline | 26 archives retained with verified digests and ZIP integrity | 51694721938 |
 
 ## Analytical controls
 
@@ -42,4 +42,4 @@ BINSEC 0.11.3 with OCaml 4.14.2 evaluated the ELF32 synthetic pair. The fixed co
 
 Reuse equivalent accepted evidence rather than repeat controls. QSC primitive assurance belongs to the QSC campaign. Protocol-specific analytical properties belong to PA-03 and independent authenticated endpoint interoperability to PA-05.
 
-Before formal closure, retain and verify the archives, reconcile the remaining control details against A01, and lock the tool, action, solver and fixture revisions. No additional timing or relational execution is justified unless reconciliation identifies a distinct residual gap.
+Analytical acceptance requires reconciliation of the remaining control details against A01 and identification of the tool, action, solver and fixture revisions.

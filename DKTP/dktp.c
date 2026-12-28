@@ -468,9 +468,12 @@ const char* dktp_error_to_string(dktp_errors error)
 }
 
 /*!
- * \brief Generate a DKTP key-pair; generates the public and private asymmetric signature keys.
+ * \brief Generate a local credential and a matching record for the other endpoint.
  *
- * \note The peerid must be set at connection initialization.
+ * \details Both outputs carry the same new pre-shared secret. Keep \c deckey local and
+ * deliver \c enckey to the intended peer over an authenticated, confidential channel.
+ * Obtain the peer's independently generated record and set the local \c peerid to its
+ * key identifier before connecting or listening.
  * \warning Both records are secret-bearing. On failure, any non-null output record is erased
  * and its expiration is zero. The legacy void interface requires callers to check expiration
  * before using or saving either record. The records must be distinct, writable and exclusively owned.

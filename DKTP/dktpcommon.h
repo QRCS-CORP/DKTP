@@ -61,7 +61,7 @@
 
 /**
 * \internal
-* \file common.h
+* \file dktpcommon.h
 * \brief DKTP common includes and definitions
 * \note These are internal definitions.
 */
@@ -70,14 +70,14 @@
 
 /*!
 \def DKTP_DLL_API
-* \brief Enables the dll api exports
+* \brief Enable the DLL import or export attributes.
 */
 #if defined(_DLL)
 #	define DKTP_DLL_API
 #endif
 /*!
 \def DKTP_EXPORT_API
-* \brief The api export prefix
+* \brief Apply the selected symbol visibility to a DKTP declaration.
 */
 #if defined(DKTP_DLL_API)
 #	if defined(QSC_SYSTEM_COMPILER_MSC)

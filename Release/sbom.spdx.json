@@ -2,42 +2,135 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "DKTP-staging-20261213",
-  "documentNamespace": "https://www.qrcscorp.ca/spdx/dktp/staging-20261213-2d0fa4c1267cc6a6",
+  "name": "DKTP-source-2026.12.27.1",
+  "documentNamespace": "https://www.qrcscorp.ca/spdx/DKTP-source-2026.12.27.1-591d54f5006d41924e0755e88e60b576b7ec54c87a5c8bd3b199c36324eba37b",
   "creationInfo": {
-    "created": "2026-12-14T00:00:00Z",
+    "created": "2026-12-27T00:00:00Z",
     "creators": [
-      "Tool: QRCS distribution staging inventory"
+      "Organization: Quantum Resistant Cryptographic Solutions Corporation"
     ]
   },
   "packages": [
     {
       "name": "DKTP",
       "SPDXID": "SPDXRef-Product",
-      "versionInfo": "candidate-20261213",
+      "versionInfo": "DKTP-source-2026.12.27.1",
       "downloadLocation": "NOASSERTION",
+      "primaryPackagePurpose": "SOURCE",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
+      "licenseDeclared": "LicenseRef-QRCS-PREL-1.0",
       "copyrightText": "NOASSERTION",
-      "comment": "Existing per-file notices govern; complete authorized license pending."
+      "comment": "Source payload SHA-256 591d54f5006d41924e0755e88e60b576b7ec54c87a5c8bd3b199c36324eba37b. See Release/manifest.json for hash scope and external prerequisites. Rights record: License.txt."
     },
     {
       "name": "QSC",
       "SPDXID": "SPDXRef-QSC",
-      "versionInfo": "snapshot-20261210",
+      "versionInfo": "022145f53b96213353856b753f03fdccd5ca6945",
+      "downloadLocation": "git+https://github.com/QRCS-CORP/QSC.git@022145f53b96213353856b753f03fdccd5ca6945",
+      "primaryPackagePurpose": "LIBRARY",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "comment": "External build input. Use Source/QSC from the verified Git checkout. No dependency sources bundled."
+    },
+    {
+      "name": "docs/jquery.js",
+      "SPDXID": "SPDXRef-Docs-1",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "fa46687ab7dad22a6135d126c446ffa38b651a3972b17cc2a162fd524207e88f"
+          "checksumValue": "3092fe64f7a14890a95e713d556a50d08f8fbf4d8872af7a0164770285776706"
         }
       ],
-      "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
       "copyrightText": "NOASSERTION",
-      "comment": "External pinned native dependency, not bundled. Check Build/QSC-SHA256.txt."
+      "comment": "Retained documentation asset. Its embedded third-party notices apply. The standalone API reference does not load this script.",
+      "versionInfo": "3.6.0"
+    },
+    {
+      "name": "docs/clipboard.js",
+      "SPDXID": "SPDXRef-Docs-2",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "024c7e82e3a42845dbba0abe71ebb1e32b1a2192bac9b87d5592eba9cad15147"
+        }
+      ],
+      "licenseDeclared": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "comment": "Retained documentation asset. Its embedded third-party notices apply. The standalone API reference does not load this script."
+    },
+    {
+      "name": "docs/cookie.js",
+      "SPDXID": "SPDXRef-Docs-3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6f9da35eed772d69c37ff64eea68cf217e46afce266db7ca3b131a388f4c95fe"
+        }
+      ],
+      "licenseDeclared": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "comment": "Retained documentation asset. Its embedded third-party notices apply. The standalone API reference does not load this script."
+    },
+    {
+      "name": "docs/navtree.js",
+      "SPDXID": "SPDXRef-Docs-4",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "399d06e7d45beafa6053b4c3bad7e16a020b562578cf24575b41bd6a2e6d3b0d"
+        }
+      ],
+      "licenseDeclared": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "comment": "Retained documentation asset. Its embedded third-party notices apply. The standalone API reference does not load this script."
+    },
+    {
+      "name": "docs/dynsections.js",
+      "SPDXID": "SPDXRef-Docs-5",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "396aeab294189a8a236860ab037045e73bf4857954a36f41b20ddfa6563462d7"
+        }
+      ],
+      "licenseDeclared": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "comment": "Retained documentation asset. Its embedded third-party notices apply. The standalone API reference does not load this script."
+    },
+    {
+      "name": "docs/navtreedata.js",
+      "SPDXID": "SPDXRef-Docs-6",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6c79ea806b1f3c6927273b7c3854800fccff58a38b1023379fb2c9f2d053cb01"
+        }
+      ],
+      "licenseDeclared": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "comment": "Retained documentation asset. Its embedded third-party notices apply. The standalone API reference does not load this script."
     }
   ],
   "relationships": [
@@ -50,6 +143,43 @@
       "spdxElementId": "SPDXRef-Product",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-QSC"
+    },
+    {
+      "spdxElementId": "SPDXRef-Product",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Docs-1"
+    },
+    {
+      "spdxElementId": "SPDXRef-Product",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Docs-2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Product",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Docs-3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Product",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Docs-4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Product",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Docs-5"
+    },
+    {
+      "spdxElementId": "SPDXRef-Product",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Docs-6"
+    }
+  ],
+  "hasExtractedLicensingInfos": [
+    {
+      "licenseId": "LicenseRef-QRCS-PREL-1.0",
+      "name": "QRCS Public Research and Evaluation License 1.0",
+      "extractedText": "QUANTUM RESISTANT CRYPTOGRAPHIC SOLUTIONS\nQRCS PUBLIC RESEARCH AND EVALUATION LICENSE (QRCS-PREL)\nVersion 1.0 - 2025-2026\nThis Public Research and Evaluation License (“License”) is a legal agreement between Quantum Resistant Cryptographic Solutions Corporation, an Ontario corporation (“QRCS”), and any individual or entity accessing or using the Software (“Licensee”).\nBy accessing, downloading, copying, or using the Software, Licensee agrees to be bound by the terms of this License.\n\n1. Definitions\n1.1 Software means QRCS cryptographic software, protocol implementations, reference implementations, source code, binaries, test harnesses, documentation, and related materials made publicly available by QRCS.\n1.2 Evaluation Use means non-commercial use solely for technical evaluation, academic or industrial research, cryptographic analysis, interoperability testing, benchmarking, or feasibility assessment.\n1.3 Commercial Use means any use other than Evaluation Use, including but not limited to production deployment, operational use, integration into products or services, redistribution in commercial offerings, or any revenue-generating activity.\n\n2. License Grant\n2.1 Public Research and Evaluation License\nQRCS grants Licensee a limited, non-exclusive, non-transferable, revocable license to use the Software solely for Evaluation Use.\n2.2 No Commercial Rights\nThis License does not grant any right to Commercial Use. Any Commercial Use requires execution of a separate written agreement with QRCS, including a commercial software license or master agreement.\n\n3. Use Restrictions\nLicensee shall not, directly or indirectly:\n• Use the Software for Commercial Use\n• Deploy the Software in production or operational environments\n• Integrate the Software into products, services, firmware, or managed offerings\n• Redistribute or sublicense the Software as part of any commercial product or service\n• Represent the Software as production-ready or certified for operational use\n• Remove or obscure proprietary notices or attribution\nLicensee may modify the Software solely as reasonably necessary for Evaluation Use. Any such modifications remain subject to this License.\nUnauthorized Commercial Use constitutes a material breach of this License.\n\n4. Intellectual Property\n4.1 Ownership\nAll right, title, and interest in and to the Software, including all copyrights, patent rights, trade secrets, and other intellectual property rights, remain exclusively with QRCS.\n4.2 No Patent Grant\nThis License does not grant any express or implied license to any QRCS patent or patent application. All patent rights are expressly reserved.\n\n5. Public Availability and Cryptographic Transparency\n5.1 QRCS makes the Software publicly available to support cryptographic transparency, independent security assessment, academic review, and scientific evaluation.\n5.2 Public availability of the Software does not grant any right to Commercial Use and does not modify the use restrictions set forth in this License.\n5.3 Licensee acknowledges that access to the Software is unrestricted, but use of the Software remains governed by this License.\n\n6. Experimental Cryptography Notice\n6.1 The Software may include novel, experimental, or evolving cryptographic designs, including post-quantum constructions.\n6.2 Licensee acknowledges that such cryptography may contain design changes, security weaknesses, or incompatibilities with future standards.\n6.3 Licensee assumes all risks arising from Evaluation Use of the Software.\n\n7. Confidentiality\n7.1 This License does not impose confidentiality obligations with respect to the publicly available Software.\n7.2 Any non-public materials provided separately by QRCS, including private documentation, commercial proposals, or communications, may be subject to separate confidentiality obligations.\n\n8. Export Control and Compliance\n8.1 Licensee is solely responsible for compliance with applicable export control, cryptographic, and sanctions laws in its jurisdiction.\n8.2 QRCS publishes the Software as publicly available information. Any commercial distribution, controlled delivery, or supported deployment provided under a separate agreement may be subject to additional export control requirements.\n\n9. Disclaimer of Warranties\nTHE SOFTWARE IS PROVIDED “AS IS” AND “AS AVAILABLE.”\nQRCS DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, SECURITY, NON-INFRINGEMENT, AND ERROR-FREE OPERATION.\nQRCS DOES NOT WARRANT THAT THE SOFTWARE WILL MEET LICENSEE’S REQUIREMENTS OR BE FREE OF VULNERABILITIES.\n\n10. Limitation of Liability\nTO THE MAXIMUM EXTENT PERMITTED BY LAW:\nQRCS SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES.\nQRCS SHALL NOT BE LIABLE FOR LOSS OF DATA, PROFITS, BUSINESS INTERRUPTION, OR SECURITY FAILURES.\nLICENSEE ASSUMES ALL RISK ARISING FROM USE OF THE SOFTWARE.\n\n11. Termination\n11.1 This License is effective upon first access or use of the Software.\n11.2 QRCS may terminate this License immediately upon any breach.\n11.3 Upon termination, Licensee shall cease all use of the Software.\n\n12. Transition to Commercial License\n12.1 Execution of a QRCS commercial license or master agreement supersedes this License with respect to the covered Software.\n12.2 Prior Evaluation Use remains authorized only to the extent consistent with this License.\n\n13. Governing Law\nThis License is governed by the laws of Ontario, Canada, without regard to conflict of law principles.\nAll disputes shall be resolved exclusively in the courts of Ontario.\n\n14. Miscellaneous\nIf any provision of this License is held unenforceable, the remaining provisions shall remain in full force and effect.\nNo waiver shall be effective unless in writing.\nThis License constitutes the entire agreement regarding Evaluation Use of the Software.\n\nQuantum Resistant Cryptographic Solutions Corporation\n© 2025-2026\n\n"
     }
   ]
 }

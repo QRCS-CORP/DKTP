@@ -59,29 +59,29 @@
  * \brief DKTP library documentation entry point.
  * \mainpage Dual Key Tunneling Protocol (DKTP)
  * \section intro_sec Introduction
- * DKTP provides mutually authenticated communication between provisioned peers over IPv4 or IPv6.
- * Both endpoints participate in asymmetric key establishment, using their existing peer credentials
- * and pre-shared secret state. RCS protects application messages in independent directions.
+ * DKTP connects two provisioned peers over TCP using IPv4 or IPv6. Each peer selects a local
+ * credential and a remote credential before the six-message exchange. The signed Connect Request
+ * (M1) names the responder. The responder verifies it with the preselected initiator key.
+ * DKTP uses cSHAKE to derive separate transmit and receive keys for RCS-512.
  * \section config_sec Configuration
  * The native profiles select ML-DSA-87/ML-KEM-1024 (default), ML-DSA-87/McEliece-6688128pc
  * or SLH-DSA-SHAKE-256s/McEliece-6688128pc, plus HQC-5 and FrodoKEM-1344-SHAKE
  * paired with either ML-DSA-87 or SLH-DSA-SHAKE-256s. The parameter-specific QSC interfaces
  * restrict DKTP to these seven Category 5-targeted profiles regardless of global QSC configuration.
- * Define at most one DKTP profile consistently across the library and all native consumers.
- * Native structures and wire profiles are not interchangeable across profiles. The original
- * Category 5 configuration identifiers are retained; lower-category identifiers are no longer
- * selectable. HQC uses the QSC compact private seed and FrodoKEM uses the salted SHAKE variant.
- * The active configuration determines the credential and
- * protocol-control message sizes. The application body limit is DKTP_MESSAGE_MAX bytes,
- * including the authentication tag.
+ * Select the same profile and QSC_RCS_EXTENDED_ROUND_COUNTS setting at both endpoints.
+ * The wire configuration identifies the profile but omits the RCS round setting. Rebuild all
+ * native modules together when changing profiles or QSC options that affect structure layout.
+ * HQC uses the QSC compact private seed and FrodoKEM uses the salted SHAKE variant.
+ * A single application message carries up to 65,472 plaintext bytes. Its 64-byte tag brings
+ * the maximum body to 65,536 bytes. The 21-byte header is separate. Control sizes depend on the profile.
  * \section api_sec Integration
- * See dktp.h for credentials, packet capacities, status values and checked packet operations;
- * client.h for connection, callback and ratchet contracts; and logger.h for internal diagnostics.
- * Both credential records contain secret material. The demonstration applications use serialized
- * files; protected transactional storage is not provided by this native core.
- * Callbacks borrow session and receive-message storage only during invocation. The enclosing
- * session owner performs final connection disposal after workers complete. Use the synchronized
- * send operation for live application traffic and request shutdown through the documented API.
+ * See dktp.h for credential generation, packet capacities and checked operations. Protect both
+ * credential records in transit and at rest. The application owns persistence, rollback protection
+ * and recovery if the peers lose synchronization.
+ * See client.h for callback lifetimes, shutdown and the conditions for retaining evolved secrets.
+ * Callbacks borrow connection and receive buffers only during invocation. Send live traffic with
+ * dktp_send_message and request orderly shutdown with dktp_connection_shutdown(cns, dktp_error_none, true).
+ * The session owner joins the receiver and closes the socket. See logger.h for process-wide diagnostics.
  * \section library_dependencies Cryptographic dependencies
  * DKTP uses the QSC cryptographic library: <a href="https://github.com/QRCS-CORP/QSC">QSC</a>.
  * \section license_sec Licensing

@@ -20,7 +20,7 @@ The native regression campaign successfully exercised all seven cryptographic pr
 | Supplemental hosted CTest executions | **10/10 PASS** |
 | Hosted build and qualification jobs | **4/4 PASS** |
 
-The archived and hosted results are separately identified below, with direct links to their evidence.
+The tables identify the original campaigns. For the December 27 implementation, consult the [source inventory](../Release/README.md) and [pinned Linux regression](https://github.com/QRCS-CORP/DKTP/actions/runs/52220344523).
 
 ## Protocol security architecture
 
@@ -99,7 +99,7 @@ The hosted executions supplement the archived Linux matrix. Their [machine-reada
 
 The hosted assurance toolchain campaign (PA-00) established the execution environment for runtime instrumentation, static analysis, coverage, fuzzing, bounded verification, statistical timing analysis, relational binary verification and symbolic protocol modelling. Seven registered qualification workflows completed 26/26 jobs. The [evidence seal](https://github.com/QRCS-CORP/DKTP/actions/runs/51694721938) verified and retained 26 artifact archives against their original SHA-256 digests.
 
-These results describe toolchain controls; the subsequent protocol campaigns apply the qualified methods to DKTP-specific security properties.
+The table identifies the tool controls and the fixtures on which they ran. DKTP-specific properties require corresponding primary protocol evidence.
 
 | Verification discipline | Method and observed outcome | Primary evidence |
 |---|---|---|
@@ -128,7 +128,7 @@ dudect uses statistical comparison of execution-time distributions to detect sec
 | 2 | 26704.59 | 2.69 | Expected |
 | 3 | 27771.16 | 2.70 | Expected |
 
-All three leaking controls produced a leakage verdict; the fixed-workload controls completed without a leakage verdict. These establish detector functionality for the recorded fixtures. Protocol-specific timing analysis is assigned to PA-03.
+All three leaking controls produced a leakage verdict. The fixed-workload controls completed without a leakage verdict. These establish detector functionality for the recorded fixtures. Protocol-specific timing analysis is assigned to PA-03.
 
 ### Relational machine-code verification — BINSEC
 
@@ -136,22 +136,22 @@ BINSEC 0.11.3, using OCaml 4.14.2, analyzed two synthetic Intel 80386 ELF32 bina
 
 ### Symbolic protocol verification — Tamarin
 
-Tamarin evaluates security properties over symbolic protocol traces and adversarial interactions. The hosted qualification established honest-trace reachability, verification of a secrecy lemma and detection of a deliberate disclosure counterexample. DKTP-specific models will evaluate authenticated key establishment, session binding, directional state evolution and compromise properties during PA-04.
+Tamarin evaluates security properties over symbolic protocol traces and adversarial interactions. The hosted qualification established honest-trace reachability, verification of a secrecy lemma and detection of a deliberate disclosure counterexample. The DKTP [design register](Components/DKTP/Design/pa01-register.json) tracks the separate protocol objectives.
 
 ### Bounded implementation verification — CBMC
 
-CBMC checks C-model assertions over bounded executions and produces counterexamples for violated properties. The hosted controls exercised a safe bounded buffer operation and an intentional out-of-bounds access. DKTP-specific verification will target packet bounds, state transitions and selected memory contracts during PA-03.
+CBMC checks C-model assertions over bounded executions and produces counterexamples for violated properties. The hosted controls exercised a safe bounded buffer operation and an intentional out-of-bounds access. These two controls establish tool behavior on the recorded C fixtures.
 
 [Detailed toolchain assessment](Toolchain/README.md) · [Machine-readable execution register](Toolchain/hosted-evidence.json) · [Verified archive register](Toolchain/archive-verification.json)
 
 ## Cryptographic dependencies
 
-DKTP uses the Quantum Secure Cryptographic library (QSC) for its cryptographic and platform primitives.
+DKTP uses the QSC Cryptographic Library for its cryptographic and platform primitives.
 
 | Dependency family | Protocol role |
 |---|---|
 | RCS | Authenticated communication |
-| SHA-3, SHAKE and KMAC | Hashing and cryptographic derivation/authentication functions |
+| SHA-3, SHAKE, cSHAKE and KMAC | Hashing and cryptographic derivation/authentication functions |
 | ML-KEM, Classic McEliece, HQC, FrodoKEM | Asymmetric key establishment |
 | ML-DSA, SLH-DSA | Digital signatures |
 | Random generation | Cryptographic randomness |
@@ -169,8 +169,8 @@ The completed functional matrix supports DKTP's authenticated tunneling and dire
 |---|---|
 | Native functional regression | 252/252 archived group executions passed |
 | Hosted platform regression | 10/10 CTest executions passed |
-| Protocol design | Original specification and formal analysis available; stateful composition and source-to-model correspondence remain under assessment |
-| Instrumented execution | Complete sanitizer qualification and disposition of the recorded instrumented connection timing finding remain outstanding |
+| Protocol design | [Implementation correspondence](Components/DKTP/Design/README.md) documented. Stateful composition and analytical acceptance remain open |
+| Instrumented execution | Complete sanitizer qualification and disposition of the recorded instrumented connection failure remain outstanding |
 | Source and branch coverage | Measurement outstanding |
 | Side-channel analysis | Statistical timing and semantic machine-code assessment outstanding |
 | Extended platform qualification | ARM64 and broader Windows/macOS profile qualification outstanding |
@@ -184,7 +184,7 @@ The retained native protocol evidence establishes successful authenticated IPv4 
 
 DKTP draws on the component-level cryptographic assurance evidence maintained in the [QSC assurance catalogue](https://github.com/QRCS-CORP/QSC/tree/master/Assurance). This evidence complements DKTP's protocol-specific qualification. Dependency provenance and evidence applicability are maintained in the [design register](Components/DKTP/Design/pa01-register.json), with applicability determined by the technical impact of implementation changes on the assessed security properties.
 
-The hosted toolchain campaign retained 26 verified archives. Its Tamarin, CBMC, dudect and BINSEC control results establish tool operation on the recorded fixtures. Protocol design analysis is separately documented in the [formal analysis](../Documentation/dktp_formal.pdf). The retained control results are classified separately from protocol-specific proof and implementation results.
+The hosted toolchain campaign retained 26 verified archives. Its Tamarin, CBMC, dudect and BINSEC control results establish tool operation on the recorded fixtures. Protocol design analysis is separately documented in the [formal analysis](../Documentation/dktp_formal.pdf). The paper states its model assumptions. The tool controls establish results for their own fixtures.
 
 The native functional evidence and hosted archive retention are accepted for their recorded scope. This consolidation introduces no new test execution and does not require repetition of accepted evidence. Protocol-specific analytical acceptance is recorded only against identified primary results.
 
@@ -204,11 +204,11 @@ The native functional evidence and hosted archive retention are accepted for the
 
 ## Independent reproduction and evidence integrity
 
-The archived native campaign is reconciled to the retained library and test sources at [commit 9586b3a37c9040e015f8496d38576f38588ac9d6](https://github.com/QRCS-CORP/DKTP/commit/9586b3a37c9040e015f8496d38576f38588ac9d6). Seventeen historical source and build inputs match the retained source identities. The historical QSC archive is identified in the dependency register; its exact Git commit equivalence has not been established.
+The archived native campaign is reconciled to the retained library and test sources at [commit 9586b3a37c9040e015f8496d38576f38588ac9d6](https://github.com/QRCS-CORP/DKTP/commit/9586b3a37c9040e015f8496d38576f38588ac9d6). Seventeen historical source and build inputs match the retained source identities. The dependency register identifies the historical QSC archive. Its exact Git revision remains unresolved. The current Linux pin applies to the new build only.
 
 Use the [reproduction instructions](Components/DKTP/Runners/README.md), [configuration register](Components/DKTP/Configurations/profiles.json) and matching QSC dependency. The archived transcripts retain the original execution verdicts.
 
-Verify the assurance package from the Assurance directory:
+Run the following check from the Assurance directory. The December 27 review traced three outdated digests to catalogue edits after the [previous inventory](https://github.com/QRCS-CORP/DKTP/commit/9e48a944a6fca61fa9aeb56d3a6581541910829a). The refreshed manifest covers the catalogue, archived evidence and original source identities.
 
 ```sh
 sha256sum -c SHA256SUMS

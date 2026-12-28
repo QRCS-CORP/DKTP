@@ -29,23 +29,23 @@ This repository contains the public native C proof-of-concept implementation and
 - Authenticated binary application messages and authenticated connection closure.
 - Seven selectable asymmetric cryptographic profiles.
 - IPv4 and IPv6 transport over TCP.
-- Native C implementation using the QRCS Cryptographic Library (QSC).
+- Native C implementation using the QSC Cryptographic Library.
 
 ## Applications
 
-DKTP is designed for secure application communications, protected network services, device-to-device connections and proprietary communications infrastructure. Commercial integration is provided through DKTPE; this public edition supports technical examination and evaluation of the underlying protocol.
+DKTP is designed for secure application communications, protected network services, device-to-device connections and proprietary communications infrastructure. Use the public harness to evaluate the protocol. QRCS licenses the DKTPE integration interfaces separately.
 
 ## Protocol architecture
 
-DKTP endpoints establish authenticated sessions using provisioned credential pairs. Key establishment evolves the shared secrets, and the resulting directional state protects application communications using RCS. Directional ratchets permit subsequent key evolution within an established session. Authenticated closure provides a protocol-level termination operation.
+DKTP endpoints establish authenticated sessions using provisioned credential pairs. Each endpoint retains its own local record and imports its peer’s remote record. The two independently generated secrets can differ. Directional cSHAKE derivations combine the corresponding provisioned secrets with fresh encapsulation material to establish separate RCS-512 states. Directional ratchets permit subsequent key evolution within an established session. Authenticated closure provides a protocol-level termination operation.
 
-Credential pairs contain confidential material and must be provisioned through an authenticated, confidential mechanism. Evolving credential state requires coordinated lifecycle management; the protocol does not provide a distributed persistent-storage transaction.
+Credential pairs contain confidential material and must be provisioned through an authenticated, confidential mechanism. Applications must coordinate durable updates, prevent rollback and arrange trusted recovery or reprovisioning after uncertain transitions.
 
-The initiator signs the first Connect Request (M1) with its own signing key. The request carries the intended responder's 16-byte key identifier from the initiator's remote peer record. The responder verifies the signature with the initiator verification key in the preselected peer record.
+The initiator signs the first Connect Request (M1) with its own signing key. The request carries the intended responder's 16-byte key identifier from the initiator's remote peer record. The responder uses its preselected initiator verification key to verify the signed digest covering the serialized header, responder identifier and configuration field.
 
 ## Cryptographic profiles
 
-Each build selects one wire profile. Both endpoints must use the same profile and compatible current credentials. Selector names retain their established source identifiers.
+Each build selects one wire profile. Both endpoints must use the same profile and compatible current credentials. The selectors below retain their established source names. Match the QSC revision and RCS round policy at both endpoints. The wire name alone does not identify the round policy.
 
 | Build selector | Key encapsulation | Digital signature |
 |---|---|---|
@@ -67,7 +67,7 @@ In a Linux x86-64 scalar build with GCC 14.2 and `-O3 -fstack-usage`, the reques
 
 The [DKTP Cryptographic Assurance catalogue](Assurance/README.md) provides the native implementation assessment, test definitions, execution records, configurations and retained evidence.
 
-| Recorded native qualification | Result |
+| Archived native qualification | Result |
 |---|---|
 | Cryptographic profiles | 7 |
 | Linux x64 ISA configurations | Scalar, AVX-AESNI, AVX2-AESNI, AVX512-AESNI |
@@ -75,7 +75,7 @@ The [DKTP Cryptographic Assurance catalogue](Assurance/README.md) provides the n
 | Recorded functional group executions | 252/252 passed |
 | Recorded CTest executables | 28/28 passed |
 
-The regression suite covers packet encoding and capacities, credential validation, profile rejection, logger operation, IPv4/IPv6 key establishment, binary message exchange, directional ratchets and orderly shutdown. The catalogue identifies the evaluated baseline and the scope of the technical assessment.
+The regression suite covers packet encoding and capacities, credential validation, profile rejection, logger operation, IPv4/IPv6 key establishment, binary message exchange, directional ratchets and orderly shutdown. The catalogue identifies the evaluated baseline. The [seven-profile Linux run](https://github.com/QRCS-CORP/DKTP/actions/runs/52220344523) covers the [repaired implementation](https://github.com/QRCS-CORP/DKTP/commit/47892be038c125136ff1e5289b71de796a471f18) separately.
 
 - [Component assessment](Assurance/Components/DKTP/README.md)
 - [Test results](Assurance/Components/DKTP/Results/README.md)
@@ -92,7 +92,7 @@ The regression suite covers packet encoding and capacities, credential validatio
 
 ### Linux — native regression harness
 
-From the DKTP root, prepare a separate QSC checkout. The [dependency check](scripts/verify-qsc.cmake) verifies the revision and clean working tree. The native test build reads the QSC project manifest directly.
+First [verify the source inventory](Release/README.md) in a clean extraction. From the DKTP root, prepare a separate QSC checkout. The [dependency check](scripts/verify-qsc.cmake) verifies the revision and clean working tree. The native test build reads the QSC project manifest directly.
 
 ```sh
 git clone https://github.com/QRCS-CORP/QSC.git ../QSC-pinned
@@ -111,13 +111,15 @@ The default test configuration exercises all seven profiles. To evaluate only th
 
 The supplied Visual Studio solution uses the `QSC 2026-12-10.zip` archive layout. Place the matching QSC project at `../QSC/QSC/QSC.vcxproj`. Open `DKTP.sln` in Visual Studio 2022, select x64 and the desired build configuration, set `DKTPTest` as the startup project, then build and run the test harness.
 
-See [native test instructions](Tests/README.md) for profile selection and test requirements. The recorded qualification matrix above describes executed Linux results; the Windows instructions describe the supplied build configuration.
+See [native test instructions](Tests/README.md) for profile selection and test requirements. The archived matrix covers Linux. The Windows instructions apply to the supplied Visual Studio projects.
 
 ## Technical literature
 
 | Document | Description |
 |---|---|
-| [DKTP specification](Documentation/DKTP%20Specification.docx) | Protocol construction and specification |
+| [Protocol summary](docs/pdf/dktp_summary.pdf) | Deployment model and security assumptions |
+| [DKTP specification](docs/pdf/dktp_specification.pdf) · [Editable source](Documentation/DKTP%20Specification.docx) | Wire format, key exchange and state transitions |
+| [Native API reference](docs/index.html) | Searchable offline guide to the native headers |
 | [DKTP formal analysis](Documentation/dktp_formal.pdf) | Formal security analysis and its assumptions |
 | [Native test documentation](Tests/README.md) | Evaluation harness and regression coverage |
 | [Assurance catalogue](Assurance/README.md) | Technical assessment and reproducible evidence |
@@ -130,7 +132,9 @@ See [native test instructions](Tests/README.md) for profile selection and test r
 | `Tests/` | Native regression harness |
 | `Documentation/` | Protocol specification and formal analysis |
 | `Assurance/` | Public assurance evidence |
-| `Build/` | Dependency verification and build resources |
+| `scripts/` | Pinned dependency verification |
+| `docs/` | Offline API reference and protocol PDFs |
+| [Release/](Release/README.md) | Versioned source inventory, SHA-256 verification and SPDX bill of materials |
 
 ## Commercial SDK — DKTP Extended (DKTPE)
 

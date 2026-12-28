@@ -1055,30 +1055,7 @@ static dktp_errors listener_start(dktp_local_peer_key* lpk,
 
 /* Public Functions */
 
-/* The Signal ratchet system:
-* Signal forwards a set of public cipher keys from the server to client.
-* The client uses a public key to encrypt a shared secret and forward the cipher-text to the server.
-* The server decrypts the cipher-text, and both client and server use the secret to re-key a symmetric cipher,
-* used to encrypt/decrypt text and files.
-* This system is very 'top heavy'. 
-* It requires the client and server to cache large asymmetric public/private keys,
-* changes the key frequently (per message), and large transfers of asymmetric key chains.
-* When a server connects to multiple clients, it must track which key-set belongs to which client,
-* cache multiple keys while waiting for cipher-text response, scan cached keys for time-outs,
-* and generate and send large sets of keys to clients.
-* 
-* To make this a more efficient model, asymmetric keys should only be cached for as long as they are needed;
-* they are created, transmitted, deployed, and the memory released. 
-* The symmetric cipher keys can still be replaced, either periodically or with every message, 
-* and a periodic injection of entropy with an asymmetric exchange, that can be triggered by the application,
-* ex. exceeding a bandwidth count, or per session or even per message, triggers exchange and injection.
-* Previous keys can still be protected by running keccak permute on a persistant key state, and using that to
-* re-key the symmetric ciphers (possibly with a salt sent over the encrypted channel).
-* This will still require key tracking when dealing with server/client, but keys are removed as soon as they are used,
-* in a variable collection (item|tag: find/add/remove).
-* In a p2p configuration, clients can each sign their piece of the exchange, public key and cipher-text, 
-* and no need to track keys as calls are receive-waiting and can be executed in one function.
-*/
+/* The application coordinates ratchets. The receiver processes the peer response. */
 
 #if defined(DKTP_ASYMMETRIC_RATCHET)
 /*! \brief Send an asymmetric ratchet request using the established connection.
@@ -1210,7 +1187,7 @@ dktp_errors dktp_client_connect_ipv4(dktp_local_peer_key* lpk,
 						{
 							/* initialize the client */
 							client_state_initialize(kcs, prcv->pcns, lpk, rpk);
-							/* perform the simplex key exchange */
+							/* perform the client side of the duplex key exchange */
 							err = dktp_kex_client_key_exchange(kcs, prcv->pcns);
 
 							if (err == dktp_error_none)
@@ -1370,7 +1347,7 @@ dktp_errors dktp_client_connect_ipv6(dktp_local_peer_key* lpk,
 						{
 							/* initialize the client */
 							client_state_initialize(kcs, prcv->pcns, lpk, rpk);
-							/* perform the simplex key exchange */
+							/* perform the client side of the duplex key exchange */
 							err = dktp_kex_client_key_exchange(kcs, prcv->pcns);
 
 							if (err == dktp_error_none)

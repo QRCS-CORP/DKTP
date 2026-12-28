@@ -1,6 +1,6 @@
 # DKTP native regression test index
 
-Nine stable catalogue identifiers, 28 CTest executable runs, 252 named group executions; all passed. The identifiers were assigned during evidence consolidation; the original test descriptions and verdicts remain unchanged.
+All 252 group executions passed in 28 archived CTest runs. The nine catalogue identifiers link the original test descriptions and verdicts to their transcripts.
 
 | Test ID | Original named group | Result |
 |---|---|---|

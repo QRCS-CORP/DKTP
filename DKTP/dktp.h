@@ -231,7 +231,7 @@ extern const char DKTP_DOMAIN_IDENTITY_STRING[DKTP_DOMAIN_IDENTITY_SIZE + sizeof
 
 /*!
  * \def DKTP_CLIENT_PORT
- * \brief Default TCP port used by the native listeners and sender demonstration.
+ * \brief TCP port used by the native IPv4 and IPv6 listeners.
  */
 #define DKTP_CLIENT_PORT 31118U
 
@@ -946,14 +946,16 @@ extern const char DKTP_TX_CHANNEL_IDENTITY[DKTP_CHANNEL_IDENTITY_LENGTH];
 
 /*!
  * \enum dktp_configuration
- * \brief The asymmetric cryptographic primitive configuration
+ * \brief Native configuration identifiers.
+ * \details Select the active profile with a DKTP_CONFIG_* macro at build time.
+ * The NTRU and Falcon identifiers remain in the enumeration for compatibility only.
  */
 DKTP_EXPORT_API typedef enum dktp_configuration
 {
 	dktp_configuration_none = 0x00U,				/*!< No configuration was specified */
-	dktp_configuration_sphincs_mceliece = 0x01U,	/*!< The Sphincs+ and McEliece configuration */
-	dktp_configuration_dilithium_kyber = 0x02U,		/*!< The Dilithium and Kyber configuration */
-	dktp_configuration_dilithium_mceliece = 0x03U,	/*!< The Dilithium and McEliece configuration */
+	dktp_configuration_sphincs_mceliece = 0x01U,	/*!< SLH-DSA-SHAKE-256s/McEliece-6688128pc configuration. */
+	dktp_configuration_dilithium_kyber = 0x02U,		/*!< ML-DSA-87/ML-KEM-1024 configuration. */
+	dktp_configuration_dilithium_mceliece = 0x03U,	/*!< ML-DSA-87/McEliece-6688128pc configuration. */
 	dktp_configuration_dilithium_ntru = 0x04U,		/*!< The Dilithium and NTRU configuration */
 	dktp_configuration_falcon_kyber = 0x05U,		/*!< The Falcon and Kyber configuration */
 	dktp_configuration_falcon_mceliece = 0x06U,		/*!< The Falcon and McEliece configuration */
@@ -1079,12 +1081,15 @@ DKTP_EXPORT_API typedef struct dktp_asymmetric_signature_keypair
 
 /*!
  * \struct dktp_network_packet
- * \brief The DKTP packet structure
+ * \brief Native packet fields and caller-owned payload storage.
+ * \details The 21-byte wire header contains a one-byte flag, four-byte body length,
+ * eight-byte sequence number and eight-byte UTC timestamp. Multibyte fields use
+ * little-endian encoding. The caller supplies the payload capacity separately.
  */
 DKTP_EXPORT_API typedef struct dktp_network_packet
 {
 	uint8_t flag;									/*!< The packet flag */
-	uint32_t msglen;								/*!< The packets message length */
+	uint32_t msglen;								/*!< Body length in bytes, excluding the header. */
 	uint64_t sequence;								/*!< The packet sequence number */
 	uint64_t utctime;								/*!< The UTC time the packet was created in seconds */
 	uint8_t* pmessage;								/*!< Caller-supplied payload buffer; capacity is not encoded in this structure. */
@@ -1098,9 +1103,9 @@ DKTP_EXPORT_API typedef struct dktp_remote_peer_key
 {
 	uint64_t expiration;							/*!< The expiration time, in seconds from epoch */
 	uint8_t config[DKTP_CONFIG_SIZE];				/*!< The primitive configuration string */
-	uint8_t keyid[DKTP_KEYID_SIZE];					/*!< The key identity string */
+	uint8_t keyid[DKTP_KEYID_SIZE];					/*!< The fixed-width binary key identifier. */
 	uint8_t pss[DKTP_SECRET_SIZE];		/*!< The pre-shared secret array */
-	uint8_t verkey[DKTP_ASYMMETRIC_VERIFY_KEY_SIZE];/*!< The asymmetric signatures verification-key */
+	uint8_t verkey[DKTP_ASYMMETRIC_VERIFY_KEY_SIZE];/*!< The remote signature verification key. */
 } dktp_remote_peer_key;
 
 /*!
@@ -1111,8 +1116,8 @@ DKTP_EXPORT_API typedef struct dktp_local_peer_key
 {
 	uint64_t expiration;							/*!< The expiration time, in seconds from epoch */
 	uint8_t config[DKTP_CONFIG_SIZE];				/*!< The primitive configuration string */
-	uint8_t keyid[DKTP_KEYID_SIZE];					/*!< The key identity string */
-	uint8_t peerid[DKTP_KEYID_SIZE];				/*!< The peer identity string */
+	uint8_t keyid[DKTP_KEYID_SIZE];					/*!< The fixed-width binary key identifier. */
+	uint8_t peerid[DKTP_KEYID_SIZE];				/*!< The expected remote key identifier. */
 	uint8_t pss[DKTP_SECRET_SIZE];					/*!< The pre-shared secret copy array */
 	uint8_t sigkey[DKTP_ASYMMETRIC_SIGNING_KEY_SIZE];/*!< The asymmetric signature signing-key */
 	uint8_t verkey[DKTP_ASYMMETRIC_VERIFY_KEY_SIZE]; /*!< The asymmetric signature verification-key */
@@ -1216,9 +1221,12 @@ DKTP_EXPORT_API void dktp_header_create(dktp_network_packet* packetout, dktp_fla
 DKTP_EXPORT_API dktp_errors dktp_header_validate(dktp_connection_state* cns, const dktp_network_packet* packetin, dktp_flags kexflag, dktp_flags pktflag, uint64_t sequence, uint32_t msglen);
 
 /*!
- * \brief Generate a DKTP key-pair; generates the public and private asymmetric signature keys.
+ * \brief Generate a local credential and a matching record for the other endpoint.
  *
- * \note The peerid must be set at connection initialization.
+ * \details Both outputs carry the same new pre-shared secret. Keep \c deckey local and
+ * deliver \c enckey to the intended peer over an authenticated, confidential channel.
+ * Obtain the peer's independently generated record and set the local \c peerid to its
+ * key identifier before connecting or listening.
  * \warning Both records are secret-bearing. On failure, any non-null output record is erased
  * and its expiration is zero. The legacy void interface requires callers to check expiration
  * before using or saving either record. The records must be distinct, writable and exclusively owned.

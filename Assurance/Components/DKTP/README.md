@@ -11,7 +11,7 @@ DKTP combines explicitly paired peer identities, signed asymmetric key establish
 | Native functional regression | 252/252 groups across seven profiles and four Linux x86-64 ISA tiers |
 | Archived executable runs | 28/28 passed |
 | Hosted regression | 10/10 executables passed across four jobs |
-| Design | Original specification and formal analysis; stateful composition and source correspondence under assessment |
+| Design | [Current source correspondence](Design/README.md) and model assumptions documented. Stateful composition remains open |
 | Extended analysis | See [qualification obligations](Analysis/README.md) |
 
 The functional evidence supports packet handling, credential processing, authenticated bidirectional communication and directional ratchet behavior across the evaluated configurations. Hosted execution establishes default-profile regression on Linux, macOS and Windows and all-profile execution on Linux.
