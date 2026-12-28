@@ -119,6 +119,116 @@ typedef struct listener_receive_loop_args
 /* Private Functions */
 
 /** \cond */
+/*! \brief Check the platform socket failure value as well as the QSC initialization marker.
+ * \param sock: Borrowed socket immediately after creation or acceptance.
+ * \return True if neither sentinel is present. This does not test peer connectivity.
+ */
+static bool client_socket_valid(const qsc_socket* sock)
+{
+#if defined(QSC_SYSTEM_OS_WINDOWS)
+	/* Some QSC builds widen a 32-bit marker, whereas INVALID_SOCKET has SOCKET width. */
+	if (sock->connection == (socket_t)INVALID_SOCKET)
+	{
+		return false;
+	}
+#endif
+
+	return sock->connection != QSC_UNINITIALIZED_SOCKET;
+}
+
+/*! \brief Create a TCP socket after successful socket subsystem startup.
+ * \param sock: Exclusively owned output without a live descriptor.
+ * \param family: IPv4 or IPv6 address family.
+ * \return True on success, with socket ownership transferred to the caller.
+ * Failure leaves a cleared socket and does not release the caller's startup reference.
+ */
+#if !defined(DKTP_SDK_ENABLED)
+static
+#endif
+bool dktp_socket_create(qsc_socket* sock, qsc_socket_address_families family)
+{
+	qsc_socket_clear_socket(sock);
+
+	if (qsc_socket_create(sock, family, qsc_socket_transport_stream, qsc_socket_protocol_tcp) != qsc_socket_exception_success ||
+		!client_socket_valid(sock))
+	{
+		qsc_socket_clear_socket(sock);
+		return false;
+	}
+
+	return true;
+}
+
+/*! \brief Accept a single TCP socket and normalize an invalid descriptor on failure.
+ * \param source: Borrowed listening socket, with one accept operation at a time.
+ * \param target: Exclusive output without a live descriptor. The caller owns a successful result.
+ * \return The QSC accept result, or a socket error if a reported success has no valid handle.
+ */
+#if !defined(DKTP_SDK_ENABLED)
+static
+#endif
+qsc_socket_exceptions dktp_socket_accept(const qsc_socket* source, qsc_socket* target)
+{
+	qsc_socket_exceptions err;
+
+	err = qsc_socket_accept(source, target);
+
+	if (err == qsc_socket_exception_success && !client_socket_valid(target))
+	{
+		err = qsc_socket_exception_error;
+	}
+
+	if (err != qsc_socket_exception_success)
+	{
+		qsc_socket_clear_socket(target);
+	}
+
+	return err;
+}
+
+/*! \brief Accept one connection using the QSC server options and a checked TCP handle.
+ * \param source: Caller-owned listening socket, closed by the caller whenever creation succeeds.
+ * \param target: Caller-owned accepted socket, cleared on failure.
+ * \param family: IPv4 or IPv6 address family on the default DKTP port.
+ * \return True on acceptance. Both sockets share the caller's socket subsystem reference.
+ */
+static bool listener_accept(qsc_socket* source, qsc_socket* target, qsc_socket_address_families family)
+{
+	qsc_socket_exceptions serr;
+
+	qsc_socket_clear_socket(target);
+
+	if (!dktp_socket_create(source, family))
+	{
+		return false;
+	}
+
+#if defined(QSC_SOCKET_DUAL_IPV6_STACK)
+	if (family == qsc_socket_address_family_ipv6)
+	{
+		(void)qsc_socket_set_option(source, qsc_socket_protocol_ipv6, qsc_socket_option_ipv6_only, 0);
+	}
+#endif
+	(void)qsc_socket_set_option(source, qsc_socket_protocol_socket, qsc_socket_option_reuse_address, 1);
+
+	if (family == qsc_socket_address_family_ipv4)
+	{
+		qsc_ipinfo_ipv4_address address = qsc_ipinfo_ipv4_address_any();
+
+		serr = qsc_socket_bind_ipv4(source, &address, DKTP_CLIENT_PORT);
+	}
+	else
+	{
+		qsc_ipinfo_ipv6_address address = qsc_ipinfo_ipv6_address_any();
+
+		serr = qsc_socket_bind_ipv6(source, &address, DKTP_CLIENT_PORT);
+	}
+
+	return serr == qsc_socket_exception_success &&
+		qsc_socket_listen(source, (int32_t)QSC_SOCKET_SERVER_LISTEN_BACKLOG) == qsc_socket_exception_success &&
+		dktp_socket_accept(source, target) == qsc_socket_exception_success;
+}
+
 /*! \brief Initialize client exchange and connection state.
  * \param kcs: Writable caller-owned exchange state.
  * \param cns: Writable caller-owned connection state.
@@ -1061,9 +1171,9 @@ dktp_errors dktp_client_connect_ipv4(dktp_local_peer_key* lpk,
 
 	dktp_kex_client_state* kcs;
 	client_receiver_state* prcv;
-	qsc_socket_exceptions serr;
 	dktp_errors err;
 	bool logging;
+	bool started;
 
 	kcs = NULL;
 	prcv = NULL;
@@ -1087,17 +1197,16 @@ dktp_errors dktp_client_connect_ipv4(dktp_local_peer_key* lpk,
 					qsc_memutils_clear(kcs, sizeof(dktp_kex_client_state));
 					qsc_memutils_clear(prcv, sizeof(client_receiver_state));
 
-					prcv->pcns = (dktp_connection_state*)qsc_memutils_malloc(sizeof(dktp_connection_state));
+					prcv->pcns = (dktp_connection_state*)qsc_memutils_aligned_alloc((int32_t)_Alignof(dktp_connection_state), sizeof(dktp_connection_state));
 
 					if (prcv->pcns != NULL)
 					{
 						qsc_memutils_clear(prcv->pcns, sizeof(dktp_connection_state));
 						prcv->callback = receive_callback;
-						qsc_socket_client_initialize(&prcv->pcns->target);
+						started = qsc_socket_start_sockets();
 
-						serr = qsc_socket_client_connect_ipv4(&prcv->pcns->target, address, port);
-
-						if (serr == qsc_socket_exception_success)
+						if (started && dktp_socket_create(&prcv->pcns->target, qsc_socket_address_family_ipv4) &&
+							qsc_socket_connect_ipv4(&prcv->pcns->target, address, port) == qsc_socket_exception_success)
 						{
 							/* initialize the client */
 							client_state_initialize(kcs, prcv->pcns, lpk, rpk);
@@ -1127,13 +1236,22 @@ dktp_errors dktp_client_connect_ipv4(dktp_local_peer_key* lpk,
 						}
 						else
 						{
-							dktp_log_write(dktp_messages_kex_fail, (const char*)prcv->pcns->target.address);
+							dktp_log_write(dktp_messages_connection_fail, (const char*)prcv->pcns->target.address);
 							err = dktp_error_connection_failure;
-							(void)qsc_socket_close_socket(&prcv->pcns->target);
+
+							if (started && client_socket_valid(&prcv->pcns->target))
+							{
+								(void)qsc_socket_close_socket(&prcv->pcns->target);
+							}
+						}
+
+						if (started)
+						{
+							(void)qsc_socket_shut_down_sockets();
 						}
 
 						qsc_memutils_secure_erase(prcv->pcns, sizeof(dktp_connection_state));
-						qsc_memutils_alloc_free(prcv->pcns);
+						qsc_memutils_aligned_free(prcv->pcns);
 						prcv->pcns = NULL;
 					}
 					else
@@ -1213,9 +1331,9 @@ dktp_errors dktp_client_connect_ipv6(dktp_local_peer_key* lpk,
 
 	dktp_kex_client_state* kcs;
 	client_receiver_state* prcv;
-	qsc_socket_exceptions serr;
 	dktp_errors err;
 	bool logging;
+	bool started;
 
 	kcs = NULL;
 	prcv = NULL;
@@ -1239,17 +1357,16 @@ dktp_errors dktp_client_connect_ipv6(dktp_local_peer_key* lpk,
 					qsc_memutils_clear(kcs, sizeof(dktp_kex_client_state));
 					qsc_memutils_clear(prcv, sizeof(client_receiver_state));
 
-					prcv->pcns = (dktp_connection_state*)qsc_memutils_malloc(sizeof(dktp_connection_state));
+					prcv->pcns = (dktp_connection_state*)qsc_memutils_aligned_alloc((int32_t)_Alignof(dktp_connection_state), sizeof(dktp_connection_state));
 
 					if (prcv->pcns != NULL)
 					{
 						qsc_memutils_clear(prcv->pcns, sizeof(dktp_connection_state));
 						prcv->callback = receive_callback;
-						qsc_socket_client_initialize(&prcv->pcns->target);
+						started = qsc_socket_start_sockets();
 
-						serr = qsc_socket_client_connect_ipv6(&prcv->pcns->target, address, port);
-
-						if (serr == qsc_socket_exception_success)
+						if (started && dktp_socket_create(&prcv->pcns->target, qsc_socket_address_family_ipv6) &&
+							qsc_socket_connect_ipv6(&prcv->pcns->target, address, port) == qsc_socket_exception_success)
 						{
 							/* initialize the client */
 							client_state_initialize(kcs, prcv->pcns, lpk, rpk);
@@ -1279,13 +1396,22 @@ dktp_errors dktp_client_connect_ipv6(dktp_local_peer_key* lpk,
 						}
 						else
 						{
-							dktp_log_write(dktp_messages_kex_fail, (const char*)prcv->pcns->target.address);
+							dktp_log_write(dktp_messages_connection_fail, (const char*)prcv->pcns->target.address);
 							err = dktp_error_connection_failure;
-							(void)qsc_socket_close_socket(&prcv->pcns->target);
+
+							if (started && client_socket_valid(&prcv->pcns->target))
+							{
+								(void)qsc_socket_close_socket(&prcv->pcns->target);
+							}
+						}
+
+						if (started)
+						{
+							(void)qsc_socket_shut_down_sockets();
 						}
 
 						qsc_memutils_secure_erase(prcv->pcns, sizeof(dktp_connection_state));
-						qsc_memutils_alloc_free(prcv->pcns);
+						qsc_memutils_aligned_free(prcv->pcns);
 						prcv->pcns = NULL;
 					}
 					else
@@ -1359,12 +1485,11 @@ dktp_errors dktp_client_listen_ipv4(dktp_local_peer_key* lpk,
 	DKTP_ASSERT(send_func != NULL);
 	DKTP_ASSERT(receive_callback != NULL);
 
-	qsc_ipinfo_ipv4_address addt = { 0 };
 	listener_receiver_state* prcv;
 	qsc_socket srvs;
-	qsc_socket_exceptions serr;
 	dktp_errors err;
 	bool logging;
+	bool started;
 
 	logging = dktp_logger_session_acquire();
 	prcv = NULL;
@@ -1380,22 +1505,19 @@ dktp_errors dktp_client_listen_ipv4(dktp_local_peer_key* lpk,
 
 			if (prcv != NULL)
 			{
-				prcv->pcns = (dktp_connection_state*)qsc_memutils_malloc(sizeof(dktp_connection_state));
+				prcv->pcns = (dktp_connection_state*)qsc_memutils_aligned_alloc((int32_t)_Alignof(dktp_connection_state), sizeof(dktp_connection_state));
 
 				if (prcv->pcns != NULL)
 				{
 					qsc_memutils_clear((uint8_t*)prcv->pcns, sizeof(dktp_connection_state));
 					prcv->callback = receive_callback;
 
-					addt = qsc_ipinfo_ipv4_address_any();
-					qsc_socket_server_initialize(&prcv->pcns->target);
-					qsc_socket_server_initialize(&srvs);
+					started = qsc_socket_start_sockets();
 
-					serr = qsc_socket_server_listen_ipv4(&srvs, &prcv->pcns->target, &addt, DKTP_CLIENT_PORT);
-
-					if (serr == qsc_socket_exception_success)
+					if (started && listener_accept(&srvs, &prcv->pcns->target, qsc_socket_address_family_ipv4))
 					{
 						err = listener_start(lpk, rpk, prcv, send_func);
+						dktp_connection_close(prcv->pcns, dktp_error_none, false);
 					}
 					else
 					{
@@ -1403,11 +1525,18 @@ dktp_errors dktp_client_listen_ipv4(dktp_local_peer_key* lpk,
 						err = dktp_error_connection_failure;
 					}
 
-					/* The listener owns its accepted and listening sockets. */
-					dktp_connection_close(prcv->pcns, dktp_error_none, false);
-					(void)qsc_socket_close_socket(&srvs);
+					if (started)
+					{
+						if (client_socket_valid(&srvs))
+						{
+							(void)qsc_socket_close_socket(&srvs);
+						}
+
+						(void)qsc_socket_shut_down_sockets();
+					}
+
 					qsc_memutils_secure_erase(prcv->pcns, sizeof(dktp_connection_state));
-					qsc_memutils_alloc_free(prcv->pcns);
+					qsc_memutils_aligned_free(prcv->pcns);
 					prcv->pcns = NULL;
 				}
 				else
@@ -1469,12 +1598,11 @@ dktp_errors dktp_client_listen_ipv6(dktp_local_peer_key* lpk,
 	DKTP_ASSERT(send_func != NULL);
 	DKTP_ASSERT(receive_callback != NULL);
 
-	qsc_ipinfo_ipv6_address addt = { 0 };
 	listener_receiver_state* prcv;
 	qsc_socket srvs;
-	qsc_socket_exceptions serr;
 	dktp_errors err;
 	bool logging;
+	bool started;
 
 	logging = dktp_logger_session_acquire();
 	prcv = NULL;
@@ -1490,22 +1618,19 @@ dktp_errors dktp_client_listen_ipv6(dktp_local_peer_key* lpk,
 
 			if (prcv != NULL)
 			{
-				prcv->pcns = (dktp_connection_state*)qsc_memutils_malloc(sizeof(dktp_connection_state));
+				prcv->pcns = (dktp_connection_state*)qsc_memutils_aligned_alloc((int32_t)_Alignof(dktp_connection_state), sizeof(dktp_connection_state));
 
 				if (prcv->pcns != NULL)
 				{
 					qsc_memutils_clear((uint8_t*)prcv->pcns, sizeof(dktp_connection_state));
 					prcv->callback = receive_callback;
 
-					addt = qsc_ipinfo_ipv6_address_any();
-					qsc_socket_server_initialize(&prcv->pcns->target);
-					qsc_socket_server_initialize(&srvs);
+					started = qsc_socket_start_sockets();
 
-					serr = qsc_socket_server_listen_ipv6(&srvs, &prcv->pcns->target, &addt, DKTP_CLIENT_PORT);
-
-					if (serr == qsc_socket_exception_success)
+					if (started && listener_accept(&srvs, &prcv->pcns->target, qsc_socket_address_family_ipv6))
 					{
 						err = listener_start(lpk, rpk, prcv, send_func);
+						dktp_connection_close(prcv->pcns, dktp_error_none, false);
 					}
 					else
 					{
@@ -1513,11 +1638,18 @@ dktp_errors dktp_client_listen_ipv6(dktp_local_peer_key* lpk,
 						err = dktp_error_connection_failure;
 					}
 
-					/* The listener owns its accepted and listening sockets. */
-					dktp_connection_close(prcv->pcns, dktp_error_none, false);
-					(void)qsc_socket_close_socket(&srvs);
+					if (started)
+					{
+						if (client_socket_valid(&srvs))
+						{
+							(void)qsc_socket_close_socket(&srvs);
+						}
+
+						(void)qsc_socket_shut_down_sockets();
+					}
+
 					qsc_memutils_secure_erase(prcv->pcns, sizeof(dktp_connection_state));
-					qsc_memutils_alloc_free(prcv->pcns);
+					qsc_memutils_aligned_free(prcv->pcns);
 					prcv->pcns = NULL;
 				}
 				else

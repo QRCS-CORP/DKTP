@@ -68,6 +68,9 @@
  * fixed Category 5-targeted parameter-specific QSC interfaces independently of global selectors.
  * Select at most one DKTP profile for every translation unit; rebuild all native consumers
  * when changing profiles. The configuration string identifies the selected combination.
+ * Record the QSC build and QSC_RCS_EXTENDED_ROUND_COUNTS setting separately. The endpoints
+ * must use the same RCS-512 mode. Key exchange checks the linked library against the local
+ * header selection before establishment. The configuration string omits this setting.
  * Credential and connection structures depend on the selected profile. Serialized credentials contain
  * shared secret material and must be protected by their owner. The caller must synchronize access to
  * mutable credentials and observe the connection ownership contracts documented below.
@@ -1117,7 +1120,10 @@ DKTP_EXPORT_API typedef struct dktp_local_peer_key
 
 /*!
  * \struct dktp_connection_state
- * \brief The DKTP socket connection state structure
+ * \brief Native connection state with embedded receive and transmit ciphers.
+ * \warning All modules must use matching QSC headers, profile and instruction-set settings.
+ * Heap storage must satisfy the alignment of dktp_connection_state, including the 64-byte
+ * requirement of a VAES512 build. Pair qsc_memutils_aligned_alloc with qsc_memutils_aligned_free.
  */
 DKTP_EXPORT_API typedef struct dktp_connection_state
 {

@@ -103,6 +103,23 @@
 /*! \brief Establish response packet size in bytes. */
 #define KEX_ESTABLISH_RESPONSE_PACKET_SIZE (DKTP_HEADER_SIZE + KEX_ESTABLISH_RESPONSE_MESSAGE_SIZE)
 
+/*! \brief Check both initialized directions against the RCS-512 mode selected by the QSC headers.
+ * \param cns: Borrowed connection under exclusive handshake ownership.
+ * \return True when the linked QSC library uses the expected RCS-512 round count in each direction.
+ * \note The asymmetric profile name does not encode this build option. QSC state layouts must match.
+ */
+static bool kex_rcs_profile_valid(const dktp_connection_state* cns)
+{
+#if defined(QSC_RCS_EXTENDED_ROUND_COUNTS)
+	const size_t rounds = 30U;
+#else
+	const size_t rounds = 21U;
+#endif
+
+	return cns->txcpr.ctype == RCS512 && cns->rxcpr.ctype == RCS512 &&
+		cns->txcpr.rounds == rounds && cns->rxcpr.rounds == rounds;
+}
+
 /*! \brief Read one bounded handshake frame before validating its header and advancing the sequence.
  * \param sock: Borrowed connected socket with an exclusive reader.
  * \param packet: Caller-owned packet with writable payload storage. Discard it on failure.
@@ -555,6 +572,13 @@ static dktp_errors kex_client_establish_request(dktp_kex_client_state* kcs, dktp
 					qsc_cshake512_compute(kcs->pssr, DKTP_SECRET_SIZE, kcs->pssr, DKTP_SECRET_SIZE, NULL, 0U, prnd, DKTP_SECRET_SIZE);
 					qsc_memutils_secure_erase(prnd, sizeof(prnd));
 
+					if (!kex_rcs_profile_valid(cns))
+					{
+						packetout->msglen = 0U;
+						cns->exflag = dktp_flag_none;
+						return dktp_error_unknown_protocol;
+					}
+
 					/* assemble the establish-request packet */
 					dktp_header_create(packetout, dktp_flag_establish_request, cns->txseq, KEX_ESTABLISH_REQUEST_MESSAGE_SIZE);
 
@@ -1002,6 +1026,13 @@ static dktp_errors kex_server_exchange_response(dktp_kex_server_state* kss, dktp
 					qsc_cshake512_compute(kss->pssl, DKTP_SECRET_SIZE, kss->pssl, DKTP_SECRET_SIZE, NULL, 0, prnd, DKTP_SECRET_SIZE);
 					qsc_memutils_secure_erase(prnd, sizeof(prnd));
 					qsc_memutils_secure_erase(&kstate, sizeof(qsc_keccak_state));
+
+					if (!kex_rcs_profile_valid(cns))
+					{
+						packetout->msglen = 0U;
+						cns->exflag = dktp_flag_none;
+						return dktp_error_unknown_protocol;
+					}
 
 					qerr = dktp_error_none;
 					cns->exflag = dktp_flag_exchange_response;

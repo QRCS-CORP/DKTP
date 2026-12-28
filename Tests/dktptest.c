@@ -683,14 +683,16 @@ static bool dktptest_loopback(qsc_socket_address_families family, const char* ad
 	listener.connection = QSC_UNINITIALIZED_SOCKET;
 	cs = qsc_memutils_calloc(1U, sizeof(*cs));
 	ss = qsc_memutils_calloc(1U, sizeof(*ss));
-	client = qsc_memutils_calloc(1U, sizeof(*client));
-	server = qsc_memutils_calloc(1U, sizeof(*server));
+	client = qsc_memutils_aligned_alloc((int32_t)_Alignof(dktp_connection_state), sizeof(*client));
+	server = qsc_memutils_aligned_alloc((int32_t)_Alignof(dktp_connection_state), sizeof(*server));
 	if (client != NULL)
 	{
+		qsc_memutils_clear(client, sizeof(*client));
 		client->target.connection = QSC_UNINITIALIZED_SOCKET;
 	}
 	if (server != NULL)
 	{
+		qsc_memutils_clear(server, sizeof(*server));
 		server->target.connection = QSC_UNINITIALIZED_SOCKET;
 	}
 	DKTP_TEST_CHECK(cs != NULL && ss != NULL && client != NULL && server != NULL, "NET-01 allocate heap fixtures");
@@ -780,7 +782,7 @@ cleanup:
 		}
 		dktp_connection_state_dispose(client);
 		qsc_memutils_secure_erase(client, sizeof(*client));
-		qsc_memutils_alloc_free(client);
+		qsc_memutils_aligned_free(client);
 	}
 	if (server != NULL)
 	{
@@ -792,7 +794,7 @@ cleanup:
 		}
 		dktp_connection_state_dispose(server);
 		qsc_memutils_secure_erase(server, sizeof(*server));
-		qsc_memutils_alloc_free(server);
+		qsc_memutils_aligned_free(server);
 	}
 	if (cs != NULL)
 	{
