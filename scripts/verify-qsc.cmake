@@ -1,0 +1,21 @@
+# Check the exact public QSC dependency used by the engineering review.
+find_package(Git REQUIRED)
+if(NOT IS_ABSOLUTE "${QSC_SOURCE_DIR}" OR NOT EXISTS "${QSC_SOURCE_DIR}/QSC.vcxproj")
+    message(FATAL_ERROR "Set QSC_SOURCE_DIR to the absolute pinned checkout's Source/QSC directory.")
+endif()
+file(REAL_PATH "${QSC_SOURCE_DIR}" _qsc_source)
+file(REAL_PATH "${_qsc_source}/../.." _qsc_root)
+if(NOT "${_qsc_source}" STREQUAL "${_qsc_root}/Source/QSC")
+    message(FATAL_ERROR "Expected the QSC repository layout Source/QSC.")
+endif()
+execute_process(COMMAND "${GIT_EXECUTABLE}" -C "${_qsc_root}" rev-parse HEAD
+    RESULT_VARIABLE _qsc_result OUTPUT_VARIABLE _qsc_commit OUTPUT_STRIP_TRAILING_WHITESPACE)
+if(NOT _qsc_result EQUAL 0 OR NOT _qsc_commit STREQUAL "022145f53b96213353856b753f03fdccd5ca6945")
+    message(FATAL_ERROR "QSC must be checked out at 022145f53b96213353856b753f03fdccd5ca6945.")
+endif()
+execute_process(COMMAND "${GIT_EXECUTABLE}" -C "${_qsc_root}" status --porcelain --untracked-files=all
+    RESULT_VARIABLE _qsc_result OUTPUT_VARIABLE _qsc_status OUTPUT_STRIP_TRAILING_WHITESPACE)
+if(NOT _qsc_result EQUAL 0 OR NOT "${_qsc_status}" STREQUAL "")
+    message(FATAL_ERROR "QSC checkout is not clean; use a disposable checkout of the pinned commit.")
+endif()
+message(STATUS "Verified clean QSC Git revision ${_qsc_commit}")

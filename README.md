@@ -86,28 +86,30 @@ The regression suite covers packet encoding and capacities, credential validatio
 
 ### Requirements
 
-- Linux: GCC, CMake 3.20 or later, and Python 3 for dependency verification.
-- Windows: Visual Studio 2022 with C++ desktop development tools.
-- The matching QRCS Cryptographic Library source snapshot, `QSC 2026-12-10.zip`, available from QRCS. SHA-256: `fa46687ab7dad22a6135d126c446ffa38b651a3972b17cc2a162fd524207e88f`.
-
-The pinned source inputs are identified in [Build/QSC-SHA256.txt](Build/QSC-SHA256.txt). Match the QSC and DKTP architecture settings. Use disposable test credentials.
+- Linux requires GCC, Git and CMake 3.21 or later.
+- Windows requires Visual Studio 2022 with the C++ desktop development tools.
+- The seven-profile Linux harness uses [QSC revision `022145f53b96`](https://github.com/QRCS-CORP/QSC/tree/022145f53b96213353856b753f03fdccd5ca6945/Source/QSC). Match the QSC and DKTP architecture settings and use disposable test credentials.
 
 ### Linux — native regression harness
 
-From the repository root:
+From the DKTP root, prepare a separate QSC checkout. The [dependency check](scripts/verify-qsc.cmake) verifies the revision and clean working tree. The native test build reads the QSC project manifest directly.
 
 ```sh
+git clone https://github.com/QRCS-CORP/QSC.git ../QSC-pinned
+git -C ../QSC-pinned checkout --detach 022145f53b96213353856b753f03fdccd5ca6945
+QSC_SOURCE_DIR="$(cd ../QSC-pinned/Source/QSC && pwd)"
+cmake -DQSC_SOURCE_DIR="$QSC_SOURCE_DIR" -P scripts/verify-qsc.cmake
 cmake -S Tests -B build/dktptest -DCMAKE_BUILD_TYPE=Release \
-  -DQSC_SOURCE_DIR=/absolute/path/to/QSC/QSC
+  -DQSC_SOURCE_DIR="$QSC_SOURCE_DIR"
 cmake --build build/dktptest --parallel
-ctest --test-dir build/dktptest --output-on-failure
+ctest --test-dir build/dktptest --no-tests=error --output-on-failure
 ```
 
 The default test configuration exercises all seven profiles. To evaluate only the default profile, add `-DDKTP_TEST_PROFILE=DILITHIUM_KYBER` to the configuration command.
 
 ### Windows — native regression harness
 
-Place the matching QSC project at `../QSC/QSC/QSC.vcxproj`. Open `DKTP.sln` in Visual Studio 2022, select x64 and the desired build configuration, set `DKTPTest` as the startup project, then build and run the test harness.
+The supplied Visual Studio solution uses the `QSC 2026-12-10.zip` archive layout. Place the matching QSC project at `../QSC/QSC/QSC.vcxproj`. Open `DKTP.sln` in Visual Studio 2022, select x64 and the desired build configuration, set `DKTPTest` as the startup project, then build and run the test harness.
 
 See [native test instructions](Tests/README.md) for profile selection and test requirements. The recorded qualification matrix above describes executed Linux results; the Windows instructions describe the supplied build configuration.
 

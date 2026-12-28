@@ -1,6 +1,6 @@
 # DKTP native qualification tests
 
-Version 1.0. Requires the DKTP core through 03B and the pinned `QSC 2026-12-10.zip` source baseline. Use test credentials only. This is a native regression suite, not product certification.
+Use the [pinned QSC checkout](../README.md) for the Linux harness. Use disposable test credentials only.
 
 ## Windows / Visual Studio 2022
 
@@ -11,14 +11,16 @@ msbuild Tests\DKTPTest.vcxproj /m /p:Configuration=Release /p:Platform=x64 /p:DK
 Tests\bin\x64\Release\DILITHIUM_KYBER\DKTPTest.exe
 ```
 
-The QSC project must be at `..\QSC\QSC\QSC.vcxproj` relative to the DKTP root. The test project uses matching QSC static CRT configurations and a test-only 16 MiB stack reservation. Separate output and intermediate directories are used for each DKTP profile. Production project flags are not changed. Use an external process timeout for automated Windows execution. Windows builds are not yet executed qualification evidence.
+The supplied Visual Studio solution uses the `QSC 2026-12-10.zip` archive layout. The QSC project must be at `..\QSC\QSC\QSC.vcxproj` relative to the DKTP root. The test project uses matching QSC static CRT configurations and a test-only 16 MiB stack reservation. Separate output and intermediate directories are used for each DKTP profile. Production project flags are not changed. Use an external process timeout for automated Windows execution. Windows builds are not yet executed qualification evidence.
 
 ## Linux / CMake and CTest
 
 From the DKTP repository root, using GCC and the pinned QSC source directory:
 
 ```sh
-cmake -S Tests -B build/dktptest -DCMAKE_BUILD_TYPE=Release -DQSC_SOURCE_DIR="$(cd ../QSC/QSC && pwd)"
+QSC_SOURCE_DIR="$(cd ../QSC-pinned/Source/QSC && pwd)"
+cmake -DQSC_SOURCE_DIR="$QSC_SOURCE_DIR" -P scripts/verify-qsc.cmake
+cmake -S Tests -B build/dktptest -DCMAKE_BUILD_TYPE=Release -DQSC_SOURCE_DIR="$QSC_SOURCE_DIR"
 cmake --build build/dktptest --parallel
 ctest --test-dir build/dktptest --output-on-failure
 ```
