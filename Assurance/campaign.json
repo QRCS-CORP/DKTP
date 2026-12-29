@@ -13,7 +13,8 @@
     "source_repairs": "integrated",
     "functional_regression": "verified_for_measured_configurations",
     "assurance_reconciliation": "retained_evidence_decisions_complete",
-    "protocol_assurance": "scoped_accepted"
+    "protocol_assurance": "scoped_accepted",
+    "functional_source_correspondence": "scoped_accepted"
   },
   "baseline": {
     "public_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
@@ -1152,11 +1153,11 @@
   "counting": "One CTest entry per tested executable in its job. Three analysis uploads are counted separately. Seven native library builds are build outputs. No test count is inferred from an upload, build or control.",
   "acceptance": {
     "disposition": "scoped_accepted",
-    "basis": "The measured native regression, documented operating scope and native credential contract are accepted within the limits in applicability.json. No risk waiver, hosted endpoint verdict or full qualification is recorded.",
+    "basis": "Scope covers the native asset and trust inventory, published operating objectives, measured functional cases and native credential contract. The conditional derivation is supporting evidence. No risk waiver or full qualification decision.",
     "full_public_qualification": "blocked",
     "full_acceptance_authority": null,
     "full_acceptance_date": null,
-    "scope": "Public native DKTP functional results for the recorded revisions and configurations, documented operating scope, and the native credential validation and recovery contract. Application storage, commercial SDKs and gateways are outside this acceptance.",
+    "scope": "Recorded public native DKTP results, documented operating objectives, asset and trust boundaries, and the native credential validation and recovery contract. Enforcement in deployments, persistent storage, commercial SDKs and gateways are excluded.",
     "remaining_requirements": [
       "Extended platform qualification",
       "ASan/UBSan and leak detection",
@@ -1177,6 +1178,8 @@
     "interpretation": "Four of the 13 remaining mandatory headings have scoped credit. Nine submissions are insufficient for the requested heading. All 13 remain blocked for full qualification. The counts describe requirements and confer no dispatch authority.",
     "findings": "Preserve the 13 public or shared engineering dispositions. Restrict D07 and D16 to recorded conditions. The historical interruption remains inconclusive. No independent finding closure or risk acceptance is recorded.",
     "criteria_accepted_within_scope": [
+      "TM-01",
+      "TM-02",
       "TM-09",
       "AT-01",
       "AT-13"
@@ -1187,7 +1190,7 @@
   "stage_dispositions": {
     "PA-00": "H-10 replacement controls verified. H-09 retains its original scope and unresolved solver identity.",
     "PA-01": "Retained records classified and original property IDs mapped. QSC inheritance and final configuration coverage remain partial.",
-    "PA-02": "All 70 criteria, nine native file records and 13 public or shared decisions have evidence dispositions. Complete source and challenge review, design and proof acceptance, mandatory evidence and hosted readiness are not established. The one candidate remains on hold.",
+    "PA-02": "Reviewed the nine native files and 100 definitions at contract level. A separate internal reading challenged the stated source conclusions. Full SR security acceptance, formal product proofs and execution readiness remain blocked.",
     "PA-03": "Deferred. No new product execution or infrastructure smoke run.",
     "PA-04": "Existing repairs preserved. Full finding and observation closure is unconfirmed.",
     "PA-05": "Scoped functional and documentary decisions only. Full public qualification remains blocked."
@@ -1197,7 +1200,7 @@
     "technical_dispositions": "Implementation and formal reviewers",
     "acceptance": "Acceptance authority",
     "authority_decision": null,
-    "review_arrangement": "Separate evidence checks covered counting units, original file and decision links, and scope limits. No independent code or formal sign-off is represented."
+    "review_arrangement": "Separate Codex readings of record handling, endpoints and logging, and exchange correspondence. A different Codex reading challenged the core deductions against the source, paper and test fixtures. Internal AI-assisted review only."
   },
   "stage_status": {
     "PA-01": "complete",
@@ -1358,7 +1361,7 @@
           "D09"
         ],
         "impact": "changed_since_earlier_review",
-        "review": "inventory_and_contract_correspondence",
+        "review": "functional_contract_and_source_correspondence",
         "complete_sr_disposition": "rejected",
         "compiled_function_names": [
           "asymmetric_ratchet_finalize",
@@ -1394,7 +1397,51 @@
           "D08": 4,
           "D09": 4
         },
-        "residual_gap": "Earlier decisions address endpoint ownership, completion and resource assumptions. They do not establish the full worker and callback lifecycle."
+        "residual_gap": "No full concurrency, cancellation, fault or resource verdict.",
+        "sha256": "fbbdc354da78df44f10bc1f5ba4a35c59b108e485ddf19a9d98a9aa718dc96df",
+        "reviewer": "Codex · Endpoint and logger review",
+        "date": "2026-12-28",
+        "review_categories": [
+          "SR-03",
+          "SR-04",
+          "SR-07",
+          "SR-08",
+          "SR-09",
+          "SR-10",
+          "SR-11",
+          "SR-13",
+          "SR-14",
+          "SR-15"
+        ],
+        "reviewed_functions": {
+          "client_socket_valid": 126,
+          "dktp_socket_create": 148,
+          "dktp_socket_accept": 170,
+          "listener_accept": 195,
+          "client_state_initialize": 238,
+          "listener_state_initialize": 263,
+          "asymmetric_ratchet_update": 288,
+          "asymmetric_ratchet_response_locked": 316,
+          "asymmetric_ratchet_finalize_locked": 423,
+          "asymmetric_ratchet_response": 486,
+          "asymmetric_ratchet_finalize": 518,
+          "dktp_sdk_native_receive": 560,
+          "client_kex_reset": 656,
+          "server_kex_reset": 679,
+          "client_connection_dispose": 701,
+          "client_receive_loop": 713,
+          "listener_receive_loop_wrapper": 890,
+          "client_stage_secrets": 905,
+          "client_run_callbacks": 923,
+          "listener_start": 1008,
+          "dktp_send_asymmetric_ratchet_request": 1066,
+          "dktp_client_connect_ipv4": 1137,
+          "dktp_client_connect_ipv6": 1297,
+          "dktp_client_listen_ipv4": 1455,
+          "dktp_client_listen_ipv6": 1568
+        },
+        "functional_disposition": "scoped_accepted",
+        "review_conclusion": "The four endpoints prepare role-specific state and stage evolved records before reset. Checked delivery precedes the receive callback. The join and success guard govern caller writeback. The SDK event adapter is conditional."
       },
       {
         "path": "DKTP/client.h",
@@ -1405,12 +1452,33 @@
           "D18"
         ],
         "impact": "changed_since_earlier_review",
-        "review": "inventory_and_contract_correspondence",
+        "review": "functional_contract_and_source_correspondence",
         "complete_sr_disposition": "rejected",
         "earlier_reference_counts": {
           "D18": 2
         },
-        "residual_gap": "The interface documentation establishes the caller contract. The cited documentation decision does not establish implementation behavior."
+        "residual_gap": "No confirmation of caller synchronization, peer acknowledgement or durable state.",
+        "sha256": "42dda8c9d39b06bc28dafc7b7cce4ccdea8f7df27ac229c5d14bb80f64b24eef",
+        "reviewer": "Codex · Endpoint and logger review",
+        "date": "2026-12-28",
+        "review_categories": [
+          "SR-03",
+          "SR-07",
+          "SR-08",
+          "SR-09",
+          "SR-10",
+          "SR-11",
+          "SR-15"
+        ],
+        "reviewed_functions": {
+          "dktp_send_asymmetric_ratchet_request": 100,
+          "dktp_client_connect_ipv4": 126,
+          "dktp_client_connect_ipv6": 154,
+          "dktp_client_listen_ipv4": 181,
+          "dktp_client_listen_ipv6": 207
+        },
+        "functional_disposition": "scoped_accepted",
+        "review_conclusion": "The callbacks borrow the connection and receive payload. The four entry contracts require caller-controlled mutable relationship records. A request to close is separate from ownership release."
       },
       {
         "path": "DKTP/dktp.c",
@@ -1425,7 +1493,7 @@
           "D12"
         ],
         "impact": "changed_since_earlier_review",
-        "review": "inventory_and_contract_correspondence",
+        "review": "functional_contract_and_source_correspondence",
         "complete_sr_disposition": "rejected",
         "compiled_function_names": [
           "dktp_callback_invoke",
@@ -1479,7 +1547,74 @@
           "D06": 1,
           "D12": 2
         },
-        "residual_gap": "The cited changes cover selected record and credential boundaries. A complete review across processing, delivery and cleanup is absent."
+        "residual_gap": "The deductions concern specified ranges and ownership. General fault, scheduling, platform and observable behavior remain unqualified.",
+        "sha256": "012265700a0341e3a300482e572dcceaac85d141c156d3cec64a4d5a3631e7a8",
+        "reviewer": "Codex · Record and header review",
+        "date": "2026-12-28",
+        "review_categories": [
+          "SR-01",
+          "SR-02",
+          "SR-03",
+          "SR-04",
+          "SR-05",
+          "SR-06",
+          "SR-07",
+          "SR-08",
+          "SR-09",
+          "SR-10",
+          "SR-11",
+          "SR-13",
+          "SR-14",
+          "SR-15"
+        ],
+        "reviewed_functions": {
+          "dktp_connection_shutdown_internal": 169,
+          "dktp_callback_invoke": 280,
+          "dktp_connection_shutdown": 311,
+          "dktp_sdk_native_disconnect_send": 334,
+          "dktp_connection_close": 345,
+          "dktp_connection_state_dispose": 360,
+          "dktp_decrypt_error_message": 395,
+          "dktp_error_to_string": 456,
+          "dktp_generate_keypair": 485,
+          "dktp_header_create": 540,
+          "dktp_header_validate": 565,
+          "dktp_get_error_description": 634,
+          "dktp_log_error": 655,
+          "dktp_log_message": 697,
+          "dktp_log_system_error": 712,
+          "dktp_log_write": 735,
+          "dktp_packet_payload_valid": 768,
+          "dktp_packet_clear": 851,
+          "dktp_packet_decrypt": 874,
+          "dktp_packet_encrypt_owned": 950,
+          "dktp_packet_encrypt": 992,
+          "dktp_send_message": 1037,
+          "dktp_packet_error_message": 1088,
+          "dktp_packet_header_deserialize": 1108,
+          "dktp_packet_header_serialize": 1133,
+          "dktp_packet_set_utc_time": 1157,
+          "dktp_packet_time_valid": 1172,
+          "dktp_credential_metadata_validate": 1204,
+          "dktp_peer_keys_validate": 1235,
+          "dktp_local_peer_key_deserialize": 1267,
+          "dktp_local_peer_key_deserialize_checked": 1297,
+          "dktp_local_peer_key_erase": 1326,
+          "dktp_local_peer_key_serialize": 1340,
+          "dktp_remote_peer_key_compare": 1368,
+          "dktp_remote_peer_key_deserialize": 1391,
+          "dktp_remote_peer_key_deserialize_checked": 1417,
+          "dktp_remote_peer_key_erase": 1446,
+          "dktp_remote_peer_key_serialize": 1460,
+          "dktp_stream_to_packet": 1484,
+          "dktp_packet_to_stream": 1517,
+          "dktp_packet_encrypt_checked": 1553,
+          "dktp_packet_decrypt_checked": 1579,
+          "dktp_packet_to_stream_checked": 1607,
+          "dktp_stream_to_packet_checked": 1637
+        },
+        "functional_disposition": "scoped_accepted",
+        "review_conclusion": "The checked codecs delimit field and body copies. Credential generation combines entropy and key generation and erases writable outputs on failure. Pair checking samples UTC and compares peer metadata. Transmit and receive advance at different points in the checked data path."
       },
       {
         "path": "DKTP/dktp.h",
@@ -1491,13 +1626,70 @@
           "D12"
         ],
         "impact": "changed_since_earlier_review",
-        "review": "inventory_and_contract_correspondence",
+        "review": "functional_contract_and_source_correspondence",
         "complete_sr_disposition": "rejected",
         "earlier_reference_counts": {
           "D08": 1,
           "D12": 3
         },
-        "residual_gap": "Recorded capacities and alignment contracts do not establish their use across all configurations."
+        "residual_gap": "No runtime profile negotiation or certification of individual parameter sets.",
+        "sha256": "9b39a308af4dc957b2643c35df23f8920daac1d13adec81d605311ee1a8204b6",
+        "reviewer": "Codex · Record and header review",
+        "date": "2026-12-28",
+        "review_categories": [
+          "SR-01",
+          "SR-02",
+          "SR-03",
+          "SR-04",
+          "SR-06",
+          "SR-08",
+          "SR-13",
+          "SR-14",
+          "SR-15"
+        ],
+        "reviewed_functions": {
+          "dktp_connection_close": 1161,
+          "dktp_connection_shutdown": 1169,
+          "dktp_connection_state_dispose": 1176,
+          "dktp_decrypt_error_message": 1187,
+          "dktp_error_to_string": 1196,
+          "dktp_header_create": 1206,
+          "dktp_header_validate": 1221,
+          "dktp_generate_keypair": 1238,
+          "dktp_get_error_description": 1246,
+          "dktp_log_error": 1255,
+          "dktp_log_message": 1262,
+          "dktp_log_write": 1270,
+          "dktp_log_system_error": 1277,
+          "dktp_packet_clear": 1284,
+          "dktp_packet_payload_valid": 1291,
+          "dktp_packet_encrypt_checked": 1302,
+          "dktp_packet_decrypt_checked": 1314,
+          "dktp_packet_to_stream_checked": 1323,
+          "dktp_stream_to_packet_checked": 1332,
+          "dktp_packet_decrypt": 1345,
+          "dktp_packet_encrypt": 1358,
+          "dktp_send_message": 1370,
+          "dktp_packet_error_message": 1378,
+          "dktp_packet_header_deserialize": 1386,
+          "dktp_packet_header_serialize": 1394,
+          "dktp_packet_set_utc_time": 1401,
+          "dktp_packet_time_valid": 1410,
+          "dktp_packet_to_stream": 1421,
+          "dktp_peer_keys_validate": 1430,
+          "dktp_local_peer_key_deserialize": 1440,
+          "dktp_local_peer_key_deserialize_checked": 1451,
+          "dktp_local_peer_key_erase": 1457,
+          "dktp_local_peer_key_serialize": 1465,
+          "dktp_remote_peer_key_erase": 1471,
+          "dktp_remote_peer_key_compare": 1480,
+          "dktp_remote_peer_key_deserialize": 1490,
+          "dktp_remote_peer_key_deserialize_checked": 1501,
+          "dktp_remote_peer_key_serialize": 1509,
+          "dktp_stream_to_packet": 1521
+        },
+        "functional_disposition": "scoped_accepted",
+        "review_conclusion": "Seven fixed selectors bind the operation aliases and body widths. The 21-byte header and 64-byte tag are separate from profile-dependent signature, key and ciphertext sizes. Enum names alone do not select additional builds."
       },
       {
         "path": "DKTP/dktpcommon.h",
@@ -1508,12 +1700,22 @@
           "D18"
         ],
         "impact": "changed_since_earlier_review",
-        "review": "inventory_and_contract_correspondence",
+        "review": "functional_contract_and_source_correspondence",
         "complete_sr_disposition": "rejected",
         "earlier_reference_counts": {
           "D18": 1
         },
-        "residual_gap": "The documentation reference does not establish behavior across platform definitions."
+        "residual_gap": "No platform or export-matrix verdict.",
+        "sha256": "a7d7b748fd76cbc67d451feacf23bdd22c5acc89fa47dd1b5244638a323271b2",
+        "reviewer": "Codex · Record and header review",
+        "date": "2026-12-28",
+        "review_categories": [
+          "SR-14",
+          "SR-15"
+        ],
+        "reviewed_functions": {},
+        "functional_disposition": "scoped_accepted",
+        "review_conclusion": "Header selection, visibility and diagnostic assertions are configuration-dependent. The argument uses runtime contracts and does not depend on an assertion firing."
       },
       {
         "path": "DKTP/kex.c",
@@ -1527,7 +1729,7 @@
           "D18"
         ],
         "impact": "changed_since_earlier_review",
-        "review": "inventory_and_contract_correspondence",
+        "review": "functional_contract_and_source_correspondence",
         "complete_sr_disposition": "rejected",
         "compiled_function_names": [
           "dktp_kex_client_key_exchange",
@@ -1549,7 +1751,41 @@
           "D03": 6,
           "D18": 4
         },
-        "residual_gap": "Earlier exchange and documentation decisions cover named stages. Complete cross-file state and dependency review is unverified."
+        "residual_gap": "The honest exchange assumes primitive correctness, successful I/O and matching state. It does not settle other executions.",
+        "sha256": "221529b4068f3422cdb2640833802ce2842071f4ee1bf77c26e09f56e5102dc1",
+        "reviewer": "Codex · Exchange and paper review",
+        "date": "2026-12-28",
+        "review_categories": [
+          "SR-01",
+          "SR-02",
+          "SR-03",
+          "SR-04",
+          "SR-05",
+          "SR-06",
+          "SR-07",
+          "SR-08",
+          "SR-09",
+          "SR-11",
+          "SR-13",
+          "SR-15"
+        ],
+        "reviewed_functions": {
+          "kex_rcs_profile_valid": 111,
+          "kex_receive_packet": 133,
+          "kex_send_network_error": 175,
+          "kex_client_connect_request": 200,
+          "kex_client_exchange_request": 279,
+          "kex_client_establish_request": 406,
+          "kex_client_establish_verify": 556,
+          "kex_server_connect_response": 614,
+          "kex_server_exchange_response": 765,
+          "kex_server_establish_response": 938,
+          "dktp_kex_client_key_exchange": 1012,
+          "dktp_kex_server_key_exchange": 1211,
+          "dktp_kex_test": 1404
+        },
+        "functional_disposition": "scoped_accepted",
+        "review_conclusion": "The two socket drivers select the corresponding expected header before processing each ordinary body. Four signed steps, two confirmation steps and local verification are mapped separately. The auxiliary in-memory helper is conditional and supplies no test result."
       },
       {
         "path": "DKTP/kex.h",
@@ -1560,12 +1796,30 @@
           "D18"
         ],
         "impact": "changed_since_earlier_review",
-        "review": "inventory_and_contract_correspondence",
+        "review": "functional_contract_and_source_correspondence",
         "complete_sr_disposition": "rejected",
         "earlier_reference_counts": {
           "D18": 1
         },
-        "residual_gap": "The documented exchange interfaces do not establish the behavior of their callers."
+        "residual_gap": "No storage, peer commit or erasure guarantee follows from the declarations.",
+        "sha256": "e891503c6de283ef635d9b5e3780be44b3af21fc6281ca487636271d5c91631a",
+        "reviewer": "Codex · Exchange and paper review",
+        "date": "2026-12-28",
+        "review_categories": [
+          "SR-03",
+          "SR-04",
+          "SR-06",
+          "SR-08",
+          "SR-11",
+          "SR-15"
+        ],
+        "reviewed_functions": {
+          "dktp_kex_server_key_exchange": 137,
+          "dktp_kex_client_key_exchange": 154,
+          "dktp_kex_test": 161
+        },
+        "functional_disposition": "scoped_accepted",
+        "review_conclusion": "The two role structures carry local and remote material and transcript state. Driver results are local. The third declaration is a guarded helper."
       },
       {
         "path": "DKTP/logger.c",
@@ -1574,7 +1828,7 @@
         "audited_blob": "bb65e0c3cce715a88a961cfd5863ea98fda2ef66",
         "recorded_references": [],
         "impact": "unchanged",
-        "review": "inventory_and_contract_correspondence",
+        "review": "functional_contract_and_source_correspondence",
         "complete_sr_disposition": "rejected",
         "compiled_function_names": [
           "dktp_logger_dispose",
@@ -1597,7 +1851,42 @@
           "logger_write_line"
         ],
         "earlier_reference_counts": {},
-        "residual_gap": "The original lifecycle and shared-writer groups support the measured cases only. File identity adds no behavioral review."
+        "residual_gap": "The conclusion assumes functioning locks and a trusted path. Cross-process exclusion, interruption and durability are outside it.",
+        "sha256": "bc59125ad66b6d82c95862b2903f88752dc6149a826d8bcd861b57805a03ab26",
+        "reviewer": "Codex · Endpoint and logger review",
+        "date": "2026-12-28",
+        "review_categories": [
+          "SR-02",
+          "SR-03",
+          "SR-04",
+          "SR-09",
+          "SR-10",
+          "SR-13",
+          "SR-14",
+          "SR-15"
+        ],
+        "reviewed_functions": {
+          "logger_lock": 80,
+          "logger_unlock": 90,
+          "logger_default_path": 104,
+          "logger_file_status": 149,
+          "logger_write_line": 207,
+          "logger_close_write": 216,
+          "logger_reset_path": 235,
+          "logger_configure": 277,
+          "dktp_logger_dispose": 330,
+          "dktp_logger_initialize": 346,
+          "dktp_logger_session_acquire": 362,
+          "dktp_logger_session_release": 386,
+          "dktp_logger_exists": 406,
+          "dktp_logger_print": 419,
+          "dktp_logger_read": 450,
+          "dktp_logger_reset": 469,
+          "dktp_logger_size": 484,
+          "dktp_logger_write": 506
+        },
+        "functional_disposition": "scoped_accepted",
+        "review_conclusion": "Locking surrounds local file state. Explicit ownership and session counts govern release. A completed line, flush and close contribute to write success."
       },
       {
         "path": "DKTP/logger.h",
@@ -1606,13 +1895,38 @@
         "audited_blob": "0a999dbfef8264a8dc86fb698c7bf5435537a172",
         "recorded_references": [],
         "impact": "unchanged",
-        "review": "inventory_and_contract_correspondence",
+        "review": "functional_contract_and_source_correspondence",
         "complete_sr_disposition": "rejected",
         "earlier_reference_counts": {},
-        "residual_gap": "The ownership contract and unchanged declarations do not establish review of all logger interactions."
+        "residual_gap": "No execution credit for that declaration or for concurrent destruction.",
+        "sha256": "e457b0c9590f1cc48a1dda01a47545fbb346395789af70d29bc859b9ca8d38d0",
+        "reviewer": "Codex · Endpoint and logger review",
+        "date": "2026-12-28",
+        "review_categories": [
+          "SR-03",
+          "SR-04",
+          "SR-09",
+          "SR-10",
+          "SR-15"
+        ],
+        "reviewed_functions": {
+          "dktp_logger_dispose": 86,
+          "dktp_logger_exists": 91,
+          "dktp_logger_initialize": 102,
+          "dktp_logger_print": 107,
+          "dktp_logger_read": 114,
+          "dktp_logger_reset": 120,
+          "dktp_logger_session_acquire": 128,
+          "dktp_logger_session_release": 134,
+          "dktp_logger_size": 139,
+          "dktp_logger_write": 146,
+          "dktp_logger_test": 151
+        },
+        "functional_disposition": "scoped_accepted",
+        "review_conclusion": "Ten logger operations have definitions in the product file. The eleventh declaration is reserved for an external manual test."
       }
     ],
-    "method": "Prior inventory, public change history, current interfaces, published contracts and compiler symbol inventory. The symbol list covers one Linux default-profile build. It is neither execution coverage nor signoff on every function. Earlier direct references do not enumerate every affected file.",
+    "method": "Static review of each function definition, declaration and shared header against the published contracts. Reviewed function values are one-based definition or declaration lines. Category tags identify topics inspected in that file. Full SR decisions remain separate. Recorded references identify the earlier engineering findings.",
     "functional_traces": [
       {
         "contract": "Provision and bind the reciprocal peer records",
@@ -1653,7 +1967,7 @@
           "dktp_connection_state_dispose"
         ],
         "specification": "2.4 and 8.6",
-        "boundary": "Local completion does not establish durable peer storage. Reconnect evidence is pending."
+        "boundary": "Under the stated assumptions both caller writes share a local success condition. The connected fixtures do not establish public writeback, durable peer storage or reconnect."
       },
       {
         "contract": "Bounded logging and release",
@@ -1666,7 +1980,7 @@
         "boundary": "Logging observations apply to the tested conditions."
       }
     ],
-    "challenge_review": "The evidence challenge checked the distinction between file identity and behavioral review, group and CTest counts, named contracts and proof, process boundaries, and synthetic and product evidence. It found no basis to transfer full credit across those boundaries. No separate source challenge sign-off is available.",
+    "challenge_review": "The separate source reading confirmed the conditional frame, exchange and handoff arguments. It required separate receive and header-validation references, transcript comparisons at equal prefixes, complementary initialization roles, and distinct local completion events. AT-09 was narrowed to the actual worker shutdown checks. Full security challenge sign-off remains unavailable.",
     "complete_sr_review": false,
     "documentation_inventory": {
       "criterion": "SR-15",
@@ -1775,17 +2089,17 @@
       "distinct_decision_file_pairs": 20,
       "distinct_references": 52,
       "limit": "Seven native files changed. Both unchanged logger files lack direct citations in this subset. The policy, dependency and inventory decisions have separate evidence.",
-      "complete_sr_disposition": "Each file decision addresses the adequacy of the submission for complete source review. The nine rejections concern missing review support, with no adverse finding inferred about any file."
+      "complete_sr_disposition": "Historical references and the current functional review do not establish full SR coverage in any file. Withholding complete SR acceptance is not a product failure."
     },
     "challenge_review_status": "blocked",
     "message_trace": {
       "decision_id": "D01",
       "path": "DKTP/kex.c",
       "reference_order": [
-        "sender",
-        "receiver"
+        "header_creation",
+        "header_validation"
       ],
-      "numbering": "One-based source lines in each public revision.",
+      "numbering": "One-based source lines. The receiver location after repair is the validation call. The preceding receive is listed separately in driver_lines.",
       "earlier_revision": "10e11916acecc906eefd2807be8112c0614c22d8",
       "repair_revision": "4ed1a1cd6e7225ecc184d7b64cf7526ad0f7793c",
       "audited_revision": "894eed4bc2163364b3d0cea212e1de3e5427f355",
@@ -1888,7 +2202,172 @@
           ]
         }
       ],
-      "scope": "All six named message types correspond at the cited sender and receiver locations. Six receiver citations overlap D01. The six sender citations extend the earlier record. This is static interface correspondence only. There is no new AT-04 verdict, full source acceptance or proof credit."
+      "scope": "All six named message types correspond at the cited sender and receiver locations. Six receiver citations overlap D01. The six sender citations extend the earlier record. This is static interface correspondence only. There is no new AT-04 verdict, full source acceptance or proof credit.",
+      "driver_lines": {
+        "path": "DKTP/kex.c",
+        "columns": [
+          "send",
+          "receive",
+          "header_validation"
+        ],
+        "by_message": {
+          "M1": [
+            1061,
+            1253,
+            1257
+          ],
+          "M2": [
+            1267,
+            1070,
+            1074
+          ],
+          "M3": [
+            1090,
+            1279,
+            1283
+          ],
+          "M4": [
+            1295,
+            1098,
+            1102
+          ],
+          "M5": [
+            1117,
+            1307,
+            1311
+          ],
+          "M6": [
+            1323,
+            1125,
+            1129
+          ]
+        }
+      }
+    },
+    "contract_review": {
+      "source_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
+      "report": "Components/DKTP/Analysis/README.md#native-source-and-paper-correspondence",
+      "reviewers": "Separate Codex readings of record handling, endpoints and logging, and exchange correspondence. A different Codex reading challenged the core deductions against the source, paper and test fixtures. Internal AI-assisted review only.",
+      "coverage_unit": "Source definitions and header declarations, including guarded text. Neither compiled coverage nor behavioral completeness follows.",
+      "files_read": 9,
+      "definitions_read": 100,
+      "header_declarations_read": 58,
+      "matched_declarations": 57,
+      "signatures": "The 57 matching declarations agree in types and parameter order. The local parameter name of dktp_get_error_description differs. dktp_logger_test is external. The conditional definitions remain outside default-build execution credit.",
+      "result": "scoped_accepted",
+      "full_sr_acceptance": false,
+      "scope": "Functional contracts only. Timing, binary behavior, all-path failure handling and complete SR acceptance remain unestablished.",
+      "additional_executions": 0,
+      "challenge_disposition": "scoped_accepted"
+    },
+    "qsc_contracts": {
+      "pin": "022145f53b96213353856b753f03fdccd5ca6945",
+      "tree": "a8b27f13940dbd6dff8bd446dfa500a98270f36a",
+      "method": "Direct QSC call names and the distinct operations selected by six aliases per profile were resolved to declarations in the pinned headers. Counts are distinct symbol names across the source branches. Semantics were inspected for the selected paths below.",
+      "direct_names": 73,
+      "selected_alias_targets": 18,
+      "declarations": 91,
+      "declarations_by_header": {
+        "acp.h": 2,
+        "async.h": 6,
+        "consoleutils.h": 1,
+        "dilithium.h": 3,
+        "fileutils.h": 6,
+        "folderutils.h": 3,
+        "frodo_multi.h": 3,
+        "hqc_multi.h": 3,
+        "intutils.h": 5,
+        "ipinfo.h": 2,
+        "kyber1024.h": 3,
+        "mceliece_multi.h": 3,
+        "memutils.h": 10,
+        "rcs.h": 4,
+        "sha3.h": 7,
+        "socketbase.h": 20,
+        "sphincsplus.h": 3,
+        "stringutils.h": 5,
+        "timestamp.h": 2
+      },
+      "scope": "Pinned Linux inputs only. The assumed correctness of primitives, OS services and memory ownership is separate from this interface check.",
+      "contracts": {
+        "encoding": "intutils.c 696–750 and 841–856. Little-endian byte operations are inverse on unsigned fields. Integer verify reports equality as zero. memutils.h 236–285 and memutils.c 913–1004 describe Boolean equality and destination-first copies. Round-trip reasoning assumes disjoint live storage.",
+        "storage": "memutils.c 180–194, 218–276, 328–340 and 1887–1910. Connection storage uses aligned allocation and matched release. Ordinary scratch uses the ordinary family. Erasure calls are source observations only.",
+        "exchange": "sha3.h 197, 471–509 and 627–658, sha3.c 4552–4618. The cSHAKE operation absorbs name, customization and input before output. For the 32-byte update the input is absorbed before the tail copy, including when the same record field supplies input and output. Two rate blocks supply 144 bytes.",
+        "channels": "rcs.h 232–304 and rcs.c 10–15, 2020–2050 and 2101–2175. The 64-byte key selects RCS512. Associated data precedes the transform, whose length excludes the 64-byte tag. The ordinary and extended round policies require matching builds.",
+        "credentials": "acp.h 116–138, timestamp.h 226–231, dilithium.h 475–520 and sphincsplus.h 1185–1328. Key generation uses public then private outputs. The wire signed-message length includes the 64-byte digest. Profile bindings also identify four KEM interfaces.",
+        "io": "socketbase.c 823–898 and 1522–1564. Header progress is a distinct interface from complete body reads. The exchange checks full byte counts. Shutdown and handle release are separate operations.",
+        "workers": "async.c 104–131, 502–589, 666–710 and 917–930. The worker borrows its DKTP argument. The handoff deduction assumes successful thread creation, lock operations and join. The wait API returns no status.",
+        "logging": "stringutils.c 207–242, timestamp.h 133–148 and fileutils.h 239, 375, 399 and 464. String and file operations remain subject to caller capacities, path ownership and OS success."
+      }
+    },
+    "reviewed_capacities": {
+      "report": "Components/DKTP/Analysis/README.md#frame-and-credential-identities",
+      "columns": [
+        "signature",
+        "encapsulation_public_key",
+        "kem_ciphertext",
+        "request_allocation",
+        "response_allocation"
+      ],
+      "unit": "bytes",
+      "profiles": {
+        "DILITHIUM_KYBER": [
+          4627,
+          1568,
+          1568,
+          7848,
+          6280
+        ],
+        "DILITHIUM_MCELIECE": [
+          4627,
+          1044992,
+          240,
+          1049944,
+          1049704
+        ],
+        "SPHINCS_MCELIECE": [
+          29792,
+          1044992,
+          240,
+          1075109,
+          1074869
+        ],
+        "DILITHIUM_HQC": [
+          4627,
+          7237,
+          14421,
+          26370,
+          19133
+        ],
+        "SPHINCS_HQC": [
+          29792,
+          7237,
+          14421,
+          51535,
+          44298
+        ],
+        "DILITHIUM_FRODO": [
+          4627,
+          21520,
+          21696,
+          47928,
+          26408
+        ],
+        "SPHINCS_FRODO": [
+          29792,
+          21520,
+          21696,
+          73093,
+          51573
+        ]
+      },
+      "scope": "The allocation columns include the 21-byte header. Values are derived from the active size aliases by profile, without target resource measurement."
+    },
+    "delivery_review": {
+      "report": "Components/DKTP/Analysis/README.md#publication-of-application-state",
+      "native_handoff": "client.c 905–984, 1028–1042, 1189–1204 and 1349–1364. With exclusive records, returning callbacks and a successful join, both caller writes require the same final success condition. No persistence or bilateral commit is inferred.",
+      "application": "dktp.c 892–910, 965–972 and client.c 799–828. Receive delivery follows a successful checked transform. The worker owns the message. The sender counter advances before the socket byte count is known.",
+      "fixture": "Tests/dktptest.c 699–763 and Tests/dktptest_client.c 220–285. G08 and G09 exercise direct connected drivers and sequential directional updates. The worker fixture requests non-notifying shutdown, joins workers and checks assigned handles. No public entry-point handoff, authenticated peer-close, separate-process or reconnect verdict."
     }
   },
   "design_review": {
@@ -1896,7 +2375,7 @@
     "profile_table": "All seven wire identifiers agree across specification section 5.1, the native definitions, profile catalogue and release manifest. The historical table discrepancy does not apply to this edition. The configuration field is 36 bytes. Selection is fixed at build time.",
     "framing": "Section 5.7 agrees with the 21-byte header, 60-second tolerance, 65,472-byte application limit and 64-byte tag. The 65,536-byte application body excludes the header.",
     "paper_scope": "Sections 4, 6 and 8 describe the model, conditional arguments and implementation mapping. No product symbolic model or machine proof receipt was located in the public source tree. The PA-00 model files are controls.",
-    "decision": "Accept the documented TM-09 scope and retain the recorded contract correspondence. The current evidence is insufficient for the other eight threat criteria, eleven design criteria and twenty product proof claims. Each gap is recorded in applicability.json.",
+    "decision": "TM-01, TM-02 and TM-09 are supported as the native inventory, trust boundaries and documented objectives. The paper-to-source derivation addresses one successful exchange. It supplies no full DR or FP acceptance.",
     "property_reference": "applicability.json",
     "scope_correspondence": {
       "criterion": "TM-09",
@@ -1928,6 +2407,80 @@
       "earlier_paper_sha256": "a42b6cc92319d6fee3773e2e4583df7c9704b6f00b7d338b477fe9889f419a5c",
       "audited_paper": "campaign.json#/baseline/current_specification/paper_sha256",
       "edition_limit": "The earlier public paper matches the archived design copy. Its digest differs from the audited edition. No earlier editorial disposition supplies a product proof for the audited implementation."
+    },
+    "native_boundary": {
+      "criteria": [
+        "TM-01",
+        "TM-02"
+      ],
+      "scope": "Public native asset inventory and trust allocation for the published protocol and pinned Linux dependency. No enforcement or deployment conclusion.",
+      "report": "Components/DKTP/Analysis/README.md#assets-and-trust-boundaries",
+      "assumptions": [
+        "Specification 1.0c §§2.1–2.4, 5.1–5.7, 8.5–8.6",
+        "December paper §§1.4, 2.1–2.7, 3.5"
+      ],
+      "traces": [
+        "dktp.c 485–530, 1204–1475",
+        "client.c 238–279, 656–708, 799–828, 905–984",
+        "kex.c 451–519, 813–898",
+        "logger.c 330–401, 506–555"
+      ],
+      "decision": "scoped_accepted"
+    },
+    "conditional_derivation": {
+      "report": "Components/DKTP/Analysis/README.md#conditional-exchange-derivation",
+      "source_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
+      "paper_sha256": "06ab813e8deb438ff6e4f58de7832748939d7f97769e1a43b0d35004c56acf4a",
+      "method": "Manual functional derivation over the paper’s existing roles and Algorithms 1–7. No executable model was created or run.",
+      "assumptions": "One reciprocal provisioned pair, matching profile and round policy, valid clocks and state, sufficient storage, successful system operations, complete ordinary delivery and correct primitive interfaces.",
+      "transcript_lines": {
+        "path": "DKTP/kex.c",
+        "columns": [
+          "initiator",
+          "responder"
+        ],
+        "prefixes": {
+          "M1": [
+            248,
+            676
+          ],
+          "M2": [
+            322,
+            704
+          ],
+          "M3": [
+            360,
+            811
+          ],
+          "M4": [
+            449,
+            841
+          ],
+          "M5": [
+            516,
+            977
+          ]
+        }
+      },
+      "confirmation": "M6 uses the value after M5. Responder state is assigned at kex.c 988 before the send at 1323. Initiator verification is at 577–583, called at 1134.",
+      "counter_argument": "At matching completed prefixes the ordinary handshake uses 0, 0, 1, 1, 2, 2. Both counters end at 3 on each endpoint. Without an intervening control the next data record uses 4.",
+      "result": "Conditional equality of transcript prefixes, matching complementary channel parameters and local completion under the stated ordinary execution assumptions.",
+      "limitations": "No inference about universal authentication, secrecy, compromise, erasure or adversarial paths. This source derivation cannot establish reachability under executable model restrictions.",
+      "formal_acceptance": false,
+      "model_hash": null,
+      "product_lemma_receipts": 0,
+      "non_vacuity_verified": false,
+      "new_executions": 0
+    },
+    "source_key": {
+      "P": "client.c 238–279 and dktp.c 1204–1259. Provisioned pairs, selected identity and starting state.",
+      "K": "kex.c 200–1002 and 1012–1397. Seven procedures and two drivers.",
+      "H": "dktp.c 540–626 and 1108–1195. Header, stage, sequence and UTC.",
+      "D": "kex.c 451–519 and 813–898. Directional initialization and evolved pair.",
+      "T": "dktp.c 874–1080. Application transformations and counters.",
+      "U": "client.c 288–545 and 1066–1125. Directional update and completion.",
+      "W": "client.c 905–999. Staging, worker join and local handoff.",
+      "E": "client.c 656–708 and dktp.c 360–384. Exchange reset and connection disposal."
     }
   },
   "stage_exit": {
@@ -1940,9 +2493,10 @@
       "candidate_scope": "complete",
       "hosted_readiness": "blocked",
       "validated_execution_manifest": "blocked",
-      "technical_acceptance": "blocked"
+      "technical_acceptance": "blocked",
+      "functional_source_correspondence": "complete"
     },
-    "priority": "Reconsider the blocked criteria only on substantive evidence for the audited configuration. The first unresolved gate is complete production review with a separate challenge and accepted design and formal correspondence. The remaining limits are listed by discipline. PA-03 remains deferred.",
+    "priority": "Retain the scoped contract review. The outstanding security dispositions and proof receipts require substantive evidence beyond an ordinary exchange. All other discipline limits and the deferred execution decision stand.",
     "next_stage": "PA-03",
     "advance_authorized": false
   },
@@ -1952,7 +2506,7 @@
         "Architecture, design and formal correspondence",
         "Production source review"
       ],
-      "decision": "All nine files have an evidence decision. Earlier references, file identity and seven wire identifiers support traceability. The submission lacks complete source and challenge review, full design acceptance and product proof correspondence."
+      "decision": "The internal functional review covers the native sources and derives the ordinary exchange conditionally. Complete SR-01–15 security review, a security challenge beyond the functional claims, design acceptance and DKTP product-model proofs with correspondence remain unsupported."
     },
     {
       "disciplines": [
@@ -2128,20 +2682,20 @@
   },
   "stage_status_basis": "Status applies to the current residual work. PA-01 completion covers the public baseline, inventory, classification and identification of missing records. Prior runs, repairs and scoped publication retain their original dispositions. PA-03 execution is deferred.",
   "evidence_decisions": {
-    "reviewed_publication": "DKTP-ASSURANCE-20261228-R6",
-    "reviewed_commit": "8149691a3ce81927ba09aed3cd21fd4567599bdd",
+    "reviewed_publication": "DKTP-ASSURANCE-20261228-R7",
+    "reviewed_commit": "e9472bda97b89d8bd14b38f9a61b8a0b88a29ccc",
     "date": "2026-12-28",
     "register": "applicability.json#/review_dispositions",
     "status": "complete",
     "criteria": 70,
-    "scoped_accepted": 3,
-    "rejected": 67,
+    "scoped_accepted": 5,
+    "rejected": 65,
     "pending": 0,
     "by_family": {
       "TM": {
         "criteria": 9,
-        "scoped_accepted": 1,
-        "rejected": 8
+        "scoped_accepted": 3,
+        "rejected": 6
       },
       "DR": {
         "criteria": 11,
@@ -2170,9 +2724,9 @@
       "rejected": 9,
       "full_acceptance_blocked": 13
     },
-    "source_review_credit": "withheld",
+    "source_review_credit": "functional_contracts_only",
     "formal_proof_credit": "withheld",
     "authority_decision": null,
-    "prior_decisions": "The D01 trace, D17 inventory and formal artifact comparisons clarify evidence provenance. They leave the 70 analytical decisions and the execution manifest unchanged."
+    "prior_decisions": "The current asset and trust review adds documentary credit for TM-01 and TM-02. TM-09, AT-01 and AT-13 retain scoped acceptance. AT-09 has a narrower fixture description. All original measurements are unchanged."
   }
 }

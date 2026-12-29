@@ -1,6 +1,6 @@
 # DKTP source inventory
 
-**DKTP-source-2026.12.28.7** · Public research and evaluation edition · QRCS Corporation
+**DKTP-source-2026.12.28.8** · Public research and evaluation edition · QRCS Corporation
 
 [Manifest](manifest.json) · [SHA-256 inventory](SHA256SUMS.txt) · [SPDX 2.3 bill of materials](sbom.spdx.json) · [Verification utility](verify.py) · [Evidence catalogue](../Assurance/README.md)
 
@@ -45,7 +45,7 @@ Use the Tests entry point above for the pinned build. The top-level CMake integr
 
 ## Compatibility and changes
 
-The [manifest](manifest.json) lists the four source repair commits in order. The [audited snapshot](https://github.com/QRCS-CORP/DKTP/tree/894eed4bc2163364b3d0cea212e1de3e5427f355) aligns the manuals and reference with the repaired native implementation. This snapshot adds the [six-message source trace and artifact comparisons](../Assurance/Components/DKTP/Analysis/README.md#message-correspondence). All original results and the residual execution manifest are unchanged. The [earlier snapshot](https://github.com/QRCS-CORP/DKTP/tree/abeafa03f1b9fd91912205aaa23e1c16ab777806) added the separate process fixture and manual workflow. Both remain unexecuted. The production source, tests, workflows, dependency selection and build settings are unchanged. Earlier [staging metadata](https://github.com/QRCS-CORP/DKTP/tree/47892be038c125136ff1e5289b71de796a471f18/Release) remains available at its historical revision. Its file list belongs to the staging process. Use the new inventory for this snapshot.
+The [manifest](manifest.json) lists the four source repair commits in order. The [audited snapshot](https://github.com/QRCS-CORP/DKTP/tree/894eed4bc2163364b3d0cea212e1de3e5427f355) aligns the manuals and reference with the repaired native implementation. This snapshot records the [functional source review and conditional exchange derivation](../Assurance/Components/DKTP/Analysis/README.md#native-source-and-paper-correspondence). All original results and the residual execution manifest are unchanged. The [earlier snapshot](https://github.com/QRCS-CORP/DKTP/tree/abeafa03f1b9fd91912205aaa23e1c16ab777806) added the separate process fixture and manual workflow. Both remain unexecuted. The production source, tests, workflows, dependency selection and build settings are unchanged. Earlier [staging metadata](https://github.com/QRCS-CORP/DKTP/tree/47892be038c125136ff1e5289b71de796a471f18/Release) remains available at its historical revision. Its file list belongs to the staging process. Use the new inventory for this snapshot.
 
 Both peers require the same wire configuration and RCS round policy. Record the exact dependency revision, architecture and build options. Changes to any of these require a fresh applicability review. Keep compatible previous binaries and libraries together. Before reverting software, confirm compatibility with the **current** credential pair. Never restore stale credential secrets to roll a deployment back. When peer agreement is uncertain, coordinate trusted recovery or reprovisioning.
 

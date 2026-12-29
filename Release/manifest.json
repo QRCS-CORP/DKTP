@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "DKTP-source-2026.12.28.7",
+  "version": "DKTP-source-2026.12.28.8",
   "repository": "https://github.com/QRCS-CORP/DKTP",
   "classification": "public research and evaluation source",
   "audit_parent_commit": "47892be038c125136ff1e5289b71de796a471f18",
@@ -24,7 +24,7 @@
   ],
   "revision": "DKTPE-AUDIT-06",
   "overlays": [],
-  "payload_sha256": "a22d89cc00022b48b620b45d4942352447938d39def92272c7f6bb589da3c7d0",
+  "payload_sha256": "b14d04bd085e0db6a70e1f698e375b442594310d9a44b4f11c03bea4a4cc8821",
   "payload_entries": 178,
   "payload_scope": "SHA-256 of the UTF-8 SHA256SUMS.txt lines outside Release/ in canonical path order including LF endings.",
   "inventory": "Release/SHA256SUMS.txt",
@@ -126,7 +126,7 @@
   "assurance_publication": {
     "date": "2026-12-28",
     "audited_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
-    "previous_inventory": "DKTP-source-2026.12.28.6",
-    "scope": "PA-02 source correspondence, audited inventory provenance and formal control identities. No change to analytical decisions, results, production, tests, workflows or residual execution scope."
+    "previous_inventory": "DKTP-source-2026.12.28.7",
+    "scope": "Functional source review and separate claim challenge, native asset and trust inventories, and conditional source correspondence to the formal paper. No new execution, proof acceptance, release authorization or change to production inputs."
   }
 }

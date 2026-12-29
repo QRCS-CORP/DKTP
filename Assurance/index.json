@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "repository": "QRCS-CORP/DKTP",
-  "publication_id": "DKTP-ASSURANCE-20261228-R7",
+  "publication_id": "DKTP-ASSURANCE-20261228-R8",
   "publication_status": "consolidated_scoped_evidence_published",
   "path_base": "Assurance/",
   "source_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
-  "reconciled_repository_commit": "8149691a3ce81927ba09aed3cd21fd4567599bdd",
+  "reconciled_repository_commit": "e9472bda97b89d8bd14b38f9a61b8a0b88a29ccc",
   "components": [
     {
       "id": "DKTP",
@@ -62,7 +62,7 @@
     "integrity_manifest": "SHA256SUMS",
     "integrity_scope": "All files under Assurance except SHA256SUMS itself",
     "source_inventory": "../Release/manifest.json",
-    "current_source_review": "evidence_dispositioned_full_review_blocked",
+    "current_source_review": "functional_contracts_reviewed_security_acceptance_blocked",
     "current_hosted_regression": "verified_10_of_10",
     "current_codeql": "three_uploads_verified_diagnostic_disposition_open",
     "public_qualification": "scoped_accepted",
@@ -76,14 +76,16 @@
     "residual_scope": "fixed",
     "execution_ready": false,
     "dependency_evidence": "dependency-map.json#/offline_functional_reference",
-    "evidence_decisions": "campaign.json#/evidence_decisions"
+    "evidence_decisions": "campaign.json#/evidence_decisions",
+    "functional_review": "campaign.json#/source_review/contract_review",
+    "conditional_derivation": "campaign.json#/design_review/conditional_derivation"
   },
-  "supersedes": "DKTP-ASSURANCE-20261228-R6",
+  "supersedes": "DKTP-ASSURANCE-20261228-R7",
   "publication_date": "2026-12-28",
   "campaign_register": "campaign.json",
   "standard": "QRCS-PSAAS-1.1",
   "full_public_qualification": "blocked",
-  "acceptance_scope": "Public native DKTP functional results for the recorded revisions and configurations, documented operating scope, and the native credential validation and recovery contract. Application storage, commercial SDKs and gateways are outside this acceptance.",
+  "acceptance_scope": "Recorded public native DKTP results, documented operating objectives, asset and trust boundaries, and the native credential validation and recovery contract. Enforcement in deployments, persistent storage, commercial SDKs and gateways are excluded.",
   "historical_metric_scope": {
     "functional_group_executions": "Historical archive reconciled at 9586b3a37c9040e015f8496d38576f38588ac9d6",
     "hosted_ctest_executions": "Original hosted campaign at 99cea0d066253b541ef4b0f7c78a67d5b955fc14",

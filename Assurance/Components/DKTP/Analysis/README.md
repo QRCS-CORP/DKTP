@@ -29,24 +29,24 @@ The two incomplete profiles account for 18 historical groups without a completed
 
 ## PA-02 review decisions
 
-The [individual decisions](../../../applicability.json) cover the evidence available at [revision R6](https://github.com/QRCS-CORP/DKTP/tree/8149691a3ce81927ba09aed3cd21fd4567599bdd/Assurance) and the source and artifact comparisons below. Each entry identifies the evidence, its applicability to the audited revision and any remaining gap. A rejected submission means the evidence is insufficient for the claim. All recorded test results retain their original verdicts.
+The [individual decisions](../../../applicability.json) cover the evidence available at [revision R7](https://github.com/QRCS-CORP/DKTP/tree/e9472bda97b89d8bd14b38f9a61b8a0b88a29ccc/Assurance) and the source and artifact comparisons below. Each entry identifies the evidence, its applicability to the audited revision and any remaining gap. A rejected submission means the evidence is insufficient for the claim. All recorded test results retain their original verdicts.
 
 | Review area | Scoped acceptance | Insufficient evidence | Decision |
 |---|---:|---:|---|
-| Threat model | 1 | 8 | TM-09 establishes the objectives, prerequisites and exclusions. The other assumptions lack a complete assessment against native behavior. |
+| Threat model | 3 | 6 | TM-01 and TM-02 establish the documented asset inventory and trust boundaries. TM-09 covers objectives, prerequisites and exclusions. |
 | Design | 0 | 11 | The [profile, framing and identity comparisons](../Design/README.md) stand. Broader design acceptance remains blocked. |
-| Production source | 0 | 15 | The inventory covers all nine files. The retained reviews do not cover every function and interaction or include a distinct source challenge. |
+| Production source | 0 | 15 | All nine files received a functional review. A separate reading challenged the conclusions. No SR category has complete security acceptance. |
 | Protocol test groups | 2 | 13 | AT-01 covers measured lifecycle and size cases. AT-13 covers the native credential contract. |
 | Formal properties | 0 | 20 | The [paper](../../../../Documentation/dktp_formal.pdf) supplies conditional arguments. The records lack accepted product proofs with non-vacuity and implementation correspondence. |
-| **Total** | **3** | **67** | **All 70 evidence decisions are recorded. Full PA-02 acceptance is blocked.** |
+| **Total** | **5** | **65** | **All 70 evidence decisions are recorded. Full PA-02 acceptance is blocked.** |
 
 The [engineering record](../../../campaign.json) retains 13 public or shared decisions. Ten have 52 earlier citations across 20 finding and file pairs. Seven native files changed after that review. The two unchanged logger files have no direct citation in this subset. The other three decisions address native configuration policy, dependency identity and snapshot integrity. D07 retains the deployment sizing limitation. D16 accepts an exact checkout only for the pinned native Linux job.
 
 ### Message correspondence
 
-The earlier engineering review identified a sender and receiver for each of six messages. The [D01 repair](https://github.com/QRCS-CORP/DKTP/commit/4ed1a1cd6e7225ecc184d7b64cf7526ad0f7793c) changed each of those receiver references. The retained [source trace](../../../campaign.json) connects the original lines to the repair and the audited revision. Both locations use the same named type for each message. This supports the source correspondence for D01. AT-04 still lacks a runtime verdict on message ordering.
+The earlier engineering review identified a sender and receiver for each of six messages. The [D01 repair](https://github.com/QRCS-CORP/DKTP/commit/4ed1a1cd6e7225ecc184d7b64cf7526ad0f7793c) changed each of those receiver references. The retained [source trace](../../../campaign.json) connects the original lines to the repair and the audited revision. The linked locations create and validate the header. The source register lists socket sends and reads separately. Each pair uses the same named type. This supports the source correspondence for D01. AT-04 still lacks a runtime verdict on message ordering.
 
-| Message | Type | Audited sender | Audited receiver |
+| Message | Type | Header creation | Header validation |
 |---|---|---:|---:|
 | M1 | `dktp_flag_connect_request` | [228](https://github.com/QRCS-CORP/DKTP/blob/894eed4bc2163364b3d0cea212e1de3e5427f355/DKTP/kex.c#L228) | [1257](https://github.com/QRCS-CORP/DKTP/blob/894eed4bc2163364b3d0cea212e1de3e5427f355/DKTP/kex.c#L1257) |
 | M2 | `dktp_flag_connect_response` | [691](https://github.com/QRCS-CORP/DKTP/blob/894eed4bc2163364b3d0cea212e1de3e5427f355/DKTP/kex.c#L691) | [1074](https://github.com/QRCS-CORP/DKTP/blob/894eed4bc2163364b3d0cea212e1de3e5427f355/DKTP/kex.c#L1074) |
@@ -58,6 +58,81 @@ The earlier engineering review identified a sender and receiver for each of six 
 ### Formal evidence
 
 The [original H-10 archive](../../../Toolchain/Archives/17741393680.zip) and the [replacement run](https://github.com/QRCS-CORP/SATP/actions/runs/52162003615/job/161296927025) contain the same two control models, verified by SHA-256. The replacement archive also contains a SATP model. None of these supplies a DKTP product witness or lemma verdict. The [earlier paper](https://github.com/QRCS-CORP/DKTP/blob/10e11916acecc906eefd2807be8112c0614c22d8/Documentation/dktp_formal.pdf) differs from the audited edition. The two current copies have the same digest and represent one analysis.
+
+## Native source and paper correspondence
+
+The review covers [the audited revision](https://github.com/QRCS-CORP/DKTP/tree/894eed4bc2163364b3d0cea212e1de3e5427f355/DKTP) and the [pinned QSC sources](https://github.com/QRCS-CORP/QSC/tree/022145f53b96213353856b753f03fdccd5ca6945/Source/QSC). Separate AI-assisted readings covered the exchange, the record layer, the endpoint and the logger. A further pass challenged the conclusions against the source and the retained fixture. The [campaign register](../../../campaign.json) identifies the reviewed functions, source hashes, dependency contracts and limits. This is an internal functional review. The full SR security decision remains open.
+
+| Source | Definitions | Header declarations | Reviewed responsibility |
+|---|---:|---:|---|
+| [Endpoint](../../../../DKTP/client.c) and [API](../../../../DKTP/client.h) | 25 | 5 | Peer state, four entry paths, callback lifetime, updates and join |
+| [Record layer](../../../../DKTP/dktp.c) and [API](../../../../DKTP/dktp.h) | 44 | 39 | Credential and frame formats, checked operations, send, delivery and disposal |
+| [Exchange](../../../../DKTP/kex.c) and [internal API](../../../../DKTP/kex.h) | 13 | 3 | Initialization, six messages, local confirmation and cleanup |
+| [Logger](../../../../DKTP/logger.c) and [API](../../../../DKTP/logger.h) | 18 | 11 | File operations, session ownership, writer serialization and reset |
+| [Common header](../../../../DKTP/dktpcommon.h) | 0 | 0 | Platform imports, visibility and assertion definitions |
+
+Of 100 definitions, 97 occur in the recorded default build. Two SDK adapters and one in-memory exchange helper are conditional. Reading them adds no execution credit. Of 58 header declarations, 57 correspond to definitions, including the guarded exchange helper. The logger header reserves the other declaration for an external manual test. The error-description declaration and definition use different parameter names for the same type.
+
+### Assets and trust boundaries
+
+TM-01 and TM-02 cover the documented public native boundary in [specification 1.0c](../../../../docs/pdf/dktp_specification.pdf) §§2.1–2.4, 5.1–5.7 and 8.5–8.6. The [formal paper](../../../../Documentation/dktp_formal.pdf) §§1.4, 2.1–2.7 and 3.5 supplies the pairing and environment assumptions.
+
+| Asset or boundary | Native responsibility | External responsibility |
+|---|---|---|
+| Long-term keys and relationship records | The local record contains the signing key. Both record types carry identity, configuration, expiry, verification material and a relationship secret. Checked imports validate representation and metadata. The local peer ID must match the remote key ID. | Enrollment supplies the preselected peer verification key as the trust anchor. The peer identifier binds metadata. The owner provides matching records, protects each copy and authorizes the peer. Metadata equality alone cannot authenticate provisioning. |
+| Exchange and live channel state | The two roles copy their inputs, hold ephemeral keys and shared secrets, maintain the transcript and initialize live session keys for separate transmit and receive contexts. The endpoint stages the updated pair before resetting exchange state. | The application provides exclusive ownership for the session. The operating system and selected QSC build provide memory, time, entropy, scheduling and primitive services. |
+| Transport, metadata and plaintext | TCP supplies bytes. Framing uses a visible type, length, sequence and UTC time. A successful checked transform precedes application delivery. The receive callback borrows its buffer until return. | Clock quality, availability, traffic observability and application authorization are deployment concerns. The application owns any retained plaintext or metadata, including log files. |
+| State after completion | The owner receives a local in-memory update at the successful join boundary. Explicit erase and disposal calls cover the named native objects. | The owner protects backups, coordinates persistence, revocation and rollback policy, and withholds an uncertain pair until recovery or replacement. Local success cannot attest remote persistence. |
+
+The dependency comparison covers the pinned Linux source. Other root builds that track a moving checkout retain their original identity limits. The decisions accept the asset inventory and allocation of responsibilities only.
+
+### Frame and credential identities
+
+**Checked frame round trip.** Assume an admissible packet with payload length equal to its declared length L and live disjoint buffers. Give the encoder room for 21 + L bytes, pass the exact returned span to the decoder and provide at least L writable payload bytes. The encoder places flag, length, sequence and UTC at offsets 0, 1, 5 and 13. For a 32- or 64-bit unsigned field, little-endian encoding selects octet i by shifting right by 8i and retaining eight bits. Decoding shifts each octet back and combines disjoint bit ranges. Every original bit occurs once. Copying L bytes at offset 21 therefore restores the four fields and body, while preserving the caller’s destination payload pointer. Pointer values and structure padding are outside the identity. See [header operations](../../../../DKTP/dktp.c#L1108), [checked streams](../../../../DKTP/dktp.c#L1607) and [QSC conversions](https://github.com/QRCS-CORP/QSC/blob/022145f53b96213353856b753f03fdccd5ca6945/Source/QSC/intutils.c#L696).
+
+**Credential round trip.** The remote representation consists of 36 configuration bytes, eight expiry bytes, 16 identifier bytes, 32 secret bytes and V verification-key bytes. The local form adds a 16-byte peer identifier and S signing-key bytes. The lengths are 92 + V and 108 + S + V. For disjoint exact-sized inputs and outputs, the fixed slices and inverse conversion recover the named fields. Checked acceptance also requires the active 36-byte configuration and a positive UTC sample no later than expiry. The [checked imports](../../../../DKTP/dktp.c#L1297) require the exact length and erase a writable destination on a returned import error. The [pair check](../../../../DKTP/dktp.c#L1235) is a separate operation.
+
+**Exchange capacities.** Let D equal the selected signature length plus the 64-byte digest, E the encapsulation public-key length and C the ciphertext length. From the [message definitions](../../../../DKTP/dktp.h#L863), the request bodies have lengths 52 + D, C + E + D and 128. The response bodies have lengths D + E, C + D and 128. Adding 21 bytes to each direction’s maximum gives the allocation sizes used by [both exchange drivers](../../../../DKTP/kex.c#L1021). For all seven selections the first two candidates in each direction already cover 128 bytes.
+
+| Profile | Signature | Public key E | Ciphertext C | Request bytes | Response bytes |
+|---|---:|---:|---:|---:|---:|
+| ML-KEM-1024 / ML-DSA-87 | 4,627 | 1,568 | 1,568 | 7,848 | 6,280 |
+| McEliece-6688128pc / ML-DSA-87 | 4,627 | 1,044,992 | 240 | 1,049,944 | 1,049,704 |
+| McEliece-6688128pc / SLH-DSA-SHAKE-256s | 29,792 | 1,044,992 | 240 | 1,075,109 | 1,074,869 |
+| HQC-5 / ML-DSA-87 | 4,627 | 7,237 | 14,421 | 26,370 | 19,133 |
+| HQC-5 / SLH-DSA-SHAKE-256s | 29,792 | 7,237 | 14,421 | 51,535 | 44,298 |
+| FrodoKEM-1344-SHAKE / ML-DSA-87 | 4,627 | 21,520 | 21,696 | 47,928 | 26,408 |
+| FrodoKEM-1344-SHAKE / SLH-DSA-SHAKE-256s | 29,792 | 21,520 | 21,696 | 73,093 | 51,573 |
+
+The largest of these frames is 1,075,109 bytes. Each body fits the 32-bit length field. Application plaintext uses a separate limit of 65,472 bytes. With the 64-byte tag and header, its maximum frame is 65,557 bytes. These calculations concern representation and capacity. They give no target stack or peak memory measurement.
+
+### Conditional exchange derivation
+
+**Claim.** Under the following assumptions the two roles described by Algorithms 1–7 in paper §4.8 admit a matching six-message path. The roles agree on the rolling transcript at corresponding message boundaries, initialize complementary channel parameters and end the three completed turns with matching counters. This is a hand derivation of functional correspondence. It gives no universal authentication, secrecy or replay verdict.
+
+**Assumptions.** Use one honestly provisioned reciprocal pair, a common fixed profile and round policy, valid clocks and credentials, fresh state, adequate storage, successful allocation and socket timeout setup. Deliver the ordinary bytes unchanged and in order, with complete sends and reads. Assume valid randomness, correct signed-message recovery, matching KEM outputs, deterministic hashing and derivation, and correct associated-data transforms on matching contexts. These are operation contracts. Neither endpoint completion nor equality of the final state is assumed.
+
+**Sequence induction.** Each endpoint starts with transmit and receive counters at zero. At the start of turn k + 1 both directions have completed k transfers. The request is stamped k. A full send increments the sender’s count, and the ordinary header check accepts the expected phase, type, size, time and sequence before incrementing the receiver’s count. The response has its own direction, also starting at k. Applying the same rule returns both roles to matching counts k + 1 after that completed turn. For k equal to 0, 1 and 2, the six header sequences are 0, 0, 1, 1, 2, 2. At successful completion each counter is 3. The first application header carries 4 if no control record intervenes. This comparison is between completed prefixes. Raw counters may differ during delivery, and a header increment alone says nothing about body acceptance.
+
+**Transcript induction.** Write hᵢ for the digest of the serialized header and the signed fields in message i. For M1 both endpoints use the responder identifier and the complete configuration field. Successful verification with the preselected peer key and equality of the recomputed digest give the same h₁. Both set T₁ = H(h₁). For M2, M3 and M4 the additional fields are respectively the responder encapsulation key, the first ciphertext followed by the initiator encapsulation key, and the second ciphertext. The same delivered fields and header give matching hᵢ. If the preceding copies agree, both operations Tᵢ = H(Tᵢ₋₁ ∥ hᵢ) give equal results. This proves prefix equality through M4 using determinism alone. The [source register](../../../campaign.json) records each pair of completion lines.
+
+**Directional parameters.** Let A be the initiator’s local secret and B its remote secret. The responder holds B locally and A remotely. They need not be equal. The matching first KEM outputs, TX label and B give identical first output streams. The peers install corresponding transmit and receive parameters and update their respective copies of A from the same first 32 output bytes. The second derivation uses the matching second KEM outputs, RX label and updated A. It consequently gives matching reverse-direction parameters and the same update to B. Each directional derivation produces two 72-byte blocks. The first 64 bytes supply the key and the next 32 the nonce. The 13-byte labels exclude their terminators. The [initiator](../../../../DKTP/kex.c#L451) and [responder](../../../../DKTP/kex.c#L813) install opposite endpoint roles. Parameter agreement does not imply identical context memory or prove key independence.
+
+**Confirmation.** With the M5 header as associated data, the responder recovers T₄. Both sides hash T₄ followed by the complete protected M5 body, including its tag. The responder protects that updated digest with the reverse context and M6 header. The initiator’s local verification recovers its own updated digest. The responder sets its internal established flag while constructing M6, before checking the full send. The initiator verifies M6 locally. Neither event is an acknowledgement of durable state at the other peer. No seventh wire message is implied.
+
+### Publication of application state
+
+A successful checked record transform precedes the [receive callback](../../../../DKTP/client.c#L810). The worker owns the message and erases and releases it when the callback returns. On the transmit side the counter advances on successful transformation, before the local socket byte count is known. A transform result alone cannot confirm peer receipt.
+
+For a valid, exclusively owned pair, returning callbacks and a successful worker join, the [endpoint](../../../../DKTP/client.c#L955) first uses the joined worker’s result. A local shutdown request selects the local result only for the documented boundary wake or a successful worker result. With ratchets enabled, a pending update overrides success. The only caller-record copies are inside the resulting success branch. Therefore both assignments share a local success condition. This proves neither crash atomicity nor simultaneous peer commit. The socket and connection remain subject to their documented owner’s lifetime.
+
+The [session logger](../../../../DKTP/logger.c#L362) distinguishes explicit ownership from session references. Under successful locking, last session release respects explicit ownership, and explicit disposal respects remaining sessions. A write checks the formatted line, flush and close. These are local file operations with no cross-process or crash-durability conclusion.
+
+### Separate review of the claims
+
+The second reading distinguished the socket reads from the header validations, compared transcript values at matching prefixes and checked the two local completion points. It also narrowed AT-09. The [connected fixtures](../../../../Tests/dktptest.c#L699) set up their own state and directly enter the exchange drivers. They check established flags, reciprocal evolved secrets, timeout restoration, binary transfers and sequential directional updates. The [worker fixture](../../../../Tests/dktptest_client.c#L261) requests non-notifying shutdown, joins both workers and checks that the handles remain assigned. These results establish neither an authenticated peer close nor the top-level caller handoff or reconnect.
+
+The constructive path supports the paper’s ordinary functional flow. There is no DKTP product-model run, verified reachability lemma or corresponding proof receipt here. All 20 formal security criteria retain their prior dispositions. The source review covers the named functions at the contract level. It does not establish exhaustive SR-01–15 security acceptance or independent third-party approval.
 
 ## Limits on full qualification
 
