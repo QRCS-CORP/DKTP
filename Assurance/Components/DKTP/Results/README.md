@@ -1,5 +1,25 @@
 # DKTP native regression test index
 
+## Audited revision
+
+The [December 27 source assessment](https://github.com/QRCS-CORP/DKTP/commit/894eed4bc2163364b3d0cea212e1de3e5427f355) identifies the implementation. GitHub recorded the following results on December 28 UTC. The [campaign register](../../../campaign.json) records the workflow, runner image version, job ID and source identity. Each job link opens GitHub Actions. The last column links to the retained excerpt.
+
+| Runner image | C compiler | Result | Job log excerpt |
+|---|---|---|---|
+| [ubuntu-24.04](https://github.com/QRCS-CORP/DKTP/actions/runs/52224638485/job/161498310471) | GNU 13.3.0 | 7/7 CTest passed | [`161498310471`](Archives/hosted-161498310471.log) |
+| [macos-15-arm64](https://github.com/QRCS-CORP/DKTP/actions/runs/52224638500/job/161498310445) | AppleClang 17.0.0.17000013 | 1/1 CTest passed | [`161498310445`](Archives/hosted-161498310445.log) |
+| [windows-2025-vs2026](https://github.com/QRCS-CORP/DKTP/actions/runs/52224638500/job/161498310788) | MSVC 19.52.37032.0 | 1/1 CTest passed | [`161498310788`](Archives/hosted-161498310788.log) |
+| [ubuntu-26.04](https://github.com/QRCS-CORP/DKTP/actions/runs/52224638500/job/161498310904) | GNU 15.2.0 | 1/1 CTest passed | [`161498310904`](Archives/hosted-161498310904.log) |
+| [macos-15-arm64](https://github.com/QRCS-CORP/DKTP/actions/runs/52224638519/job/161498310536) | AppleClang 17.0.0.17000013 | CodeQL upload complete | [`161498310536`](Archives/hosted-161498310536.log) |
+| [windows-2025-vs2026](https://github.com/QRCS-CORP/DKTP/actions/runs/52224638519/job/161498311006) | MSVC 19.52.37032.0 | CodeQL upload complete | [`161498311006`](Archives/hosted-161498311006.log) |
+| [ubuntu-26.04](https://github.com/QRCS-CORP/DKTP/actions/runs/52224638519/job/161498311626) | GNU 15.2.0 | CodeQL upload complete | [`161498311626`](Archives/hosted-161498311626.log) |
+
+The [pinned build](../../../../.github/workflows/native-linux.yml) verified QSC `022145f53b96213353856b753f03fdccd5ca6945` and produced seven native libraries. Each CTest executable selected a different [wire profile](../../../../Tests/README.md#profiles). The [top-level build](../../../../CMakeLists.txt) exercised `DILITHIUM_KYBER` on three platforms. Those builds and the CodeQL workflow fetched QSC `master`. Their exact resolved dependency revisions are unknown.
+
+The three workflows published no downloadable Actions artifacts. The [artifact register](artifacts.json) identifies the retained log lines and SHA-256 values. The CodeQL records establish successful upload only. The [parent regression](https://github.com/QRCS-CORP/DKTP/actions/runs/52220344523) remains associated with `47892be0` and contributes no additional executions to the audited revision.
+
+## Archived Linux matrix
+
 All 252 group executions passed in 28 archived CTest runs. The nine catalogue identifiers link the original test descriptions and verdicts to their transcripts.
 
 | Test ID | Original named group | Result |
@@ -29,7 +49,7 @@ All 252 group executions passed in 28 archived CTest runs. The nine catalogue id
 
 Each per-test JSON links its campaign, profile, ISA and exact original log archive member. The CTest executable elapsed time belongs to the entire group of nine and must not be summed as independent group durations. The archived matrix retains its original execution scope.
 
-## Supplemental hosted regression
+## Earlier hosted regression at `99cea0d0`
 
 | Platform | CTest verdict |
 |---|---:|

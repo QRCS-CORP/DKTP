@@ -1,0 +1,21 @@
+2026-12-28T04:30:33.8410741Z Image: ubuntu-24.04
+2026-12-28T04:30:33.8411152Z Version: 20261129.29.1
+2026-12-28T04:30:38.6103969Z 894eed4bc2163364b3d0cea212e1de3e5427f355
+2026-12-28T04:30:44.0306481Z -- Verified clean QSC Git revision 022145f53b96213353856b753f03fdccd5ca6945
+2026-12-28T04:30:45.4945597Z -- The C compiler identification is GNU 13.3.0
+2026-12-28T04:31:29.2583882Z 1/7 Test #1: DILITHIUM_KYBER ..................   Passed    0.21 sec
+2026-12-28T04:31:33.6907792Z 2/7 Test #2: DILITHIUM_MCELIECE ...............   Passed    4.43 sec
+2026-12-28T04:32:01.2614974Z 3/7 Test #3: SPHINCS_MCELIECE .................   Passed   27.57 sec
+2026-12-28T04:32:01.8761131Z 4/7 Test #4: DILITHIUM_HQC ....................   Passed    0.61 sec
+2026-12-28T04:32:24.9231107Z 5/7 Test #5: SPHINCS_HQC ......................   Passed   23.05 sec
+2026-12-28T04:32:25.2865256Z 6/7 Test #6: DILITHIUM_FRODO ..................   Passed    0.36 sec
+2026-12-28T04:32:46.5532115Z 7/7 Test #7: SPHINCS_FRODO ....................   Passed   21.27 sec
+2026-12-28T04:32:46.5536195Z 100% tests passed, 0 tests failed out of 7
+2026-12-28T04:32:46.5912487Z -- The C compiler identification is GNU 13.3.0
+2026-12-28T04:32:47.2413983Z [ 28%] Built target dktp_dilithium_mceliece
+2026-12-28T04:32:47.2417565Z [ 28%] Built target dktp_dilithium_kyber
+2026-12-28T04:32:47.7840802Z [ 57%] Built target dktp_sphincs_mceliece
+2026-12-28T04:32:47.7841814Z [ 57%] Built target dktp_dilithium_hqc
+2026-12-28T04:32:48.3291456Z [ 85%] Built target dktp_dilithium_frodo
+2026-12-28T04:32:48.3293106Z [ 85%] Built target dktp_sphincs_hqc
+2026-12-28T04:32:48.6438401Z [100%] Built target dktp_sphincs_frodo

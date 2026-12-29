@@ -70,6 +70,70 @@
       "media_type": "text/plain",
       "retention": "durable verbatim CTest verdict excerpts",
       "source_url": "https://github.com/QRCS-CORP/DKTP/actions/runs/51495737011/job/159142085476"
+    },
+    {
+      "artifact_id": "hosted-ctest-161498310471",
+      "path": "Components/DKTP/Results/Archives/hosted-161498310471.log",
+      "sha256": "e3554aca8f06084b9e92f67a0ec8c0bcdbf014852817933d7d45f990a7f4c5b2",
+      "bytes": 1672,
+      "media_type": "text/plain",
+      "retention": "Selected public job log lines with LF endings",
+      "source_url": "https://github.com/QRCS-CORP/DKTP/actions/runs/52224638485/job/161498310471"
+    },
+    {
+      "artifact_id": "hosted-ctest-161498310445",
+      "path": "Components/DKTP/Results/Archives/hosted-161498310445.log",
+      "sha256": "b0dafef169d5075c4786e318cf63953a7694f727eff601611250ed64a3edfafc",
+      "bytes": 421,
+      "media_type": "text/plain",
+      "retention": "Selected public job log lines with LF endings",
+      "source_url": "https://github.com/QRCS-CORP/DKTP/actions/runs/52224638500/job/161498310445"
+    },
+    {
+      "artifact_id": "hosted-ctest-161498310788",
+      "path": "Components/DKTP/Results/Archives/hosted-161498310788.log",
+      "sha256": "8f38a8da184502563faea820e931b14629e4d1b665ca4ffd7c8bbc88bb057aa2",
+      "bytes": 417,
+      "media_type": "text/plain",
+      "retention": "Selected public job log lines with LF endings",
+      "source_url": "https://github.com/QRCS-CORP/DKTP/actions/runs/52224638500/job/161498310788"
+    },
+    {
+      "artifact_id": "hosted-ctest-161498310904",
+      "path": "Components/DKTP/Results/Archives/hosted-161498310904.log",
+      "sha256": "ff0b1afb99acc46864b6c4743bf8a5837637e83dcbf29416cc35265da241f6e3",
+      "bytes": 401,
+      "media_type": "text/plain",
+      "retention": "Selected public job log lines with LF endings",
+      "source_url": "https://github.com/QRCS-CORP/DKTP/actions/runs/52224638500/job/161498310904"
+    },
+    {
+      "artifact_id": "hosted-codeql-161498310536",
+      "path": "Components/DKTP/Results/Archives/hosted-161498310536.log",
+      "sha256": "639a244f54400a1361dd09ce44b894d6b13e1e750969eba1fcd0c358e7cd0504",
+      "bytes": 443,
+      "media_type": "text/plain",
+      "retention": "Selected public job log lines with LF endings",
+      "source_url": "https://github.com/QRCS-CORP/DKTP/actions/runs/52224638519/job/161498310536"
+    },
+    {
+      "artifact_id": "hosted-codeql-161498311006",
+      "path": "Components/DKTP/Results/Archives/hosted-161498311006.log",
+      "sha256": "497dcf2ac0de3ea6c41cbadf27107233b7c84d9e1a21f9b3cb672ab6dc37aedc",
+      "bytes": 439,
+      "media_type": "text/plain",
+      "retention": "Selected public job log lines with LF endings",
+      "source_url": "https://github.com/QRCS-CORP/DKTP/actions/runs/52224638519/job/161498311006"
+    },
+    {
+      "artifact_id": "hosted-codeql-161498311626",
+      "path": "Components/DKTP/Results/Archives/hosted-161498311626.log",
+      "sha256": "6b73c639a9c8adf8c9b9dee4d56678bf9f243319d84fc9342729d47ec97ae804",
+      "bytes": 423,
+      "media_type": "text/plain",
+      "retention": "Selected public job log lines with LF endings",
+      "source_url": "https://github.com/QRCS-CORP/DKTP/actions/runs/52224638519/job/161498311626"
     }
-  ]
+  ],
+  "path_base": "Assurance/"
 }

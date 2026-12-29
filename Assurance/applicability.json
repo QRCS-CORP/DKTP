@@ -7,7 +7,9 @@
       "applicability": "required",
       "status": "pass",
       "passed": 252,
-      "expected": 252
+      "expected": 252,
+      "scope": "Archived local matrix only",
+      "evidence": "Components/DKTP/Results/results.json"
     },
     {
       "discipline": "Hosted platform regression",
@@ -15,25 +17,35 @@
       "status": "pass",
       "passed": 10,
       "expected": 10,
-      "evidence": "Components/DKTP/Results/hosted-results.json"
+      "evidence": "Components/DKTP/Results/hosted-results.json",
+      "scope": "Historical hosted revision 99cea0d066253b541ef4b0f7c78a67d5b955fc14"
+    },
+    {
+      "discipline": "Audited revision hosted regression",
+      "applicability": "required",
+      "status": "pass",
+      "passed": 10,
+      "expected": 10,
+      "scope": "CTest executable runs on 894eed4bc2163364b3d0cea212e1de3e5427f355",
+      "evidence": "campaign.json"
     },
     {
       "discipline": "Extended platform qualification",
       "applicability": "required",
       "status": "planned",
-      "rationale": "ARM64-specific qualification and all-profile Windows/macOS execution remain outstanding."
+      "rationale": "The default profile passed on a macOS ARM64 runner. All-profile Windows and macOS evidence and wider ARM64 qualification remain open."
     },
     {
       "discipline": "ASan/UBSan",
       "applicability": "required",
       "status": "inconclusive",
-      "rationale": "Extended historical campaign contains unfinished instrumented cases; not accepted by this public subset."
+      "rationale": "The historical instrumented series is incomplete. The unresolved connection observation has no accepted disposition in this public package."
     },
     {
       "discipline": "statistical timing and semantic machine code",
       "applicability": "required",
       "status": "planned",
-      "rationale": "Complete transitive assessment not established."
+      "rationale": "The retained detector controls establish tool operation only. No accepted DKTP measurement or binary result is recorded."
     },
     {
       "discipline": "protocol formal design",
@@ -52,6 +64,56 @@
       "applicability": "selective",
       "status": "deferred",
       "rationale": "Existing reference workflow measurements are SDK-based and not included in this native-only catalogue."
+    },
+    {
+      "discipline": "Production source review",
+      "applicability": "required",
+      "status": "partial",
+      "rationale": "The public record links the repairs, source correspondence and current regression. Full source-review dispositions under PSAAS remain unconfirmed.",
+      "evidence": "Components/DKTP/Design/README.md"
+    },
+    {
+      "discipline": "Production line and branch coverage",
+      "applicability": "required",
+      "status": "unresolved",
+      "rationale": "The functional matrix counts named groups. Both production coverage fields remain null.",
+      "evidence": "Components/DKTP/Results/coverage.json"
+    },
+    {
+      "discipline": "Static analysis",
+      "applicability": "required",
+      "status": "partial",
+      "rationale": "Three CodeQL analyses uploaded successfully. Alert triage and product analyzer acceptance are unconfirmed.",
+      "evidence": "campaign.json"
+    },
+    {
+      "discipline": "Concurrency and fault handling",
+      "applicability": "required",
+      "status": "partial",
+      "rationale": "The native suite covers concurrent logging and loopback sessions. No complete integrated instrumentation or fault disposition is recorded.",
+      "evidence": "Components/DKTP/Results/results.json"
+    },
+    {
+      "discipline": "Protocol fuzzing and bounded verification",
+      "applicability": "required",
+      "status": "unresolved",
+      "rationale": "Only tool controls are indexed for these disciplines. Product acceptance is unconfirmed.",
+      "evidence": "Toolchain/README.md"
+    },
+    {
+      "discipline": "Independent interoperability",
+      "applicability": "required",
+      "status": "unresolved",
+      "rationale": "The native fixtures use the same implementation on connected loopback sockets and bypass the fixed-port listener.",
+      "evidence": "../Tests/README.md"
+    },
+    {
+      "discipline": "Dependency inheritance",
+      "applicability": "required",
+      "status": "partial",
+      "rationale": "The seven-profile Linux pin is verified. The top-level builds do not establish the resolved QSC commit. Property-specific inheritance remains open.",
+      "evidence": "dependency-map.json"
     }
-  ]
+  ],
+  "path_base": "Assurance/"
 }

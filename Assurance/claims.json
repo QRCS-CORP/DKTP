@@ -45,6 +45,20 @@
       "expected": 10,
       "source_commit": "99cea0d066253b541ef4b0f7c78a67d5b955fc14",
       "evidence": "Components/DKTP/Results/hosted-results.json"
+    },
+    {
+      "claim_id": "DKTP-HOSTED-FUNC-02",
+      "statement": "All seven profiles passed on pinned Linux x64. The default profile also passed on Ubuntu, macOS ARM64 and Windows using the top-level build.",
+      "component": "DKTP",
+      "evidence_class": "hosted functional regression",
+      "status": "pass",
+      "count": 10,
+      "expected": 10,
+      "counting_unit": "CTest executable runs",
+      "source_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
+      "evidence": "campaign.json",
+      "limitations": "Four jobs. The three top-level builds do not identify the resolved QSC revision. No per-group totals are inferred from CTest."
     }
-  ]
+  ],
+  "path_base": "Assurance/"
 }

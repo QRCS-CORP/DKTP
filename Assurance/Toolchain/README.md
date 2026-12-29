@@ -6,7 +6,7 @@ All 26 hosted jobs completed successfully. QRCS retained all 26 archives and ver
 
 [Hosted execution and artifact register](hosted-evidence.json)
 
-The register identifies seven successful hosted runs, comprising 26 successful jobs and 26 artifact records. These counts measure infrastructure execution. Run 51525540171 checked the initial 18 archives. The [evidence seal](https://github.com/QRCS-CORP/DKTP/actions/runs/51694721938) covers the [complete register](archive-verification.json). The December 27 review matched each archive to its hosted metadata and checked every ZIP member.
+The register identifies seven successful hosted runs, comprising 26 successful jobs and 26 artifact records. The December 28 check matched all 26 archives to GitHub artifact metadata, verified ZIP integrity and checked 64 member digests across nine internal manifests. These counts measure infrastructure execution. Run 51525540171 checked the initial 18 archives. The [evidence seal](https://github.com/QRCS-CORP/DKTP/actions/runs/51694721938) covers the [complete register](archive-verification.json). The December 27 review matched each archive to its hosted metadata and checked every ZIP member.
 
 | ID | Capability | Disposition | Evidence run |
 |---|---|---|---|
@@ -40,6 +40,6 @@ BINSEC 0.11.3 with OCaml 4.14.2 evaluated the ELF32 synthetic pair. The fixed co
 
 ## Reuse and closure
 
-Reuse equivalent accepted evidence rather than repeat controls. QSC primitive assurance belongs to the QSC campaign. Protocol-specific analytical properties belong to PA-03 and independent authenticated endpoint interoperability to PA-05.
+Reuse equivalent accepted evidence rather than repeat controls. QSC primitive assurance belongs to the QSC campaign. The [campaign register](../campaign.json) separates earlier native fixtures from the audited revision. The [protocol assessment](../Components/DKTP/Analysis/README.md) records the limits of analytical and interoperability evidence.
 
 Analytical acceptance requires reconciliation of the remaining control details against A01 and identification of the tool, action, solver and fixture revisions.

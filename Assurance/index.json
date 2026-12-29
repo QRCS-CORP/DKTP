@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0",
   "repository": "QRCS-CORP/DKTP",
-  "publication_id": "DKTP-ASSURANCE-20261213",
+  "publication_id": "DKTP-ASSURANCE-20261228",
   "publication_status": "consolidated_scoped_evidence_published",
   "path_base": "Assurance/",
-  "source_commit": null,
+  "source_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
   "reconciled_repository_commit": "9586b3a37c9040e015f8496d38576f38588ac9d6",
   "components": [
     {
       "id": "DKTP",
       "name": "Dual Key Tunneling Protocol",
       "aliases": "DKTP, post-quantum tunneling, authenticated directional ratchets",
-      "scope": "Native protocol regression; seven profiles, four Linux x86-64 ISA tiers",
+      "scope": "Historical seven-profile, four-ISA Linux matrix and two distinct hosted regression revisions.",
       "readme": "Components/DKTP/README.md",
       "results": "Components/DKTP/Results/results.json",
       "test_index": "Components/DKTP/Results/README.md",
@@ -22,7 +22,8 @@
       "analysis": "Components/DKTP/Analysis/README.md",
       "design": "Components/DKTP/Design/README.md",
       "hosted_results": "Components/DKTP/Results/hosted-results.json",
-      "design_register": "Components/DKTP/Design/pa01-register.json"
+      "design_register": "Components/DKTP/Design/pa01-register.json",
+      "audited_results": "campaign.json"
     }
   ],
   "metrics": {
@@ -55,6 +56,32 @@
     "protocol_analytical_acceptance": "primary_protocol_results_not_recovered",
     "integrity_manifest": "SHA256SUMS",
     "integrity_scope": "All files under Assurance except SHA256SUMS itself",
-    "source_inventory": "../Release/manifest.json"
+    "source_inventory": "../Release/manifest.json",
+    "current_source_review": "complete_for_recorded_engineering_scope",
+    "current_hosted_regression": "verified_10_of_10",
+    "current_codeql": "three_uploads_verified_diagnostic_disposition_open",
+    "public_qualification": "scoped_accepted",
+    "private_execution": "outside_public_scope"
+  },
+  "supersedes": "DKTP-ASSURANCE-20261213",
+  "publication_date": "2026-12-28",
+  "campaign_register": "campaign.json",
+  "standard": "QRCS-PSAAS-1.1",
+  "full_public_qualification": "blocked",
+  "acceptance_scope": "Public DKTP native C regression at the listed revisions and configurations. Commercial SDKs and gateway applications are outside this package.",
+  "historical_metric_scope": {
+    "functional_group_executions": "Historical archive reconciled at 9586b3a37c9040e015f8496d38576f38588ac9d6",
+    "hosted_ctest_executions": "Original hosted campaign at 99cea0d066253b541ef4b0f7c78a67d5b955fc14",
+    "counting": "The metrics object retains the original counts. The audited revision is reported separately."
+  },
+  "audited_revision": {
+    "source_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
+    "ctest_executions": 10,
+    "ctest_passed": 10,
+    "ctest_jobs": 4,
+    "linux_pinned_profiles": 7,
+    "root_default_profile_platforms": 3,
+    "codeql_uploads_completed": 3,
+    "codeql_alert_count": null
   }
 }

@@ -65,7 +65,7 @@ In a Linux x86-64 scalar build with GCC 14.2 and `-O3 -fstack-usage`, the reques
 
 ## Security assurance
 
-The [DKTP Cryptographic Assurance catalogue](Assurance/README.md) provides the native implementation assessment, test definitions, execution records, configurations and retained evidence.
+The [audited revision](https://github.com/QRCS-CORP/DKTP/commit/894eed4bc2163364b3d0cea212e1de3e5427f355) passed **10/10 hosted CTest executions**. The pinned Linux x64 build passed all seven profiles. The default profile also passed on Ubuntu, macOS ARM64 and Windows. The [assurance catalogue](Assurance/README.md) records the accepted functional scope and outstanding protocol requirements. [Job records and retained excerpts](Assurance/Components/DKTP/Results/README.md#audited-revision) identify the measured builds.
 
 | Archived native qualification | Result |
 |---|---|
@@ -75,7 +75,7 @@ The [DKTP Cryptographic Assurance catalogue](Assurance/README.md) provides the n
 | Recorded functional group executions | 252/252 passed |
 | Recorded CTest executables | 28/28 passed |
 
-The regression suite covers packet encoding and capacities, credential validation, profile rejection, logger operation, IPv4/IPv6 key establishment, binary message exchange, directional ratchets and orderly shutdown. The catalogue identifies the evaluated baseline. The [seven-profile Linux run](https://github.com/QRCS-CORP/DKTP/actions/runs/52220344523) covers the [repaired implementation](https://github.com/QRCS-CORP/DKTP/commit/47892be038c125136ff1e5289b71de796a471f18) separately.
+The regression suite covers packet encoding and capacities, credential validation, profile rejection, logger operation, IPv4/IPv6 key establishment, binary message exchange, directional ratchets and orderly shutdown. The archived matrix retains its historical source and dependency identities.
 
 - [Component assessment](Assurance/Components/DKTP/README.md)
 - [Test results](Assurance/Components/DKTP/Results/README.md)

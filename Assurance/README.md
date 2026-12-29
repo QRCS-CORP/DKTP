@@ -1,26 +1,33 @@
-# DKTP Cryptographic Assurance and Verification
+# DKTP cryptographic assurance and verification
 
-**Dual Key Tunneling Protocol | QRCS Corporation | December 2026**
+**Dual Key Tunneling Protocol · QRCS Corporation · 28 December 2026**
 
-[Protocol implementation](../README.md) · [Technical assessment](Components/DKTP/README.md) · [Test results](Components/DKTP/Results/README.md) · [Machine-readable catalogue](index.json) · [QSC Assurance](https://github.com/QRCS-CORP/QSC/tree/master/Assurance)
+[Implementation](../README.md) · [Results](Components/DKTP/Results/README.md) · [Campaign register](campaign.json) · [Catalogue](index.json) · [Checksums](SHA256SUMS)
 
-## Executive assurance summary
+## Public qualification decision
 
-The Dual Key Tunneling Protocol (DKTP) provides authenticated post-quantum tunneling between explicitly provisioned peers. Its security architecture combines signed asymmetric key establishment, independently evolving directional secrets, authenticated RCS communications and directional ratchets.
+**All 10 hosted CTest executions passed on the [audited implementation](https://github.com/QRCS-CORP/DKTP/commit/894eed4bc2163364b3d0cea212e1de3e5427f355).** The Linux x64 job verified the pinned QSC checkout and passed all seven wire profiles. The default profile also passed on Ubuntu, macOS ARM64 and Windows. QRCS retains these results as functional evidence for the measured configurations. **Full public protocol qualification remains open.**
 
-The native regression campaign successfully exercised all seven cryptographic profiles across four Linux x86-64 instruction-set configurations. Subsequent hosted qualification established successful default-profile regression execution on Linux, macOS and Windows, together with all seven profiles in the hosted Linux native qualification workflow.
+The [source inventory](../Release/manifest.json) identifies the four repair revisions and the reviewed build inputs. The regression suite covers packet handling, credentials, logging, bidirectional messages and directional ratchets. The IPv4 and IPv6 fixtures use connected loopback sockets. They bypass the fixed-port listener and use the same implementation at both ends.
 
-| Assurance metric | Recorded result |
-|---|---:|
-| Archived functional group executions | **252/252 PASS** |
-| Archived CTest executable runs | **28/28 PASS** |
-| Cryptographic profiles | 7 |
-| Archived instruction-set configurations | 4 |
-| Named functional test groups | 9 |
-| Supplemental hosted CTest executions | **10/10 PASS** |
-| Hosted build and qualification jobs | **4/4 PASS** |
+| Evidence at `894eed4b` | Recorded result | Scope |
+|---|---:|---|
+| [Native Linux](https://github.com/QRCS-CORP/DKTP/actions/runs/52224638485) | 7/7 passed | Ubuntu 24.04 x64, GCC 13.3.0, QSC [`022145f5`](https://github.com/QRCS-CORP/QSC/tree/022145f53b96213353856b753f03fdccd5ca6945/Source/QSC) |
+| [Platform builds](https://github.com/QRCS-CORP/DKTP/actions/runs/52224638500) | 3/3 passed | One ML-DSA-87 / ML-KEM-1024 executable on each platform, QSC selected from `master` |
+| [CodeQL](https://github.com/QRCS-CORP/DKTP/actions/runs/52224638519) | 3/3 uploads completed | C/C++ analysis on all three platforms. The logs establish upload completion. Alert counts and review remain unconfirmed. |
 
-The tables identify the original campaigns. For the December 27 implementation, consult the [source inventory](../Release/README.md) and [pinned Linux regression](https://github.com/QRCS-CORP/DKTP/actions/runs/52220344523).
+The [execution records](Components/DKTP/Results/README.md#audited-revision) link the seven jobs to their retained log excerpts. The [qualification assessment](Components/DKTP/Analysis/README.md) identifies outstanding requirements. The commercial SDK and gateway have separate qualification records.
+
+## Evidence by revision
+
+| Record | Counting unit | Recorded result |
+|---|---|---:|
+| [Archived Linux matrix](Components/DKTP/Results/results.json), inputs reconciled at [`9586b3a3`](https://github.com/QRCS-CORP/DKTP/commit/9586b3a37c9040e015f8496d38576f38588ac9d6) | Nine named groups in each of 28 executable runs | 252/252 groups passed |
+| [Earlier hosted regression](Components/DKTP/Results/hosted-results.json) at [`99cea0d0`](https://github.com/QRCS-CORP/DKTP/commit/99cea0d066253b541ef4b0f7c78a67d5b955fc14) | CTest executable runs | 10/10 passed |
+| [Audited revision](campaign.json) at [`894eed4b`](https://github.com/QRCS-CORP/DKTP/commit/894eed4bc2163364b3d0cea212e1de3e5427f355) | CTest executable runs | 10/10 passed |
+| [Shared toolchain](Toolchain/README.md) | Hosted jobs and archived outputs | 26 successful jobs, 26 verified archives |
+
+The records describe different revisions and purposes. The 252 group verdicts belong to the historical matrix of four instruction-set configurations. The two hosted sets report executable verdicts. Infrastructure controls have their own register. Each execution contributes to its original record only.
 
 ## Protocol security architecture
 
@@ -38,7 +45,7 @@ The tables identify the original campaigns. For the December 27 implementation, 
 
 The protocol specification and formal analysis describe the design and its security assumptions. The implementation evidence demonstrates the corresponding native behavior in the tested configurations.
 
-## Assurance methodology
+## Archived regression methodology
 
 The archived campaign used GCC 14.2.0, CMake 3.31.6 and an AMD EPYC 9V74 Linux x86-64 environment. Release builds used optimization flags `-O3 -DNDEBUG`, an 8192 KiB stack and serial CTest execution with a 600-second timeout per executable. Randomized disposable credentials and local IPv4/IPv6 loopback connections exercised the native implementation.
 
@@ -46,7 +53,7 @@ Each of the seven cryptographic profiles was executed under each of the four ins
 
 [Configuration register](Components/DKTP/Configurations/profiles.json) · [Test methodology and reproduction](Components/DKTP/Runners/README.md) · [Original execution transcripts](Components/DKTP/Results/Archives/core-release-logs.zip)
 
-## Cryptographic profile qualification
+## Archived cryptographic profile qualification
 
 | Key encapsulation | Digital signature | Scalar | AVX-AESNI | AVX2-AESNI | AVX512-AESNI |
 |---|---|---:|---:|---:|---:|
@@ -61,7 +68,7 @@ Each of the seven cryptographic profiles was executed under each of the four ins
 
 All profiles use the DKTP native protocol and authenticated RCS communication. Both endpoints must use the same wire profile. Compatible instruction-set configurations and dependency revisions must be selected for each endpoint.
 
-## Functional security verification
+## Archived functional security verification
 
 | Test record | Verified behavior | Result |
 |---|---|---:|
@@ -79,7 +86,7 @@ The complete test matrix demonstrates consistent packet handling, credential pro
 
 [Detailed test index](Components/DKTP/Results/README.md) · [Structured results](Components/DKTP/Results/results.json) · [Functional coverage record](Components/DKTP/Results/coverage.json)
 
-## Hosted platform qualification
+## Earlier hosted platform qualification
 
 The following GitHub Actions executions are associated with [source commit 99cea0d066253b541ef4b0f7c78a67d5b955fc14](https://github.com/QRCS-CORP/DKTP/commit/99cea0d066253b541ef4b0f7c78a67d5b955fc14). Both workflow conclusions and the CTest verdicts were inspected.
 
@@ -128,7 +135,7 @@ dudect uses statistical comparison of execution-time distributions to detect sec
 | 2 | 26704.59 | 2.69 | Expected |
 | 3 | 27771.16 | 2.70 | Expected |
 
-All three leaking controls produced a leakage verdict. The fixed-workload controls completed without a leakage verdict. These establish detector functionality for the recorded fixtures. Protocol-specific timing analysis is assigned to PA-03.
+All three leaking controls produced a leakage verdict. The fixed-workload controls completed without a leakage verdict. These establish detector functionality for the recorded fixtures. The [applicability record](applicability.json) tracks the separate protocol requirement.
 
 ### Relational machine-code verification — BINSEC
 
@@ -157,42 +164,22 @@ DKTP uses the QSC Cryptographic Library for its cryptographic and platform primi
 | Random generation | Cryptographic randomness |
 | Memory and platform primitives | Native execution and sensitive-state handling |
 
-The archived campaign identifies its QSC dependency by archive and SHA-256 digest in the [dependency register](dependency-map.json). Inherited assurance evidence is evaluated against the applicable source revision, configuration and security property.
+The [dependency register](dependency-map.json) distinguishes three sources. The historical Linux matrix identifies QSC by archive digest. The seven-profile hosted Linux job verifies a specific Git revision. The top-level Build and CodeQL workflows select `master` and leave the exact resolved revision unrecorded in their logs.
 
-[QSC cryptographic assurance catalogue](https://github.com/QRCS-CORP/QSC/tree/master/Assurance)
+The pinned [QSC tree](https://github.com/QRCS-CORP/QSC/tree/022145f53b96213353856b753f03fdccd5ca6945/Source/QSC) matches the complete `Source/QSC` tree at the [RCS qualification reference](https://github.com/QRCS-CORP/QSC/tree/6b9f223b84b0614557d4051892786a0fcdbaa914/Source/QSC). The [QSC status register](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/qualification-status.json) retains its limits on broader RCS acceptance and records the dedicated Classic McEliece campaign as deferred. The comparison establishes source identity for the RCS reference. Configuration and property limits still apply.
 
 ## Technical security assessment
 
-The completed functional matrix supports DKTP's authenticated tunneling and directional state-evolution behavior across the seven evaluated wire profiles. The supplemental hosted results establish successful default-profile regression execution on three operating systems and all-profile execution on Linux x64.
+The [design assessment](Components/DKTP/Design/README.md) relates the December 27 specification and formal analysis to the audited implementation. The [original register](Components/DKTP/Design/pa01-register.json) preserves its historical specification review. The paper describes a model with stated assumptions. The PA-00 archives preserve tool controls. Neither record supplies a complete protocol qualification decision.
 
-| Assessment discipline | Evidence disposition |
-|---|---|
-| Native functional regression | 252/252 archived group executions passed |
-| Hosted platform regression | 10/10 CTest executions passed |
-| Protocol design | [Implementation correspondence](Components/DKTP/Design/README.md) documented. Stateful composition and analytical acceptance remain open |
-| Instrumented execution | Complete sanitizer qualification and disposition of the recorded instrumented connection failure remain outstanding |
-| Source and branch coverage | Measurement outstanding |
-| Side-channel analysis | Statistical timing and semantic machine-code assessment outstanding |
-| Extended platform qualification | ARM64 and broader Windows/macOS profile qualification outstanding |
-| Dependency assurance | Historical archive identified; exact Git revision equivalence and inherited evidence reconciliation outstanding |
-
-[Component assessment](Components/DKTP/README.md) · [Design evidence](Components/DKTP/Design/README.md) · [Analytical obligations](Components/DKTP/Analysis/README.md)
-
-## Consolidated technical assessment
-
-The retained native protocol evidence establishes successful authenticated IPv4 and IPv6 key establishment, bidirectional binary transfer, ratcheting, credential serialization and profile rejection across the seven profiles and four recorded ISA configurations. Source inspection confirms directional cSHAKE derivation, transcript confirmation under RCS, authenticated serialized headers, credential identity validation and explicit secret disposal. The configuration field is 36 bytes, the packet header 21 bytes and the timestamp tolerance 60 seconds.
-
-DKTP draws on the component-level cryptographic assurance evidence maintained in the [QSC assurance catalogue](https://github.com/QRCS-CORP/QSC/tree/master/Assurance). This evidence complements DKTP's protocol-specific qualification. Dependency provenance and evidence applicability are maintained in the [design register](Components/DKTP/Design/pa01-register.json), with applicability determined by the technical impact of implementation changes on the assessed security properties.
-
-The hosted toolchain campaign retained 26 verified archives. Its Tamarin, CBMC, dudect and BINSEC control results establish tool operation on the recorded fixtures. Protocol design analysis is separately documented in the [formal analysis](../Documentation/dktp_formal.pdf). The paper states its model assumptions. The tool controls establish results for their own fixtures.
-
-The native functional evidence and hosted archive retention are accepted for their recorded scope. This consolidation introduces no new test execution and does not require repetition of accepted evidence. Protocol-specific analytical acceptance is recorded only against identified primary results.
+The [assessment by discipline](Components/DKTP/Analysis/README.md) covers the remaining evidence for source and design, instrumentation, measured coverage, analysis, interoperability and dependency inheritance. The [campaign register](campaign.json) records the scope of the accepted functional evidence and the unresolved requirements under QRCS-PSAAS 1.1.
 
 ## Evidence catalogue
 
 | Evidence | Human-readable record | Machine-readable record |
 |---|---|---|
 | Assurance inventory | This document | [Catalogue](index.json) |
+| Audited revision | [Job records](Components/DKTP/Results/README.md#audited-revision) | [Campaign](campaign.json) |
 | Security claims | [Component assessment](Components/DKTP/README.md) | [Claims](claims.json) |
 | Functional execution | [Test index](Components/DKTP/Results/README.md) | [Results](Components/DKTP/Results/results.json) |
 | Coverage | [Test index](Components/DKTP/Results/README.md) | [Coverage](Components/DKTP/Results/coverage.json) |
@@ -204,11 +191,11 @@ The native functional evidence and hosted archive retention are accepted for the
 
 ## Independent reproduction and evidence integrity
 
-The archived native campaign is reconciled to the retained library and test sources at [commit 9586b3a37c9040e015f8496d38576f38588ac9d6](https://github.com/QRCS-CORP/DKTP/commit/9586b3a37c9040e015f8496d38576f38588ac9d6). Seventeen historical source and build inputs match the retained source identities. The dependency register identifies the historical QSC archive. Its exact Git revision remains unresolved. The current Linux pin applies to the new build only.
+The archived native campaign is reconciled to the retained library and test sources at [commit 9586b3a37c9040e015f8496d38576f38588ac9d6](https://github.com/QRCS-CORP/DKTP/commit/9586b3a37c9040e015f8496d38576f38588ac9d6). All 17 input digests match the historical revision. Eight match the audited revision byte for byte. The [campaign register](campaign.json) lists the nine changed paths. The dependency register identifies the historical QSC archive. Its exact Git revision remains unresolved. The verified QSC pin belongs to the Native Linux workflow.
 
 Use the [reproduction instructions](Components/DKTP/Runners/README.md), [configuration register](Components/DKTP/Configurations/profiles.json) and matching QSC dependency. The archived transcripts retain the original execution verdicts.
 
-Run the following check from the Assurance directory. The December 27 review traced three outdated digests to catalogue edits after the [previous inventory](https://github.com/QRCS-CORP/DKTP/commit/9e48a944a6fca61fa9aeb56d3a6581541910829a). The refreshed manifest covers the catalogue, archived evidence and original source identities.
+Verify the package from the `Assurance` directory. The manifest covers every file in that directory except itself. The [source verification guide](../Release/README.md) covers the entire public extraction, including this manifest.
 
 ```sh
 sha256sum -c SHA256SUMS

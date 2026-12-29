@@ -21,5 +21,150 @@
   ],
   "evidence": "https://github.com/QRCS-CORP/QSC/tree/master/Assurance",
   "status": "dependency_pending",
-  "invalidation": "Inherit only compatible revision, configuration and property evidence; current remote QSC commit equivalence is not established."
+  "invalidation": "The archive applies only to the original local matrix. Reassess affected evidence if the source, configuration or property changes. The audited hosted runs use the source selections below.",
+  "historical_scope": "DKTP-10A and DKTP-10C. The archive fields above describe those local executions.",
+  "hosted_baseline": "894eed4bc2163364b3d0cea212e1de3e5427f355",
+  "native_linux": {
+    "run_id": 52224638485,
+    "commit": "022145f53b96213353856b753f03fdccd5ca6945",
+    "source_tree": "a8b27f13940dbd6dff8bd446dfa500a98270f36a",
+    "path": "Source/QSC",
+    "selection": "Clean checkout verified by scripts/verify-qsc.cmake",
+    "evidence": "Components/DKTP/Results/Archives/hosted-161498310471.log",
+    "scope": "All seven Linux profiles on the audited revision."
+  },
+  "root_cmake": {
+    "run_ids": [
+      52224638500,
+      52224638519
+    ],
+    "selection": "master",
+    "commit": null,
+    "scope": "The top-level Build and CodeQL jobs resolve QSC through FetchContent. Their retained logs do not establish the exact QSC revision."
+  },
+  "catalogue_review": {
+    "reference_commit": "afa3f060f58397181ecb115b35e7ce38d414e0d4",
+    "catalogue": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/index.json",
+    "status_register": "https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Assurance/qualification-status.json",
+    "method": "For each reference revision compare the 367 direct .c, .h and .inc files in the pinned Source/QSC directory by relative path and Git blob ID. The comparison is directional. Counts cover the directory, irrespective of which objects link into a profile.",
+    "scope": "The earlier design register compared 362 C and header files. This inventory includes five .inc files. Component dispositions below belong to QSC. Source correspondence alone grants no protocol, timing or binary acceptance.",
+    "source_identity": [
+      {
+        "reference": "0b0971465700d73aa1bc27854e97826b07871cbf",
+        "component_ids": [
+          "FrodoKEM",
+          "SLH-DSA"
+        ],
+        "tree": "a7b6e586cd5331dd15be62fd5b3a5217e9ceeb8c",
+        "compared": 367,
+        "matched": 335,
+        "dispositions": {
+          "FrodoKEM": "native_functional_qualification_complete_extended_acceptance_held",
+          "SLH-DSA": "scoped_evidence_integrated_broader_technical_acceptance_held"
+        }
+      },
+      {
+        "reference": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "component_ids": [
+          "ML-DSA"
+        ],
+        "tree": "a7b6e586cd5331dd15be62fd5b3a5217e9ceeb8c",
+        "compared": 367,
+        "matched": 335,
+        "dispositions": {
+          "ML-DSA": "scoped_evidence_integrated_broader_technical_acceptance_held"
+        }
+      },
+      {
+        "reference": "4889ff080750cbbe490b18253040201a38863736",
+        "component_ids": [
+          "Entropy",
+          "SecureRandom",
+          "Utilities",
+          "Threading",
+          "Networking"
+        ],
+        "tree": "b43cbaf702e9cbcf13c2872306af60bebd995af3",
+        "compared": 367,
+        "matched": 353,
+        "dispositions": {
+          "Entropy": "scoped_evidence_integrated_broader_technical_acceptance_held",
+          "SecureRandom": "scoped_evidence_integrated_broader_technical_acceptance_held",
+          "Utilities": "scoped_evidence_integrated_broader_technical_acceptance_held",
+          "Threading": "scoped_evidence_integrated_broader_technical_acceptance_held",
+          "Networking": "scoped_evidence_integrated_broader_technical_acceptance_held"
+        }
+      },
+      {
+        "reference": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+        "component_ids": [
+          "RCS"
+        ],
+        "tree": "a8b27f13940dbd6dff8bd446dfa500a98270f36a",
+        "compared": 367,
+        "matched": 367,
+        "dispositions": {
+          "RCS": "scoped_evidence_integrated_broader_technical_acceptance_held"
+        }
+      },
+      {
+        "reference": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "component_ids": [
+          "SHA3",
+          "SHAKE",
+          "CSHAKE",
+          "KMAC"
+        ],
+        "tree": "4809f8b0b964c7618ec392e9144fbffd6b04d1d5",
+        "compared": 367,
+        "matched": 330,
+        "dispositions": {
+          "SHA3": "accepted_within_qualified_scope",
+          "SHAKE": "accepted_within_qualified_scope",
+          "CSHAKE": "accepted_within_qualified_scope",
+          "KMAC": "accepted_within_qualified_scope"
+        }
+      },
+      {
+        "reference": "afa3f060f58397181ecb115b35e7ce38d414e0d4",
+        "component_ids": [
+          "catalogue"
+        ],
+        "tree": "df80259cb91b19f20eea4cba0a8f882e031789be",
+        "compared": 367,
+        "matched": 334,
+        "dispositions": {}
+      },
+      {
+        "reference": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "component_ids": [
+          "ML-KEM"
+        ],
+        "tree": "9ba10db68ec09aceb62830b55b37c1f4988ba72e",
+        "compared": 367,
+        "matched": 336,
+        "dispositions": {
+          "ML-KEM": "scoped_evidence_integrated_broader_technical_acceptance_held"
+        }
+      },
+      {
+        "reference": "edaab8bed402a08d1c2716492545553abf59afb0",
+        "component_ids": [
+          "HQC"
+        ],
+        "tree": "a7b6e586cd5331dd15be62fd5b3a5217e9ceeb8c",
+        "compared": 367,
+        "matched": 335,
+        "dispositions": {
+          "HQC": "native_functional_qualification_complete_extended_acceptance_held"
+        }
+      }
+    ],
+    "unindexed_dependency": {
+      "id": "Classic-McEliece",
+      "status": "dedicated_campaign_deferred"
+    },
+    "inheritance": "partial",
+    "decision": "The native Linux pin and the RCS qualification reference share the complete Source/QSC tree. Retain the QSC limits on broader technical acceptance. Profile-specific inheritance remains open. The historical archive and unpinned jobs retain their original provenance."
+  }
 }

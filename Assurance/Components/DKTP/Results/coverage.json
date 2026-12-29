@@ -18,6 +18,15 @@
       "macOS",
       "Windows"
     ],
-    "evidence": "Components/DKTP/Results/hosted-results.json"
+    "evidence": "Components/DKTP/Results/hosted-results.json",
+    "source_commit": "99cea0d066253b541ef4b0f7c78a67d5b955fc14"
+  },
+  "path_base": "Assurance/",
+  "audited_revision": {
+    "source_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
+    "ctest_executions": 10,
+    "ctest_passed": 10,
+    "ctest_jobs": 4,
+    "evidence": "campaign.json"
   }
 }
