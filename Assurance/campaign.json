@@ -12,7 +12,7 @@
     "engineering_audit": "complete_for_recorded_scope",
     "source_repairs": "integrated",
     "functional_regression": "verified_for_measured_configurations",
-    "assurance_reconciliation": "retained_evidence_decisions_recorded",
+    "assurance_reconciliation": "retained_evidence_decisions_complete",
     "protocol_assurance": "scoped_accepted"
   },
   "baseline": {
@@ -1163,7 +1163,7 @@
     ],
     "private_execution": "deferred",
     "commercial_release_authorized": false,
-    "interpretation": "All 13 remaining mandatory headings have an evidence decision in applicability.json. Each records the accepted scope or the reason for withholding credit. Only AT-15 has a prepared job. No waiver or additional execution follows.",
+    "interpretation": "Four of the 13 remaining mandatory headings have scoped credit. Nine submissions are insufficient for the requested heading. All 13 remain blocked for full qualification. The counts describe requirements and confer no dispatch authority.",
     "findings": "Preserve the 13 public or shared engineering dispositions. Restrict D07 and D16 to recorded conditions. The historical interruption remains inconclusive. No independent finding closure or risk acceptance is recorded.",
     "criteria_accepted_within_scope": [
       "TM-09",
@@ -1176,7 +1176,7 @@
   "stage_dispositions": {
     "PA-00": "H-10 replacement controls verified. H-09 retains its original scope and unresolved solver identity.",
     "PA-01": "Retained records classified and original property IDs mapped. QSC inheritance and final configuration coverage remain partial.",
-    "PA-02": "The documented objectives and native credential contract have scoped dispositions. Selected QSC source and offline record correspondence is verified. The fixed AT-15 candidate and empty dispatch set are unchanged. Full review and hosted readiness remain blocked.",
+    "PA-02": "All 70 criteria, nine native file records and 13 public or shared decisions have evidence dispositions. Complete source and challenge review, design and proof acceptance, mandatory evidence and hosted readiness are not established. The one candidate remains on hold.",
     "PA-03": "Deferred. No new product execution or infrastructure smoke run.",
     "PA-04": "Existing repairs preserved. Full finding and observation closure is unconfirmed.",
     "PA-05": "Scoped functional and documentary decisions only. Full public qualification remains blocked."
@@ -1186,7 +1186,7 @@
     "technical_dispositions": "Implementation and formal reviewers",
     "acceptance": "Acceptance authority",
     "authority_decision": null,
-    "review_arrangement": "Evidence reconciliation and configuration comparison only. No independent source or formal sign-off is recorded."
+    "review_arrangement": "Separate evidence checks covered counting units, original file and decision links, and scope limits. No independent code or formal sign-off is represented."
   },
   "stage_status": {
     "PA-01": "complete",
@@ -1220,82 +1220,109 @@
         "scope": "Receive-stage message types",
         "reference": "4ed1a1cd6e7225ecc184d7b64cf7526ad0f7793c",
         "engineering_decision": "Corrected",
-        "disposition": "Native correction retained. The prior engineering assessment reports six stages. No new execution credit."
+        "disposition": "Native correction retained. The prior engineering assessment reports six stages. No new execution credit.",
+        "analytical_disposition": "scoped_accepted",
+        "accepted_scope": "Receive-stage repair history only. No individual AT-04 verdict."
       },
       "D02": {
         "scope": "Responder identification",
         "reference": "4ed1a1cd6e7225ecc184d7b64cf7526ad0f7793c",
         "engineering_decision": "Reconciled",
-        "disposition": "Specification 1.0c and the formal paper refer to the intended responder and preselected peer key. Retain the documentation decision."
+        "disposition": "Specification 1.0c and the formal paper refer to the intended responder and preselected peer key. Retain the documentation decision.",
+        "analytical_disposition": "scoped_accepted",
+        "accepted_scope": "Responder identifier and preselected peer documentation only. No authentication proof."
       },
       "D03": {
         "scope": "Handshake error handling",
         "reference": "3af216e61f3e51a62caa6cf6d5e7a747f409ebd9",
         "engineering_decision": "Corrected",
-        "disposition": "Retain the correction and the prior engineering assessment at its original scope."
+        "disposition": "Retain the correction and the prior engineering assessment at its original scope.",
+        "analytical_disposition": "scoped_accepted",
+        "accepted_scope": "Recorded handshake error-handling correction only. No complete failure-path verdict."
       },
       "D05": {
         "scope": "Receive completion",
         "reference": "3af216e61f3e51a62caa6cf6d5e7a747f409ebd9",
         "engineering_decision": "Corrected",
-        "disposition": "Retain the recorded distinction between orderly completion and an interrupted record."
+        "disposition": "Retain the recorded distinction between orderly completion and an interrupted record.",
+        "analytical_disposition": "scoped_accepted",
+        "accepted_scope": "Common receive completion boundary only. No full stream or endpoint result."
       },
       "D06": {
         "scope": "Credential update on close",
         "reference": "3af216e61f3e51a62caa6cf6d5e7a747f409ebd9",
         "engineering_decision": "Corrected",
-        "disposition": "Retain the native ownership and worker-join correction. The process reconnect verdict is pending."
+        "disposition": "Retain the native ownership and worker-join correction. The process reconnect verdict is pending.",
+        "analytical_disposition": "scoped_accepted",
+        "accepted_scope": "Record ownership on orderly completion only. No durable recovery or reconnect claim."
       },
       "D07": {
         "scope": "McEliece stack sizing",
         "reference": "4ed1a1cd6e7225ecc184d7b64cf7526ad0f7793c",
         "engineering_decision": "Caller responsibility",
-        "disposition": "Accept the documented caller obligation and the two observed Linux functional results under the recorded 8192 KiB shell limit. Deployment sizing remains target-specific. See evidence_recovery.platform_review.linux_stack. No risk waiver."
+        "disposition": "Accept the documented caller obligation and the two observed Linux functional results under the recorded 8192 KiB shell limit. Deployment sizing remains target-specific. See evidence_recovery.platform_review.linux_stack. No risk waiver.",
+        "analytical_disposition": "scoped_accepted",
+        "accepted_scope": "Caller sizing obligation and two Linux functional observations only. Deployment approval withheld."
       },
       "D08": {
         "scope": "Connection storage alignment",
         "reference": "4daf55c2b027ec07a0615f19a150d2fc1f83f9f5",
         "engineering_decision": "Corrected",
-        "disposition": "The recorded native alignment change applies to the corresponding allocations only."
+        "disposition": "The recorded native alignment change applies to the corresponding allocations only.",
+        "analytical_disposition": "scoped_accepted",
+        "accepted_scope": "Identified native allocations only. No general alignment or portability claim."
       },
       "D09": {
         "scope": "Socket ownership",
         "reference": "4daf55c2b027ec07a0615f19a150d2fc1f83f9f5",
         "engineering_decision": "Corrected at the DKTP boundary",
-        "disposition": "The public boundary correction and default Windows CMake regression are retained. No additional Windows configuration claim."
+        "disposition": "The public boundary correction and default Windows CMake regression are retained. No additional Windows configuration claim.",
+        "analytical_disposition": "scoped_accepted",
+        "accepted_scope": "Public socket ownership correction and default Windows observation only."
       },
       "D10": {
         "scope": "Native profile policy",
         "reference": "4daf55c2b027ec07a0615f19a150d2fc1f83f9f5",
         "engineering_decision": "Corrected",
-        "disposition": "Retain the native round-mode consistency decision. Peers must use matching configuration."
+        "disposition": "Retain the native round-mode consistency decision. Peers must use matching configuration.",
+        "analytical_disposition": "scoped_accepted",
+        "accepted_scope": "Matching configuration policy only. No cross-configuration or cross-edition inference."
       },
       "D12": {
         "scope": "Checked record capacities",
         "reference": "3af216e61f3e51a62caa6cf6d5e7a747f409ebd9",
         "engineering_decision": "Corrected",
-        "disposition": "Retain the checked API contract and the previous scoped decision."
+        "disposition": "Retain the checked API contract and the previous scoped decision.",
+        "analytical_disposition": "scoped_accepted",
+        "accepted_scope": "Named checked record interfaces only. No general parser verdict."
       },
       "D16": {
         "scope": "Dependency identity",
         "reference": "47892be038c125136ff1e5289b71de796a471f18",
         "engineering_decision": "Corrected",
-        "disposition": "Accept the clean Linux pin and source-name correspondence in the three default Build jobs. Withhold exact checkout inheritance for builds tracking master."
+        "disposition": "Accept the clean Linux pin and source-name correspondence in the three default Build jobs. Withhold exact checkout inheritance for builds tracking master.",
+        "analytical_disposition": "scoped_accepted",
+        "accepted_scope": "Exact checkout accepted for pinned native Linux only. The three root checkout identities are unconfirmed."
       },
       "D17": {
         "scope": "Source inventory",
         "reference": "894eed4bc2163364b3d0cea212e1de3e5427f355",
         "engineering_decision": "Source inventory corrected",
-        "disposition": "Public snapshot verification only. No release authorization."
+        "disposition": "Public snapshot verification only. No release authorization.",
+        "analytical_disposition": "scoped_accepted",
+        "accepted_scope": "Public source snapshot integrity only. No distribution authorization."
       },
       "D18": {
         "scope": "Documentation",
         "reference": "894eed4bc2163364b3d0cea212e1de3e5427f355",
         "engineering_decision": "Reconciled",
-        "disposition": "Use the current specification and paper. The July 2025 register is historical."
+        "disposition": "Use the current specification and paper. The July 2025 register is historical.",
+        "analytical_disposition": "scoped_accepted",
+        "accepted_scope": "Current specification and paper correspondence only. No broader source or proof sign-off."
       }
     },
-    "final_security_acceptance": null
+    "final_security_acceptance": null,
+    "decision_basis": "Each record accepts only its stated engineering history, documentation or measured observation. No independent closure, fresh retest or risk acceptance follows. D07 retains the deployment hold and D16 retains the checkout limitation. The other five records remain outside public native scope."
   },
   "source_review": {
     "earlier_public_revision": "10e11916acecc906eefd2807be8112c0614c22d8",
@@ -1317,9 +1344,9 @@
           "D08",
           "D09"
         ],
-        "impact": "reconcile_with_repair_history",
+        "impact": "changed_since_earlier_review",
         "review": "inventory_and_contract_correspondence",
-        "complete_sr_disposition": null,
+        "complete_sr_disposition": "rejected",
         "compiled_function_names": [
           "asymmetric_ratchet_finalize",
           "asymmetric_ratchet_finalize_locked",
@@ -1345,7 +1372,16 @@
           "listener_start",
           "listener_state_initialize",
           "server_kex_reset"
-        ]
+        ],
+        "earlier_reference_counts": {
+          "D02": 2,
+          "D05": 2,
+          "D06": 6,
+          "D07": 2,
+          "D08": 4,
+          "D09": 4
+        },
+        "residual_gap": "Earlier decisions address endpoint ownership, completion and resource assumptions. They do not establish the full worker and callback lifecycle."
       },
       {
         "path": "DKTP/client.h",
@@ -1355,9 +1391,13 @@
         "recorded_references": [
           "D18"
         ],
-        "impact": "reconcile_with_repair_history",
+        "impact": "changed_since_earlier_review",
         "review": "inventory_and_contract_correspondence",
-        "complete_sr_disposition": null
+        "complete_sr_disposition": "rejected",
+        "earlier_reference_counts": {
+          "D18": 2
+        },
+        "residual_gap": "The interface documentation establishes the caller contract. The cited documentation decision does not establish implementation behavior."
       },
       {
         "path": "DKTP/dktp.c",
@@ -1371,9 +1411,9 @@
           "D06",
           "D12"
         ],
-        "impact": "reconcile_with_repair_history",
+        "impact": "changed_since_earlier_review",
         "review": "inventory_and_contract_correspondence",
-        "complete_sr_disposition": null,
+        "complete_sr_disposition": "rejected",
         "compiled_function_names": [
           "dktp_callback_invoke",
           "dktp_connection_close",
@@ -1418,7 +1458,15 @@
           "dktp_send_message",
           "dktp_stream_to_packet",
           "dktp_stream_to_packet_checked"
-        ]
+        ],
+        "earlier_reference_counts": {
+          "D01": 1,
+          "D02": 1,
+          "D03": 1,
+          "D06": 1,
+          "D12": 2
+        },
+        "residual_gap": "The cited changes cover selected record and credential boundaries. A complete review across processing, delivery and cleanup is absent."
       },
       {
         "path": "DKTP/dktp.h",
@@ -1429,9 +1477,14 @@
           "D08",
           "D12"
         ],
-        "impact": "reconcile_with_repair_history",
+        "impact": "changed_since_earlier_review",
         "review": "inventory_and_contract_correspondence",
-        "complete_sr_disposition": null
+        "complete_sr_disposition": "rejected",
+        "earlier_reference_counts": {
+          "D08": 1,
+          "D12": 3
+        },
+        "residual_gap": "Recorded capacities and alignment contracts do not establish their use across all configurations."
       },
       {
         "path": "DKTP/dktpcommon.h",
@@ -1441,9 +1494,13 @@
         "recorded_references": [
           "D18"
         ],
-        "impact": "reconcile_with_repair_history",
+        "impact": "changed_since_earlier_review",
         "review": "inventory_and_contract_correspondence",
-        "complete_sr_disposition": null
+        "complete_sr_disposition": "rejected",
+        "earlier_reference_counts": {
+          "D18": 1
+        },
+        "residual_gap": "The documentation reference does not establish behavior across platform definitions."
       },
       {
         "path": "DKTP/kex.c",
@@ -1456,9 +1513,9 @@
           "D03",
           "D18"
         ],
-        "impact": "reconcile_with_repair_history",
+        "impact": "changed_since_earlier_review",
         "review": "inventory_and_contract_correspondence",
-        "complete_sr_disposition": null,
+        "complete_sr_disposition": "rejected",
         "compiled_function_names": [
           "dktp_kex_client_key_exchange",
           "dktp_kex_server_key_exchange",
@@ -1472,7 +1529,14 @@
           "kex_server_connect_response",
           "kex_server_establish_response",
           "kex_server_exchange_response"
-        ]
+        ],
+        "earlier_reference_counts": {
+          "D01": 6,
+          "D02": 2,
+          "D03": 6,
+          "D18": 4
+        },
+        "residual_gap": "Earlier exchange and documentation decisions cover named stages. Complete cross-file state and dependency review is unverified."
       },
       {
         "path": "DKTP/kex.h",
@@ -1482,9 +1546,13 @@
         "recorded_references": [
           "D18"
         ],
-        "impact": "reconcile_with_repair_history",
+        "impact": "changed_since_earlier_review",
         "review": "inventory_and_contract_correspondence",
-        "complete_sr_disposition": null
+        "complete_sr_disposition": "rejected",
+        "earlier_reference_counts": {
+          "D18": 1
+        },
+        "residual_gap": "The documented exchange interfaces do not establish the behavior of their callers."
       },
       {
         "path": "DKTP/logger.c",
@@ -1494,7 +1562,7 @@
         "recorded_references": [],
         "impact": "unchanged",
         "review": "inventory_and_contract_correspondence",
-        "complete_sr_disposition": null,
+        "complete_sr_disposition": "rejected",
         "compiled_function_names": [
           "dktp_logger_dispose",
           "dktp_logger_exists",
@@ -1514,7 +1582,9 @@
           "logger_reset_path",
           "logger_unlock",
           "logger_write_line"
-        ]
+        ],
+        "earlier_reference_counts": {},
+        "residual_gap": "The original lifecycle and shared-writer groups support the measured cases only. File identity adds no behavioral review."
       },
       {
         "path": "DKTP/logger.h",
@@ -1524,7 +1594,9 @@
         "recorded_references": [],
         "impact": "unchanged",
         "review": "inventory_and_contract_correspondence",
-        "complete_sr_disposition": null
+        "complete_sr_disposition": "rejected",
+        "earlier_reference_counts": {},
+        "residual_gap": "The ownership contract and unchanged declarations do not establish review of all logger interactions."
       }
     ],
     "method": "Prior inventory, public change history, current interfaces, published contracts and compiler symbol inventory. The symbol list covers one Linux default-profile build. It is neither execution coverage nor signoff on every function. Earlier direct references do not enumerate every affected file.",
@@ -1581,7 +1653,7 @@
         "boundary": "Logging observations apply to the tested conditions."
       }
     ],
-    "challenge_review": "Count and scope checks identified two overclaims to avoid. Native process coverage cannot follow from connected-socket tests, and an archived toolchain cannot establish an audited project build. A complete independent or challenge source review is still unconfirmed.",
+    "challenge_review": "The evidence challenge checked the distinction between file identity and behavioral review, group and CTest counts, named contracts and proof, process boundaries, and synthetic and product evidence. It found no basis to transfer full credit across those boundaries. No separate source challenge sign-off is available.",
     "complete_sr_review": false,
     "documentation_inventory": {
       "criterion": "SR-15",
@@ -1673,15 +1745,33 @@
       },
       "header_correspondence": "Of 58 declarations, 56 correspond by name to the retained default build. The KEX test is conditional. logger.h explicitly reserves dktp_logger_test for an external manual test. Neither test has execution credit.",
       "notice_scope": "All nine production files carry the project QRCS-PREL notice. Two byte variants differ only by one trailing space on the contact line. Original bytes are preserved.",
-      "decision": "Accept notice identity and the counted documentation tags only. These checks establish neither full convention compliance nor review of function behavior. Full SR-15 acceptance is pending."
-    }
+      "decision": "Accept the notice and tag inventory at its stated scope. Withhold full SR-15 credit for coding-standard compliance."
+    },
+    "reference_review": {
+      "basis": "Only the 13 public or shared decisions are in scope. Counts refer to distinct earlier finding, file and line references matched by original file identity. A citation is historical provenance. It confers no current review or retest credit.",
+      "native_files": 9,
+      "earlier_identities_matched": 9,
+      "changed_files": 7,
+      "unchanged_files": 2,
+      "decisions_with_direct_native_references": 10,
+      "decisions_without_direct_native_references": [
+        "D10",
+        "D16",
+        "D17"
+      ],
+      "distinct_decision_file_pairs": 20,
+      "distinct_references": 52,
+      "limit": "Seven native files changed. Both unchanged logger files lack direct citations in this subset. The policy, dependency and inventory decisions have separate evidence.",
+      "complete_sr_disposition": "Each file decision addresses the adequacy of the submission for complete source review. The nine rejections concern missing review support, with no adverse finding inferred about any file."
+    },
+    "challenge_review_status": "blocked"
   },
   "design_review": {
     "basis": "Specification 1.0c and the December 2026 paper replace the July 2025 text for current correspondence. Retain the original PA-01 register.",
     "profile_table": "All seven wire identifiers agree across specification section 5.1, the native definitions, profile catalogue and release manifest. The historical table discrepancy does not apply to this edition. The configuration field is 36 bytes. Selection is fixed at build time.",
     "framing": "Section 5.7 agrees with the 21-byte header, 60-second tolerance, 65,472-byte application limit and 64-byte tag. The 65,536-byte application body excludes the header.",
     "paper_scope": "Sections 4, 6 and 8 describe the model, conditional arguments and implementation mapping. No product symbolic model or machine proof receipt was located in the public source tree. The PA-00 model files are controls.",
-    "decision": "Retain the current contract correspondence. Formal acceptance, compromise assumptions and the complete design disposition remain open.",
+    "decision": "Accept the documented TM-09 scope and retain the recorded contract correspondence. The current evidence is insufficient for the other eight threat criteria, eleven design criteria and twenty product proof claims. Each gap is recorded in applicability.json.",
     "property_reference": "applicability.json",
     "scope_correspondence": {
       "criterion": "TM-09",
@@ -1700,16 +1790,17 @@
   },
   "stage_exit": {
     "accepted": false,
-    "basis": "The candidate list is fixed. The full execution freeze requires completed review dispositions, justified coverage of mandatory gaps and validated hosted readiness. These conditions are unmet.",
+    "basis": "The retained submission has a decision for every criterion. The source and challenge reviews, complete design and proof evidence, mandatory qualification coverage and hosted readiness lack sufficient support. Only the candidate scope is fixed.",
     "review_status": {
       "source_and_challenge": "blocked",
       "design_and_formal": "blocked",
       "retained_record_dispositions": "complete",
       "candidate_scope": "complete",
       "hosted_readiness": "blocked",
-      "validated_execution_manifest": "blocked"
+      "validated_execution_manifest": "blocked",
+      "technical_acceptance": "blocked"
     },
-    "priority": "The remaining source, design and formal reviews need accepted dispositions. The historical interruption, analyzer diagnostics, coverage, target-specific conditions and configuration limits remain open. Keep PA-03 deferred.",
+    "priority": "Reconsider the blocked criteria only on substantive evidence for the audited configuration. The first unresolved gate is complete production review with a separate challenge and accepted design and formal correspondence. The remaining limits are listed by discipline. PA-03 remains deferred.",
     "next_stage": "PA-03",
     "advance_authorized": false
   },
@@ -1719,7 +1810,7 @@
         "Architecture, design and formal correspondence",
         "Production source review"
       ],
-      "decision": "Withhold complete source, design and proof acceptance. The nine-file inventory, earlier repairs and seven wire identifiers establish traceability only. The complete SR review, challenge review and applicable proof correspondence are outstanding."
+      "decision": "All nine files have an evidence decision. Earlier references, file identity and seven wire identifiers support traceability. The submission lacks complete source and challenge review, full design acceptance and product proof correspondence."
     },
     {
       "disciplines": [
@@ -1893,5 +1984,52 @@
     "scope_digest_method": "SHA-256 of the candidates array encoded as UTF-8 JSON with recursively sorted keys, no whitespace between elements, no ASCII escaping and no trailing newline.",
     "scope_sha256": "e5771ebd188341aed95f203185f5314a908a9c7f907f0926aa05db796c1e402e"
   },
-  "stage_status_basis": "Status applies to the current residual work. PA-01 completion covers the public baseline, inventory, classification and identification of missing records. Prior runs, repairs and scoped publication retain their original dispositions. PA-03 execution is deferred."
+  "stage_status_basis": "Status applies to the current residual work. PA-01 completion covers the public baseline, inventory, classification and identification of missing records. Prior runs, repairs and scoped publication retain their original dispositions. PA-03 execution is deferred.",
+  "evidence_decisions": {
+    "reviewed_publication": "DKTP-ASSURANCE-20261228-R5",
+    "reviewed_commit": "fb1f40fd47f7d019223a0b03dcfcfd2199ef0cd5",
+    "date": "2026-12-28",
+    "register": "applicability.json#/review_dispositions",
+    "status": "complete",
+    "criteria": 70,
+    "scoped_accepted": 3,
+    "rejected": 67,
+    "pending": 0,
+    "by_family": {
+      "TM": {
+        "criteria": 9,
+        "scoped_accepted": 1,
+        "rejected": 8
+      },
+      "DR": {
+        "criteria": 11,
+        "scoped_accepted": 0,
+        "rejected": 11
+      },
+      "SR": {
+        "criteria": 15,
+        "scoped_accepted": 0,
+        "rejected": 15
+      },
+      "AT": {
+        "criteria": 15,
+        "scoped_accepted": 2,
+        "rejected": 13
+      },
+      "FP": {
+        "criteria": 20,
+        "scoped_accepted": 0,
+        "rejected": 20
+      }
+    },
+    "scope": "Sufficiency of retained evidence against the applicable criterion. A rejection means the submitted records do not establish the claim. No test result or engineering decision has been reversed.",
+    "remaining_headings": {
+      "scoped_accepted": 4,
+      "rejected": 9,
+      "full_acceptance_blocked": 13
+    },
+    "source_review_credit": "withheld",
+    "formal_proof_credit": "withheld",
+    "authority_decision": null
+  }
 }

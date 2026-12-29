@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "repository": "QRCS-CORP/DKTP",
-  "publication_id": "DKTP-ASSURANCE-20261228-R5",
+  "publication_id": "DKTP-ASSURANCE-20261228-R6",
   "publication_status": "consolidated_scoped_evidence_published",
   "path_base": "Assurance/",
   "source_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
-  "reconciled_repository_commit": "9586b3a37c9040e015f8496d38576f38588ac9d6",
+  "reconciled_repository_commit": "fb1f40fd47f7d019223a0b03dcfcfd2199ef0cd5",
   "components": [
     {
       "id": "DKTP",
@@ -62,7 +62,7 @@
     "integrity_manifest": "SHA256SUMS",
     "integrity_scope": "All files under Assurance except SHA256SUMS itself",
     "source_inventory": "../Release/manifest.json",
-    "current_source_review": "documentation_and_engineering_evidence_mapped_full_review_open",
+    "current_source_review": "evidence_dispositioned_full_review_blocked",
     "current_hosted_regression": "verified_10_of_10",
     "current_codeql": "three_uploads_verified_diagnostic_disposition_open",
     "public_qualification": "scoped_accepted",
@@ -75,9 +75,10 @@
     "residual_manifest": "campaign.json#/residual_manifest",
     "residual_scope": "fixed",
     "execution_ready": false,
-    "dependency_evidence": "dependency-map.json#/offline_functional_reference"
+    "dependency_evidence": "dependency-map.json#/offline_functional_reference",
+    "evidence_decisions": "campaign.json#/evidence_decisions"
   },
-  "supersedes": "DKTP-ASSURANCE-20261228-R4",
+  "supersedes": "DKTP-ASSURANCE-20261228-R5",
   "publication_date": "2026-12-28",
   "campaign_register": "campaign.json",
   "standard": "QRCS-PSAAS-1.1",
