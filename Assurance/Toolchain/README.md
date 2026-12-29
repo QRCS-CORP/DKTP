@@ -2,7 +2,7 @@
 
 ## Qualification disposition
 
-All 26 hosted jobs completed successfully. QRCS retained all 26 archives and verified them against their registered SHA-256 digests. Configuration and analytical acceptance remain separate decisions.
+All 26 hosted jobs completed successfully. QRCS retained all 26 archives and verified them against their registered SHA-256 digests. The [campaign record](../campaign.json) adds four shared synthetic control references and records runner images, workflow revisions and resolved actions. The original job and archive counts are unchanged.
 
 [Hosted execution and artifact register](hosted-evidence.json)
 
@@ -12,16 +12,16 @@ The register identifies seven successful hosted runs, comprising 26 successful j
 |---|---|---|---|
 | H-01 | Native build and CTest | Hosted Linux, Windows and macOS execution established | 51510382485 |
 | H-02 | ASan, UBSan, LSan | Synthetic clean and defect controls executed | 51516242439 |
-| H-03 | TSan | Race and clean controls executed; synchronized fixture equivalence to review | 51516242439 |
-| H-04 | Static analysis | Clang analyzer control and CodeQL execution established; CodeQL known-defect control evidence to reconcile | 51516242439, 51527609273 |
+| H-03 | TSan | Original expected race plus the SATP synchronized clean control, Clang 18.1.3 | 51516242439, 52162003615 |
+| H-04 | Static analysis | Clang analyzer and CodeQL extraction supplemented by the SATP CodeQL 2.27.7 known-result control | 51516242439, 51527609273, 52162003615 |
 | H-05 | Coverage | Exercised and unexercised fixture controls executed | 51516242439 |
 | H-06 | Fuzzing | Seeded and crashing fixture controls executed | 51516242439 |
-| H-07 | CBMC | Bounded safe and unsafe controls executed; unwinding evidence to reconcile | 51518957973 |
-| H-08 | dudect | Expected functional outcomes verified in three repetitions of each synthetic control | 51663611556 |
+| H-07 | CBMC | Unwinding verified in both original results. HKDS supplies the scoped negative trace for CBMC 6.6.0 | 51518957973, 52167139929 |
+| H-08 | dudect | Original observations retained. HKDS supplies six accepted trials within its recorded configuration | 51663611556, 52167139929 |
 | H-09 | BINSEC | Secure and insecure ELF32 outcomes verified | 51663611556 |
 | H-10 | Tamarin | Reachability, secrecy and counterexample controls executed | 51522765023 |
 | H-11 | ProVerif | Not selected; Tamarin is primary | — |
-| H-12 | Hosted platform | Native platform execution established; capability inventory to reconcile | 51510382485 |
+| H-12 | Hosted platform | Native execution on three OS classes. Linux x86-64 inventory verified for the observed runner | 51510382485 |
 | H-13 | Evidence pipeline | 26 archives retained with verified digests and ZIP integrity | 51694721938 |
 
 ## Analytical controls
@@ -34,7 +34,7 @@ The [final execution](https://github.com/QRCS-CORP/DKTP/actions/runs/51663611556
 | 2 | 26704.59 | 2.69 |
 | 3 | 27771.16 | 2.70 |
 
-The timing detector distinguished the two fixture classes in all three repetitions. The fixture uses GCC -O2 and a bounded 20 batches of 100000 measurements per clean trial. The exact upstream revision, sample-floor reconciliation and optimized-code inspection remain to be recorded for reproducible acceptance.
+The timing detector distinguished the two fixture classes in all three repetitions. The fixture uses GCC -O2 and a bounded 20 batches of 100000 measurements per clean trial. The [original archive](Archives/17799801787.zip) identifies revision `dc269651fb2567e46755cfb2a13d3875592968b5`. The shared control below has its own trial criteria and optimized-code review. Those criteria do not apply retroactively to the observations above.
 
 BINSEC 0.11.3 with OCaml 4.14.2 evaluated the ELF32 synthetic pair. The fixed control returned secure, with one completed path and no pending paths. The deliberately secret-dependent control returned insecure, identifying a control-flow leak and completing two paths. The qualified binary architecture is Intel 80386 ELF32.
 
@@ -42,4 +42,12 @@ BINSEC 0.11.3 with OCaml 4.14.2 evaluated the ELF32 synthetic pair. The fixed co
 
 Reuse equivalent accepted evidence rather than repeat controls. QSC primitive assurance belongs to the QSC campaign. The [campaign register](../campaign.json) separates earlier native fixtures from the audited revision. The [protocol assessment](../Components/DKTP/Analysis/README.md) records the limits of analytical and interoperability evidence.
 
-Analytical acceptance requires reconciliation of the remaining control details against A01 and identification of the tool, action, solver and fixture revisions.
+The four shared archives matched their registered SHA-256 digests. ZIP checks and all 39 internal member digests passed. The [campaign record](../campaign.json) retains the decisions, job IDs, digests and configuration limits. Shared archives remain subject to GitHub retention.
+
+| Capability | Scope of inheritance |
+|---|---|
+| H-03 and H-04 | The [SATP record](https://github.com/QRCS-CORP/SATP/blob/391c333385f197dfcf42281d9df176c64f796324/Assurance/campaign.json) and [job index](https://github.com/QRCS-CORP/SATP/blob/391c333385f197dfcf42281d9df176c64f796324/Assurance/index.json) supply the synchronized Clang 18.1.3 counter and CodeQL 2.27.7 C/C++ control. The original DKTP clean fixture had no worker threads. |
+| H-07 and H-08 | The [HKDS control record](https://github.com/QRCS-CORP/HKDS/blob/ad6fac98e06da5fee8167340e68dfce886f76b48/Assurance/Results/52167139929.json) supplies a CBMC 6.6.0 negative trace and six accepted timing trials with matching tool revision and GCC 13.3.0. No proof credit is assigned to the separate UNKNOWN assertion. |
+| H-12 | The [inventory](Archives/17737521776.zip) records Ubuntu 24.04.5 x86-64, Intel Xeon 6975P-C, Clang 18.1.3, CMake 3.31.6 and Ninja 1.13.2. CPU capabilities belong to this runner only. |
+
+Two configuration limits remain for broader reuse. The [BINSEC job](https://github.com/QRCS-CORP/DKTP/actions/runs/51663611556/job/159698600216) installed Z3 4.8.12, but the retained record does not identify the selected backend. The [Tamarin archive](Archives/17741393680.zip) reports Maude 3.2 as unsupported while recording a successful installation check. Preserve the original control results and resolve applicability of these limitations before broader reliance. H-11 was unselected.

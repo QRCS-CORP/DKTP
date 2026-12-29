@@ -2,18 +2,39 @@
 
 **28 December 2026 · QRCS-PSAAS 1.1 · Scoped functional acceptance**
 
-The [audited revision](../Results/README.md#audited-revision) passed ten CTest executable runs. The [source assessment](../Design/README.md) and [repair inventory](../../../../Release/manifest.json) describe the reviewed implementation. The [historical matrix](../Results/README.md#archived-linux-matrix) retains its own revision and execution counts.
+All ten hosted CTest executions passed on [the audited revision](../Results/README.md#audited-revision). Full public qualification remains open. The [campaign record](../../../campaign.json) separates the measurements by revision and records the source, toolchain and dependency comparisons. The [applicability register](../../../applicability.json) maps the original 70 TM, DR, SR, AT and FP identifiers to evidence and unresolved decisions. Those identifiers describe review criteria. They do not specify 70 tests.
 
-## Evidence boundaries
+## Recovered native evidence
 
-| Discipline | Recorded evidence and decision |
+| Record | Verified scope | Reuse decision |
+|---|---|---|
+| DKTP-10A and DKTP-10C | All four [primary transcripts](../Results/Archives/core-release-logs.zip) matched the archived originals. The 63 scalar and 189 accelerated group records matched all 252 native execution IDs. | Retain the original historical counts once. The consolidated index, branch copies and per-test reports refer to the same runs. |
+| DKTP-10D and DKTP-10D-R1 | The original and retry binary manifests match. Five of seven historical profiles have complete instrumented verdicts. | Retain 45 historical group passes. No transfer to the audited sanitizer matrix. |
+| Earlier source review | The [repair parent](https://github.com/QRCS-CORP/DKTP/commit/47892be038c125136ff1e5289b71de796a471f18) has a local 63-group verdict extract and a separate [seven-profile hosted result](https://github.com/QRCS-CORP/DKTP/actions/runs/52220344523/job/161484538357). The extract identifies its source log by digest. | The descriptions match the nine native groups across seven profiles. The full local log was unavailable for rehashing. Editorial changes preserve functional context. Use direct hosted evidence for the audited revision. |
+| Dependency provenance | The [QSC inventory](../../../dependency-map.json) matched all 355 original files, including the 353 build inputs. Earlier Linux workflow receipts confirm the same hosted pin as the audited native job. | The archive and the hosted pin differ. Keep the exact archive and checkout identities separate. |
+
+### Historical instrumentation
+
+The original Linux x86-64 scalar configuration used GCC 14.2 with ASan, UBSan and leak detection enabled. All 17 recorded DKTP inputs matched the historical digest list. Nine of those inputs changed before the audited revision. The original and follow-up transcripts contain the following native results.
+
+| Native profiles | Completed groups | Disposition |
+|---|---:|---|
+| ML-KEM, HQC and FrodoKEM with ML-DSA | 27 | Original passes. The repeated HQC result is counted once. |
+| HQC and FrodoKEM with SLH-DSA | 18 | Additional completed profiles in the selective follow-up. |
+| Classic McEliece with ML-DSA | 0 | The interrupted exchange has an observation and no final summary. Its disposition is open. |
+| Classic McEliece with SLH-DSA | 0 | A launch record exists without a completed result. The original register records no accepted run. |
+
+The two incomplete profiles account for 18 historical groups without a completed verdict. The separate connection failure was recorded in an ABI executable outside the public native matrix. The historical gap alone does not determine which current properties need further evidence.
+
+## Remaining public acceptance decisions
+
+| Area | Outstanding evidence or decision |
 |---|---|
-| Source and design | The December 27 review documents the repaired implementation and specification correspondence. The [historical register](../Design/pa01-register.json) lists ten objectives and twelve threats. Complete PSAAS review dispositions and full analytical acceptance remain open. |
-| Instrumentation and concurrency | The functional suite includes concurrent logging and loopback sessions. The historical instrumented series is incomplete, including an unresolved connection observation. Complete sanitizer, concurrency and fault-handling dispositions remain open. |
-| Static analysis | Three CodeQL 2.27.7 uploads completed on the audited revision. The public job logs leave alert disposition and analyzer acceptance unresolved. |
-| Production coverage | The [coverage record](../Results/coverage.json) counts functional observations. No line or branch measurement supports either production coverage target. |
-| Protocol analysis | PA-00 records tool controls. The catalogue lacks accepted DKTP-specific fuzzing, bounded verification, timing, binary and formal evidence for the required properties. |
-| Platforms and interoperability | The default profile passed on macOS ARM64, Windows and Ubuntu. Pinned Linux x64 covered all seven profiles. Broader platform coverage and independent endpoint interoperability remain open. The [fixture](../../../../Tests/README.md#test-coverage) bypasses the fixed-port listener. |
-| Dependencies | The [QSC comparison](../../../dependency-map.json) establishes the current Linux pin and its source relationship to specific component records. Historical archive equivalence, unpinned build identities and full property-level inheritance remain unresolved. |
+| Source, design and findings | Retain the [engineering repairs](../../../../Release/manifest.json) and [source correspondence](../Design/README.md). Complete the production-file dispositions, threat and design review, challenge review, required adversarial group mapping and finding dispositions. |
+| Instrumentation and analysis | Reconcile the historical sanitizer observations, current concurrency and fault evidence, and all required analyzer diagnostics. Historical Clang logs cover three source files across seven profiles. The three audited CodeQL uploads leave alert counts and triage unconfirmed. |
+| Coverage and fuzzing | [Production line and branch measurements](../Results/coverage.json) are absent. Reconcile the 95% line and 90% branch targets, feasibility exclusions and applicable predeclared fuzz budgets. |
+| Bounded, timing, binary and formal evidence | Resolve applicable protocol-specific properties under their documented assumptions. Required formal results need non-vacuity and implementation correspondence. Tool controls and the design paper supply supporting evidence only. |
+| Platforms and interoperability | Reconcile the advertised matrix with actual compiler and ISA evidence. The pinned Linux job covers all seven profiles. Windows, macOS ARM64 and the root Ubuntu job cover the default profile. Earlier independent-process records use older inputs. The current [loopback fixture](../../../../Tests/README.md#test-coverage) uses one process. Establish equivalent authenticated endpoint evidence covering integrity and state transitions. Distinct processes suffice for compatibility. |
+| Shared capabilities and QSC | Apply the [recorded control limits](../../../Toolchain/README.md#reuse-and-closure) and reconcile component properties for each relevant configuration. The top-level builds do not record the exact checkout. The RCS reference has matching source and restricted scope. The QSC catalogue defers the dedicated Classic McEliece campaign. |
 
-The [applicability register](../Results/applicability.json) and [campaign record](../../../campaign.json) preserve these distinctions. This assessment adds no executions, changes no acceptance thresholds and grants no commercial release authorization.
+The next decision is which obligations can close from existing review records or documented equivalence. The register authorizes no new jobs, private execution, waiver or commercial release.

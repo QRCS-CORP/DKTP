@@ -1,6 +1,6 @@
 # DKTP source inventory
 
-**DKTP-source-2026.12.28.1** · Public research and evaluation edition · QRCS Corporation
+**DKTP-source-2026.12.28.2** · Public research and evaluation edition · QRCS Corporation
 
 [Manifest](manifest.json) · [SHA-256 inventory](SHA256SUMS.txt) · [SPDX 2.3 bill of materials](sbom.spdx.json) · [Verification utility](verify.py) · [Evidence catalogue](../Assurance/README.md)
 

@@ -12,6 +12,6 @@ cmake --build build/core --parallel 2
 ctest --test-dir build/core -V -j1
 ```
 
-Use separate clean build directories and set CMAKE_C_FLAGS to the corresponding ISA flags in the configuration register for compatible hardware. Confirm CPU and OS support before accelerated execution. Do not mix library ISA settings. The archive digest identifies the original QSC input. Its Git equivalence remains unresolved.
+Use separate clean build directories and set CMAKE_C_FLAGS to the corresponding ISA flags in the configuration register for compatible hardware. Confirm CPU and OS support before accelerated execution. Do not mix library ISA settings. The archive digest identifies the original QSC input. All 355 archived files match the manifest. The hosted pin differs from this archive. The archive’s original Git commit is unknown.
 
 [Primary execution logs](../Results/Archives/core-release-logs.zip) contain the four original core-only CTest transcripts. The normalized catalogue preserves the original verdicts and group identities.

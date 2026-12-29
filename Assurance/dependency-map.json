@@ -22,7 +22,7 @@
   "evidence": "https://github.com/QRCS-CORP/QSC/tree/master/Assurance",
   "status": "dependency_pending",
   "invalidation": "The archive applies only to the original local matrix. Reassess affected evidence if the source, configuration or property changes. The audited hosted runs use the source selections below.",
-  "historical_scope": "DKTP-10A and DKTP-10C. The archive fields above describe those local executions.",
+  "historical_scope": "Historical native functional matrix and scalar instrumented observations only. The input archive is identified by digest. Its original Git checkout is unknown.",
   "hosted_baseline": "894eed4bc2163364b3d0cea212e1de3e5427f355",
   "native_linux": {
     "run_id": 52224638485,
@@ -165,6 +165,97 @@
       "status": "dedicated_campaign_deferred"
     },
     "inheritance": "partial",
-    "decision": "The native Linux pin and the RCS qualification reference share the complete Source/QSC tree. Retain the QSC limits on broader technical acceptance. Profile-specific inheritance remains open. The historical archive and unpinned jobs retain their original provenance."
+    "decision": "The hosted pin matches the RCS qualification source tree. Component conditions and configuration limits remain in effect. Reconcile the applicable properties per profile. Keep the historical archive and builds selecting master separate."
+  },
+  "archive_verification": {
+    "date": "2026-12-28",
+    "zip_crc": "verified",
+    "source_digest_matches": 355,
+    "reference_build_inputs": 353,
+    "reference_build_digest_matches": 353,
+    "reference_build_manifest_sha256": "598a0d73a7c1768738862af9a5e6485b8fb4b061261bd9eaa23a2e773a6f1cd3",
+    "reference_build_scope": "DKTP-11 build inventory. The full archive also contains project filters and a per-user project settings file.",
+    "compared_with": "022145f53b96213353856b753f03fdccd5ca6945",
+    "method": "Compare same-path Git blob IDs in Source/QSC, first byte for byte, then after converting CRLF to LF on the archive side only. Counts use the archive as the denominator.",
+    "all_archive_files": {
+      "exact": 293,
+      "line_endings_only": 49,
+      "unmatched": 13
+    },
+    "reference_build_files": {
+      "exact": 293,
+      "line_endings_only": 47,
+      "unmatched": 13
+    },
+    "unmatched_paths": [
+      "doxymain.h",
+      "tlssigalgs.c",
+      "tlssigalgs.h",
+      "tlssignerdefault.c",
+      "tlssignerdefault.h",
+      "tlssocket.c",
+      "tlstypes.h",
+      "x509csr.c",
+      "x509key.c",
+      "x509pem.c",
+      "x509sigver.c",
+      "x509spki.c",
+      "x509spki.h"
+    ],
+    "additional_paths_at_pin": 17,
+    "decision": "Archive integrity verified. The historical QSC archive and the hosted pin are distinct inputs. File differences alone do not determine the impact on any given property. The archive has no attested checkout commit."
+  },
+  "prior_native_linux": {
+    "scope": "Selected earlier Ubuntu jobs. These observations supply checkout provenance only. Each has its own original test result. No additions to the audited counts.",
+    "jobs": [
+      {
+        "run_id": 49203269190,
+        "job_id": 151365530695,
+        "url": "https://github.com/QRCS-CORP/DKTP/actions/runs/49203269190/job/151365530695",
+        "checkout_receipt": [
+          "2026-12-14T03:08:56.8139000Z Image: ubuntu-24.04",
+          "2026-12-14T03:08:58.5544835Z 9586b3a37c9040e015f8496d38576f38588ac9d6",
+          "2026-12-14T03:09:03.1736264Z 022145f53b96213353856b753f03fdccd5ca6945",
+          "2026-12-14T03:09:04.0272581Z -- The C compiler identification is GNU 13.3.0",
+          "2026-12-14T03:11:29.8633659Z 100% tests passed, 0 tests failed out of 7"
+        ]
+      },
+      {
+        "run_id": 49206076396,
+        "job_id": 151374647215,
+        "url": "https://github.com/QRCS-CORP/DKTP/actions/runs/49206076396/job/151374647215",
+        "checkout_receipt": [
+          "2026-12-14T03:32:55.3620897Z Image: ubuntu-24.04",
+          "2026-12-14T03:32:57.1863026Z a49a61b9cf825f687c0169031c5bf6c0fcb0001c",
+          "2026-12-14T03:33:01.6141792Z 022145f53b96213353856b753f03fdccd5ca6945",
+          "2026-12-14T03:33:02.6868167Z -- The C compiler identification is GNU 13.3.0",
+          "2026-12-14T03:34:32.5640210Z 100% tests passed, 0 tests failed out of 7"
+        ]
+      },
+      {
+        "run_id": 51495737011,
+        "job_id": 159142085476,
+        "url": "https://github.com/QRCS-CORP/DKTP/actions/runs/51495737011/job/159142085476",
+        "checkout_receipt": [
+          "2026-12-24T02:55:27.5562935Z Image: ubuntu-24.04",
+          "2026-12-24T02:55:29.5015199Z 99cea0d066253b541ef4b0f7c78a67d5b955fc14",
+          "2026-12-24T02:55:33.6517345Z 022145f53b96213353856b753f03fdccd5ca6945",
+          "2026-12-24T02:55:33.9844217Z -- The C compiler identification is GNU 13.3.0",
+          "2026-12-24T02:58:05.3684548Z 100% tests passed, 0 tests failed out of 7"
+        ]
+      },
+      {
+        "run_id": 52220344523,
+        "job_id": 161484538357,
+        "url": "https://github.com/QRCS-CORP/DKTP/actions/runs/52220344523/job/161484538357",
+        "checkout_receipt": [
+          "2026-12-28T03:55:25.5088704Z Image: ubuntu-24.04",
+          "2026-12-28T03:55:27.4704241Z 47892be038c125136ff1e5289b71de796a471f18",
+          "2026-12-28T03:55:31.2767838Z 022145f53b96213353856b753f03fdccd5ca6945",
+          "2026-12-28T03:55:31.7552200Z -- The C compiler identification is GNU 13.3.0",
+          "2026-12-28T03:57:03.3402377Z 100% tests passed, 0 tests failed out of 7"
+        ]
+      }
+    ]
   }
 }

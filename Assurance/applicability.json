@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "component": "DKTP",
   "disciplines": [
     {
@@ -32,26 +32,40 @@
     {
       "discipline": "Extended platform qualification",
       "applicability": "required",
-      "status": "planned",
-      "rationale": "The default profile passed on a macOS ARM64 runner. All-profile Windows and macOS evidence and wider ARM64 qualification remain open."
+      "status": "partial",
+      "rationale": "Seven profiles on pinned Linux x64 and one profile on each root platform are verified. Reconcile the advertised platform, compiler, profile and ISA matrix with actual flags and capability evidence. No full cross-product requirement is inferred.",
+      "evidence": "campaign.json"
     },
     {
-      "discipline": "ASan/UBSan",
+      "discipline": "ASan/UBSan and leak detection",
       "applicability": "required",
       "status": "inconclusive",
-      "rationale": "The historical instrumented series is incomplete. The unresolved connection observation has no accepted disposition in this public package."
+      "rationale": "Five historical profiles completed 45 groups with leak detection enabled. Two McEliece profiles lack a completed verdict. One native exchange observation remains unresolved. The ABI failure is separate. Assess transfer to the repaired build by property and disposition the observation.",
+      "evidence": "campaign.json",
+      "methods": [
+        "ASan",
+        "UBSan",
+        "LSan"
+      ]
     },
     {
-      "discipline": "statistical timing and semantic machine code",
+      "discipline": "Timing and binary analysis",
       "applicability": "required",
-      "status": "planned",
-      "rationale": "The retained detector controls establish tool operation only. No accepted DKTP measurement or binary result is recorded."
+      "status": "unresolved",
+      "rationale": "Shared controls establish detector operation only. Each applicable protocol-owned property needs a scoped result or justified disposition. Inherit primitive evidence from QSC.",
+      "evidence": "campaign.json",
+      "methods": [
+        "dudect",
+        "BINSEC",
+        "optimized-code review"
+      ]
     },
     {
-      "discipline": "protocol formal design",
+      "discipline": "Architecture, design and formal correspondence",
       "applicability": "required",
       "status": "inconclusive",
-      "rationale": "Conditional original formal analysis; full implementation correspondence not accepted."
+      "rationale": "Reconcile the historical threat model and ten objectives with the current design. The paper and controls do not establish accepted implementation correspondence, required proofs or non-vacuity.",
+      "evidence": "Components/DKTP/Design/README.md"
     },
     {
       "discipline": "commercial SDK bindings",
@@ -69,51 +83,335 @@
       "discipline": "Production source review",
       "applicability": "required",
       "status": "partial",
-      "rationale": "The public record links the repairs, source correspondence and current regression. Full source-review dispositions under PSAAS remain unconfirmed.",
+      "rationale": "The source audit and repair history are retained. Complete per-file and cross-file review dispositions, challenge review and the final finding ledger are unconfirmed.",
       "evidence": "Components/DKTP/Design/README.md"
     },
     {
       "discipline": "Production line and branch coverage",
       "applicability": "required",
       "status": "unresolved",
-      "rationale": "The functional matrix counts named groups. Both production coverage fields remain null.",
-      "evidence": "Components/DKTP/Results/coverage.json"
+      "rationale": "No production measurements were recovered. Record feasible line and branch coverage and justify exclusions.",
+      "evidence": "Components/DKTP/Results/coverage.json",
+      "target_percent": {
+        "lines": 95,
+        "branches": 90
+      },
+      "observed_percent": {
+        "lines": null,
+        "branches": null
+      }
     },
     {
       "discipline": "Static analysis",
       "applicability": "required",
       "status": "partial",
-      "rationale": "Three CodeQL analyses uploaded successfully. Alert triage and product analyzer acceptance are unconfirmed.",
+      "rationale": "Historical Clang logs cover three native C files over seven profiles. Three audited CodeQL uploads establish execution only. Reconcile current coverage, diagnostics and dispositions. The historical count is not a count of current issues.",
       "evidence": "campaign.json"
     },
     {
       "discipline": "Concurrency and fault handling",
       "applicability": "required",
       "status": "partial",
-      "rationale": "The native suite covers concurrent logging and loopback sessions. No complete integrated instrumentation or fault disposition is recorded.",
-      "evidence": "Components/DKTP/Results/results.json"
+      "rationale": "Functional logging and loopback observations are retained. Historical instrumented process and fault records do not establish current public lifecycle, shared-state and failure-path dispositions.",
+      "evidence": "campaign.json"
     },
     {
       "discipline": "Protocol fuzzing and bounded verification",
       "applicability": "required",
       "status": "unresolved",
-      "rationale": "Only tool controls are indexed for these disciplines. Product acceptance is unconfirmed.",
-      "evidence": "Toolchain/README.md"
+      "rationale": "No accepted DKTP budget results or bounded property records were recovered. Determine the applicable protocol properties and document their evidence or authorized alternatives.",
+      "evidence": "campaign.json",
+      "methods": [
+        "fuzzing",
+        "bounded verification"
+      ]
     },
     {
       "discipline": "Independent interoperability",
       "applicability": "required",
-      "status": "unresolved",
-      "rationale": "The native fixtures use the same implementation on connected loopback sockets and bypass the fixed-port listener.",
-      "evidence": "../Tests/README.md"
+      "status": "partial",
+      "rationale": "Historical process results provide compatibility context. Current loopback tests run in one process. No equivalent current independent-process record establishes authentication, data integrity and state transitions. Independent implementation conformance is a separate claim.",
+      "evidence": "campaign.json"
     },
     {
       "discipline": "Dependency inheritance",
       "applicability": "required",
       "status": "partial",
-      "rationale": "The seven-profile Linux pin is verified. The top-level builds do not establish the resolved QSC commit. Property-specific inheritance remains open.",
+      "rationale": "Historical archive hashes and earlier Linux pins verified. The archive and hosted tree differ. Root CMake jobs lack an exact resolved QSC identity. Reconcile configuration and property limits per component, including the deferred Classic McEliece campaign.",
       "evidence": "dependency-map.json"
+    },
+    {
+      "discipline": "Required adversarial groups",
+      "applicability": "required",
+      "status": "partial",
+      "evidence": "Components/DKTP/Results/results.json",
+      "rationale": "The nine native regression groups support selected requirements only. The AT catalogue lacks complete disposition against the audited baseline."
+    },
+    {
+      "discipline": "Hosted capability inheritance",
+      "applicability": "required",
+      "status": "partial",
+      "evidence": "Toolchain/README.md",
+      "rationale": "Shared evidence supplies four control decisions. H-12 is verified on the observed runner. Preserve H-09 solver and H-10 version limitations until applicability or compatibility is dispositioned."
+    },
+    {
+      "discipline": "Commercial ABI, SDK packaging and gateway execution",
+      "applicability": "not_applicable",
+      "status": "not_applicable",
+      "rationale": "Outside public native qualification. An ABI-only observation has no public native failure credit. Shared native observations retain their own impact review."
+    },
+    {
+      "discipline": "ProVerif H-11",
+      "applicability": "not_applicable",
+      "status": "not_applicable",
+      "rationale": "Optional tool not selected for this campaign."
+    },
+    {
+      "discipline": "Dedicated physical leakage hardware",
+      "applicability": "not_applicable",
+      "status": "not_applicable",
+      "rationale": "Outside the hosted public scope under PSAAS 1.1 section 4."
     }
   ],
-  "path_base": "Assurance/"
+  "path_base": "Assurance/",
+  "scope": "PSAAS 1.1 sections 4 and 5. Headings group existing acceptance obligations. Counts of headings or property references are not counts of missing tests.",
+  "property_basis": "Original PSAAS catalogue IDs. The historical DKTP-TM and DKTP-PA01 IDs are separate namespaces. Links identify relevant evidence only. No inference of completed execution, impact equivalence or analytical acceptance.",
+  "property_groups": [
+    {
+      "property_ids": [
+        "TM-01",
+        "TM-02",
+        "TM-03",
+        "TM-04",
+        "TM-05",
+        "TM-06",
+        "TM-07",
+        "TM-08",
+        "TM-09"
+      ],
+      "discipline": "Architecture, design and formal correspondence",
+      "evidence_ids": [
+        "DKTP-DESIGN-01",
+        "DKTP-TM-01",
+        "DKTP-TM-02",
+        "DKTP-TM-03",
+        "DKTP-TM-04",
+        "DKTP-TM-05",
+        "DKTP-TM-06",
+        "DKTP-TM-07",
+        "DKTP-TM-08",
+        "DKTP-TM-09",
+        "DKTP-TM-10",
+        "DKTP-TM-11",
+        "DKTP-TM-12"
+      ],
+      "reuse": "partial",
+      "residual_obligation": "Confirm applicability and disposition against the current architecture and trust boundaries."
+    },
+    {
+      "property_ids": [
+        "DR-01",
+        "DR-02",
+        "DR-03",
+        "DR-04",
+        "DR-05",
+        "DR-06",
+        "DR-07",
+        "DR-08",
+        "DR-09",
+        "DR-10",
+        "DR-11"
+      ],
+      "discipline": "Architecture, design and formal correspondence",
+      "evidence_ids": [
+        "DKTP-DESIGN-01",
+        "DKTP-PA01-C01",
+        "DKTP-PA01-C02",
+        "DKTP-PA01-C03",
+        "DKTP-PA01-C04",
+        "DKTP-PA01-C05",
+        "DKTP-PA01-C06",
+        "DKTP-PA01-C07",
+        "DKTP-PA01-C08",
+        "DKTP-PA01-C09",
+        "DKTP-PA01-C10"
+      ],
+      "reuse": "partial",
+      "residual_obligation": "Complete the design and source correspondence decisions under current assumptions."
+    },
+    {
+      "property_ids": [
+        "SR-01",
+        "SR-02",
+        "SR-03",
+        "SR-04",
+        "SR-05",
+        "SR-06",
+        "SR-07",
+        "SR-08",
+        "SR-09",
+        "SR-10",
+        "SR-11",
+        "SR-12",
+        "SR-13",
+        "SR-14",
+        "SR-15"
+      ],
+      "discipline": "Production source review",
+      "evidence_ids": [
+        "DKTP-DESIGN-01"
+      ],
+      "reuse": "partial",
+      "residual_obligation": "Account for all nine native C and API header files, cross-file review and findings. Exclude the documentation-only header from the production denominator."
+    },
+    {
+      "property_ids": [
+        "AT-01"
+      ],
+      "discipline": "Required adversarial groups",
+      "evidence_ids": [
+        "QSA-DKTP-CORE-001",
+        "QSA-DKTP-CORE-002",
+        "QSA-DKTP-CORE-003",
+        "QSA-DKTP-CORE-004",
+        "QSA-DKTP-CORE-006",
+        "QSA-DKTP-CORE-008",
+        "QSA-DKTP-CORE-009"
+      ],
+      "reuse": "partial",
+      "residual_obligation": "Retain functional coverage within the observed lifecycle and boundary cases."
+    },
+    {
+      "property_ids": [
+        "AT-03",
+        "AT-06",
+        "AT-13"
+      ],
+      "discipline": "Required adversarial groups",
+      "evidence_ids": [
+        "QSA-DKTP-CORE-004",
+        "QSA-DKTP-CORE-005"
+      ],
+      "reuse": "partial",
+      "residual_obligation": "Retain credential and profile observations. Resolve the remaining assertions independently."
+    },
+    {
+      "property_ids": [
+        "AT-07",
+        "AT-08",
+        "AT-09",
+        "AT-11"
+      ],
+      "discipline": "Required adversarial groups",
+      "evidence_ids": [
+        "QSA-DKTP-CORE-007",
+        "QSA-DKTP-CORE-008",
+        "QSA-DKTP-CORE-009"
+      ],
+      "reuse": "partial",
+      "residual_obligation": "Concurrency, exchanges and successful ratchets provide context. Failure and isolation dispositions remain incomplete."
+    },
+    {
+      "property_ids": [
+        "AT-02",
+        "AT-04",
+        "AT-05",
+        "AT-12",
+        "AT-14"
+      ],
+      "discipline": "Required adversarial groups",
+      "evidence_ids": [],
+      "reuse": "unresolved",
+      "residual_obligation": "No complete current disposition is established by the named regression results."
+    },
+    {
+      "property_ids": [
+        "AT-10"
+      ],
+      "discipline": "Concurrency and fault handling",
+      "evidence_ids": [],
+      "reuse": "unresolved",
+      "residual_obligation": "No equivalent audited native fault disposition recovered."
+    },
+    {
+      "property_ids": [
+        "AT-15"
+      ],
+      "discipline": "Independent interoperability",
+      "evidence_ids": [
+        "QSA-DKTP-CORE-001",
+        "QSA-DKTP-CORE-008",
+        "QSA-DKTP-CORE-009"
+      ],
+      "reuse": "partial",
+      "residual_obligation": "Current fixtures provide framing and loopback context. Resolve independent endpoint compatibility separately."
+    },
+    {
+      "property_ids": [
+        "FP-01"
+      ],
+      "discipline": "Architecture, design and formal correspondence",
+      "evidence_ids": [
+        "DKTP-DESIGN-01"
+      ],
+      "reuse": "unresolved",
+      "residual_obligation": "Record executability and non-vacuity for the applicable model."
+    },
+    {
+      "property_ids": [
+        "FP-02",
+        "FP-03",
+        "FP-05",
+        "FP-07",
+        "FP-08",
+        "FP-09",
+        "FP-13",
+        "FP-17",
+        "FP-18"
+      ],
+      "discipline": "Architecture, design and formal correspondence",
+      "evidence_ids": [
+        "DKTP-PA01-C01",
+        "DKTP-PA01-C02",
+        "DKTP-PA01-C05"
+      ],
+      "reuse": "partial",
+      "residual_obligation": "Map applicable authentication, agreement, transcript and session claims to proof records and code."
+    },
+    {
+      "property_ids": [
+        "FP-04",
+        "FP-06",
+        "FP-14",
+        "FP-15",
+        "FP-16",
+        "FP-20"
+      ],
+      "discipline": "Architecture, design and formal correspondence",
+      "evidence_ids": [
+        "DKTP-PA01-C03",
+        "DKTP-PA01-C04",
+        "DKTP-PA01-C06",
+        "DKTP-PA01-C07"
+      ],
+      "reuse": "partial",
+      "residual_obligation": "Map applicable confidentiality and state claims to proof records and code."
+    },
+    {
+      "property_ids": [
+        "FP-10",
+        "FP-11",
+        "FP-12",
+        "FP-19"
+      ],
+      "discipline": "Architecture, design and formal correspondence",
+      "evidence_ids": [
+        "DKTP-PA01-C01",
+        "DKTP-PA01-C05",
+        "DKTP-PA01-C06"
+      ],
+      "reuse": "unresolved",
+      "residual_obligation": "Disposition depends on the documented compromise assumptions. Do not infer a broader security guarantee."
+    }
+  ]
 }

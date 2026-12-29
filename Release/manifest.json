@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "DKTP-source-2026.12.28.1",
+  "version": "DKTP-source-2026.12.28.2",
   "repository": "https://github.com/QRCS-CORP/DKTP",
   "classification": "public research and evaluation source",
   "audit_parent_commit": "47892be038c125136ff1e5289b71de796a471f18",
@@ -24,7 +24,7 @@
   ],
   "revision": "DKTPE-AUDIT-06",
   "overlays": [],
-  "payload_sha256": "c9e662a33c7d34f84913f58183c29f0f8090657f2f0c5897420cf33ac82ce152",
+  "payload_sha256": "1456a6bdb098793022e5b4b9d137186dfad3e2a3a15396d5b5bd9d8c3f71422d",
   "payload_entries": 173,
   "payload_scope": "SHA-256 of the UTF-8 SHA256SUMS.txt lines outside Release/ in canonical path order including LF endings.",
   "inventory": "Release/SHA256SUMS.txt",
@@ -126,7 +126,7 @@
   "assurance_publication": {
     "date": "2026-12-28",
     "audited_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
-    "previous_inventory": "DKTP-source-2026.12.27.1",
-    "scope": "Assurance evidence, documentation and inventory metadata only. Native sources, build inputs, tests and workflows are unchanged."
+    "previous_inventory": "DKTP-source-2026.12.28.1",
+    "scope": "Historical evidence recovery and applicability records only. Native sources, dependencies, build inputs, tests and workflows are unchanged."
   }
 }

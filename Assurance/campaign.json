@@ -12,7 +12,7 @@
     "engineering_audit": "complete_for_recorded_scope",
     "source_repairs": "integrated",
     "functional_regression": "verified_for_measured_configurations",
-    "assurance_reconciliation": "complete_for_retained_records",
+    "assurance_reconciliation": "retained_evidence_mapped",
     "protocol_assurance": "scoped_accepted"
   },
   "baseline": {
@@ -31,7 +31,7 @@
     "audit_parent": "47892be038c125136ff1e5289b71de796a471f18",
     "parent_regression": "https://github.com/QRCS-CORP/DKTP/actions/runs/52220344523",
     "source_changes": "The source inventory records the repair history. The subsequent assurance publication changes records and inventory metadata only.",
-    "impact": "All 17 historical inputs match the reconciled archive revision. Eight match the audited revision byte for byte. The comparison includes documentation changes. Historical measurements remain assigned to their original inputs.",
+    "impact": "The 17 historical inputs match the archive reference. Nine changed before the audited revision. Earlier functional observations remain valid in their recorded configurations. No automatic transfer of instrumentation, analyzer, formal or platform acceptance.",
     "historical_input_comparison": {
       "reference": "9586b3a37c9040e015f8496d38576f38588ac9d6",
       "record": "Components/DKTP/Configurations/source-sha256.txt",
@@ -49,6 +49,31 @@
         "DKTP/kex.h",
         "Tests/dktptest.c"
       ]
+    },
+    "repair_parent_comparison": {
+      "reference": "47892be038c125136ff1e5289b71de796a471f18",
+      "target": "894eed4bc2163364b3d0cea212e1de3e5427f355",
+      "method": "Compare Git blob IDs for the native CMake inputs and test harness. For changed native C and header files, compare nonblank lines after removing comments and trimming line edges while preserving literals.",
+      "editorial_comparison_matches": [
+        "DKTP/client.c",
+        "DKTP/client.h",
+        "DKTP/dktp.c",
+        "DKTP/dktp.h",
+        "DKTP/dktpcommon.h",
+        "DKTP/doxymain.h",
+        "DKTP/kex.c",
+        "DKTP/kex.h"
+      ],
+      "unchanged_inputs": [
+        "CMakeLists.txt",
+        "DKTP/CMakeLists.txt",
+        "Tests/CMakeLists.txt",
+        "Tests/dktptest.c",
+        "Tests/dktptest_client.c",
+        "Tests/dktptest_client.h",
+        "scripts/verify-qsc.cmake"
+      ],
+      "decision": "The repair-parent regression supports functional continuity. The source comparison does not establish binary equivalence. Use the direct audited jobs for the current CTest total."
     }
   },
   "register_references": {
@@ -65,14 +90,18 @@
   },
   "execution_policy": "Evidence recovery only. No dispatch, repetition or additional campaign scope.",
   "evidence_recovery": {
-    "public_runs_listed": 174,
     "review_date": "2026-12-28",
     "audited_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
     "locations": [
       "Public main tree",
       "GitHub Actions run and artifact listings",
       "Job logs for the audited revision",
-      "Published QSC catalogue"
+      "Published QSC catalogue",
+      "Public repair branch and earlier Linux checkout receipts",
+      "Original qualification archives and consolidated member inventory",
+      "Public distribution snapshot and QSC archive",
+      "Retained public-core verdict extracts and shared qualification registers",
+      "Published cross-project PA-00 control records and their GitHub artifacts"
     ],
     "selection": "Final Build, Native Linux and CodeQL jobs at the audited revision. Keep parent jobs, earlier builds, local verification and infrastructure controls separate.",
     "historical_claims": [
@@ -87,7 +116,7 @@
       "archives": 26,
       "internal_manifests": 9,
       "internal_member_hashes_verified": 64,
-      "acceptance": "Archive integrity verified. Control-specific analytical acceptance remains separate.",
+      "acceptance": "Execution environment and control results reconciled for the recorded scopes. H-09 solver provenance and H-10 version compatibility remain qualified by the limits below. No product credit.",
       "native_controls": [
         {
           "artifact_id": 17743314116,
@@ -117,7 +146,559 @@
           "member": "LastTest.log",
           "scope": "Earlier default-profile fixture. Excluded from current regression totals."
         }
+      ],
+      "configuration_provenance": {
+        "method": "Workflow blobs at original revisions, runner images and resolved action SHAs from selected job logs. External entries identify only the consulted attempt and jobs.",
+        "runs": [
+          {
+            "repo": "DKTP",
+            "run_id": 51510382485,
+            "head": "96bdcbbbd72be2098f9cd8f37d92439d0f7650fe",
+            "workflow": ".github/workflows/assurance-pa00-preflight.yml",
+            "blob": "fe56f1c8f2f1b3f785998c54037d38fd4d578407",
+            "attempt": 1,
+            "jobs_by_environment": [
+              {
+                "job_ids": [
+                  159190117089
+                ],
+                "image": "macos-15-arm64",
+                "version": "20261215.0602.1",
+                "actions": {
+                  "actions/checkout@v5": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+                  "actions/upload-artifact@v4": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+                  "ilammy/msvc-dev-cmd@v1": "0b201ec74fa43914dc39ae48a89fd1d8cb592756"
+                }
+              },
+              {
+                "job_ids": [
+                  159190117278
+                ],
+                "image": "ubuntu-24.04",
+                "version": "20261129.29.1",
+                "actions": {
+                  "actions/checkout@v5": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+                  "actions/upload-artifact@v4": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+                  "ilammy/msvc-dev-cmd@v1": "0b201ec74fa43914dc39ae48a89fd1d8cb592756"
+                }
+              },
+              {
+                "job_ids": [
+                  159190117373
+                ],
+                "image": "windows-2022",
+                "version": "20261213.394.1",
+                "actions": {
+                  "actions/checkout@v5": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+                  "actions/upload-artifact@v4": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+                  "ilammy/msvc-dev-cmd@v1": "0b201ec74fa43914dc39ae48a89fd1d8cb592756"
+                }
+              },
+              {
+                "job_ids": [
+                  159190117351
+                ],
+                "image": "ubuntu-24.04",
+                "version": "20261129.29.1",
+                "actions": {
+                  "actions/upload-artifact@v4": "ea165f8d65b6e75b540449e92b4886f43607fa02"
+                }
+              }
+            ]
+          },
+          {
+            "repo": "DKTP",
+            "run_id": 51516242439,
+            "head": "9f4fb723ceb7ddbcc1190f11eb6068804914a4cf",
+            "workflow": ".github/workflows/assurance-pa00-runtime.yml",
+            "blob": "cb9f4b000c3e16f66dcee8b6eaf430f5c0b39d92",
+            "attempt": 1,
+            "jobs_by_environment": [
+              {
+                "job_ids": [
+                  159209135766,
+                  159209136076,
+                  159209136079,
+                  159209136201,
+                  159209136254,
+                  159209136256,
+                  159209136419
+                ],
+                "image": "ubuntu-24.04",
+                "version": "20261129.29.1",
+                "actions": {
+                  "actions/upload-artifact@v4": "ea165f8d65b6e75b540449e92b4886f43607fa02"
+                }
+              }
+            ]
+          },
+          {
+            "repo": "DKTP",
+            "run_id": 51518957973,
+            "head": "ad8a91985dfa5c6b7afe601c3bce68e40fdd4423",
+            "workflow": ".github/workflows/assurance-pa00-analytical.yml",
+            "blob": "b2e74c0ee0654446b6d0725c6c12f2ffcfbdda45",
+            "attempt": 1,
+            "jobs_by_environment": [
+              {
+                "job_ids": [
+                  159217931824,
+                  159217932279,
+                  159217932281,
+                  159217932296
+                ],
+                "image": "ubuntu-24.04",
+                "version": "20261129.29.1",
+                "actions": {
+                  "actions/upload-artifact@v4": "ea165f8d65b6e75b540449e92b4886f43607fa02"
+                }
+              }
+            ]
+          },
+          {
+            "repo": "DKTP",
+            "run_id": 51522765023,
+            "head": "636af5f99d4131c8ff3f348f3484f720f3f2bc66",
+            "workflow": ".github/workflows/assurance-pa00-formal.yml",
+            "blob": "3974387df178a8565d69bda0704229afef9fdb8e",
+            "attempt": 1,
+            "jobs_by_environment": [
+              {
+                "job_ids": [
+                  159230225107,
+                  159230225500,
+                  159230225501
+                ],
+                "image": "ubuntu-24.04",
+                "version": "20261129.29.1",
+                "actions": {
+                  "actions/upload-artifact@v4": "ea165f8d65b6e75b540449e92b4886f43607fa02"
+                }
+              }
+            ]
+          },
+          {
+            "repo": "DKTP",
+            "run_id": 51525540171,
+            "head": "1ac8133f5e2d25a25b6405fd0193a609439ef448",
+            "workflow": ".github/workflows/assurance-pa00-final.yml",
+            "blob": "6616bf84e3b7216e2c549f9a38059da1fb9548f4",
+            "attempt": 1,
+            "jobs_by_environment": [
+              {
+                "job_ids": [
+                  159239294328,
+                  159239294899,
+                  159239294928
+                ],
+                "image": "ubuntu-24.04",
+                "version": "20261129.29.1",
+                "actions": {
+                  "actions/upload-artifact@v4": "ea165f8d65b6e75b540449e92b4886f43607fa02"
+                }
+              }
+            ]
+          },
+          {
+            "repo": "DKTP",
+            "run_id": 51527609273,
+            "head": "9fda75d6fbb2777cc0ef83d22c8eed921a4f5d35",
+            "workflow": ".github/workflows/assurance-pa00-closure.yml",
+            "blob": "7b3ae479ca11b2ecf21d3f711485f01ee7ff91bc",
+            "attempt": 1,
+            "jobs_by_environment": [
+              {
+                "job_ids": [
+                  159246012079
+                ],
+                "image": "ubuntu-24.04",
+                "version": "20261129.29.1",
+                "actions": {
+                  "actions/checkout@v5": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+                  "actions/upload-artifact@v4": "ea165f8d65b6e75b540449e92b4886f43607fa02"
+                }
+              },
+              {
+                "job_ids": [
+                  159246012532
+                ],
+                "image": "ubuntu-24.04",
+                "version": "20261129.29.1",
+                "actions": {
+                  "actions/checkout@v5": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+                  "actions/upload-artifact@v4": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+                  "github/codeql-action@v4": "536ab0cf61cdc964bbc218ac93b5274e7c297b2c"
+                }
+              },
+              {
+                "job_ids": [
+                  159246012697
+                ],
+                "image": "ubuntu-24.04",
+                "version": "20261129.29.1",
+                "actions": {
+                  "actions/upload-artifact@v4": "ea165f8d65b6e75b540449e92b4886f43607fa02"
+                }
+              }
+            ]
+          },
+          {
+            "repo": "DKTP",
+            "run_id": 51663611556,
+            "head": "b480c0f78e273bba7349508a22a26d2bc0064e3d",
+            "workflow": ".github/workflows/assurance-pa00-scope.yml",
+            "blob": "8fb1b4c7206319edddeabe435440ef70c7134f62",
+            "attempt": 1,
+            "jobs_by_environment": [
+              {
+                "job_ids": [
+                  159698600216
+                ],
+                "image": "ubuntu-24.04",
+                "version": "20261129.29.1",
+                "actions": {
+                  "actions/upload-artifact@v4": "ea165f8d65b6e75b540449e92b4886f43607fa02"
+                }
+              },
+              {
+                "job_ids": [
+                  159698600645
+                ],
+                "image": "ubuntu-24.04",
+                "version": "20261129.29.1",
+                "actions": {
+                  "actions/checkout@v5": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+                  "actions/upload-artifact@v4": "ea165f8d65b6e75b540449e92b4886f43607fa02"
+                }
+              }
+            ]
+          },
+          {
+            "repo": "SATP",
+            "run_id": 52162003615,
+            "head": "6a1a4e4d516f18dc1f66fc2abecb2db6b7117e7c",
+            "workflow": ".github/workflows/satp-public-residual.yml",
+            "blob": "9260b265680f23f2d1c2b9a64d60a78c942e76c9",
+            "attempt": 1,
+            "jobs_by_environment": [
+              {
+                "job_ids": [
+                  161296927006,
+                  161296927011
+                ],
+                "image": "ubuntu-24.04",
+                "version": "20261129.29.1",
+                "actions": {
+                  "actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+                  "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+                  "ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756": "0b201ec74fa43914dc39ae48a89fd1d8cb592756"
+                }
+              }
+            ]
+          },
+          {
+            "repo": "HKDS",
+            "run_id": 52167139929,
+            "head": "443125862985dd00a0599ebf0f64cac852e6b580",
+            "workflow": ".github/workflows/hkds-pa00-controls.yml",
+            "blob": "a7e9f6fc3a4f034e0bbb50ff3e7ee51e5cfa9217",
+            "attempt": 1,
+            "jobs_by_environment": [
+              {
+                "job_ids": [
+                  161313451923,
+                  161313452304
+                ],
+                "image": "ubuntu-24.04",
+                "version": "20261129.29.1",
+                "actions": {
+                  "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+                  "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+                  "github/codeql-action@536ab0cf61cdc964bbc218ac93b5274e7c297b2c": "536ab0cf61cdc964bbc218ac93b5274e7c297b2c"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "shared_capabilities": {
+        "source_registers": [
+          "https://github.com/QRCS-CORP/SATP/blob/391c333385f197dfcf42281d9df176c64f796324/Assurance/campaign.json",
+          "https://github.com/QRCS-CORP/SATP/blob/391c333385f197dfcf42281d9df176c64f796324/Assurance/index.json",
+          "https://github.com/QRCS-CORP/HKDS/blob/ad6fac98e06da5fee8167340e68dfce886f76b48/Assurance/Results/52167139929.json"
+        ],
+        "method": "Use the verified synthetic controls at their recorded versions and operating conditions. External records supply structured results and artifact identities. Keep the original 26 archives unchanged. External archives are subject to provider retention.",
+        "archives_verified": 4,
+        "member_hashes_verified": 39,
+        "additional_product_executions": 0,
+        "records": {
+          "H-03": {
+            "repository": "QRCS-CORP/SATP",
+            "run_id": 52162003615,
+            "job_id": 161296927006,
+            "attempt": 1,
+            "job_url": "https://github.com/QRCS-CORP/SATP/actions/runs/52162003615/job/161296927006",
+            "revision": "6a1a4e4d516f18dc1f66fc2abecb2db6b7117e7c",
+            "artifact_id": 17996931831,
+            "sha256": "a45f78b6ac11af2658e13715d2b7566a7614e5ebf9c58c3a7fca76ea91b2fa6d",
+            "member_digests_verified": 6,
+            "local_artifact_ids": [
+              17739907195
+            ],
+            "configuration": "Ubuntu 24.04 x86-64, Clang 18.1.3",
+            "observation": "Original expected race and SATP synchronized counter pass. Compiler versions and target match.",
+            "disposition": "scoped_inheritance",
+            "limit": "The original empty clean fixture supplies no synchronization credit. Use the SATP clean control for this runtime only."
+          },
+          "H-04": {
+            "repository": "QRCS-CORP/SATP",
+            "run_id": 52162003615,
+            "job_id": 161296927011,
+            "attempt": 1,
+            "job_url": "https://github.com/QRCS-CORP/SATP/actions/runs/52162003615/job/161296927011",
+            "revision": "6a1a4e4d516f18dc1f66fc2abecb2db6b7117e7c",
+            "artifact_id": 17996484717,
+            "sha256": "a0a9130cc43fabab4625593aba19b5854101e1e656c3c45e05f870624a089b5d",
+            "member_digests_verified": 8,
+            "local_artifact_ids": [
+              17739257916,
+              17744985192
+            ],
+            "configuration": "Clang 18.1.3 and CodeQL 2.27.7 C/C++ security-and-quality",
+            "observation": "Clang diagnostic, CodeQL extraction and a SATP control with the expected query result at the recorded location.",
+            "disposition": "scoped_inheritance",
+            "limit": "Detector capability only. Product alert review remains separate."
+          },
+          "H-07": {
+            "repository": "QRCS-CORP/HKDS",
+            "run_id": 52167139929,
+            "job_id": 161313452304,
+            "attempt": 1,
+            "job_url": "https://github.com/QRCS-CORP/HKDS/actions/runs/52167139929/job/161313452304",
+            "revision": "443125862985dd00a0599ebf0f64cac852e6b580",
+            "artifact_id": 17999310267,
+            "sha256": "b7fb1d6d9698e1724bd5876b614e762e1edc2f8287396101f16f3286c70c63c4",
+            "member_digests_verified": 7,
+            "local_artifact_ids": [
+              17740611889
+            ],
+            "configuration": "CBMC 6.6.0",
+            "observation": "Safe proof and successful unwinding in both original logs. HKDS retains the expected synthetic negative trace with successful unwinding.",
+            "disposition": "scoped_inheritance",
+            "limit": "Use the shared synthetic counterexample within its own fixture. The distinct UNKNOWN assertion receives no proof credit."
+          },
+          "H-08": {
+            "repository": "QRCS-CORP/HKDS",
+            "run_id": 52167139929,
+            "job_id": 161313451923,
+            "attempt": 1,
+            "job_url": "https://github.com/QRCS-CORP/HKDS/actions/runs/52167139929/job/161313451923",
+            "revision": "443125862985dd00a0599ebf0f64cac852e6b580",
+            "artifact_id": 17999215866,
+            "sha256": "b1ef4db09e200323d8ab1d57c67014686c28e821a62913934442315353f65d30",
+            "member_digests_verified": 18,
+            "local_artifact_ids": [
+              17799801787
+            ],
+            "configuration": "GCC 13.3.0, dudect dc269651fb2567e46755cfb2a13d3875592968b5",
+            "observation": "Same tool revision and compiler version. Six HKDS trials met predeclared criteria and the source register records optimized-code review.",
+            "disposition": "scoped_inheritance",
+            "limit": "Use the accepted HKDS fixture only. Its sample criteria do not reclassify earlier DKTP trials."
+          }
+        }
+      },
+      "platform_inventory": {
+        "property_id": "H-12",
+        "artifact_id": 17737521776,
+        "member": "inventory.txt",
+        "job_id": 159190117351,
+        "disposition": "verified_for_observed_runner",
+        "image": "Ubuntu 24.04.5 x86-64",
+        "cpu": "Intel Xeon 6975P-C",
+        "observed_features": [
+          "aes",
+          "avx",
+          "avx2",
+          "avx512f",
+          "vaes"
+        ],
+        "clang": "18.1.3",
+        "cmake": "3.31.6",
+        "ninja": "1.13.2",
+        "limit": "Observed CPU capabilities apply to this inventory job. No accelerated execution inferred."
+      },
+      "configuration_limits": [
+        {
+          "id": "H-09",
+          "artifact_id": 17799679433,
+          "job_id": 159698600216,
+          "observed": "BINSEC 0.11.3, OCaml 4.14.2, ELF32. The job installed Z3 4.8.12-3.1build1.",
+          "residual": "The selected solver backend is unconfirmed. Preserve both fixture results within their recorded architecture."
+        },
+        {
+          "id": "H-10",
+          "artifact_id": 17741393680,
+          "observed": "Tamarin 1.10.0 reports an unsupported Maude 3.2 version in version.txt. The recorded fixture outcomes stand.",
+          "residual": "Document the compatibility disposition before unrestricted inheritance."
+        }
+      ],
+      "unselected": [
+        "H-11"
       ]
+    },
+    "public_runs_listed_at_initial_review": 174,
+    "historical_verification": {
+      "record": "DKTP-10A and DKTP-10C",
+      "native_inputs_matched": 17,
+      "native_logs_identical": 4,
+      "execution_ids_reconciled": 252,
+      "group_counts_by_stage": {
+        "DKTP-10A": 63,
+        "DKTP-10C": 189
+      },
+      "duplicate_sources": [
+        "Consolidated design index",
+        "Per-test projections",
+        "Repair branch b063c3c98e85e3f9696f2ebdc1891fc0b5435ccf"
+      ],
+      "decision": "Retain the original execution IDs once. The earlier Linux checkout receipts in dependency-map.json supply provenance and regression context. No new functional claim."
+    },
+    "repair_parent": {
+      "source": "47892be038c125136ff1e5289b71de796a471f18",
+      "qsc": "022145f53b96213353856b753f03fdccd5ca6945",
+      "platform": "Linux x86-64 scalar",
+      "record_type": "Public native verdict extract",
+      "source_log_sha256": "e518574f1b4b408408ba4ee077a8d45e545ab483d3d053a0c6829112db319beb",
+      "executables": 7,
+      "groups_passed": 63,
+      "groups_expected": 63,
+      "verification": "All seven executables and all 63 verdict descriptions match the nine named groups in order. The extract identifies the original log by digest. The full local log was unavailable for independent rehashing.",
+      "reuse": "Supporting functional history only. Separate from the parent hosted job and the audited regression."
+    },
+    "instrumentation": {
+      "record_type": "Historical native subset from verified primary archive members. Log digests identify complete members, including shared transcripts. Original archives are held outside this repository.",
+      "source_manifest": "Components/DKTP/Configurations/source-sha256.txt",
+      "inputs_matched": 17,
+      "source_records": {
+        "DKTP-10D": {
+          "summary_sha256": "fd174739e386551ee55121da8bc8c8daf41b9804aade181f09a9709134373e3b",
+          "member_manifest_sha256": "217574d6ed814188f9a0af95a629cc0ca7e0e94aac5e482663bc6cf950c6427a"
+        },
+        "DKTP-10D-R1": {
+          "summary_sha256": "34e4bfef315a30b986489110ec7b17ca0a3ad48d1002f8c500f7c713120a606f",
+          "member_manifest_sha256": "f326aab10b36e33d0717e4a2ced3e2f0f7d5a1cdb6b01c5ecbb91df37c7a514e"
+        }
+      },
+      "dependency": "dependency-map.json",
+      "dependency_field": "archive_sha256",
+      "platform": "Linux x86-64 scalar, GCC 14.2, Debug, -O1 -g",
+      "instrumentation": [
+        "ASan",
+        "UBSan",
+        "leak detection enabled"
+      ],
+      "instrumented_dependency": "QSC archive",
+      "core_binary_manifest_sha256": "30863106140667862f4d1ae95d46407392579f36847e652c27c577820de03b91",
+      "prior_and_retry_binary_manifests_identical": true,
+      "groups_per_profile": 9,
+      "profiles": [
+        {
+          "profile": "DILITHIUM_KYBER",
+          "stage": "DKTP-10D",
+          "log_sha256": "c26f6149c516377a6a5aa6f20a34bf251f8caad75377dd3caed383bf048cd65e",
+          "recorded_status": "PASS",
+          "completed_groups": 9,
+          "disposition": "historical_only"
+        },
+        {
+          "profile": "DILITHIUM_MCELIECE",
+          "stage": "DKTP-10D-R1",
+          "log_sha256": "82ad32f7d89a4533c0534b05fea56f257302bb41ad32b9f1be8f808d5bc03cec",
+          "recorded_status": "INCOMPLETE",
+          "completed_groups": 0,
+          "disposition": "no_completed_verdict"
+        },
+        {
+          "profile": "SPHINCS_MCELIECE",
+          "stage": "DKTP-10D-R1",
+          "log_sha256": "c2194a564d4fd15067ae4552995905a820e4b41bb4beae2e4aa0b55837e43059",
+          "recorded_status": "NOT_RUN",
+          "completed_groups": 0,
+          "disposition": "no_completed_verdict"
+        },
+        {
+          "profile": "DILITHIUM_HQC",
+          "stage": "DKTP-10D",
+          "log_sha256": "518fd5ae47988d85c7bcf1b4205c15e6a7544d96665965bb33f3fe646ac2b4b9",
+          "recorded_status": "PASS",
+          "completed_groups": 9,
+          "disposition": "historical_only"
+        },
+        {
+          "profile": "SPHINCS_HQC",
+          "stage": "DKTP-10D-R1",
+          "log_sha256": "2220ba2b7c22f97007cac9943f6aeae747cacbf549b985bf76e8df759d54a0ef",
+          "recorded_status": "PASS",
+          "completed_groups": 9,
+          "disposition": "historical_only"
+        },
+        {
+          "profile": "DILITHIUM_FRODO",
+          "stage": "DKTP-10D",
+          "log_sha256": "518fd5ae47988d85c7bcf1b4205c15e6a7544d96665965bb33f3fe646ac2b4b9",
+          "recorded_status": "PASS",
+          "completed_groups": 9,
+          "disposition": "historical_only"
+        },
+        {
+          "profile": "SPHINCS_FRODO",
+          "stage": "DKTP-10D-R1",
+          "log_sha256": "28b96c9a3327fadd6b1fbba12fdd92a1f6711f7ef3318a7bfb07131a0d7827d1",
+          "recorded_status": "PASS",
+          "completed_groups": 9,
+          "disposition": "historical_only"
+        }
+      ],
+      "historical_groups_completed": 45,
+      "historical_groups_without_completed_verdict": 18,
+      "audited_revision_groups_credited": 0,
+      "counting": "Three completed profiles in DKTP-10D and two additional profiles in DKTP-10D-R1. Count the repeated HQC / ML-DSA pass once. Neither McEliece transcript has a final group summary. Preserve the original NOT_RUN classification for the SLH-DSA case despite the later launch record.",
+      "observation": "The interrupted McEliece / ML-DSA native retry logged an exchange observation. It has no complete executable verdict or accepted disposition. The separately recorded connection failure belongs to an ABI test outside this public native matrix.",
+      "change_impact": "The implementation, harness and dependency differ from the audited inputs. Treat these observations as partial historical evidence. The two incomplete profiles are not a current execution schedule."
+    },
+    "historical_analyzer": {
+      "record": "DKTP-10D",
+      "scope": "Clang analyzer, historical native subset",
+      "files": [
+        "DKTP/client.c",
+        "DKTP/dktp.c",
+        "DKTP/kex.c"
+      ],
+      "profiles": 7,
+      "logs": 21,
+      "diagnostic_occurrences": 42,
+      "distinct_locations_reported": 6,
+      "scope_limit": "The repeated reports are historical diagnostics. Their final dispositions and full audited source coverage are unverified. The audited CodeQL uploads are separate."
+    },
+    "interoperability": {
+      "evidence": "Earlier independent-process records use the shared core through bindings. The native release fixture uses one process.",
+      "decision": "Retain process evidence as historical context only. The older exchange and transport inputs differ. Current authentication, data integrity and state-transition correspondence are unverified. No second implementation is required for process compatibility."
+    },
+    "source_boundary": {
+      "public_native_sources": [
+        "DKTP/client.c",
+        "DKTP/client.h",
+        "DKTP/dktp.c",
+        "DKTP/dktp.h",
+        "DKTP/dktpcommon.h",
+        "DKTP/kex.c",
+        "DKTP/kex.h",
+        "DKTP/logger.c",
+        "DKTP/logger.h"
+      ],
+      "documentation_header": "DKTP/doxymain.h",
+      "test_tree": "1590d0a2e6b03a3d85e19fcfa4b2a4045beb8dcf",
+      "reuse": "The common implementation files, test tree and component CMake input match across editions at review. This permits reuse of configuration-matched native evidence. Commercial interfaces, project metadata and application behavior remain separate."
     }
   },
   "jobs": [
@@ -308,18 +889,38 @@
     "scope": "Public DKTP native C regression at the listed revisions and configurations. Commercial SDKs and gateway applications are outside this package.",
     "remaining_requirements": [
       "Extended platform qualification",
-      "ASan/UBSan",
-      "statistical timing and semantic machine code",
-      "protocol formal design",
+      "ASan/UBSan and leak detection",
+      "Timing and binary analysis",
+      "Architecture, design and formal correspondence",
       "Production source review",
       "Production line and branch coverage",
       "Static analysis",
       "Concurrency and fault handling",
       "Protocol fuzzing and bounded verification",
       "Independent interoperability",
-      "Dependency inheritance"
+      "Dependency inheritance",
+      "Required adversarial groups",
+      "Hosted capability inheritance"
     ],
-    "private_execution": "outside_public_scope",
-    "commercial_release_authorized": false
+    "private_execution": "deferred",
+    "commercial_release_authorized": false,
+    "interpretation": "The applicability register separates pre-existing adversarial and capability criteria formerly implicit in broader headings. Each heading describes a decision or evidence gap, never a dispatch instruction.",
+    "findings": "Retain the documented engineering repairs. Final public disposition of the interrupted native observation, diagnostics and residual findings is unconfirmed. No waiver or risk decision recorded here."
+  },
+  "stage": "PA-01",
+  "stage_scope": "Recovery and applicability reconciliation under PSAAS 1.1. Original execution and publication identifiers remain unchanged.",
+  "stage_dispositions": {
+    "PA-00": "Reuse scoped shared controls and the observed platform inventory. Configuration limits remain visible.",
+    "PA-01": "Retained records classified and original property IDs mapped. QSC inheritance and final configuration coverage remain partial.",
+    "PA-02": "Retain the engineering audit. Resolve outstanding source, design, applicability and impact dispositions before authorizing any residual execution.",
+    "PA-03": "No dispatch. Existing results retain their original execution identities.",
+    "PA-04": "Existing repairs preserved. Full finding and observation closure is unconfirmed.",
+    "PA-05": "Functional acceptance only. Public qualification remains blocked."
+  },
+  "responsibility": {
+    "evidence": "Campaign lead",
+    "technical_dispositions": "Implementation and formal reviewers",
+    "acceptance": "Acceptance authority",
+    "authority_decision": null
   }
 }

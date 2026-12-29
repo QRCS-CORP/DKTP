@@ -106,14 +106,14 @@ The hosted executions supplement the archived Linux matrix. Their [machine-reada
 
 The hosted assurance toolchain campaign (PA-00) established the execution environment for runtime instrumentation, static analysis, coverage, fuzzing, bounded verification, statistical timing analysis, relational binary verification and symbolic protocol modelling. Seven registered qualification workflows completed 26/26 jobs. The [evidence seal](https://github.com/QRCS-CORP/DKTP/actions/runs/51694721938) verified and retained 26 artifact archives against their original SHA-256 digests.
 
-The table identifies the tool controls and the fixtures on which they ran. DKTP-specific properties require corresponding primary protocol evidence.
+The table identifies the original tool controls. The [shared control decisions](Toolchain/README.md#reuse-and-closure) document four supplementary archive references and their limits. DKTP-specific properties require corresponding primary protocol evidence.
 
 | Verification discipline | Method and observed outcome | Primary evidence |
 |---|---|---|
 | AddressSanitizer (ASan) | Clean fixture and intentional memory-access defect controls | [Archive](Toolchain/Archives/17740111716.zip) |
 | UndefinedBehaviorSanitizer (UBSan) | Clean and intentionally undefined arithmetic/operation controls | [Archive](Toolchain/Archives/17739546505.zip) |
 | LeakSanitizer (LSan) | Clean and intentionally leaking allocation controls | [Archive](Toolchain/Archives/17738693250.zip) |
-| ThreadSanitizer (TSan) | Clean and intentional data-race controls | [Archive](Toolchain/Archives/17739907195.zip) |
+| ThreadSanitizer (TSan) | Original race fixture and shared synchronized control | [Archive](Toolchain/Archives/17739907195.zip) |
 | Clang Static Analyzer | Known-defect diagnostic control | [Archive](Toolchain/Archives/17739257916.zip) |
 | CodeQL | C/C++ database construction, analysis and SARIF generation on DKTP | [Archive](Toolchain/Archives/17744985192.zip) |
 | LLVM coverage | Measurement of exercised and unexercised fixture paths | [Archive](Toolchain/Archives/17739576541.zip) |
@@ -191,7 +191,7 @@ The [assessment by discipline](Components/DKTP/Analysis/README.md) covers the re
 
 ## Independent reproduction and evidence integrity
 
-The archived native campaign is reconciled to the retained library and test sources at [commit 9586b3a37c9040e015f8496d38576f38588ac9d6](https://github.com/QRCS-CORP/DKTP/commit/9586b3a37c9040e015f8496d38576f38588ac9d6). All 17 input digests match the historical revision. Eight match the audited revision byte for byte. The [campaign register](campaign.json) lists the nine changed paths. The dependency register identifies the historical QSC archive. Its exact Git revision remains unresolved. The verified QSC pin belongs to the Native Linux workflow.
+The archived native campaign is reconciled to the retained library and test sources at [commit 9586b3a37c9040e015f8496d38576f38588ac9d6](https://github.com/QRCS-CORP/DKTP/commit/9586b3a37c9040e015f8496d38576f38588ac9d6). All 17 input digests match the historical revision. Eight match the audited revision byte for byte. The [campaign register](campaign.json) lists the nine changed paths. All 355 QSC archive files matched their manifest. Against the hosted pin, 293 matched exactly, 49 matched after CRLF normalization and 13 remained different. The archive’s original Git commit is unknown. The [recovery assessment](Components/DKTP/Analysis/README.md#recovered-native-evidence) separates the historical instrumented results and the repair-parent evidence from the audited regression.
 
 Use the [reproduction instructions](Components/DKTP/Runners/README.md), [configuration register](Components/DKTP/Configurations/profiles.json) and matching QSC dependency. The archived transcripts retain the original execution verdicts.
 

@@ -36,7 +36,7 @@ The assessment includes active network interference, replay, peer and profile su
 
 ## QSC inheritance
 
-The seven [wire profiles](../Configurations/profiles.json) share the protocol architecture. QSC evidence is inherited per exact revision, configuration and property. The Native Linux qualification selects QSC commit 022145f53b96213353856b753f03fdccd5ca6945; the ordinary CMake build selects master. The [dependency register](../../../dependency-map.json) records the QSC catalogue revision used for comparison and the verified RCS source-tree match. The observed master revision at the earlier review was afa3f060f58397181ecb115b35e7ce38d414e0d4. The latest top-level job logs do not identify their resolved commit. Historical archive equivalence and per-component assurance applicability require reconciliation. The [source inventory](../../../../Release/manifest.json) records the pinned configuration.
+The seven [wire profiles](../Configurations/profiles.json) share the protocol architecture. QSC evidence is inherited per exact revision, configuration and property. The Native Linux qualification selects QSC commit 022145f53b96213353856b753f03fdccd5ca6945; the ordinary CMake build selects master. The [dependency register](../../../dependency-map.json) records the QSC catalogue revision used for comparison and the verified RCS source-tree match. The observed master revision at the earlier review was afa3f060f58397181ecb115b35e7ce38d414e0d4. The latest top-level job logs do not identify their resolved commit. The historical archive and hosted pin differ. Per-component assurance applicability remains open. The [source inventory](../../../../Release/manifest.json) records the pinned configuration.
 
 ## Evidence and disposition
 
