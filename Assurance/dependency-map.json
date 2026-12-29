@@ -40,7 +40,29 @@
     ],
     "selection": "master",
     "commit": null,
-    "scope": "The top-level Build and CodeQL jobs resolve QSC through FetchContent. Their retained logs do not establish the exact QSC revision."
+    "scope": "The top-level Build and CodeQL jobs resolve QSC through FetchContent. Their retained logs do not establish the exact QSC revision.",
+    "build_correspondence": {
+      "reference_job_id": 161498310471,
+      "reference_project_blob": "eec536e73d5309c37c326f0c08da2ba59ebb0f22",
+      "build_receipts": [
+        {
+          "job_id": 161498310445,
+          "log_prefix": "2026-12-28T04:38:30.0045800Z -- QSC profile=FULL type=STATIC sources=181"
+        },
+        {
+          "job_id": 161498310788,
+          "log_prefix": "2026-12-28T04:32:30.1943648Z -- QSC profile=FULL type=STATIC sources=181"
+        },
+        {
+          "job_id": 161498310904,
+          "log_prefix": "2026-12-28T04:32:13.3186001Z -- QSC profile=FULL type=STATIC sources=181"
+        }
+      ],
+      "method": "Compare the case-sensitive QSC C object basenames in the four Build and Native Linux job logs with the pinned QSC.vcxproj C source list. Sort the source basenames and append LF to each before hashing.",
+      "source_names_per_job": 181,
+      "source_names_sha256": "c6c9c0f952a6494b6ea9f8bcb1dc4276984f420fbe147729fb2a8034d28bacd5",
+      "disposition": "All four sets match. Accept build composition by filename for the four recorded jobs. Retain functional results in their original environments. Withhold pin-specific inheritance for the three Build jobs. Filenames cannot identify source content. The CodeQL jobs are separate."
+    }
   },
   "catalogue_review": {
     "reference_commit": "afa3f060f58397181ecb115b35e7ce38d414e0d4",
@@ -165,7 +187,7 @@
       "status": "dedicated_campaign_deferred"
     },
     "inheritance": "partial",
-    "decision": "Retain the complete RCS tree match and the matching SHA3 family, FrodoKEM, HQC and support sources only within their published conditions. Four named source differences affect the compared ML-KEM, ML-DSA and SLH-DSA families. All seven profiles reference a signature family with at least one difference. No automatic transfer of configuration-specific results. The Classic McEliece decision remains with QSC. Do not repeat primitive campaigns.",
+    "decision": "Preserve four raw differences and their Git identities. The SLH-DSA difference is editorial. Three ML-KEM and ML-DSA differences remain unresolved across four selectors. Each of the three SLH-DSA selectors retains partial inheritance under the published subject limits. The QSC Classic McEliece campaign remains deferred. RCS, Keccak, support files, FrodoKEM and HQC retain their recorded scope. No primitive campaign is repeated.",
     "selected_sources": {
       "catalogue_commit": "afa3f060f58397181ecb115b35e7ce38d414e0d4",
       "linux_pin": "022145f53b96213353856b753f03fdccd5ca6945",
@@ -467,12 +489,16 @@
             {
               "path": "kyberbase.c",
               "at_pin": "bd7b3a8cecac3d034dc28659bdb856fc52c08c40",
-              "at_reference": "899eb65ce301f4aec46cfc5fd3e4b29709741210"
+              "at_reference": "899eb65ce301f4aec46cfc5fd3e4b29709741210",
+              "classification": "impact_unresolved",
+              "impact": "The difference survives line-ending and blank-line normalization. Existing functional observations remain valid. Withhold whole-implementation transfer."
             },
             {
               "path": "kyberbase_avx2.c",
               "at_pin": "697587253896728269804a04fd5f91d8edbc1206",
-              "at_reference": "e944d4d3bdefe1fdc2b38ee07d890708439e1b70"
+              "at_reference": "e944d4d3bdefe1fdc2b38ee07d890708439e1b70",
+              "classification": "impact_unresolved",
+              "impact": "The difference survives line-ending and blank-line normalization. Existing functional observations remain valid. Withhold whole-implementation transfer."
             }
           ],
           "reuse": "partial_source_match",
@@ -501,7 +527,9 @@
             {
               "path": "dilithiumbase.c",
               "at_pin": "4781f19009efd432d1225ebbdd67ac4e0fd89c1c",
-              "at_reference": "be00588f439f3c6327fe54f8ba1219a35e1e85e7"
+              "at_reference": "be00588f439f3c6327fe54f8ba1219a35e1e85e7",
+              "classification": "impact_unresolved",
+              "impact": "The difference survives line-ending and blank-line normalization. Existing functional observations remain valid. Withhold whole-implementation transfer."
             }
           ],
           "reuse": "partial_source_match",
@@ -535,11 +563,13 @@
             {
               "path": "sphincsplus.c",
               "at_pin": "ac48639a2c6a0990d2973e3cb53541e517eaeb04",
-              "at_reference": "0a969efcc7f34a9fc0d30961568f9685d0f66cfe"
+              "at_reference": "0a969efcc7f34a9fc0d30961568f9685d0f66cfe",
+              "classification": "editorial",
+              "impact": "Removing the single extra LF at zero-based byte offset 6365 in the pinned file reproduces the 6,925-byte reference exactly. Retain source correspondence for this file. No compiler, binary or additional property credit."
             }
           ],
-          "reuse": "partial_source_match",
-          "scope": "The pin differs from the component baseline. Do not transfer whole-implementation acceptance by filename or profile alone."
+          "reuse": "matched_selected_sources_with_editorial_difference",
+          "scope": "Fourteen selected files match exactly. The fifteenth has one additional blank line. Accept all fifteen for source correspondence within the published SLH-DSA scope. Other files, build settings and compiled behavior remain subject to their own evidence."
         }
       ],
       "threading_exception": {
@@ -656,7 +686,12 @@
         "ML-KEM"
       ],
       "deferred_subjects": [],
-      "inheritance": "partial"
+      "inheritance": "partial",
+      "unresolved_source_families": [
+        "ML-DSA",
+        "ML-KEM"
+      ],
+      "editorial_source_families": []
     },
     {
       "profile": "DILITHIUM_MCELIECE",
@@ -668,7 +703,11 @@
       "deferred_subjects": [
         "Classic-McEliece"
       ],
-      "inheritance": "partial"
+      "inheritance": "partial",
+      "unresolved_source_families": [
+        "ML-DSA"
+      ],
+      "editorial_source_families": []
     },
     {
       "profile": "SPHINCS_MCELIECE",
@@ -680,7 +719,11 @@
       "deferred_subjects": [
         "Classic-McEliece"
       ],
-      "inheritance": "partial"
+      "inheritance": "partial",
+      "unresolved_source_families": [],
+      "editorial_source_families": [
+        "SLH-DSA"
+      ]
     },
     {
       "profile": "DILITHIUM_HQC",
@@ -690,7 +733,11 @@
         "ML-DSA"
       ],
       "deferred_subjects": [],
-      "inheritance": "partial"
+      "inheritance": "partial",
+      "unresolved_source_families": [
+        "ML-DSA"
+      ],
+      "editorial_source_families": []
     },
     {
       "profile": "SPHINCS_HQC",
@@ -700,7 +747,11 @@
         "SLH-DSA"
       ],
       "deferred_subjects": [],
-      "inheritance": "partial"
+      "inheritance": "partial",
+      "unresolved_source_families": [],
+      "editorial_source_families": [
+        "SLH-DSA"
+      ]
     },
     {
       "profile": "DILITHIUM_FRODO",
@@ -710,7 +761,11 @@
         "ML-DSA"
       ],
       "deferred_subjects": [],
-      "inheritance": "partial"
+      "inheritance": "partial",
+      "unresolved_source_families": [
+        "ML-DSA"
+      ],
+      "editorial_source_families": []
     },
     {
       "profile": "SPHINCS_FRODO",
@@ -720,7 +775,11 @@
         "SLH-DSA"
       ],
       "deferred_subjects": [],
-      "inheritance": "partial"
+      "inheritance": "partial",
+      "unresolved_source_families": [],
+      "editorial_source_families": [
+        "SLH-DSA"
+      ]
     }
   ]
 }

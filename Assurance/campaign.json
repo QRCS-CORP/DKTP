@@ -12,7 +12,7 @@
     "engineering_audit": "complete_for_recorded_scope",
     "source_repairs": "integrated",
     "functional_regression": "verified_for_measured_configurations",
-    "assurance_reconciliation": "retained_evidence_mapped",
+    "assurance_reconciliation": "retained_evidence_decisions_recorded",
     "protocol_assurance": "scoped_accepted"
   },
   "baseline": {
@@ -99,9 +99,10 @@
     "design": "Components/DKTP/Design/pa01-register.json",
     "historical_groups": "Components/DKTP/Results/results.json",
     "historical_hosted": "Components/DKTP/Results/hosted-results.json",
-    "coverage": "Components/DKTP/Results/coverage.json"
+    "coverage": "Components/DKTP/Results/coverage.json",
+    "native_configurations": "Components/DKTP/Configurations/profiles.json"
   },
-  "execution_policy": "Retain completed executions once. The existing jobs array is historical. Only the residual manifest describes prepared work. Dispatch is deferred.",
+  "execution_policy": "The jobs array records past execution. The dispatch set is empty. Preserve completed runs by job, profile and case. A blocked acceptance decision does not allocate a new job.",
   "evidence_recovery": {
     "review_date": "2026-12-28",
     "audited_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
@@ -565,7 +566,10 @@
           "artifact_id": 17799679433,
           "job_id": 159698600216,
           "observed": "BINSEC 0.11.3, OCaml 4.14.2, ELF32. The job installed Z3 4.8.12-3.1build1.",
-          "residual": "The selected solver backend is unconfirmed. Preserve both fixture results within their recorded architecture."
+          "residual": "The selected solver backend is unconfirmed. Preserve both fixture results within their recorded architecture.",
+          "selected_backend": null,
+          "selected_backend_version": null,
+          "decision": "Restrict H-09 to the original control record. Installation and inventory from other jobs do not identify the backend chosen in this job. Withhold configuration-specific inheritance. H-09 is independent of AT-15."
         }
       ],
       "unselected": [
@@ -577,6 +581,12 @@
         "observed": "Tamarin 1.10.0 reports an unsupported Maude 3.2 version in version.txt. The recorded fixture outcomes stand.",
         "residual": null,
         "decision": "Preserve the original warning. Inherit the supported replacement control pair through H-10."
+      },
+      "coverage_scope": {
+        "id": "H-05",
+        "artifact_id": 17739576541,
+        "member": "compiler.txt",
+        "decision": "The retained Clang 18.1.3 and LLVM 18 control has its original scope. It supplies no gcov 14 equivalence and no DKTP coverage percentage."
       }
     },
     "public_runs_listed_at_initial_review": 174,
@@ -697,7 +707,16 @@
       "audited_revision_groups_credited": 0,
       "counting": "Three completed profiles in DKTP-10D and two additional profiles in DKTP-10D-R1. Count the repeated HQC / ML-DSA pass once. Neither McEliece transcript has a final group summary. Preserve the original NOT_RUN classification for the SLH-DSA case despite the later launch record.",
       "observation": "The interrupted McEliece / ML-DSA native retry logged an exchange observation. It has no complete executable verdict or accepted disposition. The separately recorded connection failure belongs to an ABI test outside this public native matrix.",
-      "change_impact": "The implementation, harness and dependency differ from the audited inputs. Treat these observations as partial historical evidence. The two incomplete profiles are not a current execution schedule."
+      "change_impact": "The implementation, harness and dependency differ from the audited inputs. Treat these observations as partial historical evidence. The two incomplete profiles are not a current execution schedule.",
+      "transfer_decision": {
+        "DILITHIUM_MCELIECE": "inconclusive",
+        "SPHINCS_MCELIECE": "not_run",
+        "root_cause": null,
+        "disposition": "Withhold current sanitizer credit. Preserve the original observation and launch-only record. Neither of the two uninstrumented Linux passes supplies a sanitizer verdict. No relationship to D07 or the separate ABI result is established.",
+        "historical_passes_retained": 45,
+        "historical_missing_verdicts": 18,
+        "new_jobs_inferred": 0
+      }
     },
     "historical_analyzer": {
       "record": "DKTP-10D",
@@ -711,11 +730,12 @@
       "logs": 21,
       "diagnostic_occurrences": 42,
       "distinct_locations_reported": 6,
-      "scope_limit": "The repeated reports are historical diagnostics. Their final dispositions and full audited source coverage are unverified. The audited CodeQL uploads are separate."
+      "scope_limit": "The repeated reports are historical diagnostics. Their final dispositions and full audited source coverage are unverified. The audited CodeQL uploads are separate.",
+      "transfer_decision": "Retain all 21 historical logs as review inputs for their original scope. The 42 occurrences at six locations establish neither six current findings nor zero findings. The three later uploads have no retained count or adjudication. Withhold diagnostic closure."
     },
     "interoperability": {
       "evidence": "Earlier independent-process records use the shared core through bindings. The native release fixture uses one process.",
-      "decision": "Retain process evidence as historical context only. The older exchange and transport inputs differ. Current authentication, data integrity and state-transition correspondence are unverified. No second implementation is required for process compatibility."
+      "decision": "Retain the historical process observations and current single-process exchanges separately. Neither establishes a current distinct-process result. AT-15 is the single prepared job. No cross-host or second-implementation claim."
     },
     "source_boundary": {
       "public_native_sources": [
@@ -761,7 +781,93 @@
         }
       ],
       "decision": "Default-profile CMake coverage exists on all three operating systems. Retain the earlier Windows VS 17.0 toolchain observation separately from the audited VS 18.0 job. Neither is a build of the Visual Studio project. The hosted Linux pin covers all seven selectors.",
-      "residual": "Disposition of Linux Clang, applicable accelerated configurations, target stack evidence and any claimed project-specific Windows configuration. No assumed all-platform cross product."
+      "residual": "Separate the unestablished Linux Clang and project-specific Windows claims, target stack margins and current accelerated configurations from accepted measured results. The Windows project reserve in the test guide does not apply to Ninja. No cross-product matrix is inferred.",
+      "historical_configuration_receipts": {
+        "configuration_file": "Components/DKTP/Configurations/profiles.json",
+        "verdict_archive": "core-release-logs",
+        "scalar": {
+          "record": "DKTP-10A",
+          "flags_sha256": "cb4b63c644702e24cd71b2b7bbe0c43975e7ef88ead16b66be8fbe2801da71c5",
+          "flag_records": 15,
+          "decision": "All 15 flag records specify Release optimization without explicit -m switches."
+        },
+        "accelerated": {
+          "record": "DKTP-10C",
+          "manifest_sha256": "effaec561a79f4109390173a5134b2c6383a61203e9f1d51427274bebbb2a0ce",
+          "environment_sha256": "ef54b262c07a4f4cb9b1fc65d8555588c7cc5f7be9bb5893a90790b00d326eef",
+          "feature_summary_sha256": "3eecb864a9d90d4534595963c68219a7b71975db44c7a8fb327045067ee9fc4e",
+          "configurations": [
+            {
+              "configuration": "avx-aesni",
+              "compile_commands_sha256": "d04db6e72c3f81d6c0f791ba6003efc4897e4235951162593997ccda53f2209f",
+              "matching_commands": 216,
+              "qsc_units": 181,
+              "cpu_features_confirmed": [
+                "avx",
+                "aes",
+                "pclmulqdq",
+                "ssse3",
+                "sse4_1"
+              ]
+            },
+            {
+              "configuration": "avx2-aesni",
+              "compile_commands_sha256": "fbed57707ddfbc968f6fbdd3a8a85aa48410fa147a85705605fcdb6c83383e6d",
+              "matching_commands": 216,
+              "qsc_units": 181,
+              "cpu_features_confirmed": [
+                "avx2",
+                "aes",
+                "pclmulqdq",
+                "ssse3",
+                "sse4_1",
+                "bmi1",
+                "bmi2",
+                "popcnt",
+                "fma"
+              ]
+            },
+            {
+              "configuration": "avx512-aesni",
+              "compile_commands_sha256": "1302265c21ba51535f8de0dc1e715652371a46028b8e7937abe85db5d6ee9889",
+              "matching_commands": 216,
+              "qsc_units": 181,
+              "cpu_features_confirmed": [
+                "avx2",
+                "avx512f",
+                "avx512bw",
+                "avx512dq",
+                "avx512vl",
+                "avx512cd",
+                "aes",
+                "pclmulqdq",
+                "ssse3",
+                "sse4_1",
+                "bmi1",
+                "bmi2",
+                "popcnt",
+                "fma"
+              ]
+            }
+          ]
+        },
+        "decision": "Accept the historical GCC 14.2 Linux configurations. All 648 command rows agree with the registered ISA flags. The CPU inventory supports these flags and each corresponding CTest transcript matches its retained archive member. These are build inputs to existing runs. No new verdicts or instruction-level coverage claims."
+      },
+      "linux_stack": {
+        "finding_id": "D07",
+        "evidence_id": "hosted-ctest-161498310471",
+        "workflow_blob": "b461491906d1c1791b196a052e9f1ba7dd8dd008",
+        "logged_commands_ansi_removed": [
+          "2026-12-28T04:30:43.0212468Z ulimit -s 8192",
+          "2026-12-28T04:30:43.0214365Z cmake -S project/Tests -B \"$out/core\" -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DQSC_SOURCE_DIR=\"$qsc\" -DDKTP_TEST_PROFILE=ALL"
+        ],
+        "profiles": [
+          "DILITHIUM_MCELIECE",
+          "SPHINCS_MCELIECE"
+        ],
+        "shell_stack_limit_KiB": 8192,
+        "decision": "Accept both existing Linux Release functional verdicts with the recorded shell setting. The workflow requires successful setup before CTest. Neither actual worker stack allocation nor peak usage is recorded. This is not a deployment minimum or a disposition of the historical instrumented interruption."
+      }
     },
     "native_dispatch": {
       "source": "../Tests/dktptest.c",
@@ -982,15 +1088,15 @@
     ],
     "private_execution": "deferred",
     "commercial_release_authorized": false,
-    "interpretation": "Thirteen existing headings are mapped to five decision groups. No execution count follows from the number of open headings. No additional risk or release acceptance.",
-    "findings": "Retain the documented engineering repairs. Final public disposition of the interrupted native observation, diagnostics and residual findings is unconfirmed. No waiver or risk decision recorded here."
+    "interpretation": "All 13 remaining mandatory headings have an evidence decision in applicability.json. Each records the accepted scope or the reason for withholding credit. Only AT-15 has a prepared job. No waiver or additional execution follows.",
+    "findings": "Preserve the 13 public or shared engineering dispositions. Restrict D07 and D16 to recorded conditions. The historical interruption remains inconclusive. No independent finding closure or risk acceptance is recorded."
   },
   "stage": "PA-02",
-  "stage_scope": "Public native evidence review, applicability and preparation of the distinct-process compatibility check. No hosted dispatch, acceptance waiver or private execution.",
+  "stage_scope": "Public DKTP evidence and applicability decisions. The candidate list is fixed at the existing AT-15 job. Execution is deferred.",
   "stage_dispositions": {
     "PA-00": "H-10 replacement controls verified. H-09 retains its original scope and unresolved solver identity.",
     "PA-01": "Retained records classified and original property IDs mapped. QSC inheritance and final configuration coverage remain partial.",
-    "PA-02": "Review records reconciled. One interoperability candidate compiled and linked. Mandatory evidence remains unresolved. The complete execution manifest is not frozen.",
+    "PA-02": "The retained-evidence decisions and existing candidate list are final for this revision. Validated execution readiness and stage exit are blocked.",
     "PA-03": "Deferred. No new product execution or infrastructure smoke run.",
     "PA-04": "Existing repairs preserved. Full finding and observation closure is unconfirmed.",
     "PA-05": "Functional acceptance only. Public qualification remains blocked."
@@ -999,14 +1105,15 @@
     "evidence": "Campaign lead",
     "technical_dispositions": "Implementation and formal reviewers",
     "acceptance": "Acceptance authority",
-    "authority_decision": null
+    "authority_decision": null,
+    "review_arrangement": "Evidence reconciliation and configuration comparison only. No independent source or formal sign-off is recorded."
   },
   "stage_status": {
-    "PA-01": "retained_evidence_mapped",
+    "PA-01": "complete",
     "PA-02": "blocked",
-    "PA-03": "deferred",
-    "PA-04": "prior_repairs_retained",
-    "PA-05": "scoped_acceptance_only"
+    "PA-03": "not_started",
+    "PA-04": "not_started",
+    "PA-05": "not_started"
   },
   "finding_ids": [
     "D01",
@@ -1063,7 +1170,7 @@
         "scope": "McEliece stack sizing",
         "reference": "4ed1a1cd6e7225ecc184d7b64cf7526ad0f7793c",
         "engineering_decision": "Caller responsibility",
-        "disposition": "The public guide defines a caller obligation. Target-specific stack evidence remains open. No blanket high-priority closure or risk acceptance."
+        "disposition": "Accept the documented caller obligation and the two observed Linux functional results under the recorded 8192 KiB shell limit. Deployment sizing remains target-specific. See evidence_recovery.platform_review.linux_stack. No risk waiver."
       },
       "D08": {
         "scope": "Connection storage alignment",
@@ -1093,7 +1200,7 @@
         "scope": "Dependency identity",
         "reference": "47892be038c125136ff1e5289b71de796a471f18",
         "engineering_decision": "Corrected",
-        "disposition": "The seven-profile job verified the pin. The ordinary root build has separate unresolved provenance."
+        "disposition": "Accept the clean Linux pin and source-name correspondence in the three default Build jobs. Withhold exact checkout inheritance for builds tracking master."
       },
       "D17": {
         "scope": "Source inventory",
@@ -1407,8 +1514,18 @@
   },
   "stage_exit": {
     "accepted": false,
-    "basis": "Source and proof dispositions remain incomplete. A scoped preflight is available. Missing evidence is not converted into execution requirements without a property-specific decision.",
-    "prioritized_review": "Resolve the acceptance of the recorded stack condition, the interrupted native observation, analyzer dispositions, tool configuration and profile-specific dependency equivalence. Preserve earlier executions."
+    "basis": "The candidate list is fixed. The full execution freeze requires completed review dispositions, justified coverage of mandatory gaps and validated hosted readiness. These conditions are unmet.",
+    "review_status": {
+      "source_and_challenge": "blocked",
+      "design_and_formal": "blocked",
+      "retained_record_dispositions": "complete",
+      "candidate_scope": "complete",
+      "hosted_readiness": "blocked",
+      "validated_execution_manifest": "blocked"
+    },
+    "priority": "Implementation and formal reviewers must document their decisions on source and challenge review, design correspondence, outstanding observations and claim-specific evidence. The campaign lead must reconcile remaining configuration and readiness records before PA-03.",
+    "next_stage": "PA-03",
+    "advance_authorized": false
   },
   "blockers": [
     {
@@ -1416,7 +1533,7 @@
         "Architecture, design and formal correspondence",
         "Production source review"
       ],
-      "decision": "Full production review and challenge dispositions, including the target-specific stack condition. Current paper correspondence does not supply accepted implementation proofs."
+      "decision": "Withhold complete source, design and proof acceptance. The nine-file inventory, earlier repairs and seven wire identifiers establish traceability only. The complete SR review, challenge review and applicable proof correspondence are outstanding."
     },
     {
       "disciplines": [
@@ -1425,7 +1542,7 @@
         "Concurrency and fault handling",
         "Required adversarial groups"
       ],
-      "decision": "Resolve the interrupted observation, current analyzer diagnostics, integrated instrumentation and outstanding native group decisions. Historical records and green uploads do not settle these."
+      "decision": "Keep completed native observations and engineering decisions. Current integrated diagnostics, the interrupted observation, required group verdicts and concurrent lifecycle and fault dispositions lack accepted records."
     },
     {
       "disciplines": [
@@ -1433,30 +1550,30 @@
         "Production line and branch coverage",
         "Protocol fuzzing and bounded verification"
       ],
-      "decision": "Production coverage and accepted applicable analytical evidence remain incomplete. Preserve the 95% and 90% targets. No new threshold or execution budget is inferred."
+      "decision": "Withhold production coverage and applicable analytical acceptance. No suite measurement, accepted feasibility record or complete property-specific results were recovered. Preserve existing thresholds and budgets."
     },
     {
       "disciplines": [
         "Extended platform qualification",
         "Independent interoperability"
       ],
-      "decision": "Resolve the target matrix and distinct-process compatibility evidence. The prepared job covers only the default Linux profile."
+      "decision": "Accept the measured platform results and historical build flags. Withhold wider target claims and AT-15. The separate-process fixture has no runtime verdict."
     },
     {
       "disciplines": [
         "Dependency inheritance",
         "Hosted capability inheritance"
       ],
-      "decision": "Close profile and dependency provenance or document justified equivalence. Resolve H-09 within the scope of any claimed binary evidence."
+      "decision": "Apply the recorded source and capability limits. Configuration-specific reliance remains incomplete. No tool or primitive campaign is added."
     }
   ],
   "residual_manifest": {
-    "status": "partial_preflight_only",
+    "status": "scope_finalized_execution_blocked",
     "frozen": false,
     "dispatch_authorized": false,
     "new_executions": 0,
     "private_execution": "deferred",
-    "scope": "One additive interoperability candidate. No production or existing test edits. Do not schedule completed functional matrices, tooling controls or primitive campaigns.",
+    "scope": "The prepared scope is fixed at the single existing AT-15 job. The frozen field describes readiness of the full executable campaign. No additional job is authorized or inferred from a missing record.",
     "known_limitations": [
       "CMake target, action pins and Bash syntax checked by inspection or parsing. The local build used GCC 14.2 directly and the 181 QSC project compilation units. No hosted preflight or execution.",
       "Hosted capacity, the isolated runtime and the generated coverage reports remain unverified. No measured percentage is assigned."
@@ -1492,7 +1609,8 @@
           "job_minutes": 20,
           "program_seconds": 420,
           "retention_days": 30,
-          "stack_KiB": 8192
+          "stack_KiB": 8192,
+          "kill_grace_seconds": 10
         },
         "estimated_runner_minutes": 6,
         "capacity_verified": false,
@@ -1502,19 +1620,92 @@
           "executable.sha256",
           "endpoint.log",
           "coverage.txt",
-          "*.gcov.json.gz",
+          "client.gcov.json.gz",
+          "dktp.gcov.json.gz",
+          "kex.gcov.json.gz",
+          "logger.gcov.json.gz",
           "SHA256SUMS"
         ],
         "artifact_name": "DKTP-AT15-<family>-<run>-<attempt>",
-        "coverage": "Collect scenario-specific production observations in this one job. Do not count as suite coverage.",
+        "coverage": "The four coverage files are observations of this scenario only. They cannot establish suite coverage or inherit H-05 tool equivalence.",
         "rerun_rationale": "New process boundary and reconnect, absent from the connected-socket fixture. Select only families lacking an accepted receipt.",
         "run_id": null,
         "actual_job_id": null,
         "execution_status": "not_run",
         "preflight": "compiled_and_linked_locally",
         "evidence_ids": [],
-        "retention_status": "no_runtime_artifact"
+        "retention_status": "pending",
+        "path_base": "repository root",
+        "prepared_revision": "abeafa03f1b9fd91912205aaa23e1c16ab777806",
+        "workflow_id": 472419154,
+        "trigger": "workflow_dispatch",
+        "inputs": {
+          "family": "both"
+        },
+        "workflow_blob": "809e1c9f09bc71714bb5597fad6d784e6ec5991a",
+        "fixture_blob": "010d5e7e3664b1b439b7ae8ad1bf34bc4202e498",
+        "action_pins": {
+          "actions/checkout": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "actions/upload-artifact": "ea165f8d65b6e75b540449e92b4886f43607fa02"
+        },
+        "build_inputs": {
+          "DKTP": "bf14a81a0293395e16d84838ef377cd0f7eeeebe",
+          "Tests": "1590d0a2e6b03a3d85e19fcfa4b2a4045beb8dcf",
+          "Tests/CMakeLists.txt": "17ba0cabeb71d64db9f4a2eaf1a8ba1a99244210",
+          "scripts/verify-qsc.cmake": "307458bdae2e76982f8976f5ae0d04058a87bd43"
+        },
+        "qsc_tree": "a8b27f13940dbd6dff8bd446dfa500a98270f36a",
+        "qsc_project_blob": "eec536e73d5309c37c326f0c08da2ba59ebb0f22",
+        "dependency_scope": "Use the pinned QSC input for this compatibility record. Root builds tracking master do not supply the dependency identity.",
+        "runtime": "Linux x86-64. The workflow isolates loopback in its own network namespace. The fixture runs as the runner user.",
+        "build_configuration": "QSC Release with position-independent code. DKTP and the fixture use GCC 14, GNU C11, -O0, -g, NDEBUG and coverage instrumentation. The retained workflow digest fixes the complete commands.",
+        "reuse_exclusions": [
+          "QSA-DKTP-CORE-001",
+          "QSA-DKTP-CORE-008",
+          "QSA-DKTP-CORE-009"
+        ],
+        "evidence_boundary": "The existing groups establish the header and connected sockets. This one candidate covers a new process boundary and reconnect. No additional CTest, coverage-only, toolchain, primitive or commercial job.",
+        "artifact_root": "runner.temp/dktp-at15/evidence/",
+        "acceptance_limit": "The selected cases require individual verdicts and consistent process and summary results. The receipt must identify the workflow, fixture, sources and actual environment. No verdict is inferred from a build, upload or absent record.",
+        "comparison_scope": "The audited baseline identifies production inputs. The prepared revision identifies the fixture and workflow. The actual hosted revision remains unknown until execution.",
+        "case_records": [
+          {
+            "test_id": "endpoint_ipv4_test",
+            "family": "ipv4",
+            "execution_status": "not_run",
+            "verdict": null,
+            "evidence_ids": []
+          },
+          {
+            "test_id": "endpoint_ipv6_test",
+            "family": "ipv6",
+            "execution_status": "not_run",
+            "verdict": null,
+            "evidence_ids": []
+          }
+        ],
+        "actual_revision": null
       }
-    ]
-  }
+    ],
+    "scope_frozen": true,
+    "scope_revision": "abeafa03f1b9fd91912205aaa23e1c16ab777806",
+    "dispatch_set": [],
+    "planned_job_count": 1,
+    "planned_case_count": 2,
+    "estimated_runner_minutes": 6,
+    "maximum_runner_minutes": 20,
+    "authorized_runner_minutes": 0,
+    "exclusions": "No historical job or accepted case is selected. The single-family selections are alternatives to the combined selection. Never count them as two additional jobs. Existing evidence takes precedence. Reconcile any later receipt before a change to this snapshot.",
+    "held_requirements": "See acceptance.remaining_requirements and the corresponding discipline decisions in applicability.json. An empty candidate_job_ids list withholds scheduling and grants no exemption.",
+    "preflight_checks": {
+      "source_inputs": "DKTP, Tests, Tests/CMakeLists.txt and the QSC verification script match the audited revision. The two prepared files match their recorded digests.",
+      "discovery": "GitHub workflow 472419154 is active and manual. Both named test functions are called directly. None of the nine public manual runs listed at review used this workflow.",
+      "capabilities": "H-01, H-12 and H-13 support prior platform and archival operations within scope. No H-09 or H-10 dependency. The original H-05 measurement toolchain differs.",
+      "capacity": "Existing Ubuntu 24.04 receipts establish past availability only. No live capacity reservation, hosted build or runtime observation is claimed.",
+      "validated_for_dispatch": false
+    },
+    "scope_digest_method": "SHA-256 of the candidates array encoded as UTF-8 JSON with recursively sorted keys, no whitespace between elements, no ASCII escaping and no trailing newline.",
+    "scope_sha256": "e5771ebd188341aed95f203185f5314a908a9c7f907f0926aa05db796c1e402e"
+  },
+  "stage_status_basis": "Status applies to the current residual work. PA-01 completion covers the public baseline, inventory, classification and identification of missing records. Prior runs, repairs and scoped publication retain their original dispositions. PA-03 execution is deferred."
 }

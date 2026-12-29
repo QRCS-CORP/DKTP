@@ -33,39 +33,51 @@
       "discipline": "Extended platform qualification",
       "applicability": "required",
       "status": "partial",
-      "rationale": "All seven selectors passed the pinned Linux job. The three advertised operating systems have default CMake evidence. Other configuration decisions remain open in the platform review.",
-      "evidence": "campaign.json"
+      "rationale": "Accept seven pinned Linux profiles, the three default CMake platforms and the historical Linux configurations separately. The recorded shell limit applies to the two measured Linux McEliece executables in the audited job.",
+      "evidence": "campaign.json",
+      "analytical_disposition": "scoped_accepted",
+      "residual_gap": "Linux Clang, target-specific stack margins, any Windows project claim and applicability of historical acceleration to the audited revision remain unconfirmed.",
+      "candidate_job_ids": []
     },
     {
       "discipline": "ASan/UBSan and leak detection",
       "applicability": "required",
       "status": "inconclusive",
-      "rationale": "Five historical profiles completed 45 groups with leak detection enabled. Two McEliece profiles lack a completed verdict. One native exchange observation remains unresolved. The ABI failure is separate. Assess transfer to the repaired build by property and disposition the observation.",
+      "rationale": "Retain 45 historical group passes once. Classify the interrupted native result as inconclusive and retain the other original not-run status. The separate ABI result is outside this matrix.",
       "evidence": "campaign.json",
       "methods": [
         "ASan",
         "UBSan",
         "LSan"
-      ]
+      ],
+      "analytical_disposition": "pending",
+      "residual_gap": "The native observation has no accepted cause or disposition. No reviewed current integrated instrumentation verdict is established.",
+      "candidate_job_ids": []
     },
     {
       "discipline": "Timing and binary analysis",
       "applicability": "required",
       "status": "unresolved",
-      "rationale": "Shared controls establish detector operation only. Each applicable protocol-owned property needs a scoped result or justified disposition. Inherit primitive evidence from QSC.",
+      "rationale": "Retain synthetic controls and applicable inherited scope. Withhold protocol and configuration-specific credit.",
       "evidence": "campaign.json",
       "methods": [
         "dudect",
         "BINSEC",
         "optimized-code review"
-      ]
+      ],
+      "analytical_disposition": "pending",
+      "residual_gap": "Accepted evidence for the applicable protocol properties is absent.",
+      "candidate_job_ids": []
     },
     {
       "discipline": "Architecture, design and formal correspondence",
       "applicability": "required",
       "status": "inconclusive",
-      "rationale": "The seven native identifiers agree with specification 1.0c. The paper provides model-level arguments. Formal and source acceptance remain open.",
-      "evidence": "Components/DKTP/Design/README.md"
+      "rationale": "Retain seven profile identifiers and framing correspondence to specification 1.0c. The formal paper records model assumptions.",
+      "evidence": "Components/DKTP/Design/README.md",
+      "analytical_disposition": "pending",
+      "residual_gap": "Complete design dispositions and accepted formal records with non-vacuity and implementation correspondence are absent.",
+      "candidate_job_ids": []
     },
     {
       "discipline": "commercial SDK bindings",
@@ -83,14 +95,17 @@
       "discipline": "Production source review",
       "applicability": "required",
       "status": "partial",
-      "rationale": "Nine public production files match the earlier review inventory at its own revision. Current file impacts and recorded engineering decisions are mapped. Full SR and challenge-review dispositions are unconfirmed.",
-      "evidence": "campaign.json"
+      "rationale": "The inventory covers all nine public production files. Its file matches are to the earlier review revision. The public engineering decisions remain in force at their recorded scope.",
+      "evidence": "campaign.json",
+      "analytical_disposition": "pending",
+      "residual_gap": "No complete SR-01 through SR-15 disposition or separate challenge-review sign-off is retained.",
+      "candidate_job_ids": []
     },
     {
       "discipline": "Production line and branch coverage",
       "applicability": "required",
       "status": "unresolved",
-      "rationale": "Production measurements remain null. Candidate AT-15 collection covers one default-profile exchange and reconnect scenario. No suite-wide percentage or feasibility decision follows.",
+      "rationale": "Retain null measurements. The archived H-05 control used Clang and LLVM. A scenario observation from AT-15 would cover only that scenario.",
       "evidence": "Components/DKTP/Results/coverage.json",
       "target_percent": {
         "lines": 95,
@@ -99,60 +114,86 @@
       "observed_percent": {
         "lines": null,
         "branches": null
-      }
+      },
+      "analytical_disposition": "pending",
+      "residual_gap": "The 95% line and 90% branch criteria lack production measurements and documented feasibility dispositions.",
+      "candidate_job_ids": []
     },
     {
       "discipline": "Static analysis",
       "applicability": "required",
       "status": "partial",
-      "rationale": "Historical Clang logs cover three native C files over seven profiles. Three audited CodeQL uploads establish execution only. Reconcile current coverage, diagnostics and dispositions. The historical count is not a count of current issues.",
-      "evidence": "campaign.json"
+      "rationale": "Accept three CodeQL upload receipts as delivery records. Keep 21 historical Clang logs for three files and seven profiles. No alert count follows from an upload.",
+      "evidence": "campaign.json",
+      "analytical_disposition": "pending",
+      "residual_gap": "Full current analyzer coverage and reviewed diagnostic dispositions are unconfirmed.",
+      "candidate_job_ids": []
     },
     {
       "discipline": "Concurrency and fault handling",
       "applicability": "required",
       "status": "partial",
-      "rationale": "Functional logging and loopback observations are retained. Historical instrumented process and fault records do not establish current public lifecycle, shared-state and failure-path dispositions.",
-      "evidence": "campaign.json"
+      "rationale": "Retain the named logger and successful loopback results. Other interface records cannot establish current public native behavior.",
+      "evidence": "campaign.json",
+      "analytical_disposition": "pending",
+      "residual_gap": "Current concurrent lifecycle and applicable failure-path decisions lack sufficient evidence.",
+      "candidate_job_ids": []
     },
     {
       "discipline": "Protocol fuzzing and bounded verification",
       "applicability": "required",
       "status": "unresolved",
-      "rationale": "No accepted DKTP budget results or bounded property records were recovered. Determine the applicable protocol properties and document their evidence or authorized alternatives.",
+      "rationale": "Withhold qualification credit. No accepted protocol-specific result was recovered.",
       "evidence": "campaign.json",
       "methods": [
         "fuzzing",
         "bounded verification"
-      ]
+      ],
+      "analytical_disposition": "pending",
+      "residual_gap": "Applicable bounded records and completion against predeclared budgets are unconfirmed.",
+      "candidate_job_ids": []
     },
     {
       "discipline": "Independent interoperability",
       "applicability": "required",
       "status": "partial",
-      "rationale": "Historical process results remain separate. A new default-profile public process fixture compiled and linked. Both address-family verdicts and coverage are pending.",
-      "evidence": "campaign.json"
+      "rationale": "Retain the canonical header and connected IPv4 and IPv6 exchanges. Earlier process receipts have different inputs. The existing AT-15 fixture has compile and link evidence only.",
+      "evidence": "campaign.json",
+      "analytical_disposition": "pending",
+      "residual_gap": "No current separate-process verdict for either address family. Compatibility between two instances would not establish independent implementation conformance.",
+      "candidate_job_ids": [
+        "endpoint"
+      ]
     },
     {
       "discipline": "Dependency inheritance",
       "applicability": "required",
       "status": "partial",
-      "rationale": "Selected family sources are reconciled in dependency-map.json. Four implementation files differ across the signature and ML-KEM references. The Classic McEliece campaign is deferred and the top-level builds have unresolved checkout identities.",
-      "evidence": "dependency-map.json"
+      "rationale": "Accept selected source correspondence including the editorial SLH-DSA difference. All 181 QSC C filenames agree across the four functional jobs. Only the native Linux job establishes the pin.",
+      "evidence": "dependency-map.json",
+      "analytical_disposition": "scoped_accepted",
+      "residual_gap": "Three ML-KEM and ML-DSA differences, subject scope limits, the deferred Classic McEliece record and unknown root revisions preclude full inheritance.",
+      "candidate_job_ids": []
     },
     {
       "discipline": "Required adversarial groups",
       "applicability": "required",
       "status": "partial",
       "evidence": "Components/DKTP/Results/results.json",
-      "rationale": "AT-01 accepted for the recorded native lifecycle and boundary cases. Partial evidence is mapped separately from groups lacking a current accepted record."
+      "rationale": "Retain AT-01 for the measured lifecycle and boundary cases. Accept partial observations only at their stated scope.",
+      "analytical_disposition": "scoped_accepted",
+      "residual_gap": "The other 14 AT criteria lack complete acceptance. The individual records identify what is missing. AT-15 is assigned only to interoperability.",
+      "candidate_job_ids": []
     },
     {
       "discipline": "Hosted capability inheritance",
       "applicability": "required",
       "status": "partial",
       "evidence": "Toolchain/README.md",
-      "rationale": "H-10 inherits the verified replacement tool pair. H-09 solver provenance remains open. Existing detector fixtures have no product execution credit."
+      "rationale": "Retain H-10 through its supported synthetic controls. Restrict H-09 to the recorded fixture and platform. Neither is required for AT-15.",
+      "analytical_disposition": "scoped_accepted",
+      "residual_gap": "The H-09 backend is unknown. Hosted availability and runtime compatibility for AT-15 are unverified. The LLVM control cannot be transferred to gcov.",
+      "candidate_job_ids": []
     },
     {
       "discipline": "Commercial ABI, SDK packaging and gateway execution",
@@ -175,7 +216,7 @@
   ],
   "path_base": "Assurance/",
   "scope": "PSAAS 1.1 sections 4 and 5. Headings group existing acceptance obligations. Counts of headings or property references are not counts of missing tests.",
-  "property_basis": "The grouped index links the original 70 criteria to records. Individual dispositions below refine the index. A documented scope identifies what applies. It does not establish execution or acceptance.",
+  "property_basis": "The 70 original criteria retain their individual scope and references. A scoped acceptance covers only the named observations. A pending decision withholds full credit. The discipline entries distinguish gaps from the single existing interoperability candidate.",
   "property_groups": [
     {
       "property_ids": [
@@ -435,7 +476,8 @@
         "C09"
       ],
       "disposition": "scope_mapped",
-      "basis": "Native records and live state apply. Persistent custody belongs to the caller."
+      "basis": "Native records and live state apply. Persistent custody belongs to the caller.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "TM-02",
@@ -447,7 +489,8 @@
         "D02"
       ],
       "disposition": "scope_mapped",
-      "basis": "Pairing and authenticated transport apply. Enrollment and authorization policy are external."
+      "basis": "Pairing and authenticated transport apply. Enrollment and authorization policy are external.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "TM-03",
@@ -462,7 +505,8 @@
         "T09"
       ],
       "disposition": "scope_mapped",
-      "basis": "The native transport and its published receive contract apply."
+      "basis": "The native transport and its published receive contract apply.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "TM-04",
@@ -475,7 +519,8 @@
         "T10"
       ],
       "disposition": "scope_mapped",
-      "basis": "Distinct roles apply. Same-process observations do not cover every session claim."
+      "basis": "Distinct roles apply. Same-process observations do not cover every session claim.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "TM-05",
@@ -489,7 +534,8 @@
         "T07"
       ],
       "disposition": "scope_mapped",
-      "basis": "Keep the paper’s conditions on each record and session."
+      "basis": "Keep the paper’s conditions on each record and session.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "TM-06",
@@ -501,7 +547,8 @@
         "C06"
       ],
       "disposition": "scope_mapped",
-      "basis": "Endpoint integrity and trusted time are assumptions. QSC owns primitive evidence."
+      "basis": "Endpoint integrity and trusted time are assumptions. QSC owns primitive evidence.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "TM-07",
@@ -514,7 +561,8 @@
         "D07"
       ],
       "disposition": "scope_mapped",
-      "basis": "Deployment-specific stack sizing remains conditional."
+      "basis": "Deployment-specific stack sizing remains conditional.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "TM-08",
@@ -526,7 +574,8 @@
         "T08"
       ],
       "disposition": "scope_mapped",
-      "basis": "Native state handoff applies. Durable rollback policy and reprovisioning belong to the owner."
+      "basis": "Native state handoff applies. Durable rollback policy and reprovisioning belong to the owner.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "TM-09",
@@ -539,7 +588,8 @@
         "C07"
       ],
       "disposition": "scope_mapped",
-      "basis": "Paired TCP endpoints are in scope. Availability, traffic patterns and application policy are external."
+      "basis": "Paired TCP endpoints are in scope. Availability, traffic patterns and application policy are external.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "DR-01",
@@ -550,7 +600,8 @@
         "D10"
       ],
       "disposition": "correspondence_only",
-      "basis": "Seven fixed selectors checked. Runtime negotiation and fallback are absent."
+      "basis": "Seven fixed selectors checked. Runtime negotiation and fallback are absent.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "DR-02",
@@ -562,7 +613,8 @@
         "C01"
       ],
       "disposition": "correspondence_only",
-      "basis": "The responder identifier and the provisioned verification key serve distinct roles."
+      "basis": "The responder identifier and the provisioned verification key serve distinct roles.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "DR-03",
@@ -573,7 +625,8 @@
         "C03"
       ],
       "disposition": "correspondence_only",
-      "basis": "Retain the model mapping for the two directions."
+      "basis": "Retain the model mapping for the two directions.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "DR-04",
@@ -587,7 +640,8 @@
         "G01"
       ],
       "disposition": "correspondence_only",
-      "basis": "The independent header vector is scoped to serialization."
+      "basis": "The independent header vector is scoped to serialization.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "DR-05",
@@ -599,7 +653,8 @@
         "C04"
       ],
       "disposition": "correspondence_only",
-      "basis": "Native sequence handling applies. Persistent recovery is application-owned."
+      "basis": "Native sequence handling applies. Persistent recovery is application-owned.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "DR-06",
@@ -612,7 +667,8 @@
         "G05"
       ],
       "disposition": "correspondence_only",
-      "basis": "Native import and binding apply. External trust issuance is excluded."
+      "basis": "Native import and binding apply. External trust issuance is excluded.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "DR-07",
@@ -626,7 +682,8 @@
         "G09"
       ],
       "disposition": "correspondence_only",
-      "basis": "Retain successful sequential updates at their measured scope."
+      "basis": "Retain successful sequential updates at their measured scope.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "DR-08",
@@ -639,7 +696,8 @@
         "G05"
       ],
       "disposition": "correspondence_only",
-      "basis": "Fixed selection removes negotiation. Identity, profile and state checks remain applicable."
+      "basis": "Fixed selection removes negotiation. Identity, profile and state checks remain applicable.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "DR-09",
@@ -652,7 +710,8 @@
         "C07"
       ],
       "disposition": "correspondence_only",
-      "basis": "The owner retains records following orderly completion. Reconnect remains unmeasured on this fixture."
+      "basis": "The owner retains records following orderly completion. Reconnect remains unmeasured on this fixture.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "DR-10",
@@ -665,7 +724,8 @@
         "C02"
       ],
       "disposition": "correspondence_only",
-      "basis": "Paper arguments retain their assumptions and dependency qualifications."
+      "basis": "Paper arguments retain their assumptions and dependency qualifications.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "DR-11",
@@ -677,7 +737,8 @@
         "D07"
       ],
       "disposition": "correspondence_only",
-      "basis": "Separate per-target resources from general availability."
+      "basis": "Separate per-target resources from general availability.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "SR-01",
@@ -690,7 +751,8 @@
         "G02"
       ],
       "disposition": "review_incomplete",
-      "basis": "Retain the public record API disposition."
+      "basis": "Retain the public record API disposition.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "SR-02",
@@ -702,7 +764,8 @@
         "G03"
       ],
       "disposition": "review_incomplete",
-      "basis": "Existing size observations are scoped to named boundaries."
+      "basis": "Existing size observations are scoped to named boundaries.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "SR-03",
@@ -713,7 +776,8 @@
         "C08"
       ],
       "disposition": "review_incomplete",
-      "basis": "Retain the storage alignment correction."
+      "basis": "Retain the storage alignment correction.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "SR-04",
@@ -725,7 +789,8 @@
         "G06"
       ],
       "disposition": "review_incomplete",
-      "basis": "Retain the recorded erasure and logging observations."
+      "basis": "Retain the recorded erasure and logging observations.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "SR-05",
@@ -736,7 +801,8 @@
         "C05"
       ],
       "disposition": "review_incomplete",
-      "basis": "Dependency records do not settle integrated handling."
+      "basis": "Dependency records do not settle integrated handling.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "SR-06",
@@ -747,7 +813,8 @@
         "C03"
       ],
       "disposition": "review_incomplete",
-      "basis": "Profile policy is documented. Component applicability remains partial."
+      "basis": "Profile policy is documented. Component applicability remains partial.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "SR-07",
@@ -759,7 +826,8 @@
         "C07"
       ],
       "disposition": "review_incomplete",
-      "basis": "Retain the recorded callback contract."
+      "basis": "Retain the recorded callback contract.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "SR-08",
@@ -772,7 +840,8 @@
         "G09"
       ],
       "disposition": "review_incomplete",
-      "basis": "Retain the recorded positive transitions."
+      "basis": "Retain the recorded positive transitions.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "SR-09",
@@ -785,7 +854,8 @@
         "D09"
       ],
       "disposition": "review_incomplete",
-      "basis": "Earlier correction records remain applicable at their documented boundary."
+      "basis": "Earlier correction records remain applicable at their documented boundary.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "SR-10",
@@ -796,7 +866,8 @@
         "G07"
       ],
       "disposition": "review_incomplete",
-      "basis": "Logger evidence does not settle the complete worker lifecycle."
+      "basis": "Logger evidence does not settle the complete worker lifecycle.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "SR-11",
@@ -808,7 +879,8 @@
         "D09"
       ],
       "disposition": "review_incomplete",
-      "basis": "Retain the recorded stream and ownership decisions."
+      "basis": "Retain the recorded stream and ownership decisions.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "SR-12",
@@ -819,7 +891,8 @@
         "P8.3"
       ],
       "disposition": "review_incomplete",
-      "basis": "The model states assumptions. No accepted product measurement is attached."
+      "basis": "The model states assumptions. No accepted product measurement is attached.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "SR-13",
@@ -830,7 +903,8 @@
         "T11"
       ],
       "disposition": "review_incomplete",
-      "basis": "Caller sizing remains specific to each deployment."
+      "basis": "Caller sizing remains specific to each deployment.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "SR-14",
@@ -841,7 +915,8 @@
         "D16"
       ],
       "disposition": "review_incomplete",
-      "basis": "Retain actual compiler and target scope. Private ABI work is excluded."
+      "basis": "Retain actual compiler and target scope. Private ABI work is excluded.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "SR-15",
@@ -851,7 +926,8 @@
         "D18"
       ],
       "disposition": "review_incomplete",
-      "basis": "The new fixture uses the product notice and direct named tests. Full production conformity is unconfirmed."
+      "basis": "The new fixture uses the product notice and direct named tests. Full production conformity is unconfirmed.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "AT-01",
@@ -867,7 +943,8 @@
         "G09"
       ],
       "disposition": "accepted_recorded_scope",
-      "basis": "Accept the named lifecycle and boundary cases under the archived and audited functional scopes."
+      "basis": "Accept the named lifecycle and boundary cases under the archived and audited functional scopes.",
+      "analytical_disposition": "scoped_accepted"
     },
     {
       "property_id": "AT-02",
@@ -879,7 +956,8 @@
         "G03"
       ],
       "disposition": "partial",
-      "basis": "The size cases do not establish the full group."
+      "basis": "The size cases do not establish the full group.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "AT-03",
@@ -890,7 +968,8 @@
         "G05"
       ],
       "disposition": "partial",
-      "basis": "Retain the credential subset."
+      "basis": "Retain the credential subset.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "AT-04",
@@ -900,7 +979,8 @@
         "D01"
       ],
       "disposition": "partial",
-      "basis": "Engineering decision recorded. No complete audited group verdict."
+      "basis": "Engineering decision recorded. No complete audited group verdict.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "AT-05",
@@ -910,7 +990,8 @@
         "C04"
       ],
       "disposition": "unresolved",
-      "basis": "Objective only."
+      "basis": "Objective only.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "AT-06",
@@ -921,7 +1002,8 @@
         "G05"
       ],
       "disposition": "partial",
-      "basis": "Import-profile rejection established in the named group."
+      "basis": "Import-profile rejection established in the named group.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "AT-07",
@@ -932,7 +1014,8 @@
         "G09"
       ],
       "disposition": "partial",
-      "basis": "Distinct address families alone do not establish independent sessions."
+      "basis": "Distinct address families alone do not establish independent sessions.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "AT-08",
@@ -944,7 +1027,8 @@
         "G09"
       ],
       "disposition": "partial",
-      "basis": "The existing observations cover successful sequential updates."
+      "basis": "The existing observations cover successful sequential updates.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "AT-09",
@@ -957,7 +1041,8 @@
         "G09"
       ],
       "disposition": "partial",
-      "basis": "Retain stream dispositions and normal shutdown observations."
+      "basis": "Retain stream dispositions and normal shutdown observations.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "AT-10",
@@ -968,7 +1053,8 @@
         "C09"
       ],
       "disposition": "unresolved",
-      "basis": "No complete native fault disposition."
+      "basis": "No complete native fault disposition.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "AT-11",
@@ -979,7 +1065,8 @@
         "T10"
       ],
       "disposition": "partial",
-      "basis": "Concurrent logging is scoped evidence."
+      "basis": "Concurrent logging is scoped evidence.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "AT-12",
@@ -990,7 +1077,8 @@
         "T11"
       ],
       "disposition": "unresolved",
-      "basis": "Sizing guidance and target acceptance are separate."
+      "basis": "Both audited Linux McEliece executables passed with the 8192 KiB shell setting. Accept that observation only. Actual target margins and the full resource lifecycle remain open.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "AT-13",
@@ -1002,7 +1090,8 @@
         "S2.4"
       ],
       "disposition": "partial",
-      "basis": "Native import and export apply. Storage implementation remains outside this library."
+      "basis": "Native import and export apply. Storage implementation remains outside this library.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "AT-14",
@@ -1013,7 +1102,8 @@
         "P8.6"
       ],
       "disposition": "unresolved",
-      "basis": "No current group verdict."
+      "basis": "No current group verdict.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "AT-15",
@@ -1026,7 +1116,8 @@
         "S8.6"
       ],
       "disposition": "partial_candidate_unexecuted",
-      "basis": "Canonical header and loopback retained. The public process and reconnect candidate has no verdict."
+      "basis": "Retain the independent header vector and the named one-process cases. The published endpoint fixture has no current separate-process verdict.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-01",
@@ -1036,7 +1127,8 @@
         "P4.8"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "A product witness and non-vacuity decision are unconfirmed."
+      "basis": "A product witness and non-vacuity decision are unconfirmed.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-02",
@@ -1047,7 +1139,8 @@
         "C01"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "Conditional authentication argument."
+      "basis": "Conditional authentication argument.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-03",
@@ -1058,7 +1151,8 @@
         "C01"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "Paired-role argument."
+      "basis": "Paired-role argument.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-04",
@@ -1069,7 +1163,8 @@
         "C03"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "Conditional completed-session argument."
+      "basis": "Conditional completed-session argument.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-05",
@@ -1081,7 +1176,8 @@
         "C02"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "Transcript and agreement mapping."
+      "basis": "Transcript and agreement mapping.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-06",
@@ -1092,7 +1188,8 @@
         "C04"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "Ordering argument."
+      "basis": "Ordering argument.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-07",
@@ -1103,7 +1200,8 @@
         "C01"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "Authentication argument only."
+      "basis": "Authentication argument only.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-08",
@@ -1114,7 +1212,8 @@
         "C01"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "Authentication context only."
+      "basis": "Authentication context only.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-09",
@@ -1125,7 +1224,8 @@
         "C05"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "Identity context only."
+      "basis": "Identity context only.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-10",
@@ -1136,7 +1236,8 @@
         "C01"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "Scope depends on credential assumptions."
+      "basis": "Scope depends on credential assumptions.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-11",
@@ -1147,7 +1248,8 @@
         "C06"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "Retain the completed-session condition."
+      "basis": "Retain the completed-session condition.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-12",
@@ -1159,7 +1261,8 @@
         "C06"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "Retain the endpoint restoration and state assumptions."
+      "basis": "Retain the endpoint restoration and state assumptions.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-13",
@@ -1170,7 +1273,8 @@
         "C02"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "Retain the transcript argument."
+      "basis": "Retain the transcript argument.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-14",
@@ -1181,7 +1285,8 @@
         "C03"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "Retain direction-specific assumptions."
+      "basis": "Retain direction-specific assumptions.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-15",
@@ -1192,7 +1297,8 @@
         "C06"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "Retain the update argument within its assumptions."
+      "basis": "Retain the update argument within its assumptions.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-16",
@@ -1204,7 +1310,8 @@
         "C06"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "Application persistence is outside the model boundary."
+      "basis": "Application persistence is outside the model boundary.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-17",
@@ -1215,7 +1322,8 @@
         "C05"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "Fixed selection applies. No negotiation claim."
+      "basis": "Fixed selection applies. No negotiation claim.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-18",
@@ -1226,7 +1334,8 @@
         "C02"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "No independent implementation-level disposition."
+      "basis": "No independent implementation-level disposition.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-19",
@@ -1238,7 +1347,8 @@
         "C05"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "External recovery is caller-owned."
+      "basis": "External recovery is caller-owned.",
+      "analytical_disposition": "pending"
     },
     {
       "property_id": "FP-20",
@@ -1250,7 +1360,8 @@
         "C03"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "Retain the documented lifecycle assumptions."
+      "basis": "Retain the documented lifecycle assumptions.",
+      "analytical_disposition": "pending"
     }
   ]
 }
