@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "repository": "QRCS-CORP/DKTP",
-  "publication_id": "DKTP-ASSURANCE-20261228-R6",
+  "publication_id": "DKTP-ASSURANCE-20261228-R7",
   "publication_status": "consolidated_scoped_evidence_published",
   "path_base": "Assurance/",
   "source_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
-  "reconciled_repository_commit": "fb1f40fd47f7d019223a0b03dcfcfd2199ef0cd5",
+  "reconciled_repository_commit": "8149691a3ce81927ba09aed3cd21fd4567599bdd",
   "components": [
     {
       "id": "DKTP",
@@ -78,7 +78,7 @@
     "dependency_evidence": "dependency-map.json#/offline_functional_reference",
     "evidence_decisions": "campaign.json#/evidence_decisions"
   },
-  "supersedes": "DKTP-ASSURANCE-20261228-R5",
+  "supersedes": "DKTP-ASSURANCE-20261228-R6",
   "publication_date": "2026-12-28",
   "campaign_register": "campaign.json",
   "standard": "QRCS-PSAAS-1.1",

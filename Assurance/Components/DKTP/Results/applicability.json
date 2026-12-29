@@ -373,6 +373,7 @@
         "campaign.json#/source_review/functional_traces/1",
         "campaign.json#/source_review/functional_traces/2",
         "campaign.json#/source_review/functional_traces/3",
+        "campaign.json#/source_review/message_trace",
         "dependency-map.json#/profile_reuse",
         "hosted-ctest-161498310471"
       ],
@@ -445,6 +446,7 @@
         "campaign.json#/source_review/functional_traces/2",
         "campaign.json#/source_review/functional_traces/3",
         "campaign.json#/source_review/functional_traces/4",
+        "campaign.json#/source_review/message_trace",
         "dependency-map.json#/native_linux",
         "dependency-map.json#/root_cmake",
         "hosted-ctest-161498310471"
@@ -555,6 +557,7 @@
         "campaign.json#/evidence_recovery/instrumentation",
         "campaign.json#/evidence_recovery/platform_review/linux_stack",
         "campaign.json#/source_review/functional_traces/1",
+        "campaign.json#/source_review/message_trace",
         "hosted-ctest-161498310471"
       ],
       "reuse": "partial",
@@ -598,6 +601,7 @@
         "P1.4",
         "P4.8",
         "S6.1–6.7",
+        "campaign.json#/design_review/formal_evidence",
         "campaign.json#/source_review/functional_traces/1"
       ],
       "reuse": "context_only",
@@ -1093,7 +1097,7 @@
       "basis": "The independent header vector is scoped to serialization.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §3.3 DR-04",
-      "rationale": "The independent 21-byte vector establishes the header encoding. D01 records the earlier receive-stage correction.",
+      "rationale": "The independent 21-byte vector establishes the header encoding. D01 links the six documented message types to the corresponding sender and receiver references.",
       "evidence_ids": [
         "S5.7",
         "P6.1",
@@ -1102,7 +1106,8 @@
         "QSA-DKTP-CORE-001",
         "campaign.json#/design_review/framing",
         "campaign.json#/source_review/functional_traces/1",
-        "DKTP-DESIGN-01"
+        "DKTP-DESIGN-01",
+        "campaign.json#/source_review/message_trace"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The December specification and paper govern correspondence. Earlier objectives transfer only as references.",
@@ -1322,7 +1327,7 @@
       "basis": "Retain the public record API disposition.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §4.1 SR-01",
-      "rationale": "D01 and D12 cover named message and capacity contracts. The first two groups cover encoding and control capacities.",
+      "rationale": "D01 establishes the six source-level type correspondences. D12 and the first two groups cover selected encoding and capacity contracts.",
       "evidence_ids": [
         "D01",
         "D12",
@@ -1330,7 +1335,8 @@
         "QSA-DKTP-CORE-002",
         "S5.7",
         "campaign.json#/source_review/functional_traces/1",
-        "campaign.json#/source_review/files"
+        "campaign.json#/source_review/files",
+        "campaign.json#/source_review/message_trace"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The earlier inventory and repair references do not establish review of all current functions or their interactions.",
@@ -1774,13 +1780,14 @@
       "basis": "Engineering decision recorded. No complete audited group verdict.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §4.3 AT-04",
-      "rationale": "D01 is an engineering disposition on allowed receive stages.",
+      "rationale": "Each of the six receiver references uses the type recorded for its sender. Static correspondence alone supplies no ordering verdict.",
       "evidence_ids": [
         "D01",
-        "campaign.json#/source_review/functional_traces/1"
+        "campaign.json#/source_review/functional_traces/1",
+        "campaign.json#/source_review/message_trace"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "Historical observations stay with the original build and named group. Audited CTest totals add no individual group verdict.",
+      "change_impact": "The six receiver references changed in the D01 repair. Each corrected line and corresponding sender line is identifiable through the audited revision.",
       "residual_gap": "No corresponding group verdict for admissible message order."
     },
     {
@@ -2067,13 +2074,14 @@
       "basis": "A product witness and non-vacuity decision are unconfirmed.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-01",
-      "rationale": "Section 4.8 gives a handshake description.",
+      "rationale": "Section 4.8 describes the exchange. Both H-10 archives contain the same two control models. Their reachability evidence applies only to the controls.",
       "evidence_ids": [
         "P4.8",
         "P1.4",
         "S6.1–6.7",
         "campaign.json#/source_review/functional_traces/1",
-        "DKTP-DESIGN-01"
+        "DKTP-DESIGN-01",
+        "campaign.json#/design_review/formal_evidence"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
@@ -2606,7 +2614,7 @@
     }
   ],
   "decision_key": {
-    "basis_commit": "fb1f40fd47f7d019223a0b03dcfcfd2199ef0cd5",
+    "basis_commit": "8149691a3ce81927ba09aed3cd21fd4567599bdd",
     "standard": "QRCS-PSAAS-1.1 §4 retains the QRCS-PSAAS-1.0 catalogue identifiers.",
     "evidence_ids": "Use the individual row. Group lists are combined indexes. Section references use S and P. D identifiers refer to engineering decisions. Expanded objective, threat and native test IDs resolve through the reference key. Functional claims and hosted receipts resolve in claims.json and artifacts.json. Paths are relative to Assurance.",
     "disposition": "Describes the contribution of the retained material. The decision on sufficiency is analytical_disposition. Only that decision can confer scoped acceptance.",

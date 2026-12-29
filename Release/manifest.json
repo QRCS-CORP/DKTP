@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "DKTP-source-2026.12.28.6",
+  "version": "DKTP-source-2026.12.28.7",
   "repository": "https://github.com/QRCS-CORP/DKTP",
   "classification": "public research and evaluation source",
   "audit_parent_commit": "47892be038c125136ff1e5289b71de796a471f18",
@@ -24,7 +24,7 @@
   ],
   "revision": "DKTPE-AUDIT-06",
   "overlays": [],
-  "payload_sha256": "91d3f33669b93cfd91232b391be12faed49be9d59366de93e69cbf4c0c1a6b07",
+  "payload_sha256": "a22d89cc00022b48b620b45d4942352447938d39def92272c7f6bb589da3c7d0",
   "payload_entries": 178,
   "payload_scope": "SHA-256 of the UTF-8 SHA256SUMS.txt lines outside Release/ in canonical path order including LF endings.",
   "inventory": "Release/SHA256SUMS.txt",
@@ -126,7 +126,7 @@
   "assurance_publication": {
     "date": "2026-12-28",
     "audited_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
-    "previous_inventory": "DKTP-source-2026.12.28.5",
-    "scope": "PA-02 decisions on the evidence for 70 criteria, nine native files and 13 engineering records. The residual execution manifest, retained results, production files, tests, workflows and build inputs are unchanged."
+    "previous_inventory": "DKTP-source-2026.12.28.6",
+    "scope": "PA-02 source correspondence, audited inventory provenance and formal control identities. No change to analytical decisions, results, production, tests, workflows or residual execution scope."
   }
 }

@@ -958,6 +958,17 @@
         "qsc-offline-16849973569"
       ],
       "scope": "Selected QSC functional correspondence only. No transfer of job counts or protocol verdicts."
+    },
+    "audited_inventory": {
+      "commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
+      "tree": "2e4d38f81d46157276d02609e4cc41a533f32834",
+      "inventory_sha256": "a813e52b10ddf4331e1c3eacffa12b0b60a8edb4a6059de8a266bfe0db73e936",
+      "entries_verified": 169,
+      "qsc_commit": "022145f53b96213353856b753f03fdccd5ca6945",
+      "source": "https://github.com/QRCS-CORP/DKTP/commit/894eed4bc2163364b3d0cea212e1de3e5427f355",
+      "verified": "The commit identifies the extracted source tree, inventory digest and pinned QSC revision. The inventory digest and all 169 listed file hashes match the retained tree. The nine native files and public test inputs match the current publication.",
+      "reported": "The commit reports nine default-profile Linux x86-64 groups on that extraction. The companion engineering assessment reports equal GCC Release preprocessing output for four public translation units in seven profiles against the repair parent.",
+      "limit": "The inventory is independently verified. The local results and 28 preprocessing comparisons are reported observations. No primary log or comparison outputs were recovered for those observations. They add no executions to the verified totals."
     }
   },
   "jobs": [
@@ -1222,7 +1233,8 @@
         "engineering_decision": "Corrected",
         "disposition": "Native correction retained. The prior engineering assessment reports six stages. No new execution credit.",
         "analytical_disposition": "scoped_accepted",
-        "accepted_scope": "Receive-stage repair history only. No individual AT-04 verdict."
+        "accepted_scope": "Receive-stage repair and static type correspondence for M1 through M6 only. No individual AT-04 verdict.",
+        "correspondence": "campaign.json#/source_review/message_trace"
       },
       "D02": {
         "scope": "Responder identification",
@@ -1310,7 +1322,8 @@
         "engineering_decision": "Source inventory corrected",
         "disposition": "Public snapshot verification only. No release authorization.",
         "analytical_disposition": "scoped_accepted",
-        "accepted_scope": "Public source snapshot integrity only. No distribution authorization."
+        "accepted_scope": "Public source snapshot integrity only. No distribution authorization.",
+        "inventory_record": "campaign.json#/evidence_recovery/audited_inventory"
       },
       "D18": {
         "scope": "Documentation",
@@ -1764,7 +1777,119 @@
       "limit": "Seven native files changed. Both unchanged logger files lack direct citations in this subset. The policy, dependency and inventory decisions have separate evidence.",
       "complete_sr_disposition": "Each file decision addresses the adequacy of the submission for complete source review. The nine rejections concern missing review support, with no adverse finding inferred about any file."
     },
-    "challenge_review_status": "blocked"
+    "challenge_review_status": "blocked",
+    "message_trace": {
+      "decision_id": "D01",
+      "path": "DKTP/kex.c",
+      "reference_order": [
+        "sender",
+        "receiver"
+      ],
+      "numbering": "One-based source lines in each public revision.",
+      "earlier_revision": "10e11916acecc906eefd2807be8112c0614c22d8",
+      "repair_revision": "4ed1a1cd6e7225ecc184d7b64cf7526ad0f7793c",
+      "audited_revision": "894eed4bc2163364b3d0cea212e1de3e5427f355",
+      "method": "Match the earlier six-message review to its public source blob. Follow each recorded sender line and the corresponding single-line receiver replacement in the repair. Confirm the same type identifier at both locations. Require each cited line to be unique after trimming outer whitespace and present at each subsequent revision through the audited commit.",
+      "records": [
+        {
+          "message": "M1",
+          "type": "dktp_flag_connect_request",
+          "earlier_lines": [
+            201,
+            1355
+          ],
+          "repair_lines": [
+            201,
+            1353
+          ],
+          "audited_lines": [
+            228,
+            1257
+          ]
+        },
+        {
+          "message": "M2",
+          "type": "dktp_flag_connect_response",
+          "earlier_lines": [
+            734,
+            1151
+          ],
+          "repair_lines": [
+            732,
+            1149
+          ],
+          "audited_lines": [
+            691,
+            1074
+          ]
+        },
+        {
+          "message": "M3",
+          "type": "dktp_flag_exchange_request",
+          "earlier_lines": [
+            341,
+            1382
+          ],
+          "repair_lines": [
+            341,
+            1380
+          ],
+          "audited_lines": [
+            346,
+            1283
+          ]
+        },
+        {
+          "message": "M4",
+          "type": "dktp_flag_exchange_response",
+          "earlier_lines": [
+            898,
+            1183
+          ],
+          "repair_lines": [
+            896,
+            1181
+          ],
+          "audited_lines": [
+            828,
+            1102
+          ]
+        },
+        {
+          "message": "M5",
+          "type": "dktp_flag_establish_request",
+          "earlier_lines": [
+            511,
+            1411
+          ],
+          "repair_lines": [
+            511,
+            1409
+          ],
+          "audited_lines": [
+            499,
+            1311
+          ]
+        },
+        {
+          "message": "M6",
+          "type": "dktp_flag_establish_response",
+          "earlier_lines": [
+            1045,
+            1213
+          ],
+          "repair_lines": [
+            1043,
+            1211
+          ],
+          "audited_lines": [
+            971,
+            1129
+          ]
+        }
+      ],
+      "scope": "All six named message types correspond at the cited sender and receiver locations. Six receiver citations overlap D01. The six sender citations extend the earlier record. This is static interface correspondence only. There is no new AT-04 verdict, full source acceptance or proof credit."
+    }
   },
   "design_review": {
     "basis": "Specification 1.0c and the December 2026 paper replace the July 2025 text for current correspondence. Retain the original PA-01 register.",
@@ -1786,6 +1911,23 @@
       "prerequisites": "Consistent reciprocal records, exclusive relationship ownership, trusted credential provisioning, matching configuration and a trustworthy clock.",
       "exclusions": "Application authorization, durable storage and recovery, availability and hiding traffic patterns are outside the native claim.",
       "decision": "Accept the definition of objectives, prerequisites and exclusions. The paper assumes correct pairing and consistent state. This decision grants no implementation, deployment or proof verdict."
+    },
+    "formal_evidence": {
+      "artifacts": [
+        17741393680,
+        17996143174
+      ],
+      "shared_control_sha256": {
+        "control.spthy": "1af05c46c0f961feb018a3e54b3db0d402348c2e35d821ba42912ad78ebbc00d",
+        "negative.spthy": "ae2474ec1086651c13d4290f334a0bc1b39aceca44596acb70fcccd4e3756e45"
+      },
+      "assessment": "The two control models are byte-identical in the original and replacement archives. The additional product model in the replacement archive belongs to SATP. Neither archive supplies a DKTP product model, lemma verdict or non-vacuity witness.",
+      "publication": "The two published copies of the formal paper have the same audited digest. They constitute one analysis. No separate product proof acceptance was found.",
+      "product_proof_credit": false,
+      "earlier_revision": "10e11916acecc906eefd2807be8112c0614c22d8",
+      "earlier_paper_sha256": "a42b6cc92319d6fee3773e2e4583df7c9704b6f00b7d338b477fe9889f419a5c",
+      "audited_paper": "campaign.json#/baseline/current_specification/paper_sha256",
+      "edition_limit": "The earlier public paper matches the archived design copy. Its digest differs from the audited edition. No earlier editorial disposition supplies a product proof for the audited implementation."
     }
   },
   "stage_exit": {
@@ -1986,8 +2128,8 @@
   },
   "stage_status_basis": "Status applies to the current residual work. PA-01 completion covers the public baseline, inventory, classification and identification of missing records. Prior runs, repairs and scoped publication retain their original dispositions. PA-03 execution is deferred.",
   "evidence_decisions": {
-    "reviewed_publication": "DKTP-ASSURANCE-20261228-R5",
-    "reviewed_commit": "fb1f40fd47f7d019223a0b03dcfcfd2199ef0cd5",
+    "reviewed_publication": "DKTP-ASSURANCE-20261228-R6",
+    "reviewed_commit": "8149691a3ce81927ba09aed3cd21fd4567599bdd",
     "date": "2026-12-28",
     "register": "applicability.json#/review_dispositions",
     "status": "complete",
@@ -2030,6 +2172,7 @@
     },
     "source_review_credit": "withheld",
     "formal_proof_credit": "withheld",
-    "authority_decision": null
+    "authority_decision": null,
+    "prior_decisions": "The D01 trace, D17 inventory and formal artifact comparisons clarify evidence provenance. They leave the 70 analytical decisions and the execution manifest unchanged."
   }
 }

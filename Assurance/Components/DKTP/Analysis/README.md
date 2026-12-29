@@ -10,6 +10,7 @@ All ten hosted CTest executions passed on [the audited revision](../Results/READ
 |---|---|---|
 | DKTP-10A and DKTP-10C | All four [primary transcripts](../Results/Archives/core-release-logs.zip) matched the archived originals. The 63 scalar and 189 accelerated group records matched all 252 native execution IDs. | Retain the original historical counts once. The consolidated index, branch copies and per-test reports refer to the same runs. |
 | DKTP-10D and DKTP-10D-R1 | The original and retry binary manifests match. Five of seven historical profiles have complete instrumented verdicts. | Retain 45 historical group passes. No transfer to the audited sanitizer matrix. |
+| Audited extraction | The [commit record](https://github.com/QRCS-CORP/DKTP/commit/894eed4bc2163364b3d0cea212e1de3e5427f355) identifies the public tree, the QSC pin and the inventory digest. All 169 listed file hashes match the extraction. | The commit reports nine local group passes. The engineering assessment reports matching GCC Release preprocessing output for four public translation units across seven profiles. The underlying local outputs were unavailable for verification. Neither report changes the measured totals. |
 | Earlier source review | The [repair parent](https://github.com/QRCS-CORP/DKTP/commit/47892be038c125136ff1e5289b71de796a471f18) has a local 63-group verdict extract and a separate [seven-profile hosted result](https://github.com/QRCS-CORP/DKTP/actions/runs/52220344523/job/161484538357). The extract identifies its source log by digest. | The descriptions match the nine native groups across seven profiles. The full local log was unavailable for rehashing. Editorial changes preserve functional context. Use direct hosted evidence for the audited revision. |
 | Dependency provenance | The [QSC inventory](../../../dependency-map.json) matched all 355 original files, including the 353 build inputs. Earlier Linux workflow receipts confirm the same hosted pin as the audited native job. | The archive and the hosted pin differ. Keep the exact archive and checkout identities separate. |
 
@@ -28,7 +29,7 @@ The two incomplete profiles account for 18 historical groups without a completed
 
 ## PA-02 review decisions
 
-The [individual decisions](../../../applicability.json) cover the evidence available at [revision R5](https://github.com/QRCS-CORP/DKTP/tree/fb1f40fd47f7d019223a0b03dcfcfd2199ef0cd5/Assurance). Each entry identifies the evidence, its applicability to the audited revision and any remaining gap. A rejected submission means the evidence is insufficient for the claim. All recorded test results retain their original verdicts.
+The [individual decisions](../../../applicability.json) cover the evidence available at [revision R6](https://github.com/QRCS-CORP/DKTP/tree/8149691a3ce81927ba09aed3cd21fd4567599bdd/Assurance) and the source and artifact comparisons below. Each entry identifies the evidence, its applicability to the audited revision and any remaining gap. A rejected submission means the evidence is insufficient for the claim. All recorded test results retain their original verdicts.
 
 | Review area | Scoped acceptance | Insufficient evidence | Decision |
 |---|---:|---:|---|
@@ -40,6 +41,23 @@ The [individual decisions](../../../applicability.json) cover the evidence avail
 | **Total** | **3** | **67** | **All 70 evidence decisions are recorded. Full PA-02 acceptance is blocked.** |
 
 The [engineering record](../../../campaign.json) retains 13 public or shared decisions. Ten have 52 earlier citations across 20 finding and file pairs. Seven native files changed after that review. The two unchanged logger files have no direct citation in this subset. The other three decisions address native configuration policy, dependency identity and snapshot integrity. D07 retains the deployment sizing limitation. D16 accepts an exact checkout only for the pinned native Linux job.
+
+### Message correspondence
+
+The earlier engineering review identified a sender and receiver for each of six messages. The [D01 repair](https://github.com/QRCS-CORP/DKTP/commit/4ed1a1cd6e7225ecc184d7b64cf7526ad0f7793c) changed each of those receiver references. The retained [source trace](../../../campaign.json) connects the original lines to the repair and the audited revision. Both locations use the same named type for each message. This supports the source correspondence for D01. AT-04 still lacks a runtime verdict on message ordering.
+
+| Message | Type | Audited sender | Audited receiver |
+|---|---|---:|---:|
+| M1 | `dktp_flag_connect_request` | [228](https://github.com/QRCS-CORP/DKTP/blob/894eed4bc2163364b3d0cea212e1de3e5427f355/DKTP/kex.c#L228) | [1257](https://github.com/QRCS-CORP/DKTP/blob/894eed4bc2163364b3d0cea212e1de3e5427f355/DKTP/kex.c#L1257) |
+| M2 | `dktp_flag_connect_response` | [691](https://github.com/QRCS-CORP/DKTP/blob/894eed4bc2163364b3d0cea212e1de3e5427f355/DKTP/kex.c#L691) | [1074](https://github.com/QRCS-CORP/DKTP/blob/894eed4bc2163364b3d0cea212e1de3e5427f355/DKTP/kex.c#L1074) |
+| M3 | `dktp_flag_exchange_request` | [346](https://github.com/QRCS-CORP/DKTP/blob/894eed4bc2163364b3d0cea212e1de3e5427f355/DKTP/kex.c#L346) | [1283](https://github.com/QRCS-CORP/DKTP/blob/894eed4bc2163364b3d0cea212e1de3e5427f355/DKTP/kex.c#L1283) |
+| M4 | `dktp_flag_exchange_response` | [828](https://github.com/QRCS-CORP/DKTP/blob/894eed4bc2163364b3d0cea212e1de3e5427f355/DKTP/kex.c#L828) | [1102](https://github.com/QRCS-CORP/DKTP/blob/894eed4bc2163364b3d0cea212e1de3e5427f355/DKTP/kex.c#L1102) |
+| M5 | `dktp_flag_establish_request` | [499](https://github.com/QRCS-CORP/DKTP/blob/894eed4bc2163364b3d0cea212e1de3e5427f355/DKTP/kex.c#L499) | [1311](https://github.com/QRCS-CORP/DKTP/blob/894eed4bc2163364b3d0cea212e1de3e5427f355/DKTP/kex.c#L1311) |
+| M6 | `dktp_flag_establish_response` | [971](https://github.com/QRCS-CORP/DKTP/blob/894eed4bc2163364b3d0cea212e1de3e5427f355/DKTP/kex.c#L971) | [1129](https://github.com/QRCS-CORP/DKTP/blob/894eed4bc2163364b3d0cea212e1de3e5427f355/DKTP/kex.c#L1129) |
+
+### Formal evidence
+
+The [original H-10 archive](../../../Toolchain/Archives/17741393680.zip) and the [replacement run](https://github.com/QRCS-CORP/SATP/actions/runs/52162003615/job/161296927025) contain the same two control models, verified by SHA-256. The replacement archive also contains a SATP model. None of these supplies a DKTP product witness or lemma verdict. The [earlier paper](https://github.com/QRCS-CORP/DKTP/blob/10e11916acecc906eefd2807be8112c0614c22d8/Documentation/dktp_formal.pdf) differs from the audited edition. The two current copies have the same digest and represent one analysis.
 
 ## Limits on full qualification
 
