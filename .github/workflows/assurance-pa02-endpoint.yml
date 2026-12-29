@@ -1,0 +1,128 @@
+name: DKTP native process interoperability
+on:
+  workflow_dispatch:
+    inputs:
+      family:
+        description: Select only families without an accepted AT-15 process result
+        type: choice
+        required: true
+        options:
+          - both
+          - ipv4
+          - ipv6
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dktp-public-endpoint
+  cancel-in-progress: false
+
+jobs:
+  endpoint:
+    if: github.repository == 'QRCS-CORP/DKTP'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      FAMILY: ${{ inputs.family }}
+      QSC_REV: 022145f53b96213353856b753f03fdccd5ca6945
+    steps:
+      - name: Check out the public qualification files
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          path: project
+      - name: Check out the public QSC reference
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: QRCS-CORP/QSC
+          ref: ${{ env.QSC_REV }}
+          persist-credentials: false
+          path: QSC
+      - name: Verify the audited inputs and build the standalone endpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$GITHUB_WORKSPACE/project"
+          dep="$GITHUB_WORKSPACE/QSC/Source/QSC"
+          out="$RUNNER_TEMP/dktp-at15"
+          mkdir -p "$out/obj" "$out/evidence" "$out/runtime"
+          cd "$base"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD:DKTP)" = bf14a81a0293395e16d84838ef377cd0f7eeeebe
+          test "$(git rev-parse HEAD:Tests)" = 1590d0a2e6b03a3d85e19fcfa4b2a4045beb8dcf
+          test "$(git rev-parse HEAD:scripts/verify-qsc.cmake)" = 307458bdae2e76982f8976f5ae0d04058a87bd43
+          cmake -DQSC_SOURCE_DIR="$dep" -P scripts/verify-qsc.cmake
+          test "$(git -C ../QSC rev-parse HEAD)" = "$QSC_REV"
+          test "$(uname -m)" = x86_64
+          test "$(gcc-14 -dumpversion)" = 14
+          {
+            printf 'revision=%s\nqsc=%s\nfamily=%s\nrun=%s\nattempt=%s\n' "$GITHUB_SHA" "$QSC_REV" "$FAMILY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'image=%s %s\n' "$ImageOS" "$ImageVersion"
+            gcc-14 --version
+            gcov-14 --version
+            cmake --version
+            lscpu
+            sha256sum .github/workflows/assurance-pa02-endpoint.yml Assurance/Components/DKTP/Runners/endpoint.c
+          } > "$out/evidence/environment.txt"
+          cmake -S Tests -B "$out/qsc" -DCMAKE_C_COMPILER=gcc-14 -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DQSC_SOURCE_DIR="$dep" -DDKTP_TEST_PROFILE=DILITHIUM_KYBER
+          cmake --build "$out/qsc" --target qsc_test_dependency --parallel 2
+          cd "$out/obj"
+          flags=(-std=gnu11 -D_GNU_SOURCE -DDKTP_CONFIG_DILITHIUM_KYBER -DNDEBUG -Wall -Wextra -Werror -O0 -g --coverage -fprofile-update=atomic -I"$base/DKTP" -I"$dep")
+          printf '%q ' "${flags[@]}" > "$out/evidence/flags.txt"
+          for unit in client dktp kex logger; do
+            gcc-14 "${flags[@]}" -c "$base/DKTP/$unit.c" -o "$unit.o"
+          done
+          gcc-14 "${flags[@]}" -c "$base/Assurance/Components/DKTP/Runners/endpoint.c" -o endpoint.o
+          gcc-14 --coverage -Wl,--wrap=listen endpoint.o client.o dktp.o kex.o logger.o \
+            "$out/qsc/libqsc_test_dependency.a" -pthread -lm -ldl -o endpoint
+          sha256sum endpoint > "$out/evidence/executable.sha256"
+      - name: Check separate processes on an isolated loopback network
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$FAMILY" in
+            both) selection=b; expected=2 ;;
+            ipv4) selection=4; expected=1 ;;
+            ipv6) selection=6; expected=1 ;;
+            *) exit 2 ;;
+          esac
+          out="$RUNNER_TEMP/dktp-at15"
+          cd "$out/runtime"
+          ulimit -c 0
+          ulimit -s 8192
+          # Bring up only loopback. Drop privileges before running the fixture.
+          sudo -n unshare --net -- bash -eu -c '
+            ip link set dev lo up
+            exec runuser -u "$1" -- env HOME="$2" timeout --kill-after=10s 420s "$3" "$4"
+          ' at15 "$(id -un)" "$PWD" "$out/obj/endpoint" "$selection" 2>&1 | tee "$out/evidence/endpoint.log"
+          grep -Fx "Summary: $expected passed, 0 failed." "$out/evidence/endpoint.log"
+      - name: Record line and branch observations from this exchange only
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/dktp-at15"
+          cd "$out/evidence"
+          for unit in client dktp kex logger; do
+            test -s "$out/obj/$unit.gcda"
+            gcov-14 -b -c --json-format -o "$out/obj" "$GITHUB_WORKSPACE/project/DKTP/$unit.c" >> coverage.txt
+            test -s "$unit.gcov.json.gz"
+          done
+      - name: Seal available receipts
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/dktp-at15/evidence"
+          sha256sum ./* > SHA256SUMS
+          sha256sum --check SHA256SUMS
+      - name: Retain only the selected verdicts and measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DKTP-AT15-${{ inputs.family }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dktp-at15/evidence/
+          if-no-files-found: error
+          retention-days: 30

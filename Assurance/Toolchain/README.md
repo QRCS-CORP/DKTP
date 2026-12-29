@@ -2,7 +2,7 @@
 
 ## Qualification disposition
 
-All 26 hosted jobs completed successfully. QRCS retained all 26 archives and verified them against their registered SHA-256 digests. The [campaign record](../campaign.json) adds four shared synthetic control references and records runner images, workflow revisions and resolved actions. The original job and archive counts are unchanged.
+All 26 hosted jobs completed successfully. QRCS retained all 26 archives and verified them against their registered SHA-256 digests. The [campaign record](../campaign.json) links five shared synthetic control references and records runner images, workflow revisions and resolved actions. The original job and archive counts are unchanged.
 
 [Hosted execution and artifact register](hosted-evidence.json)
 
@@ -19,7 +19,7 @@ The register identifies seven successful hosted runs, comprising 26 successful j
 | H-07 | CBMC | Unwinding verified in both original results. HKDS supplies the scoped negative trace for CBMC 6.6.0 | 51518957973, 52167139929 |
 | H-08 | dudect | Original observations retained. HKDS supplies six accepted trials within its recorded configuration | 51663611556, 52167139929 |
 | H-09 | BINSEC | Secure and insecure ELF32 outcomes verified | 51663611556 |
-| H-10 | Tamarin | Reachability, secrecy and counterexample controls executed | 51522765023 |
+| H-10 | Tamarin | Original results retained. Supported replacement pair verified for synthetic controls | 51522765023, 52162003615 |
 | H-11 | ProVerif | Not selected; Tamarin is primary | — |
 | H-12 | Hosted platform | Native execution on three OS classes. Linux x86-64 inventory verified for the observed runner | 51510382485 |
 | H-13 | Evidence pipeline | 26 archives retained with verified digests and ZIP integrity | 51694721938 |
@@ -42,12 +42,13 @@ BINSEC 0.11.3 with OCaml 4.14.2 evaluated the ELF32 synthetic pair. The fixed co
 
 Reuse equivalent accepted evidence rather than repeat controls. QSC primitive assurance belongs to the QSC campaign. The [campaign register](../campaign.json) separates earlier native fixtures from the audited revision. The [protocol assessment](../Components/DKTP/Analysis/README.md) records the limits of analytical and interoperability evidence.
 
-The four shared archives matched their registered SHA-256 digests. ZIP checks and all 39 internal member digests passed. The [campaign record](../campaign.json) retains the decisions, job IDs, digests and configuration limits. Shared archives remain subject to GitHub retention.
+The five shared archives matched their registered SHA-256 digests. ZIP checks and all 52 internal member digests passed. The [campaign record](../campaign.json) retains the decisions, job IDs, digests and configuration limits. Shared archives remain subject to GitHub retention.
 
 | Capability | Scope of inheritance |
 |---|---|
 | H-03 and H-04 | The [SATP record](https://github.com/QRCS-CORP/SATP/blob/391c333385f197dfcf42281d9df176c64f796324/Assurance/campaign.json) and [job index](https://github.com/QRCS-CORP/SATP/blob/391c333385f197dfcf42281d9df176c64f796324/Assurance/index.json) supply the synchronized Clang 18.1.3 counter and CodeQL 2.27.7 C/C++ control. The original DKTP clean fixture had no worker threads. |
 | H-07 and H-08 | The [HKDS control record](https://github.com/QRCS-CORP/HKDS/blob/ad6fac98e06da5fee8167340e68dfce886f76b48/Assurance/Results/52167139929.json) supplies a CBMC 6.6.0 negative trace and six accepted timing trials with matching tool revision and GCC 13.3.0. No proof credit is assigned to the separate UNKNOWN assertion. |
+| H-10 | [SATP job 161296927025](https://github.com/QRCS-CORP/SATP/actions/runs/52162003615/job/161296927025) supplied the three synthetic control outcomes for Tamarin 1.12.0 with Maude 3.5.1. The archive and all 13 member hashes matched. SATP protocol findings are outside this decision. |
 | H-12 | The [inventory](Archives/17737521776.zip) records Ubuntu 24.04.5 x86-64, Intel Xeon 6975P-C, Clang 18.1.3, CMake 3.31.6 and Ninja 1.13.2. CPU capabilities belong to this runner only. |
 
-Two configuration limits remain for broader reuse. The [BINSEC job](https://github.com/QRCS-CORP/DKTP/actions/runs/51663611556/job/159698600216) installed Z3 4.8.12, but the retained record does not identify the selected backend. The [Tamarin archive](Archives/17741393680.zip) reports Maude 3.2 as unsupported while recording a successful installation check. Preserve the original control results and resolve applicability of these limitations before broader reliance. H-11 was unselected.
+One configuration limit remains for broader reuse. The [BINSEC job](https://github.com/QRCS-CORP/DKTP/actions/runs/51663611556/job/159698600216) installed Z3 4.8.12, but the retained record does not identify the selected backend. The [Tamarin archive](Archives/17741393680.zip) reports Maude 3.2 as unsupported while recording a successful installation check. That warning stays with the original tool pair. Use the supported replacement controls for H-10. H-11 was unselected.

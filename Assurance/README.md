@@ -106,7 +106,7 @@ The hosted executions supplement the archived Linux matrix. Their [machine-reada
 
 The hosted assurance toolchain campaign (PA-00) established the execution environment for runtime instrumentation, static analysis, coverage, fuzzing, bounded verification, statistical timing analysis, relational binary verification and symbolic protocol modelling. Seven registered qualification workflows completed 26/26 jobs. The [evidence seal](https://github.com/QRCS-CORP/DKTP/actions/runs/51694721938) verified and retained 26 artifact archives against their original SHA-256 digests.
 
-The table identifies the original tool controls. The [shared control decisions](Toolchain/README.md#reuse-and-closure) document four supplementary archive references and their limits. DKTP-specific properties require corresponding primary protocol evidence.
+The table identifies the original tool controls. The [shared control decisions](Toolchain/README.md#reuse-and-closure) document five supplementary archive references and their limits. DKTP-specific properties require corresponding primary protocol evidence.
 
 | Verification discipline | Method and observed outcome | Primary evidence |
 |---|---|---|

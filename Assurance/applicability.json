@@ -33,7 +33,7 @@
       "discipline": "Extended platform qualification",
       "applicability": "required",
       "status": "partial",
-      "rationale": "Seven profiles on pinned Linux x64 and one profile on each root platform are verified. Reconcile the advertised platform, compiler, profile and ISA matrix with actual flags and capability evidence. No full cross-product requirement is inferred.",
+      "rationale": "All seven selectors passed the pinned Linux job. The three advertised operating systems have default CMake evidence. Other configuration decisions remain open in the platform review.",
       "evidence": "campaign.json"
     },
     {
@@ -64,7 +64,7 @@
       "discipline": "Architecture, design and formal correspondence",
       "applicability": "required",
       "status": "inconclusive",
-      "rationale": "Reconcile the historical threat model and ten objectives with the current design. The paper and controls do not establish accepted implementation correspondence, required proofs or non-vacuity.",
+      "rationale": "The seven native identifiers agree with specification 1.0c. The paper provides model-level arguments. Formal and source acceptance remain open.",
       "evidence": "Components/DKTP/Design/README.md"
     },
     {
@@ -83,14 +83,14 @@
       "discipline": "Production source review",
       "applicability": "required",
       "status": "partial",
-      "rationale": "The source audit and repair history are retained. Complete per-file and cross-file review dispositions, challenge review and the final finding ledger are unconfirmed.",
-      "evidence": "Components/DKTP/Design/README.md"
+      "rationale": "Nine public production files match the earlier review inventory at its own revision. Current file impacts and recorded engineering decisions are mapped. Full SR and challenge-review dispositions are unconfirmed.",
+      "evidence": "campaign.json"
     },
     {
       "discipline": "Production line and branch coverage",
       "applicability": "required",
       "status": "unresolved",
-      "rationale": "No production measurements were recovered. Record feasible line and branch coverage and justify exclusions.",
+      "rationale": "Production measurements remain null. Candidate AT-15 collection covers one default-profile exchange and reconnect scenario. No suite-wide percentage or feasibility decision follows.",
       "evidence": "Components/DKTP/Results/coverage.json",
       "target_percent": {
         "lines": 95,
@@ -130,14 +130,14 @@
       "discipline": "Independent interoperability",
       "applicability": "required",
       "status": "partial",
-      "rationale": "Historical process results provide compatibility context. Current loopback tests run in one process. No equivalent current independent-process record establishes authentication, data integrity and state transitions. Independent implementation conformance is a separate claim.",
+      "rationale": "Historical process results remain separate. A new default-profile public process fixture compiled and linked. Both address-family verdicts and coverage are pending.",
       "evidence": "campaign.json"
     },
     {
       "discipline": "Dependency inheritance",
       "applicability": "required",
       "status": "partial",
-      "rationale": "Historical archive hashes and earlier Linux pins verified. The archive and hosted tree differ. Root CMake jobs lack an exact resolved QSC identity. Reconcile configuration and property limits per component, including the deferred Classic McEliece campaign.",
+      "rationale": "Selected family sources are reconciled in dependency-map.json. Four implementation files differ across the signature and ML-KEM references. The Classic McEliece campaign is deferred and the top-level builds have unresolved checkout identities.",
       "evidence": "dependency-map.json"
     },
     {
@@ -145,14 +145,14 @@
       "applicability": "required",
       "status": "partial",
       "evidence": "Components/DKTP/Results/results.json",
-      "rationale": "The nine native regression groups support selected requirements only. The AT catalogue lacks complete disposition against the audited baseline."
+      "rationale": "AT-01 accepted for the recorded native lifecycle and boundary cases. Partial evidence is mapped separately from groups lacking a current accepted record."
     },
     {
       "discipline": "Hosted capability inheritance",
       "applicability": "required",
       "status": "partial",
       "evidence": "Toolchain/README.md",
-      "rationale": "Shared evidence supplies four control decisions. H-12 is verified on the observed runner. Preserve H-09 solver and H-10 version limitations until applicability or compatibility is dispositioned."
+      "rationale": "H-10 inherits the verified replacement tool pair. H-09 solver provenance remains open. Existing detector fixtures have no product execution credit."
     },
     {
       "discipline": "Commercial ABI, SDK packaging and gateway execution",
@@ -175,7 +175,7 @@
   ],
   "path_base": "Assurance/",
   "scope": "PSAAS 1.1 sections 4 and 5. Headings group existing acceptance obligations. Counts of headings or property references are not counts of missing tests.",
-  "property_basis": "Original PSAAS catalogue IDs. The historical DKTP-TM and DKTP-PA01 IDs are separate namespaces. Links identify relevant evidence only. No inference of completed execution, impact equivalence or analytical acceptance.",
+  "property_basis": "The grouped index links the original 70 criteria to records. Individual dispositions below refine the index. A documented scope identifies what applies. It does not establish execution or acceptance.",
   "property_groups": [
     {
       "property_ids": [
@@ -276,10 +276,11 @@
         "QSA-DKTP-CORE-004",
         "QSA-DKTP-CORE-006",
         "QSA-DKTP-CORE-008",
-        "QSA-DKTP-CORE-009"
+        "QSA-DKTP-CORE-009",
+        "DKTP-HOSTED-FUNC-02"
       ],
-      "reuse": "partial",
-      "residual_obligation": "Retain functional coverage within the observed lifecycle and boundary cases."
+      "reuse": "full_within_measured_scope",
+      "residual_obligation": null
     },
     {
       "property_ids": [
@@ -344,7 +345,7 @@
         "QSA-DKTP-CORE-009"
       ],
       "reuse": "partial",
-      "residual_obligation": "Current fixtures provide framing and loopback context. Resolve independent endpoint compatibility separately."
+      "residual_obligation": "The independent-process compatibility check is compiled. No execution receipt exists for the selected families."
     },
     {
       "property_ids": [
@@ -412,6 +413,844 @@
       ],
       "reuse": "unresolved",
       "residual_obligation": "Disposition depends on the documented compromise assumptions. Do not infer a broader security guarantee."
+    }
+  ],
+  "reference_key": {
+    "S": "Specification 1.0c section",
+    "P": "December 2026 paper section",
+    "D": "Public engineering disposition ID in campaign.json",
+    "C": "Historical DKTP-PA01-C objective",
+    "G": "QSA-DKTP-CORE group",
+    "T": "Historical DKTP-TM threat"
+  },
+  "review_dispositions": [
+    {
+      "property_id": "TM-01",
+      "scope": "Record and session assets",
+      "applicable": true,
+      "reference": [
+        "S5.2–5.6",
+        "C05",
+        "C06",
+        "C09"
+      ],
+      "disposition": "scope_mapped",
+      "basis": "Native records and live state apply. Persistent custody belongs to the caller."
+    },
+    {
+      "property_id": "TM-02",
+      "scope": "Trust boundaries",
+      "applicable": true,
+      "reference": [
+        "S2.4",
+        "S8.5",
+        "D02"
+      ],
+      "disposition": "scope_mapped",
+      "basis": "Pairing and authenticated transport apply. Enrollment and authorization policy are external."
+    },
+    {
+      "property_id": "TM-03",
+      "scope": "Network behavior",
+      "applicable": true,
+      "reference": [
+        "S5.7",
+        "S6",
+        "T01",
+        "T02",
+        "T03",
+        "T09"
+      ],
+      "disposition": "scope_mapped",
+      "basis": "The native transport and its published receive contract apply."
+    },
+    {
+      "property_id": "TM-04",
+      "scope": "Peers and concurrent sessions",
+      "applicable": true,
+      "reference": [
+        "S2.3",
+        "S5.4",
+        "T04",
+        "T10"
+      ],
+      "disposition": "scope_mapped",
+      "basis": "Distinct roles apply. Same-process observations do not cover every session claim."
+    },
+    {
+      "property_id": "TM-05",
+      "scope": "Compromise assumptions",
+      "applicable": true,
+      "reference": [
+        "S8.5",
+        "P3.5",
+        "T05",
+        "T06",
+        "T07"
+      ],
+      "disposition": "scope_mapped",
+      "basis": "Keep the paper’s conditions on each record and session."
+    },
+    {
+      "property_id": "TM-06",
+      "scope": "Environment and primitives",
+      "applicable": true,
+      "reference": [
+        "S4",
+        "S8.5",
+        "C06"
+      ],
+      "disposition": "scope_mapped",
+      "basis": "Endpoint integrity and trusted time are assumptions. QSC owns primitive evidence."
+    },
+    {
+      "property_id": "TM-07",
+      "scope": "Resources",
+      "applicable": true,
+      "reference": [
+        "S2.4",
+        "S5.7",
+        "T11",
+        "D07"
+      ],
+      "disposition": "scope_mapped",
+      "basis": "Deployment-specific stack sizing remains conditional."
+    },
+    {
+      "property_id": "TM-08",
+      "scope": "Restarts and divergence",
+      "applicable": true,
+      "reference": [
+        "S2.4",
+        "S8.6",
+        "T08"
+      ],
+      "disposition": "scope_mapped",
+      "basis": "Native state handoff applies. Durable rollback policy and reprovisioning belong to the owner."
+    },
+    {
+      "property_id": "TM-09",
+      "scope": "Objectives and exclusions",
+      "applicable": true,
+      "reference": [
+        "S2",
+        "S8.5",
+        "C01",
+        "C07"
+      ],
+      "disposition": "scope_mapped",
+      "basis": "Paired TCP endpoints are in scope. Availability, traffic patterns and application policy are external."
+    },
+    {
+      "property_id": "DR-01",
+      "scope": "Profile selection",
+      "applicable": true,
+      "reference": [
+        "S5.1",
+        "D10"
+      ],
+      "disposition": "correspondence_only",
+      "basis": "Seven fixed selectors checked. Runtime negotiation and fallback are absent."
+    },
+    {
+      "property_id": "DR-02",
+      "scope": "Identity and agreement",
+      "applicable": true,
+      "reference": [
+        "S6.1–6.7",
+        "D02",
+        "C01"
+      ],
+      "disposition": "correspondence_only",
+      "basis": "The responder identifier and the provisioned verification key serve distinct roles."
+    },
+    {
+      "property_id": "DR-03",
+      "scope": "Directional state",
+      "applicable": true,
+      "reference": [
+        "S7.4–7.6",
+        "C03"
+      ],
+      "disposition": "correspondence_only",
+      "basis": "Retain the model mapping for the two directions."
+    },
+    {
+      "property_id": "DR-04",
+      "scope": "Transcript encoding",
+      "applicable": true,
+      "reference": [
+        "S5.7",
+        "P6.1",
+        "D01",
+        "C02",
+        "G01"
+      ],
+      "disposition": "correspondence_only",
+      "basis": "The independent header vector is scoped to serialization."
+    },
+    {
+      "property_id": "DR-05",
+      "scope": "Sequence and restart",
+      "applicable": true,
+      "reference": [
+        "S5.7",
+        "P8.6",
+        "C04"
+      ],
+      "disposition": "correspondence_only",
+      "basis": "Native sequence handling applies. Persistent recovery is application-owned."
+    },
+    {
+      "property_id": "DR-06",
+      "scope": "Credentials",
+      "applicable": true,
+      "reference": [
+        "S5.2–5.3",
+        "C05",
+        "G04",
+        "G05"
+      ],
+      "disposition": "correspondence_only",
+      "basis": "Native import and binding apply. External trust issuance is excluded."
+    },
+    {
+      "property_id": "DR-07",
+      "scope": "Updates",
+      "applicable": true,
+      "reference": [
+        "S6.8",
+        "P6.8",
+        "C06",
+        "G08",
+        "G09"
+      ],
+      "disposition": "correspondence_only",
+      "basis": "Retain successful sequential updates at their measured scope."
+    },
+    {
+      "property_id": "DR-08",
+      "scope": "Freshness and profiles",
+      "applicable": true,
+      "reference": [
+        "S5.1",
+        "S5.7",
+        "C04",
+        "G05"
+      ],
+      "disposition": "correspondence_only",
+      "basis": "Fixed selection removes negotiation. Identity, profile and state checks remain applicable."
+    },
+    {
+      "property_id": "DR-09",
+      "scope": "Completion and state publication",
+      "applicable": true,
+      "reference": [
+        "S8.6",
+        "D05",
+        "D06",
+        "C07"
+      ],
+      "disposition": "correspondence_only",
+      "basis": "The owner retains records following orderly completion. Reconnect remains unmeasured on this fixture."
+    },
+    {
+      "property_id": "DR-10",
+      "scope": "Composition",
+      "applicable": true,
+      "reference": [
+        "P6.9",
+        "P8.1",
+        "C01",
+        "C02"
+      ],
+      "disposition": "correspondence_only",
+      "basis": "Paper arguments retain their assumptions and dependency qualifications."
+    },
+    {
+      "property_id": "DR-11",
+      "scope": "Resource limits",
+      "applicable": true,
+      "reference": [
+        "S2.4",
+        "S5.7",
+        "D07"
+      ],
+      "disposition": "correspondence_only",
+      "basis": "Separate per-target resources from general availability."
+    },
+    {
+      "property_id": "SR-01",
+      "scope": "Record contracts",
+      "applicable": true,
+      "reference": [
+        "D01",
+        "D12",
+        "G01",
+        "G02"
+      ],
+      "disposition": "review_incomplete",
+      "basis": "Retain the public record API disposition."
+    },
+    {
+      "property_id": "SR-02",
+      "scope": "Sizes and conversions",
+      "applicable": true,
+      "reference": [
+        "D12",
+        "G02",
+        "G03"
+      ],
+      "disposition": "review_incomplete",
+      "basis": "Existing size observations are scoped to named boundaries."
+    },
+    {
+      "property_id": "SR-03",
+      "scope": "Allocation and ownership",
+      "applicable": true,
+      "reference": [
+        "D08",
+        "C08"
+      ],
+      "disposition": "review_incomplete",
+      "basis": "Retain the storage alignment correction."
+    },
+    {
+      "property_id": "SR-04",
+      "scope": "Record lifecycle",
+      "applicable": true,
+      "reference": [
+        "C09",
+        "G04",
+        "G06"
+      ],
+      "disposition": "review_incomplete",
+      "basis": "Retain the recorded erasure and logging observations."
+    },
+    {
+      "property_id": "SR-05",
+      "scope": "Random source",
+      "applicable": true,
+      "reference": [
+        "S4",
+        "C05"
+      ],
+      "disposition": "review_incomplete",
+      "basis": "Dependency records do not settle integrated handling."
+    },
+    {
+      "property_id": "SR-06",
+      "scope": "QSC interface",
+      "applicable": true,
+      "reference": [
+        "D10",
+        "C03"
+      ],
+      "disposition": "review_incomplete",
+      "basis": "Profile policy is documented. Component applicability remains partial."
+    },
+    {
+      "property_id": "SR-07",
+      "scope": "Delivery and commit",
+      "applicable": true,
+      "reference": [
+        "D05",
+        "D06",
+        "C07"
+      ],
+      "disposition": "review_incomplete",
+      "basis": "Retain the recorded callback contract."
+    },
+    {
+      "property_id": "SR-08",
+      "scope": "State transitions",
+      "applicable": true,
+      "reference": [
+        "C04",
+        "C06",
+        "G08",
+        "G09"
+      ],
+      "disposition": "review_incomplete",
+      "basis": "Retain the recorded positive transitions."
+    },
+    {
+      "property_id": "SR-09",
+      "scope": "Completion and cleanup",
+      "applicable": true,
+      "reference": [
+        "D03",
+        "D05",
+        "D06",
+        "D09"
+      ],
+      "disposition": "review_incomplete",
+      "basis": "Earlier correction records remain applicable at their documented boundary."
+    },
+    {
+      "property_id": "SR-10",
+      "scope": "Concurrent ownership",
+      "applicable": true,
+      "reference": [
+        "T10",
+        "G07"
+      ],
+      "disposition": "review_incomplete",
+      "basis": "Logger evidence does not settle the complete worker lifecycle."
+    },
+    {
+      "property_id": "SR-11",
+      "scope": "TCP and closure",
+      "applicable": true,
+      "reference": [
+        "D03",
+        "D05",
+        "D09"
+      ],
+      "disposition": "review_incomplete",
+      "basis": "Retain the recorded stream and ownership decisions."
+    },
+    {
+      "property_id": "SR-12",
+      "scope": "Timing scope",
+      "applicable": true,
+      "reference": [
+        "C10",
+        "P8.3"
+      ],
+      "disposition": "review_incomplete",
+      "basis": "The model states assumptions. No accepted product measurement is attached."
+    },
+    {
+      "property_id": "SR-13",
+      "scope": "Bounded resources",
+      "applicable": true,
+      "reference": [
+        "D07",
+        "T11"
+      ],
+      "disposition": "review_incomplete",
+      "basis": "Caller sizing remains specific to each deployment."
+    },
+    {
+      "property_id": "SR-14",
+      "scope": "Platform behavior",
+      "applicable": true,
+      "reference": [
+        "D09",
+        "D16"
+      ],
+      "disposition": "review_incomplete",
+      "basis": "Retain actual compiler and target scope. Private ABI work is excluded."
+    },
+    {
+      "property_id": "SR-15",
+      "scope": "Source conventions",
+      "applicable": true,
+      "reference": [
+        "D18"
+      ],
+      "disposition": "review_incomplete",
+      "basis": "The new fixture uses the product notice and direct named tests. Full production conformity is unconfirmed."
+    },
+    {
+      "property_id": "AT-01",
+      "scope": "Valid lifecycle and sizes",
+      "applicable": true,
+      "reference": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G06",
+        "G08",
+        "G09"
+      ],
+      "disposition": "accepted_recorded_scope",
+      "basis": "Accept the named lifecycle and boundary cases under the archived and audited functional scopes."
+    },
+    {
+      "property_id": "AT-02",
+      "scope": "Record forms",
+      "applicable": true,
+      "reference": [
+        "D12",
+        "G02",
+        "G03"
+      ],
+      "disposition": "partial",
+      "basis": "The size cases do not establish the full group."
+    },
+    {
+      "property_id": "AT-03",
+      "scope": "Credential and authentication handling",
+      "applicable": true,
+      "reference": [
+        "G04",
+        "G05"
+      ],
+      "disposition": "partial",
+      "basis": "Retain the credential subset."
+    },
+    {
+      "property_id": "AT-04",
+      "scope": "Message ordering",
+      "applicable": true,
+      "reference": [
+        "D01"
+      ],
+      "disposition": "partial",
+      "basis": "Engineering decision recorded. No complete audited group verdict."
+    },
+    {
+      "property_id": "AT-05",
+      "scope": "Replay and duplicate handling",
+      "applicable": true,
+      "reference": [
+        "C04"
+      ],
+      "disposition": "unresolved",
+      "basis": "Objective only."
+    },
+    {
+      "property_id": "AT-06",
+      "scope": "Profile and identity",
+      "applicable": true,
+      "reference": [
+        "C05",
+        "G05"
+      ],
+      "disposition": "partial",
+      "basis": "Import-profile rejection established in the named group."
+    },
+    {
+      "property_id": "AT-07",
+      "scope": "Session separation",
+      "applicable": true,
+      "reference": [
+        "G08",
+        "G09"
+      ],
+      "disposition": "partial",
+      "basis": "Distinct address families alone do not establish independent sessions."
+    },
+    {
+      "property_id": "AT-08",
+      "scope": "Ratchet synchronization",
+      "applicable": true,
+      "reference": [
+        "C06",
+        "G08",
+        "G09"
+      ],
+      "disposition": "partial",
+      "basis": "The existing observations cover successful sequential updates."
+    },
+    {
+      "property_id": "AT-09",
+      "scope": "Transport lifecycle",
+      "applicable": true,
+      "reference": [
+        "D03",
+        "D05",
+        "G08",
+        "G09"
+      ],
+      "disposition": "partial",
+      "basis": "Retain stream dispositions and normal shutdown observations."
+    },
+    {
+      "property_id": "AT-10",
+      "scope": "Failure handling",
+      "applicable": true,
+      "reference": [
+        "C08",
+        "C09"
+      ],
+      "disposition": "unresolved",
+      "basis": "No complete native fault disposition."
+    },
+    {
+      "property_id": "AT-11",
+      "scope": "Concurrent lifecycle",
+      "applicable": true,
+      "reference": [
+        "G07",
+        "T10"
+      ],
+      "disposition": "partial",
+      "basis": "Concurrent logging is scoped evidence."
+    },
+    {
+      "property_id": "AT-12",
+      "scope": "Resource lifecycle",
+      "applicable": true,
+      "reference": [
+        "D07",
+        "T11"
+      ],
+      "disposition": "unresolved",
+      "basis": "Sizing guidance and target acceptance are separate."
+    },
+    {
+      "property_id": "AT-13",
+      "scope": "Credential round trip",
+      "applicable": true,
+      "reference": [
+        "G04",
+        "G05",
+        "S2.4"
+      ],
+      "disposition": "partial",
+      "basis": "Native import and export apply. Storage implementation remains outside this library."
+    },
+    {
+      "property_id": "AT-14",
+      "scope": "Counters and restart",
+      "applicable": true,
+      "reference": [
+        "C04",
+        "P8.6"
+      ],
+      "disposition": "unresolved",
+      "basis": "No current group verdict."
+    },
+    {
+      "property_id": "AT-15",
+      "scope": "Independent endpoints",
+      "applicable": true,
+      "reference": [
+        "G01",
+        "G08",
+        "G09",
+        "S8.6"
+      ],
+      "disposition": "partial_candidate_unexecuted",
+      "basis": "Canonical header and loopback retained. The public process and reconnect candidate has no verdict."
+    },
+    {
+      "property_id": "FP-01",
+      "scope": "Executability",
+      "applicable": true,
+      "reference": [
+        "P4.8"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "A product witness and non-vacuity decision are unconfirmed."
+    },
+    {
+      "property_id": "FP-02",
+      "scope": "Peer authentication",
+      "applicable": true,
+      "reference": [
+        "P6.2",
+        "C01"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "Conditional authentication argument."
+    },
+    {
+      "property_id": "FP-03",
+      "scope": "Mutual authentication",
+      "applicable": true,
+      "reference": [
+        "P6.2",
+        "C01"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "Paired-role argument."
+    },
+    {
+      "property_id": "FP-04",
+      "scope": "Session secrecy",
+      "applicable": true,
+      "reference": [
+        "P6.3",
+        "C03"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "Conditional completed-session argument."
+    },
+    {
+      "property_id": "FP-05",
+      "scope": "Agreement",
+      "applicable": true,
+      "reference": [
+        "P6.1",
+        "P6.2",
+        "C02"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "Transcript and agreement mapping."
+    },
+    {
+      "property_id": "FP-06",
+      "scope": "Replay resistance",
+      "applicable": true,
+      "reference": [
+        "P6.5",
+        "C04"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "Ordering argument."
+    },
+    {
+      "property_id": "FP-07",
+      "scope": "Impersonation resistance",
+      "applicable": true,
+      "reference": [
+        "P6.2",
+        "C01"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "Authentication argument only."
+    },
+    {
+      "property_id": "FP-08",
+      "scope": "Intermediary resistance",
+      "applicable": true,
+      "reference": [
+        "P6.2",
+        "C01"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "Authentication context only."
+    },
+    {
+      "property_id": "FP-09",
+      "scope": "Key-share identity",
+      "applicable": true,
+      "reference": [
+        "P6.2",
+        "C05"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "Identity context only."
+    },
+    {
+      "property_id": "FP-10",
+      "scope": "Compromise conditions",
+      "applicable": true,
+      "reference": [
+        "P3.5",
+        "C01"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "Scope depends on credential assumptions."
+    },
+    {
+      "property_id": "FP-11",
+      "scope": "Forward secrecy",
+      "applicable": true,
+      "reference": [
+        "P6.6",
+        "C06"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "Retain the completed-session condition."
+    },
+    {
+      "property_id": "FP-12",
+      "scope": "Post-compromise recovery",
+      "applicable": true,
+      "reference": [
+        "P6.7",
+        "S8.5",
+        "C06"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "Retain the endpoint restoration and state assumptions."
+    },
+    {
+      "property_id": "FP-13",
+      "scope": "Transcript integrity",
+      "applicable": true,
+      "reference": [
+        "P6.1",
+        "C02"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "Retain the transcript argument."
+    },
+    {
+      "property_id": "FP-14",
+      "scope": "Directional separation",
+      "applicable": true,
+      "reference": [
+        "P6.3",
+        "C03"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "Retain direction-specific assumptions."
+    },
+    {
+      "property_id": "FP-15",
+      "scope": "Ratchet security",
+      "applicable": true,
+      "reference": [
+        "P6.8",
+        "C06"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "Retain the update argument within its assumptions."
+    },
+    {
+      "property_id": "FP-16",
+      "scope": "State synchronization",
+      "applicable": true,
+      "reference": [
+        "S8.6",
+        "P8.1",
+        "C06"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "Application persistence is outside the model boundary."
+    },
+    {
+      "property_id": "FP-17",
+      "scope": "Profile consistency",
+      "applicable": true,
+      "reference": [
+        "S5.1",
+        "C05"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "Fixed selection applies. No negotiation claim."
+    },
+    {
+      "property_id": "FP-18",
+      "scope": "Session isolation",
+      "applicable": true,
+      "reference": [
+        "P3.5",
+        "C02"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "No independent implementation-level disposition."
+    },
+    {
+      "property_id": "FP-19",
+      "scope": "Credential exposure boundaries",
+      "applicable": true,
+      "reference": [
+        "S8.5",
+        "P3.5",
+        "C05"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "External recovery is caller-owned."
+    },
+    {
+      "property_id": "FP-20",
+      "scope": "Key and nonce lifecycle",
+      "applicable": true,
+      "reference": [
+        "P8.4",
+        "P8.6",
+        "C03"
+      ],
+      "disposition": "proof_acceptance_open",
+      "basis": "Retain the documented lifecycle assumptions."
     }
   ]
 }

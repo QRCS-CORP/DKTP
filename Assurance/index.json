@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "repository": "QRCS-CORP/DKTP",
-  "publication_id": "DKTP-ASSURANCE-20261228-R2",
+  "publication_id": "DKTP-ASSURANCE-20261228-R3",
   "publication_status": "consolidated_scoped_evidence_published",
   "path_base": "Assurance/",
   "source_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
@@ -42,8 +42,11 @@
     "jobs_passed": 26,
     "archives_verified": 26,
     "analytical_acceptance": "scoped_inheritance_with_configuration_limits",
-    "shared_control_references": 4,
-    "shared_member_hashes_verified": 39
+    "shared_control_references": 5,
+    "shared_member_hashes_verified": 52,
+    "remaining_configuration_limits": [
+      "H-09"
+    ]
   },
   "design_review": {
     "status": "open",
@@ -59,15 +62,17 @@
     "integrity_manifest": "SHA256SUMS",
     "integrity_scope": "All files under Assurance except SHA256SUMS itself",
     "source_inventory": "../Release/manifest.json",
-    "current_source_review": "complete_for_recorded_engineering_scope",
+    "current_source_review": "engineering_dispositions_mapped_full_review_open",
     "current_hosted_regression": "verified_10_of_10",
     "current_codeql": "three_uploads_verified_diagnostic_disposition_open",
     "public_qualification": "scoped_accepted",
     "private_execution": "deferred",
     "historical_native_instrumentation": "partial_historical_only",
-    "applicability_register": "applicability.json"
+    "applicability_register": "applicability.json",
+    "stage": "PA-02",
+    "dispatch": "deferred"
   },
-  "supersedes": "DKTP-ASSURANCE-20261228",
+  "supersedes": "DKTP-ASSURANCE-20261228-R2",
   "publication_date": "2026-12-28",
   "campaign_register": "campaign.json",
   "standard": "QRCS-PSAAS-1.1",

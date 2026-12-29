@@ -30,7 +30,7 @@
     "audit_record": "https://github.com/QRCS-CORP/DKTP/commit/894eed4bc2163364b3d0cea212e1de3e5427f355",
     "audit_parent": "47892be038c125136ff1e5289b71de796a471f18",
     "parent_regression": "https://github.com/QRCS-CORP/DKTP/actions/runs/52220344523",
-    "source_changes": "The source inventory records the repair history. The subsequent assurance publication changes records and inventory metadata only.",
+    "source_changes": "The audited production tree, test tree and build inputs are preserved. The recorded workflow tree belongs to the audited revision. PA-02 adds one manual workflow and a separate assurance fixture.",
     "impact": "The 17 historical inputs match the archive reference. Nine changed before the audited revision. Earlier functional observations remain valid in their recorded configurations. No automatic transfer of instrumentation, analyzer, formal or platform acceptance.",
     "historical_input_comparison": {
       "reference": "9586b3a37c9040e015f8496d38576f38588ac9d6",
@@ -74,7 +74,20 @@
         "scripts/verify-qsc.cmake"
       ],
       "decision": "The repair-parent regression supports functional continuity. The source comparison does not establish binary equivalence. Use the direct audited jobs for the current CTest total."
-    }
+    },
+    "review_parent": "6ba7270deeb06ce535823d5c737f89bda5ce3c9d",
+    "current_specification": {
+      "edition": "1.0c",
+      "date": "2026-12-27",
+      "pdf": "../docs/pdf/dktp_specification.pdf",
+      "pdf_sha256": "075d0bb7a8c73bbae98ade78d9021d8caf6376ca1737c67804e5ae2a908d336e",
+      "editable": "../Documentation/DKTP Specification.docx",
+      "editable_sha256": "f32dc3c4dd4197f8e19c0986bd4d42f0cef463b4c11d69aec3dbf0bddd109bb8",
+      "paper": "../Documentation/dktp_formal.pdf",
+      "paper_sha256": "06ab813e8deb438ff6e4f58de7832748939d7f97769e1a43b0d35004c56acf4a",
+      "paper_edition": "December 2026"
+    },
+    "scope": "Production, public test and documentation objects as recorded at the audited commit. Preflight is separate from those executions."
   },
   "register_references": {
     "catalogue": "index.json",
@@ -88,7 +101,7 @@
     "historical_hosted": "Components/DKTP/Results/hosted-results.json",
     "coverage": "Components/DKTP/Results/coverage.json"
   },
-  "execution_policy": "Evidence recovery only. No dispatch, repetition or additional campaign scope.",
+  "execution_policy": "Retain completed executions once. The existing jobs array is historical. Only the residual manifest describes prepared work. Dispatch is deferred.",
   "evidence_recovery": {
     "review_date": "2026-12-28",
     "audited_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
@@ -116,7 +129,7 @@
       "archives": 26,
       "internal_manifests": 9,
       "internal_member_hashes_verified": 64,
-      "acceptance": "Execution environment and control results reconciled for the recorded scopes. H-09 solver provenance and H-10 version compatibility remain qualified by the limits below. No product credit.",
+      "acceptance": "Five scoped control references and H-12 inventory reconciled. H-09 backend identity remains unconfirmed. No DKTP product verdict follows from these controls.",
       "native_controls": [
         {
           "artifact_id": 17743314116,
@@ -384,7 +397,8 @@
               {
                 "job_ids": [
                   161296927006,
-                  161296927011
+                  161296927011,
+                  161296927025
                 ],
                 "image": "ubuntu-24.04",
                 "version": "20261129.29.1",
@@ -428,8 +442,8 @@
           "https://github.com/QRCS-CORP/HKDS/blob/ad6fac98e06da5fee8167340e68dfce886f76b48/Assurance/Results/52167139929.json"
         ],
         "method": "Use the verified synthetic controls at their recorded versions and operating conditions. External records supply structured results and artifact identities. Keep the original 26 archives unchanged. External archives are subject to provider retention.",
-        "archives_verified": 4,
-        "member_hashes_verified": 39,
+        "archives_verified": 5,
+        "member_hashes_verified": 52,
         "additional_product_executions": 0,
         "records": {
           "H-03": {
@@ -504,6 +518,24 @@
             "observation": "Same tool revision and compiler version. Six HKDS trials met predeclared criteria and the source register records optimized-code review.",
             "disposition": "scoped_inheritance",
             "limit": "Use the accepted HKDS fixture only. Its sample criteria do not reclassify earlier DKTP trials."
+          },
+          "H-10": {
+            "repository": "QRCS-CORP/SATP",
+            "run_id": 52162003615,
+            "job_id": 161296927025,
+            "attempt": 1,
+            "job_url": "https://github.com/QRCS-CORP/SATP/actions/runs/52162003615/job/161296927025",
+            "revision": "6a1a4e4d516f18dc1f66fc2abecb2db6b7117e7c",
+            "artifact_id": 17996143174,
+            "sha256": "243918451e56b7bf28fd236b71edb60082d680609a34a3d83c746cf96fa323c7",
+            "member_digests_verified": 13,
+            "local_artifact_ids": [
+              17741393680
+            ],
+            "configuration": "Ubuntu 24.04 x86-64, Tamarin 1.12.0 and Maude 3.5.1",
+            "observation": "The supported tool pair verified the reachable trace and the positive synthetic lemma. The negative control produced the expected counterexample.",
+            "disposition": "scoped_inheritance",
+            "limit": "Capability only. Retain the warning on the original DKTP 1.10.0 / 3.2 environment. No SATP protocol result transfers."
           }
         }
       },
@@ -534,17 +566,18 @@
           "job_id": 159698600216,
           "observed": "BINSEC 0.11.3, OCaml 4.14.2, ELF32. The job installed Z3 4.8.12-3.1build1.",
           "residual": "The selected solver backend is unconfirmed. Preserve both fixture results within their recorded architecture."
-        },
-        {
-          "id": "H-10",
-          "artifact_id": 17741393680,
-          "observed": "Tamarin 1.10.0 reports an unsupported Maude 3.2 version in version.txt. The recorded fixture outcomes stand.",
-          "residual": "Document the compatibility disposition before unrestricted inheritance."
         }
       ],
       "unselected": [
         "H-11"
-      ]
+      ],
+      "historical_configuration_note": {
+        "id": "H-10",
+        "artifact_id": 17741393680,
+        "observed": "Tamarin 1.10.0 reports an unsupported Maude 3.2 version in version.txt. The recorded fixture outcomes stand.",
+        "residual": null,
+        "decision": "Preserve the original warning. Inherit the supported replacement control pair through H-10."
+      }
     },
     "public_runs_listed_at_initial_review": 174,
     "historical_verification": {
@@ -699,6 +732,51 @@
       "documentation_header": "DKTP/doxymain.h",
       "test_tree": "1590d0a2e6b03a3d85e19fcfa4b2a4045beb8dcf",
       "reuse": "The common implementation files, test tree and component CMake input match across editions at review. This permits reuse of configuration-matched native evidence. Commercial interfaces, project metadata and application behavior remain separate."
+    },
+    "platform_review": {
+      "records": [
+        {
+          "job_id": 161498310788,
+          "source": "https://github.com/QRCS-CORP/DKTP/actions/runs/52224638500/job/161498310788",
+          "generator": "Ninja",
+          "configuration": "Release",
+          "excerpt": [
+            "2026-12-28T04:30:45.0749783Z   Platform: x64",
+            "2026-12-28T04:30:45.0752948Z   VisualStudioVersion: 18.0",
+            "2026-12-28T04:30:45.0757754Z   WindowsSDKVersion: 10.0.26100.0\\",
+            "2026-12-28T04:30:50.6667804Z -- The C compiler identification is MSVC 19.52.37032.0"
+          ]
+        },
+        {
+          "job_id": 159190117373,
+          "source": "https://github.com/QRCS-CORP/DKTP/actions/runs/51510382485/job/159190117373",
+          "generator": "Ninja",
+          "configuration": "Release",
+          "excerpt": [
+            "2026-12-24T04:35:58.6896032Z   Platform: x64",
+            "2026-12-24T04:35:58.6900584Z   VisualStudioVersion: 17.0",
+            "2026-12-24T04:35:58.6906735Z   WindowsSDKVersion: 10.0.26100.0\\",
+            "2026-12-24T04:36:04.3312366Z -- The C compiler identification is MSVC 19.44.35230.0"
+          ]
+        }
+      ],
+      "decision": "Default-profile CMake coverage exists on all three operating systems. Retain the earlier Windows VS 17.0 toolchain observation separately from the audited VS 18.0 job. Neither is a build of the Visual Studio project. The hosted Linux pin covers all seven selectors.",
+      "residual": "Disposition of Linux Clang, applicable accelerated configurations, target stack evidence and any claimed project-specific Windows configuration. No assumed all-platform cross product."
+    },
+    "native_dispatch": {
+      "source": "../Tests/dktptest.c",
+      "review": "Nine named test calls appear directly in main. The audited job provides executable-level verdicts. No group execution count is inferred.",
+      "test_function_by_id": {
+        "QSA-DKTP-CORE-001": "dktptest_header",
+        "QSA-DKTP-CORE-002": "dktptest_control_capacity",
+        "QSA-DKTP-CORE-003": "dktptest_application_capacity",
+        "QSA-DKTP-CORE-004": "dktptest_credentials",
+        "QSA-DKTP-CORE-005": "dktptest_profile_isolation",
+        "QSA-DKTP-CORE-006": "dktptest_logger",
+        "QSA-DKTP-CORE-007": "dktptest_logger_concurrency",
+        "QSA-DKTP-CORE-008": "dktptest_ipv4",
+        "QSA-DKTP-CORE-009": "dktptest_ipv6"
+      }
     }
   },
   "jobs": [
@@ -904,16 +982,16 @@
     ],
     "private_execution": "deferred",
     "commercial_release_authorized": false,
-    "interpretation": "The applicability register separates pre-existing adversarial and capability criteria formerly implicit in broader headings. Each heading describes a decision or evidence gap, never a dispatch instruction.",
+    "interpretation": "Thirteen existing headings are mapped to five decision groups. No execution count follows from the number of open headings. No additional risk or release acceptance.",
     "findings": "Retain the documented engineering repairs. Final public disposition of the interrupted native observation, diagnostics and residual findings is unconfirmed. No waiver or risk decision recorded here."
   },
-  "stage": "PA-01",
-  "stage_scope": "Recovery and applicability reconciliation under PSAAS 1.1. Original execution and publication identifiers remain unchanged.",
+  "stage": "PA-02",
+  "stage_scope": "Public native evidence review, applicability and preparation of the distinct-process compatibility check. No hosted dispatch, acceptance waiver or private execution.",
   "stage_dispositions": {
-    "PA-00": "Reuse scoped shared controls and the observed platform inventory. Configuration limits remain visible.",
+    "PA-00": "H-10 replacement controls verified. H-09 retains its original scope and unresolved solver identity.",
     "PA-01": "Retained records classified and original property IDs mapped. QSC inheritance and final configuration coverage remain partial.",
-    "PA-02": "Retain the engineering audit. Resolve outstanding source, design, applicability and impact dispositions before authorizing any residual execution.",
-    "PA-03": "No dispatch. Existing results retain their original execution identities.",
+    "PA-02": "Review records reconciled. One interoperability candidate compiled and linked. Mandatory evidence remains unresolved. The complete execution manifest is not frozen.",
+    "PA-03": "Deferred. No new product execution or infrastructure smoke run.",
     "PA-04": "Existing repairs preserved. Full finding and observation closure is unconfirmed.",
     "PA-05": "Functional acceptance only. Public qualification remains blocked."
   },
@@ -922,5 +1000,521 @@
     "technical_dispositions": "Implementation and formal reviewers",
     "acceptance": "Acceptance authority",
     "authority_decision": null
+  },
+  "stage_status": {
+    "PA-01": "retained_evidence_mapped",
+    "PA-02": "blocked",
+    "PA-03": "deferred",
+    "PA-04": "prior_repairs_retained",
+    "PA-05": "scoped_acceptance_only"
+  },
+  "finding_ids": [
+    "D01",
+    "D02",
+    "D03",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D12",
+    "D16",
+    "D17",
+    "D18"
+  ],
+  "finding_dispositions": {
+    "basis": "Recorded engineering decisions and public source references. References point to relevant revisions, not individual test receipts. No severity reassignment.",
+    "records_reviewed": 18,
+    "public_or_shared": 13,
+    "outside_public_native_scope": 5,
+    "records": {
+      "D01": {
+        "scope": "Receive-stage message types",
+        "reference": "4ed1a1cd6e7225ecc184d7b64cf7526ad0f7793c",
+        "engineering_decision": "Corrected",
+        "disposition": "Native correction retained. The prior engineering assessment reports six stages. No new execution credit."
+      },
+      "D02": {
+        "scope": "Responder identification",
+        "reference": "4ed1a1cd6e7225ecc184d7b64cf7526ad0f7793c",
+        "engineering_decision": "Reconciled",
+        "disposition": "Specification 1.0c and the formal paper refer to the intended responder and preselected peer key. Retain the documentation decision."
+      },
+      "D03": {
+        "scope": "Handshake error handling",
+        "reference": "3af216e61f3e51a62caa6cf6d5e7a747f409ebd9",
+        "engineering_decision": "Corrected",
+        "disposition": "Retain the correction and the prior engineering assessment at its original scope."
+      },
+      "D05": {
+        "scope": "Receive completion",
+        "reference": "3af216e61f3e51a62caa6cf6d5e7a747f409ebd9",
+        "engineering_decision": "Corrected",
+        "disposition": "Retain the recorded distinction between orderly completion and an interrupted record."
+      },
+      "D06": {
+        "scope": "Credential update on close",
+        "reference": "3af216e61f3e51a62caa6cf6d5e7a747f409ebd9",
+        "engineering_decision": "Corrected",
+        "disposition": "Retain the native ownership and worker-join correction. The process reconnect verdict is pending."
+      },
+      "D07": {
+        "scope": "McEliece stack sizing",
+        "reference": "4ed1a1cd6e7225ecc184d7b64cf7526ad0f7793c",
+        "engineering_decision": "Caller responsibility",
+        "disposition": "The public guide defines a caller obligation. Target-specific stack evidence remains open. No blanket high-priority closure or risk acceptance."
+      },
+      "D08": {
+        "scope": "Connection storage alignment",
+        "reference": "4daf55c2b027ec07a0615f19a150d2fc1f83f9f5",
+        "engineering_decision": "Corrected",
+        "disposition": "The recorded native alignment change applies to the corresponding allocations only."
+      },
+      "D09": {
+        "scope": "Socket ownership",
+        "reference": "4daf55c2b027ec07a0615f19a150d2fc1f83f9f5",
+        "engineering_decision": "Corrected at the DKTP boundary",
+        "disposition": "The public boundary correction and default Windows CMake regression are retained. No additional Windows configuration claim."
+      },
+      "D10": {
+        "scope": "Native profile policy",
+        "reference": "4daf55c2b027ec07a0615f19a150d2fc1f83f9f5",
+        "engineering_decision": "Corrected",
+        "disposition": "Retain the native round-mode consistency decision. Peers must use matching configuration."
+      },
+      "D12": {
+        "scope": "Checked record capacities",
+        "reference": "3af216e61f3e51a62caa6cf6d5e7a747f409ebd9",
+        "engineering_decision": "Corrected",
+        "disposition": "Retain the checked API contract and the previous scoped decision."
+      },
+      "D16": {
+        "scope": "Dependency identity",
+        "reference": "47892be038c125136ff1e5289b71de796a471f18",
+        "engineering_decision": "Corrected",
+        "disposition": "The seven-profile job verified the pin. The ordinary root build has separate unresolved provenance."
+      },
+      "D17": {
+        "scope": "Source inventory",
+        "reference": "894eed4bc2163364b3d0cea212e1de3e5427f355",
+        "engineering_decision": "Source inventory corrected",
+        "disposition": "Public snapshot verification only. No release authorization."
+      },
+      "D18": {
+        "scope": "Documentation",
+        "reference": "894eed4bc2163364b3d0cea212e1de3e5427f355",
+        "engineering_decision": "Reconciled",
+        "disposition": "Use the current specification and paper. The July 2025 register is historical."
+      }
+    },
+    "final_security_acceptance": null
+  },
+  "source_review": {
+    "earlier_public_revision": "10e11916acecc906eefd2807be8112c0614c22d8",
+    "audited_revision": "894eed4bc2163364b3d0cea212e1de3e5427f355",
+    "public_files_matched_to_prior_inventory": 9,
+    "implementation_files": 4,
+    "headers": 5,
+    "files": [
+      {
+        "path": "DKTP/client.c",
+        "role": "Endpoint roles, callback lifetime and completion",
+        "public_review_blob": "acdba67cc23f3db25effda6ff0aee8473b342517",
+        "audited_blob": "62a55d900c87251e7c5f9bf360079a10d34735e1",
+        "recorded_references": [
+          "D02",
+          "D05",
+          "D06",
+          "D07",
+          "D08",
+          "D09"
+        ],
+        "impact": "reconcile_with_repair_history",
+        "review": "inventory_and_contract_correspondence",
+        "complete_sr_disposition": null,
+        "compiled_function_names": [
+          "asymmetric_ratchet_finalize",
+          "asymmetric_ratchet_finalize_locked",
+          "asymmetric_ratchet_response",
+          "asymmetric_ratchet_response_locked",
+          "asymmetric_ratchet_update",
+          "client_connection_dispose",
+          "client_kex_reset",
+          "client_receive_loop",
+          "client_run_callbacks",
+          "client_socket_valid",
+          "client_stage_secrets",
+          "client_state_initialize",
+          "dktp_client_connect_ipv4",
+          "dktp_client_connect_ipv6",
+          "dktp_client_listen_ipv4",
+          "dktp_client_listen_ipv6",
+          "dktp_send_asymmetric_ratchet_request",
+          "dktp_socket_accept",
+          "dktp_socket_create",
+          "listener_accept",
+          "listener_receive_loop_wrapper",
+          "listener_start",
+          "listener_state_initialize",
+          "server_kex_reset"
+        ]
+      },
+      {
+        "path": "DKTP/client.h",
+        "role": "Caller, receiver and close contracts",
+        "public_review_blob": "0b084dbe416e70d5be881dfe6549332d135c8d25",
+        "audited_blob": "10be42a335c44f98522f402bd5b52e4120487b44",
+        "recorded_references": [
+          "D18"
+        ],
+        "impact": "reconcile_with_repair_history",
+        "review": "inventory_and_contract_correspondence",
+        "complete_sr_disposition": null
+      },
+      {
+        "path": "DKTP/dktp.c",
+        "role": "Records, application delivery and ownership",
+        "public_review_blob": "e28b16d3d43dc6547c4f4408d5a9b7cad770fc34",
+        "audited_blob": "ecf46fc60cd70999a2c68fbdfd9bd2e22f29b4d5",
+        "recorded_references": [
+          "D01",
+          "D02",
+          "D03",
+          "D06",
+          "D12"
+        ],
+        "impact": "reconcile_with_repair_history",
+        "review": "inventory_and_contract_correspondence",
+        "complete_sr_disposition": null,
+        "compiled_function_names": [
+          "dktp_callback_invoke",
+          "dktp_connection_close",
+          "dktp_connection_shutdown",
+          "dktp_connection_shutdown_internal",
+          "dktp_connection_state_dispose",
+          "dktp_credential_metadata_validate",
+          "dktp_decrypt_error_message",
+          "dktp_error_to_string",
+          "dktp_generate_keypair",
+          "dktp_get_error_description",
+          "dktp_header_create",
+          "dktp_header_validate",
+          "dktp_local_peer_key_deserialize",
+          "dktp_local_peer_key_deserialize_checked",
+          "dktp_local_peer_key_erase",
+          "dktp_local_peer_key_serialize",
+          "dktp_log_error",
+          "dktp_log_message",
+          "dktp_log_system_error",
+          "dktp_log_write",
+          "dktp_packet_clear",
+          "dktp_packet_decrypt",
+          "dktp_packet_decrypt_checked",
+          "dktp_packet_encrypt",
+          "dktp_packet_encrypt_checked",
+          "dktp_packet_encrypt_owned",
+          "dktp_packet_error_message",
+          "dktp_packet_header_deserialize",
+          "dktp_packet_header_serialize",
+          "dktp_packet_payload_valid",
+          "dktp_packet_set_utc_time",
+          "dktp_packet_time_valid",
+          "dktp_packet_to_stream",
+          "dktp_packet_to_stream_checked",
+          "dktp_peer_keys_validate",
+          "dktp_remote_peer_key_compare",
+          "dktp_remote_peer_key_deserialize",
+          "dktp_remote_peer_key_deserialize_checked",
+          "dktp_remote_peer_key_erase",
+          "dktp_remote_peer_key_serialize",
+          "dktp_send_message",
+          "dktp_stream_to_packet",
+          "dktp_stream_to_packet_checked"
+        ]
+      },
+      {
+        "path": "DKTP/dktp.h",
+        "role": "Wire limits, profile selection and credential types",
+        "public_review_blob": "7c12ecf335b2545d8152669d6a0ca2622933a1ee",
+        "audited_blob": "fce079bcb6d6a415dea99ad45d96cdc7f22ed1b8",
+        "recorded_references": [
+          "D08",
+          "D12"
+        ],
+        "impact": "reconcile_with_repair_history",
+        "review": "inventory_and_contract_correspondence",
+        "complete_sr_disposition": null
+      },
+      {
+        "path": "DKTP/dktpcommon.h",
+        "role": "Platform and export definitions",
+        "public_review_blob": "096219192cb91ce2ad64c3e70c43c730c6ae2976",
+        "audited_blob": "e2c3a886353866dabaaee860990011ffa25bc4c4",
+        "recorded_references": [
+          "D18"
+        ],
+        "impact": "reconcile_with_repair_history",
+        "review": "inventory_and_contract_correspondence",
+        "complete_sr_disposition": null
+      },
+      {
+        "path": "DKTP/kex.c",
+        "role": "Six-message exchange and directional state transitions",
+        "public_review_blob": "e98d25d7fea073872eb6f49aba438cbe5aa1013f",
+        "audited_blob": "cc00bf4efda8a84e11df274889659f3e2fcefc0a",
+        "recorded_references": [
+          "D01",
+          "D02",
+          "D03",
+          "D18"
+        ],
+        "impact": "reconcile_with_repair_history",
+        "review": "inventory_and_contract_correspondence",
+        "complete_sr_disposition": null,
+        "compiled_function_names": [
+          "dktp_kex_client_key_exchange",
+          "dktp_kex_server_key_exchange",
+          "kex_client_connect_request",
+          "kex_client_establish_request",
+          "kex_client_establish_verify",
+          "kex_client_exchange_request",
+          "kex_rcs_profile_valid",
+          "kex_receive_packet",
+          "kex_send_network_error",
+          "kex_server_connect_response",
+          "kex_server_establish_response",
+          "kex_server_exchange_response"
+        ]
+      },
+      {
+        "path": "DKTP/kex.h",
+        "role": "Client and server exchange interfaces",
+        "public_review_blob": "f6e1877d06d26167888e01db7cc9bcab16b0679a",
+        "audited_blob": "5b28c0b5a9b7e90a8536bbc85abbfa3d533af469",
+        "recorded_references": [
+          "D18"
+        ],
+        "impact": "reconcile_with_repair_history",
+        "review": "inventory_and_contract_correspondence",
+        "complete_sr_disposition": null
+      },
+      {
+        "path": "DKTP/logger.c",
+        "role": "Logging lifecycle and writer serialization",
+        "public_review_blob": "bb65e0c3cce715a88a961cfd5863ea98fda2ef66",
+        "audited_blob": "bb65e0c3cce715a88a961cfd5863ea98fda2ef66",
+        "recorded_references": [],
+        "impact": "unchanged",
+        "review": "inventory_and_contract_correspondence",
+        "complete_sr_disposition": null,
+        "compiled_function_names": [
+          "dktp_logger_dispose",
+          "dktp_logger_exists",
+          "dktp_logger_initialize",
+          "dktp_logger_print",
+          "dktp_logger_read",
+          "dktp_logger_reset",
+          "dktp_logger_session_acquire",
+          "dktp_logger_session_release",
+          "dktp_logger_size",
+          "dktp_logger_write",
+          "logger_close_write",
+          "logger_configure",
+          "logger_default_path",
+          "logger_file_status",
+          "logger_lock",
+          "logger_reset_path",
+          "logger_unlock",
+          "logger_write_line"
+        ]
+      },
+      {
+        "path": "DKTP/logger.h",
+        "role": "Logging API and ownership",
+        "public_review_blob": "0a999dbfef8264a8dc86fb698c7bf5435537a172",
+        "audited_blob": "0a999dbfef8264a8dc86fb698c7bf5435537a172",
+        "recorded_references": [],
+        "impact": "unchanged",
+        "review": "inventory_and_contract_correspondence",
+        "complete_sr_disposition": null
+      }
+    ],
+    "method": "Prior inventory, public change history, current interfaces, published contracts and compiler symbol inventory. The symbol list covers one Linux default-profile build. It is neither execution coverage nor signoff on every function. Earlier direct references do not enumerate every affected file.",
+    "functional_traces": [
+      {
+        "contract": "Provision and bind the reciprocal peer records",
+        "locations": [
+          "dktp_generate_keypair",
+          "dktp_peer_keys_validate",
+          "client_state_initialize",
+          "listener_state_initialize"
+        ],
+        "specification": "5.2–5.3",
+        "boundary": "Application supplies and protects a mutually consistent pair."
+      },
+      {
+        "contract": "Establish a two-way session",
+        "locations": [
+          "dktp_kex_client_key_exchange",
+          "dktp_kex_server_key_exchange",
+          "dktp_header_validate"
+        ],
+        "specification": "6.1–6.7 and 7.1–7.7",
+        "boundary": "The published six-message contract and model mapping are distinct from proof acceptance."
+      },
+      {
+        "contract": "Exchange application data and coordinate updates",
+        "locations": [
+          "dktp_send_message",
+          "client_receive_loop",
+          "dktp_send_asymmetric_ratchet_request"
+        ],
+        "specification": "6.8 and 7.8",
+        "boundary": "The original groups exercise connected sockets. Public process results are pending."
+      },
+      {
+        "contract": "Join callbacks and retain updated records",
+        "locations": [
+          "client_run_callbacks",
+          "dktp_connection_shutdown",
+          "dktp_connection_state_dispose"
+        ],
+        "specification": "2.4 and 8.6",
+        "boundary": "Local completion does not establish durable peer storage. Reconnect evidence is pending."
+      },
+      {
+        "contract": "Bounded logging and release",
+        "locations": [
+          "dktp_logger_session_acquire",
+          "dktp_logger_write",
+          "dktp_logger_session_release"
+        ],
+        "specification": "2.4",
+        "boundary": "Logging observations apply to the tested conditions."
+      }
+    ],
+    "challenge_review": "Count and scope checks identified two overclaims to avoid. Native process coverage cannot follow from connected-socket tests, and an archived toolchain cannot establish an audited project build. A complete independent or challenge source review is still unconfirmed.",
+    "complete_sr_review": false
+  },
+  "design_review": {
+    "basis": "Specification 1.0c and the December 2026 paper replace the July 2025 text for current correspondence. Retain the original PA-01 register.",
+    "profile_table": "All seven wire identifiers agree across specification section 5.1, the native definitions, profile catalogue and release manifest. The historical table discrepancy does not apply to this edition. The configuration field is 36 bytes. Selection is fixed at build time.",
+    "framing": "Section 5.7 agrees with the 21-byte header, 60-second tolerance, 65,472-byte application limit and 64-byte tag. The 65,536-byte application body excludes the header.",
+    "paper_scope": "Sections 4, 6 and 8 describe the model, conditional arguments and implementation mapping. No product symbolic model or machine proof receipt was located in the public source tree. The PA-00 model files are controls.",
+    "decision": "Retain the current contract correspondence. Formal acceptance, compromise assumptions and the complete design disposition remain open.",
+    "property_reference": "applicability.json"
+  },
+  "stage_exit": {
+    "accepted": false,
+    "basis": "Source and proof dispositions remain incomplete. A scoped preflight is available. Missing evidence is not converted into execution requirements without a property-specific decision.",
+    "prioritized_review": "Resolve the acceptance of the recorded stack condition, the interrupted native observation, analyzer dispositions, tool configuration and profile-specific dependency equivalence. Preserve earlier executions."
+  },
+  "blockers": [
+    {
+      "disciplines": [
+        "Architecture, design and formal correspondence",
+        "Production source review"
+      ],
+      "decision": "Full production review and challenge dispositions, including the target-specific stack condition. Current paper correspondence does not supply accepted implementation proofs."
+    },
+    {
+      "disciplines": [
+        "ASan/UBSan and leak detection",
+        "Static analysis",
+        "Concurrency and fault handling",
+        "Required adversarial groups"
+      ],
+      "decision": "Resolve the interrupted observation, current analyzer diagnostics, integrated instrumentation and outstanding native group decisions. Historical records and green uploads do not settle these."
+    },
+    {
+      "disciplines": [
+        "Timing and binary analysis",
+        "Production line and branch coverage",
+        "Protocol fuzzing and bounded verification"
+      ],
+      "decision": "Production coverage and accepted applicable analytical evidence remain incomplete. Preserve the 95% and 90% targets. No new threshold or execution budget is inferred."
+    },
+    {
+      "disciplines": [
+        "Extended platform qualification",
+        "Independent interoperability"
+      ],
+      "decision": "Resolve the target matrix and distinct-process compatibility evidence. The prepared job covers only the default Linux profile."
+    },
+    {
+      "disciplines": [
+        "Dependency inheritance",
+        "Hosted capability inheritance"
+      ],
+      "decision": "Close profile and dependency provenance or document justified equivalence. Resolve H-09 within the scope of any claimed binary evidence."
+    }
+  ],
+  "residual_manifest": {
+    "status": "partial_preflight_only",
+    "frozen": false,
+    "dispatch_authorized": false,
+    "new_executions": 0,
+    "private_execution": "deferred",
+    "scope": "One additive interoperability candidate. No production or existing test edits. Do not schedule completed functional matrices, tooling controls or primitive campaigns.",
+    "known_limitations": [
+      "CMake target, action pins and Bash syntax checked by inspection or parsing. The local build used GCC 14.2 directly and the 181 QSC project compilation units. No hosted preflight or execution.",
+      "Hosted capacity, the isolated runtime and the generated coverage reports remain unverified. No measured percentage is assigned."
+    ],
+    "candidates": [
+      {
+        "job_id": "endpoint",
+        "property_ids": [
+          "AT-15"
+        ],
+        "test_ids": [
+          "endpoint_ipv4_test",
+          "endpoint_ipv6_test"
+        ],
+        "baseline": "894eed4bc2163364b3d0cea212e1de3e5427f355",
+        "qsc": "022145f53b96213353856b753f03fdccd5ca6945",
+        "profile": "DILITHIUM_KYBER",
+        "runner": "ubuntu-24.04 x86-64",
+        "tool_version": "GCC 14 and gcov 14",
+        "workflow": ".github/workflows/assurance-pa02-endpoint.yml",
+        "workflow_sha256": "3639401dfffb74a5abbb556137239143e002feb2372570c79221f6d6ced8ef82",
+        "fixture": "Assurance/Components/DKTP/Runners/endpoint.c",
+        "fixture_sha256": "89bedaf326bf94783ade2cc2d789a9f009728240de6ad791b9a0619bd48bc3e9",
+        "command": "endpoint b",
+        "selection": {
+          "both": "b",
+          "ipv4": "4",
+          "ipv6": "6"
+        },
+        "expected": "Each selected family has a distinct PASS and zero failures. Both processes return success for the initial exchange and reconnect.",
+        "acceptance_criteria": "Native validation, real fixed-port listener and client in separate processes, sequential directional updates, exact binary payloads, orderly completion, bilateral record changes and reconnect. Listener readiness is signaled only following the native listen call. No independent-implementation claim.",
+        "resource_limits": {
+          "job_minutes": 20,
+          "program_seconds": 420,
+          "retention_days": 30,
+          "stack_KiB": 8192
+        },
+        "estimated_runner_minutes": 6,
+        "capacity_verified": false,
+        "artifact_paths": [
+          "environment.txt",
+          "flags.txt",
+          "executable.sha256",
+          "endpoint.log",
+          "coverage.txt",
+          "*.gcov.json.gz",
+          "SHA256SUMS"
+        ],
+        "artifact_name": "DKTP-AT15-<family>-<run>-<attempt>",
+        "coverage": "Collect scenario-specific production observations in this one job. Do not count as suite coverage.",
+        "rerun_rationale": "New process boundary and reconnect, absent from the connected-socket fixture. Select only families lacking an accepted receipt.",
+        "run_id": null,
+        "actual_job_id": null,
+        "execution_status": "not_run",
+        "preflight": "compiled_and_linked_locally",
+        "evidence_ids": [],
+        "retention_status": "no_runtime_artifact"
+      }
+    ]
   }
 }

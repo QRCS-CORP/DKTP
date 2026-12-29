@@ -15,3 +15,7 @@ ctest --test-dir build/core -V -j1
 Use separate clean build directories and set CMAKE_C_FLAGS to the corresponding ISA flags in the configuration register for compatible hardware. Confirm CPU and OS support before accelerated execution. Do not mix library ISA settings. The archive digest identifies the original QSC input. All 355 archived files match the manifest. The hosted pin differs from this archive. The archive’s original Git commit is unknown.
 
 [Primary execution logs](../Results/Archives/core-release-logs.zip) contain the four original core-only CTest transcripts. The normalized catalogue preserves the original verdicts and group identities.
+
+## Independent process check
+
+The [AT-15 fixture](endpoint.c) is separate from the archived suite. It uses the default profile in two processes on isolated Linux loopback. Each selected address family includes an initial exchange, directional updates, closure and a reconnect with the updated records. The [manual workflow](../../../../.github/workflows/assurance-pa02-endpoint.yml) builds only the QSC dependency from the test project. It collects coverage from the new scenario without invoking CTest. No execution result is recorded. See the [campaign register](../../../campaign.json) for the exact inputs, limits and pending decisions.

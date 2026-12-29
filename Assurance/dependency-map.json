@@ -165,7 +165,395 @@
       "status": "dedicated_campaign_deferred"
     },
     "inheritance": "partial",
-    "decision": "The hosted pin matches the RCS qualification source tree. Component conditions and configuration limits remain in effect. Reconcile the applicable properties per profile. Keep the historical archive and builds selecting master separate."
+    "decision": "Retain the complete RCS tree match and the matching SHA3 family, FrodoKEM, HQC and support sources only within their published conditions. Four named source differences affect the compared ML-KEM, ML-DSA and SLH-DSA families. All seven profiles reference a signature family with at least one difference. No automatic transfer of configuration-specific results. The Classic McEliece decision remains with QSC. Do not repeat primitive campaigns.",
+    "selected_sources": {
+      "catalogue_commit": "afa3f060f58397181ecb115b35e7ce38d414e0d4",
+      "linux_pin": "022145f53b96213353856b753f03fdccd5ca6945",
+      "scope": "Compare selected same-path Git blob IDs below Source/QSC at the Linux pin and each subject revision in Assurance/qualification-status.json. Family lists use the DKTP-selected header naming families, excluding other aliases and filenames. Matching files support reuse of existing subject evidence only within its recorded configuration and property scope. These lists do not prove a complete build closure, linkage, compiler or binary identity, or protocol acceptance. No additional jobs are implied.",
+      "comparisons": [
+        {
+          "subjects": [
+            "SHA3",
+            "SHAKE",
+            "CSHAKE",
+            "KMAC"
+          ],
+          "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+          "source_tree": "4809f8b0b964c7618ec392e9144fbffd6b04d1d5",
+          "files": [
+            "intrinsics.h",
+            "intutils.c",
+            "intutils.h",
+            "memutils.c",
+            "memutils.h",
+            "qsccommon.h",
+            "sha3.c",
+            "sha3.h"
+          ],
+          "matched": 8,
+          "different": [],
+          "reuse": "matched_selected_sources",
+          "scope": "QSA-01 paths from Components/Entropy/Extended-Analysis/dependency-source-identity.json. Retain the published Keccak results within their qualified scope.",
+          "revision_role": "scalar_analytical"
+        },
+        {
+          "subjects": [
+            "SHA3",
+            "SHAKE",
+            "CSHAKE",
+            "KMAC"
+          ],
+          "source_commit": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+          "source_tree": "8b3e9da570516d578deeb045d3e2b6b0c2b7898c",
+          "files": [
+            "intrinsics.h",
+            "intutils.c",
+            "intutils.h",
+            "memutils.c",
+            "memutils.h",
+            "qsccommon.h",
+            "sha3.c",
+            "sha3.h"
+          ],
+          "matched": 8,
+          "different": [],
+          "reuse": "matched_selected_sources",
+          "scope": "QSA-01 paths from Components/Entropy/Extended-Analysis/dependency-source-identity.json. Retain the published Keccak results within their qualified scope.",
+          "revision_role": "hosted_core"
+        },
+        {
+          "subjects": [
+            "SHA3",
+            "SHAKE",
+            "CSHAKE",
+            "KMAC"
+          ],
+          "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+          "source_tree": "df80259cb91b19f20eea4cba0a8f882e031789be",
+          "files": [
+            "intrinsics.h",
+            "intutils.c",
+            "intutils.h",
+            "memutils.c",
+            "memutils.h",
+            "qsccommon.h",
+            "sha3.c",
+            "sha3.h"
+          ],
+          "matched": 8,
+          "different": [],
+          "reuse": "matched_selected_sources",
+          "scope": "QSA-01 paths from Components/Entropy/Extended-Analysis/dependency-source-identity.json. Retain the published Keccak results within their qualified scope.",
+          "revision_role": "hosted_platform"
+        },
+        {
+          "subjects": [
+            "RCS"
+          ],
+          "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+          "source_tree": "a8b27f13940dbd6dff8bd446dfa500a98270f36a",
+          "files": [
+            "rcs.c",
+            "rcs.h"
+          ],
+          "matched": 2,
+          "different": [],
+          "reuse": "matched_selected_sources",
+          "scope": "The complete Source/QSC tree matches. The component record covers the standard RCS-512 round profile. Broader technical acceptance remains held."
+        },
+        {
+          "subjects": [
+            "Entropy"
+          ],
+          "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+          "source_tree": "b43cbaf702e9cbcf13c2872306af60bebd995af3",
+          "files": [
+            "acp.c",
+            "acp.h",
+            "cjp.c",
+            "cjp.h",
+            "csp.c",
+            "csp.h",
+            "etr.c",
+            "etr.h",
+            "rdp.c",
+            "rdp.h"
+          ],
+          "matched": 10,
+          "different": [],
+          "reuse": "matched_selected_sources",
+          "scope": "Selected provider family files. Scope remains subject to the published provider and platform conditions."
+        },
+        {
+          "subjects": [
+            "SecureRandom"
+          ],
+          "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+          "source_tree": "b43cbaf702e9cbcf13c2872306af60bebd995af3",
+          "files": [
+            "csg.c",
+            "csg.h",
+            "secrand.c",
+            "secrand.h"
+          ],
+          "matched": 4,
+          "different": [],
+          "reuse": "matched_selected_sources",
+          "scope": "Supporting source identity only. No inference of link selection."
+        },
+        {
+          "subjects": [
+            "Threading"
+          ],
+          "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+          "source_tree": "b43cbaf702e9cbcf13c2872306af60bebd995af3",
+          "files": [
+            "async.c",
+            "async.h"
+          ],
+          "matched": 2,
+          "different": [],
+          "reuse": "matched_selected_sources",
+          "scope": "Only the direct async pair is credited here. The separate event.c source exception in Components/Threading/Results/results.json is excluded."
+        },
+        {
+          "subjects": [
+            "Utilities"
+          ],
+          "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+          "source_tree": "b43cbaf702e9cbcf13c2872306af60bebd995af3",
+          "files": [
+            "intutils.c",
+            "intutils.h",
+            "memutils.c",
+            "memutils.h"
+          ],
+          "matched": 4,
+          "different": [],
+          "reuse": "matched_selected_sources",
+          "scope": "Direct integer and memory interfaces."
+        },
+        {
+          "subjects": [
+            "Networking"
+          ],
+          "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+          "source_tree": "b43cbaf702e9cbcf13c2872306af60bebd995af3",
+          "files": [
+            "socket.c",
+            "socket.h",
+            "socketbase.c",
+            "socketbase.h",
+            "socketclient.c",
+            "socketclient.h",
+            "socketflags.h",
+            "socketserver.c",
+            "socketserver.h"
+          ],
+          "matched": 9,
+          "different": [],
+          "reuse": "matched_selected_sources",
+          "scope": "Socket files only. This comparison does not establish DKTP endpoint interoperability."
+        },
+        {
+          "subjects": [
+            "SystemUtilities"
+          ],
+          "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+          "source_tree": "b43cbaf702e9cbcf13c2872306af60bebd995af3",
+          "files": [
+            "consoleutils.c",
+            "consoleutils.h",
+            "fileutils.c",
+            "fileutils.h",
+            "folderutils.c",
+            "folderutils.h",
+            "stringutils.c",
+            "stringutils.h",
+            "timestamp.c",
+            "timestamp.h"
+          ],
+          "matched": 10,
+          "different": [],
+          "reuse": "matched_selected_sources",
+          "scope": "Direct support headers and corresponding implementations."
+        },
+        {
+          "subjects": [
+            "Encoding"
+          ],
+          "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+          "source_tree": "a7b6e586cd5331dd15be62fd5b3a5217e9ceeb8c",
+          "files": [
+            "encoding.c",
+            "encoding.h"
+          ],
+          "matched": 2,
+          "different": [],
+          "reuse": "matched_selected_sources",
+          "scope": "Direct codec dependency only."
+        },
+        {
+          "subjects": [
+            "FrodoKEM"
+          ],
+          "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf",
+          "source_tree": "a7b6e586cd5331dd15be62fd5b3a5217e9ceeb8c",
+          "files": [
+            "frodo.c",
+            "frodo.h",
+            "frodo_multi.h",
+            "frodobase_avx2.c",
+            "frodobase_avx2.h",
+            "frodobase_avx512.c",
+            "frodobase_avx512.h",
+            "frodobase_neon.c",
+            "frodobase_neon.h"
+          ],
+          "matched": 9,
+          "different": [],
+          "reuse": "matched_selected_sources",
+          "scope": "The registered FrodoKEM-1344-SHAKE native functional scope is relevant. Preserve the hold on extended acceptance."
+        },
+        {
+          "subjects": [
+            "HQC"
+          ],
+          "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+          "source_tree": "a7b6e586cd5331dd15be62fd5b3a5217e9ceeb8c",
+          "files": [
+            "hqc.c",
+            "hqc.h",
+            "hqc1.c",
+            "hqc3.c",
+            "hqc5.c",
+            "hqc_multi.h",
+            "hqcbase.c",
+            "hqcbase.h",
+            "hqcbase_avx2.c",
+            "hqcbase_avx2.h",
+            "hqcprivatesample.inc"
+          ],
+          "matched": 11,
+          "different": [],
+          "reuse": "matched_selected_sources",
+          "scope": "The published HQC-5 native scope is relevant. Preserve the hold on extended acceptance."
+        },
+        {
+          "subjects": [
+            "ML-KEM"
+          ],
+          "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+          "source_tree": "9ba10db68ec09aceb62830b55b37c1f4988ba72e",
+          "files": [
+            "kyber.c",
+            "kyber.h",
+            "kyber1024.c",
+            "kyber1024.h",
+            "kyber1280.c",
+            "kyber1280.h",
+            "kyber512.c",
+            "kyber512.h",
+            "kyber768.c",
+            "kyber768.h",
+            "kyber_parameter_impl.h",
+            "kyberbase.c",
+            "kyberbase.h",
+            "kyberbase_avx2.c",
+            "kyberbase_avx2.h"
+          ],
+          "matched": 13,
+          "different": [
+            {
+              "path": "kyberbase.c",
+              "at_pin": "bd7b3a8cecac3d034dc28659bdb856fc52c08c40",
+              "at_reference": "899eb65ce301f4aec46cfc5fd3e4b29709741210"
+            },
+            {
+              "path": "kyberbase_avx2.c",
+              "at_pin": "697587253896728269804a04fd5f91d8edbc1206",
+              "at_reference": "e944d4d3bdefe1fdc2b38ee07d890708439e1b70"
+            }
+          ],
+          "reuse": "partial_source_match",
+          "scope": "The pin differs from the component baseline. Do not transfer whole-implementation acceptance by filename or profile alone."
+        },
+        {
+          "subjects": [
+            "ML-DSA"
+          ],
+          "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+          "source_tree": "a7b6e586cd5331dd15be62fd5b3a5217e9ceeb8c",
+          "files": [
+            "dilithium.c",
+            "dilithium.h",
+            "dilithium44.c",
+            "dilithium65.c",
+            "dilithium87.c",
+            "dilithium_parameter_impl.h",
+            "dilithiumbase.c",
+            "dilithiumbase.h",
+            "dilithiumbase_avx2.c",
+            "dilithiumbase_avx2.h"
+          ],
+          "matched": 9,
+          "different": [
+            {
+              "path": "dilithiumbase.c",
+              "at_pin": "4781f19009efd432d1225ebbdd67ac4e0fd89c1c",
+              "at_reference": "be00588f439f3c6327fe54f8ba1219a35e1e85e7"
+            }
+          ],
+          "reuse": "partial_source_match",
+          "scope": "The pin differs from the component baseline. Do not transfer whole-implementation acceptance by filename or profile alone."
+        },
+        {
+          "subjects": [
+            "SLH-DSA"
+          ],
+          "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf",
+          "source_tree": "a7b6e586cd5331dd15be62fd5b3a5217e9ceeb8c",
+          "files": [
+            "sphincsplus.c",
+            "sphincsplus.h",
+            "sphincsplus_shake128f.c",
+            "sphincsplus_shake128s.c",
+            "sphincsplus_shake192f.c",
+            "sphincsplus_shake192s.c",
+            "sphincsplus_shake256f.c",
+            "sphincsplus_shake256s.c",
+            "sphincsplus_shake512s.c",
+            "sphincsplus_shake_api.inc",
+            "sphincsplus_shake_core.inc",
+            "sphincsplusbase.c",
+            "sphincsplusbase.h",
+            "sphincsplusbase_avx2.c",
+            "sphincsplusbase_avx2.h"
+          ],
+          "matched": 14,
+          "different": [
+            {
+              "path": "sphincsplus.c",
+              "at_pin": "ac48639a2c6a0990d2973e3cb53541e517eaeb04",
+              "at_reference": "0a969efcc7f34a9fc0d30961568f9685d0f66cfe"
+            }
+          ],
+          "reuse": "partial_source_match",
+          "scope": "The pin differs from the component baseline. Do not transfer whole-implementation acceptance by filename or profile alone."
+        }
+      ],
+      "threading_exception": {
+        "record": "Components/Threading/Results/results.json",
+        "commit": "95da7e6a5e56605517c387ffa4cd82b941939cd4",
+        "blob": "7c50f160cd03f246924c80c301557ca6748ff2f9",
+        "original_blob": "179e6218ce42fa9aa0f600f893c5e7382c244510",
+        "file": "Source/QSC/event.c",
+        "regression_run": 49465618656,
+        "at_pin": "179e6218ce42fa9aa0f600f893c5e7382c244510",
+        "decision": "The pin contains the original event.c blob. Do not transfer the supplemental event-specific regression to this pin."
+      },
+      "unindexed": "Classic McEliece remains deferred in the QSC catalogue."
+    }
   },
   "archive_verification": {
     "date": "2026-12-28",
@@ -257,5 +645,82 @@
         ]
       }
     ]
-  }
+  },
+  "profile_reuse": [
+    {
+      "profile": "DILITHIUM_KYBER",
+      "signature": "ML-DSA",
+      "kem": "ML-KEM",
+      "source_differences": [
+        "ML-DSA",
+        "ML-KEM"
+      ],
+      "deferred_subjects": [],
+      "inheritance": "partial"
+    },
+    {
+      "profile": "DILITHIUM_MCELIECE",
+      "signature": "ML-DSA",
+      "kem": "Classic-McEliece",
+      "source_differences": [
+        "ML-DSA"
+      ],
+      "deferred_subjects": [
+        "Classic-McEliece"
+      ],
+      "inheritance": "partial"
+    },
+    {
+      "profile": "SPHINCS_MCELIECE",
+      "signature": "SLH-DSA",
+      "kem": "Classic-McEliece",
+      "source_differences": [
+        "SLH-DSA"
+      ],
+      "deferred_subjects": [
+        "Classic-McEliece"
+      ],
+      "inheritance": "partial"
+    },
+    {
+      "profile": "DILITHIUM_HQC",
+      "signature": "ML-DSA",
+      "kem": "HQC",
+      "source_differences": [
+        "ML-DSA"
+      ],
+      "deferred_subjects": [],
+      "inheritance": "partial"
+    },
+    {
+      "profile": "SPHINCS_HQC",
+      "signature": "SLH-DSA",
+      "kem": "HQC",
+      "source_differences": [
+        "SLH-DSA"
+      ],
+      "deferred_subjects": [],
+      "inheritance": "partial"
+    },
+    {
+      "profile": "DILITHIUM_FRODO",
+      "signature": "ML-DSA",
+      "kem": "FrodoKEM",
+      "source_differences": [
+        "ML-DSA"
+      ],
+      "deferred_subjects": [],
+      "inheritance": "partial"
+    },
+    {
+      "profile": "SPHINCS_FRODO",
+      "signature": "SLH-DSA",
+      "kem": "FrodoKEM",
+      "source_differences": [
+        "SLH-DSA"
+      ],
+      "deferred_subjects": [],
+      "inheritance": "partial"
+    }
+  ]
 }
