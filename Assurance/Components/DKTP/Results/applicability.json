@@ -73,7 +73,7 @@
       "discipline": "Architecture, design and formal correspondence",
       "applicability": "required",
       "status": "inconclusive",
-      "rationale": "Retain seven profile identifiers and framing correspondence to specification 1.0c. The formal paper records model assumptions.",
+      "rationale": "Accept the documented scope of TM-09. Retain the seven profile and framing correspondences. The formal paper supplies conditional arguments. All twenty proof dispositions remain open.",
       "evidence": "Components/DKTP/Design/README.md",
       "analytical_disposition": "pending",
       "residual_gap": "Complete design dispositions and accepted formal records with non-vacuity and implementation correspondence are absent.",
@@ -95,7 +95,7 @@
       "discipline": "Production source review",
       "applicability": "required",
       "status": "partial",
-      "rationale": "The inventory covers all nine public production files. Its file matches are to the earlier review revision. The public engineering decisions remain in force at their recorded scope.",
+      "rationale": "All nine audited files have traceable native source identities and project notices. The documentation inventory accounts for the 100 source definitions, including the three outside the earlier 97-function build inventory. The inventory does not establish a full source review.",
       "evidence": "campaign.json",
       "analytical_disposition": "pending",
       "residual_gap": "No complete SR-01 through SR-15 disposition or separate challenge-review sign-off is retained.",
@@ -169,10 +169,10 @@
       "discipline": "Dependency inheritance",
       "applicability": "required",
       "status": "partial",
-      "rationale": "Accept selected source correspondence including the editorial SLH-DSA difference. All 181 QSC C filenames agree across the four functional jobs. Only the native Linux job establishes the pin.",
+      "rationale": "QSC offline run 49474615679 includes the exact three ML-KEM and ML-DSA files that differ from the separate component baselines. Accept the recorded functional correspondence only. One SLH-DSA difference is editorial. Only the pinned Linux job verifies the integrated dependency.",
       "evidence": "dependency-map.json",
       "analytical_disposition": "scoped_accepted",
-      "residual_gap": "Three ML-KEM and ML-DSA differences, subject scope limits, the deferred Classic McEliece record and unknown root revisions preclude full inheritance.",
+      "residual_gap": "Broader component and compiled-configuration equivalence, Classic McEliece qualification and the exact root build checkouts remain unresolved.",
       "candidate_job_ids": []
     },
     {
@@ -180,9 +180,9 @@
       "applicability": "required",
       "status": "partial",
       "evidence": "Components/DKTP/Results/results.json",
-      "rationale": "Retain AT-01 for the measured lifecycle and boundary cases. Accept partial observations only at their stated scope.",
+      "rationale": "Retain AT-01 for measured lifecycle and boundary cases. Accept AT-13 for the native validation and recovery contract. No additional execution credit.",
       "analytical_disposition": "scoped_accepted",
-      "residual_gap": "The other 14 AT criteria lack complete acceptance. The individual records identify what is missing. AT-15 is assigned only to interoperability.",
+      "residual_gap": "The remaining thirteen AT criteria lack complete acceptance. AT-15 is assigned to interoperability only.",
       "candidate_job_ids": []
     },
     {
@@ -190,7 +190,7 @@
       "applicability": "required",
       "status": "partial",
       "evidence": "Toolchain/README.md",
-      "rationale": "Retain H-10 through its supported synthetic controls. Restrict H-09 to the recorded fixture and platform. Neither is required for AT-15.",
+      "rationale": "Four prior Ubuntu jobs match both action pins. H-10 retains its synthetic scope. H-09 is limited to its recorded fixture and platform. Action support does not establish live hosted readiness.",
       "analytical_disposition": "scoped_accepted",
       "residual_gap": "The H-09 backend is unknown. Hosted availability and runtime compatibility for AT-15 are unverified. The LLVM control cannot be transferred to gcov.",
       "candidate_job_ids": []
@@ -227,8 +227,7 @@
         "TM-05",
         "TM-06",
         "TM-07",
-        "TM-08",
-        "TM-09"
+        "TM-08"
       ],
       "discipline": "Architecture, design and formal correspondence",
       "evidence_ids": [
@@ -247,7 +246,19 @@
         "DKTP-TM-12"
       ],
       "reuse": "partial",
-      "residual_obligation": "Confirm applicability and disposition against the current architecture and trust boundaries."
+      "residual_obligation": "The remaining threat-model decisions are open. Retain the stated native objectives separately."
+    },
+    {
+      "property_ids": [
+        "TM-09"
+      ],
+      "discipline": "Architecture, design and formal correspondence",
+      "evidence_ids": [
+        "DKTP-DESIGN-01"
+      ],
+      "reuse": "documented_scope_only",
+      "residual_obligation": null,
+      "scope_limit": "Statement of objectives, exclusions and prerequisites only."
     },
     {
       "property_ids": [
@@ -326,8 +337,7 @@
     {
       "property_ids": [
         "AT-03",
-        "AT-06",
-        "AT-13"
+        "AT-06"
       ],
       "discipline": "Required adversarial groups",
       "evidence_ids": [
@@ -336,6 +346,19 @@
       ],
       "reuse": "partial",
       "residual_obligation": "Retain credential and profile observations. Resolve the remaining assertions independently."
+    },
+    {
+      "property_ids": [
+        "AT-13"
+      ],
+      "discipline": "Required adversarial groups",
+      "evidence_ids": [
+        "QSA-DKTP-CORE-004",
+        "QSA-DKTP-CORE-005"
+      ],
+      "reuse": "full_within_measured_scope",
+      "residual_obligation": null,
+      "scope_limit": "Native contract and original credential cases only."
     },
     {
       "property_ids": [
@@ -582,14 +605,17 @@
       "scope": "Objectives and exclusions",
       "applicable": true,
       "reference": [
-        "S2",
+        "S1.1",
+        "S2.1–2.4",
+        "S8.2–8.3",
         "S8.5",
+        "P1.3–1.4",
         "C01",
         "C07"
       ],
-      "disposition": "scope_mapped",
-      "basis": "Paired TCP endpoints are in scope. Availability, traffic patterns and application policy are external.",
-      "analytical_disposition": "pending"
+      "disposition": "accepted_documented_scope",
+      "basis": "Accept the stated paired TCP objectives and conditions only. The specification, paper and integration documentation agree on provisioning and application custody. Availability, traffic concealment and application authorization remain outside the native claim.",
+      "analytical_disposition": "scoped_accepted"
     },
     {
       "property_id": "DR-01",
@@ -926,7 +952,7 @@
         "D18"
       ],
       "disposition": "review_incomplete",
-      "basis": "The new fixture uses the product notice and direct named tests. Full production conformity is unconfirmed.",
+      "basis": "The nine native files share the project notice apart from one trailing space in two copies. Definition and declaration documentation tags were counted separately. Accept these observations only. Full coding-standard review remains open.",
       "analytical_disposition": "pending"
     },
     {
@@ -1082,16 +1108,20 @@
     },
     {
       "property_id": "AT-13",
-      "scope": "Credential round trip",
+      "scope": "Native credential validation and recovery contract",
       "applicable": true,
       "reference": [
         "G04",
         "G05",
-        "S2.4"
+        "S2.1–2.4",
+        "S8.2",
+        "S8.5–8.6",
+        "P1.4",
+        "D06"
       ],
-      "disposition": "partial",
-      "basis": "Native import and export apply. Storage implementation remains outside this library.",
-      "analytical_disposition": "pending"
+      "disposition": "accepted_recorded_scope",
+      "basis": "Accept the defined validation and recovery contract. Both historical groups passed 28 times each. Twelve credential definitions and both group definitions match the audited source byte for byte. Checked imports cover length and metadata. The application supplies trusted credentials, prevents rollback and coordinates recovery. No durable storage, interrupted restart or reconnect verdict is assigned.",
+      "analytical_disposition": "scoped_accepted"
     },
     {
       "property_id": "AT-14",
@@ -1221,7 +1251,8 @@
       "applicable": true,
       "reference": [
         "P6.2",
-        "C05"
+        "C05",
+        "P7.4"
       ],
       "disposition": "proof_acceptance_open",
       "basis": "Identity context only.",
@@ -1229,14 +1260,15 @@
     },
     {
       "property_id": "FP-10",
-      "scope": "Compromise conditions",
+      "scope": "Key-compromise impersonation resistance",
       "applicable": true,
       "reference": [
         "P3.5",
+        "P7.4",
         "C01"
       ],
       "disposition": "proof_acceptance_open",
-      "basis": "Scope depends on credential assumptions.",
+      "basis": "Paper correspondence only. Independent acceptance and a corresponding product proof record remain unconfirmed.",
       "analytical_disposition": "pending"
     },
     {
@@ -1253,7 +1285,7 @@
     },
     {
       "property_id": "FP-12",
-      "scope": "Post-compromise recovery",
+      "scope": "Post-compromise security",
       "applicable": true,
       "reference": [
         "P6.7",
@@ -1315,7 +1347,7 @@
     },
     {
       "property_id": "FP-17",
-      "scope": "Profile consistency",
+      "scope": "Downgrade and profile confusion resistance",
       "applicable": true,
       "reference": [
         "S5.1",

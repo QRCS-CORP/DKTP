@@ -1,4 +1,4 @@
-f876cb2c5626715b2445e2124c5e81f3bad64c6a37fed8d1e52a24f67056fbfa  ./Components/DKTP/Analysis/README.md
+712d80b8b1a7c912cfc1879f6c2a33f2d7827c1c315d9c7b7b8016a09427faff  ./Components/DKTP/Analysis/README.md
 ad51ba8be5ebf646ab5164ba1f19767d8523cc562d394c3906c1ae01e667f272  ./Components/DKTP/Configurations/profiles.json
 f29cb930ca1ad262412ab5ef8916770b55b3d48acd746f6a0c33053ee877cb87  ./Components/DKTP/Configurations/source-sha256.txt
 39ace121957da4eb72c9fb815d9e05a094d8d0c0e66525f0bf0d9f64e60cc47d  ./Components/DKTP/Design/README.md
@@ -18,6 +18,9 @@ e3554aca8f06084b9e92f67a0ec8c0bcdbf014852817933d7d45f990a7f4c5b2  ./Components/D
 ff0b1afb99acc46864b6c4743bf8a5837637e83dcbf29416cc35265da241f6e3  ./Components/DKTP/Results/Archives/hosted-161498310904.log
 497dcf2ac0de3ea6c41cbadf27107233b7c84d9e1a21f9b3cb672ab6dc37aedc  ./Components/DKTP/Results/Archives/hosted-161498311006.log
 6b73c639a9c8adf8c9b9dee4d56678bf9f243319d84fc9342729d47ec97ae804  ./Components/DKTP/Results/Archives/hosted-161498311626.log
+528bd06339fbe662384a3a88acb2335df2c2ea130ab08e51996c6f965c7e0c70  ./Components/DKTP/Results/Archives/qsc-152303219536-pq-results.json
+d04ad4c27b5578a9cec1f6140b1506b00e5df7d6b5f813be4fc7a96196f0cbb1  ./Components/DKTP/Results/Archives/qsc-152303219695-pq-results.json
+b03b5e53e535e33db62f5028231f3161823e751076fbe7f924a8451f2f9e4e36  ./Components/DKTP/Results/Archives/qsc-49474615679-consolidated.json
 99104ddd321f55b2222dd9036c5e43031c3abb2cd8e9255c4c75cf25dcd1f804  ./Components/DKTP/Results/README.md
 0c35065f5b35bbc097d7cf0a3c79d58a783fec53175bb8cfad2beb41a420982d  ./Components/DKTP/Results/Tests/QSA-DKTP-CORE-001.json
 09f4f19e154efeea5981ae02cc2035be0c92032d607e29f89a7a3268d3252067  ./Components/DKTP/Results/Tests/QSA-DKTP-CORE-002.json
@@ -28,8 +31,8 @@ ff0b1afb99acc46864b6c4743bf8a5837637e83dcbf29416cc35265da241f6e3  ./Components/D
 e361f79c67b563d5616849e0caa92f91edf817e0d0d56d53084140f1c2553883  ./Components/DKTP/Results/Tests/QSA-DKTP-CORE-007.json
 b5a04201247eec6503e9399c713e6670c434b7c3e4ba41b81065eb09e7d04f7a  ./Components/DKTP/Results/Tests/QSA-DKTP-CORE-008.json
 1b873c487fbf2d8b2b762d468d6651785e28a871e25ca7877d4c71397c0f45d8  ./Components/DKTP/Results/Tests/QSA-DKTP-CORE-009.json
-3ee0b6ce542239500580985fbc28d1eaa29a3ed1e1e1de2c69f868e125344241  ./Components/DKTP/Results/applicability.json
-39b6530550a536281b4beb541231a39089c760588f02792143345b8e95aa4018  ./Components/DKTP/Results/artifacts.json
+c33e6e5da20f146086bd61b5926154d2d928cac7dcb150e16232d9cba4813450  ./Components/DKTP/Results/applicability.json
+57e013bf8d334d64371344915fc3200bbefd0d3e7b4c83490cd7ed65a3b936df  ./Components/DKTP/Results/artifacts.json
 78641c6c9e36a910baa273d179ac7afb015fa69fbb2b37a01eef52e9aa6a99c6  ./Components/DKTP/Results/claims.json
 882dced7b2cba331be60ea5ace969a92d3b41fe1eea557e5738850d9458eadc5  ./Components/DKTP/Results/coverage.json
 fd882748a8fff5fa50e9d47ed22a8bcb70f6c2bb9057b3599af52f88a0024ef0  ./Components/DKTP/Results/hosted-results.json
@@ -67,9 +70,9 @@ a7594791eb381f6432a0939f59f7cbd377c628964a70b0292c910cb3e8e54a6b  ./Toolchain/Ar
 6ad0c5a1bedb78fa50ccfafd7f97a2ce9e74cdd7336cdae9374f0dfe9f838444  ./Toolchain/archive-verification.json
 d057250a301c8e981616c1e220ee37b7e11aa0f9e48995bf8ecab8695b4c755e  ./Toolchain/hosted-evidence.json
 01ffabf045c3d58baf35f131590c0e1dcde32aa70f4cb25c84944e6051e8eb9a  ./Toolchain/pa00_timing.c
-3ee0b6ce542239500580985fbc28d1eaa29a3ed1e1e1de2c69f868e125344241  ./applicability.json
-39b6530550a536281b4beb541231a39089c760588f02792143345b8e95aa4018  ./artifacts.json
-34eae2507ebc72c1cc70af2bf42a927f048e595eeaacfba74f4a4d67ce456978  ./campaign.json
+c33e6e5da20f146086bd61b5926154d2d928cac7dcb150e16232d9cba4813450  ./applicability.json
+57e013bf8d334d64371344915fc3200bbefd0d3e7b4c83490cd7ed65a3b936df  ./artifacts.json
+c62796f319ee44c476baec1928cdb5f7cbb4d38cbddb284e0ed84a67ac440f93  ./campaign.json
 78641c6c9e36a910baa273d179ac7afb015fa69fbb2b37a01eef52e9aa6a99c6  ./claims.json
-0534e4b89e9061dd09e1a4f785a47943fcf9c0d2743d561698d0159e1bc7f369  ./dependency-map.json
-f70efe0d794fd783b6cb6a1d06b072561aab09656b7ff455e56816cedf6a4231  ./index.json
+04614a9d40ccf4b0b1de6a1be86a2833e9e499e78fda27d0811cab95291f8af9  ./dependency-map.json
+b684da9bd2f284ee74102c8a637f83d4f16a8eb7ae9917560c8f5938d60a97fd  ./index.json

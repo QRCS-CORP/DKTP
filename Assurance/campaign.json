@@ -4,7 +4,7 @@
   "repository": "QRCS-CORP/DKTP",
   "date": "2026-12-28",
   "standard": "QRCS-PSAAS-1.1",
-  "scope": "Public DKTP native C regression at the listed revisions and configurations. Commercial SDKs and gateway applications are outside this package.",
+  "scope": "Public native DKTP functional results for the recorded revisions and configurations, documented operating scope, and the native credential validation and recovery contract. Application storage, commercial SDKs and gateways are outside this acceptance.",
   "path_base": "Assurance/",
   "record_type": "Retained evidence reconciliation",
   "new_executions": 0,
@@ -587,6 +587,20 @@
         "artifact_id": 17739576541,
         "member": "compiler.txt",
         "decision": "The retained Clang 18.1.3 and LLVM 18 control has its original scope. It supplies no gcov 14 equivalence and no DKTP coverage percentage."
+      },
+      "endpoint_action_history": {
+        "property_id": "AT-15",
+        "workflow_blob": "809e1c9f09bc71714bb5597fad6d784e6ec5991a",
+        "source": "configuration_provenance.runs",
+        "job_ids": [
+          159190117278,
+          159246012079,
+          159246012532,
+          159698600645
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "decision": "Four retained jobs used both pinned actions on this historical runner image. This establishes action provenance only. No current hosted capacity, compiler pair, isolated runtime or AT-15 execution is established."
       }
     },
     "public_runs_listed_at_initial_review": 174,
@@ -883,6 +897,67 @@
         "QSA-DKTP-CORE-008": "dktptest_ipv4",
         "QSA-DKTP-CORE-009": "dktptest_ipv6"
       }
+    },
+    "credential_contract": {
+      "property_id": "AT-13",
+      "reference": "9586b3a37c9040e015f8496d38576f38588ac9d6",
+      "target": "894eed4bc2163364b3d0cea212e1de3e5427f355",
+      "source_manifest": "Components/DKTP/Configurations/source-sha256.txt",
+      "method": "Verify all three historical input digests. For each listed function compare exact bytes from the definition signature through its final brace. Compare the six listed macro lines exactly. Compare local and remote record declarations after removing block comments, blank lines and surrounding whitespace.",
+      "matched_function_sha256": {
+        "dktp_generate_keypair": "cd9fa57825588204305807bac415423e09ae3f4ed8f5e15397e2bf92970b7169",
+        "dktp_credential_metadata_validate": "8dee6b1473ccd2705604cb338e325b3d20f534d5c6142439dc26407b7294ed79",
+        "dktp_peer_keys_validate": "61a6dda70a3d60e582cd9b366006a0e55ed3a24029c039153aa10ce705d1f838",
+        "dktp_remote_peer_key_compare": "f8519a6d222b8cb4d69725b6b44e811d4bce8566fcc381bca136f13f5b81d256",
+        "dktp_local_peer_key_deserialize": "c5c19e872aade4c937556dfec13e0036ebf3711b45a3bfbf3a6bc0cc9eb0dd44",
+        "dktp_local_peer_key_deserialize_checked": "3b589a9a3410fc87956d02c3da7abb3a505d862323f33b36e1c18232d3927193",
+        "dktp_local_peer_key_erase": "539513000455660054c8f89c2db339f5d6f2ec638387a6d9bf3dec7755627bbe",
+        "dktp_local_peer_key_serialize": "2008ae94488df3338d7409c34e00d00db1fc7d1c6aeb53592582a6a8fb707c73",
+        "dktp_remote_peer_key_deserialize": "e44d6b89d46383530409612f9844a909163921c69536906c81d5781264e41202",
+        "dktp_remote_peer_key_deserialize_checked": "9511731300f3eed0729dbbb8387896fcde9af7d93806154772c1a4e2d67efdc6",
+        "dktp_remote_peer_key_erase": "b53cab0262b4e67557d0c45487c8356ff4454489914f320cd153314797e123fb",
+        "dktp_remote_peer_key_serialize": "1019c6cf5f44cca8a794b7a03a98e0f92c3d4d231118fa02eef7cbe77013e09b"
+      },
+      "matched_test_sha256": {
+        "dktptest_credentials": "fd7a7abbeabb54bdeaf7b5d3284b5fac40f397ca668c22cdd17a1f8cd62a0095",
+        "dktptest_profile_isolation": "b689b06c6240881df312a480f9122683b67e7d9491d04a45e485b36e91f63792"
+      },
+      "matching_macro_lines": [
+        "DKTP_LOCAL_PEER_KEY_ENCODED_SIZE",
+        "DKTP_REMOTE_PEER_KEY_ENCODED_SIZE",
+        "DKTP_CONFIG_SIZE",
+        "DKTP_KEYID_SIZE",
+        "DKTP_TIMESTAMP_SIZE",
+        "DKTP_SECRET_SIZE"
+      ],
+      "records": [
+        "dktp_local_peer_key",
+        "dktp_remote_peer_key"
+      ],
+      "evidence_ids": [
+        "QSA-DKTP-CORE-004",
+        "QSA-DKTP-CORE-005"
+      ],
+      "verdict_scope": "Each original group passed once per profile and configuration across seven profiles and four historical Linux configurations. Both groups are already included in the historical total of 252. No new hosted group counts.",
+      "contract_references": [
+        "DKTP/dktp.h checked local and remote imports",
+        "DKTP/client.h callback shutdown and credential retention",
+        "DKTP/doxymain.h integration",
+        "Specification 1.0c sections 2.1–2.4, 8.2, 8.5 and 8.6"
+      ],
+      "native_scope": "The checked imports document record length and metadata checks. The caller supplies trusted credentials. Orderly completion governs handoff of both updated records. Application storage and recovery are separate from the native contract.",
+      "recovery_scope": "The application protects current records together, prevents rollback and withholds an uncertain pair until the endpoints establish a verified common state or receive new credentials.",
+      "decision": "Accept the documented public validation and recovery contract and retain the two recorded native observations. No persistence implementation, restart, interrupted session, rollback prevention behavior, binary equivalence or AT-15 result is inferred."
+    },
+    "dependency_reference": {
+      "record": "dependency-map.json",
+      "field": "offline_functional_reference",
+      "artifacts": [
+        "qsc-offline-16849998651",
+        "qsc-offline-16848314049",
+        "qsc-offline-16849973569"
+      ],
+      "scope": "Selected QSC functional correspondence only. No transfer of job counts or protocol verdicts."
     }
   },
   "jobs": [
@@ -1066,11 +1141,11 @@
   "counting": "One CTest entry per tested executable in its job. Three analysis uploads are counted separately. Seven native library builds are build outputs. No test count is inferred from an upload, build or control.",
   "acceptance": {
     "disposition": "scoped_accepted",
-    "basis": "Existing native evidence decisions with the audited revision reported at its verified execution scope. No new risk acceptance.",
+    "basis": "The measured native regression, documented operating scope and native credential contract are accepted within the limits in applicability.json. No risk waiver, hosted endpoint verdict or full qualification is recorded.",
     "full_public_qualification": "blocked",
     "full_acceptance_authority": null,
     "full_acceptance_date": null,
-    "scope": "Public DKTP native C regression at the listed revisions and configurations. Commercial SDKs and gateway applications are outside this package.",
+    "scope": "Public native DKTP functional results for the recorded revisions and configurations, documented operating scope, and the native credential validation and recovery contract. Application storage, commercial SDKs and gateways are outside this acceptance.",
     "remaining_requirements": [
       "Extended platform qualification",
       "ASan/UBSan and leak detection",
@@ -1089,17 +1164,22 @@
     "private_execution": "deferred",
     "commercial_release_authorized": false,
     "interpretation": "All 13 remaining mandatory headings have an evidence decision in applicability.json. Each records the accepted scope or the reason for withholding credit. Only AT-15 has a prepared job. No waiver or additional execution follows.",
-    "findings": "Preserve the 13 public or shared engineering dispositions. Restrict D07 and D16 to recorded conditions. The historical interruption remains inconclusive. No independent finding closure or risk acceptance is recorded."
+    "findings": "Preserve the 13 public or shared engineering dispositions. Restrict D07 and D16 to recorded conditions. The historical interruption remains inconclusive. No independent finding closure or risk acceptance is recorded.",
+    "criteria_accepted_within_scope": [
+      "TM-09",
+      "AT-01",
+      "AT-13"
+    ]
   },
   "stage": "PA-02",
   "stage_scope": "Public DKTP evidence and applicability decisions. The candidate list is fixed at the existing AT-15 job. Execution is deferred.",
   "stage_dispositions": {
     "PA-00": "H-10 replacement controls verified. H-09 retains its original scope and unresolved solver identity.",
     "PA-01": "Retained records classified and original property IDs mapped. QSC inheritance and final configuration coverage remain partial.",
-    "PA-02": "The retained-evidence decisions and existing candidate list are final for this revision. Validated execution readiness and stage exit are blocked.",
+    "PA-02": "The documented objectives and native credential contract have scoped dispositions. Selected QSC source and offline record correspondence is verified. The fixed AT-15 candidate and empty dispatch set are unchanged. Full review and hosted readiness remain blocked.",
     "PA-03": "Deferred. No new product execution or infrastructure smoke run.",
     "PA-04": "Existing repairs preserved. Full finding and observation closure is unconfirmed.",
-    "PA-05": "Functional acceptance only. Public qualification remains blocked."
+    "PA-05": "Scoped functional and documentary decisions only. Full public qualification remains blocked."
   },
   "responsibility": {
     "evidence": "Campaign lead",
@@ -1502,7 +1582,99 @@
       }
     ],
     "challenge_review": "Count and scope checks identified two overclaims to avoid. Native process coverage cannot follow from connected-socket tests, and an archived toolchain cannot establish an audited project build. A complete independent or challenge source review is still unconfirmed.",
-    "complete_sr_review": false
+    "complete_sr_review": false,
+    "documentation_inventory": {
+      "criterion": "SR-15",
+      "basis": "QRCS Universal Coding Standard v1.0 section 6. Static documentation inventory of the audited four C files and five native headers, excluding doxymain.h.",
+      "method": "Count named function definitions in C files and function declarations in headers, including guarded forms. Match the adjacent Doxygen brief, formal parameter names including callbacks, and return tags for non-void functions. Compare names with the retained default-profile symbol list.",
+      "records": [
+        {
+          "path": "DKTP/client.c",
+          "notice_sha256": "3c9c324b3bb7d8c73e14e224e1587b3af9c1be7a67dc9252182a099d13573b8e",
+          "kind": "definition",
+          "briefs": 25,
+          "parameter_tags": 73,
+          "nonvoid_return_tags": 16
+        },
+        {
+          "path": "DKTP/client.h",
+          "notice_sha256": "3c9c324b3bb7d8c73e14e224e1587b3af9c1be7a67dc9252182a099d13573b8e",
+          "kind": "header_declaration",
+          "briefs": 5,
+          "parameter_tags": 21,
+          "nonvoid_return_tags": 5
+        },
+        {
+          "path": "DKTP/dktp.c",
+          "notice_sha256": "de2988e3efd80ced77e363e8ae0f832753134aa2f23dfb5c3d92ac981f7e8689",
+          "kind": "definition",
+          "briefs": 44,
+          "parameter_tags": 116,
+          "nonvoid_return_tags": 23
+        },
+        {
+          "path": "DKTP/dktp.h",
+          "notice_sha256": "de2988e3efd80ced77e363e8ae0f832753134aa2f23dfb5c3d92ac981f7e8689",
+          "kind": "header_declaration",
+          "briefs": 39,
+          "parameter_tags": 99,
+          "nonvoid_return_tags": 18
+        },
+        {
+          "path": "DKTP/dktpcommon.h",
+          "notice_sha256": "3c9c324b3bb7d8c73e14e224e1587b3af9c1be7a67dc9252182a099d13573b8e",
+          "kind": "header_declaration",
+          "briefs": 0,
+          "parameter_tags": 0,
+          "nonvoid_return_tags": 0
+        },
+        {
+          "path": "DKTP/kex.c",
+          "notice_sha256": "3c9c324b3bb7d8c73e14e224e1587b3af9c1be7a67dc9252182a099d13573b8e",
+          "kind": "definition",
+          "briefs": 13,
+          "parameter_tags": 38,
+          "nonvoid_return_tags": 12
+        },
+        {
+          "path": "DKTP/kex.h",
+          "notice_sha256": "3c9c324b3bb7d8c73e14e224e1587b3af9c1be7a67dc9252182a099d13573b8e",
+          "kind": "header_declaration",
+          "briefs": 3,
+          "parameter_tags": 4,
+          "nonvoid_return_tags": 3
+        },
+        {
+          "path": "DKTP/logger.c",
+          "notice_sha256": "3c9c324b3bb7d8c73e14e224e1587b3af9c1be7a67dc9252182a099d13573b8e",
+          "kind": "definition",
+          "briefs": 18,
+          "parameter_tags": 14,
+          "nonvoid_return_tags": 10
+        },
+        {
+          "path": "DKTP/logger.h",
+          "notice_sha256": "3c9c324b3bb7d8c73e14e224e1587b3af9c1be7a67dc9252182a099d13573b8e",
+          "kind": "header_declaration",
+          "briefs": 11,
+          "parameter_tags": 4,
+          "nonvoid_return_tags": 5
+        }
+      ],
+      "definition_count": 100,
+      "header_declaration_count": 58,
+      "matching_parameter_tags": 369,
+      "nonvoid_return_tags": 92,
+      "default_build_functions": 97,
+      "guarded_definitions_outside_default_build": {
+        "dktp_sdk_native_receive": "DKTP_SDK_ENABLED",
+        "dktp_sdk_native_disconnect_send": "DKTP_SDK_ENABLED",
+        "dktp_kex_test": "DKTP_KEX_TEST_ENABLED"
+      },
+      "header_correspondence": "Of 58 declarations, 56 correspond by name to the retained default build. The KEX test is conditional. logger.h explicitly reserves dktp_logger_test for an external manual test. Neither test has execution credit.",
+      "notice_scope": "All nine production files carry the project QRCS-PREL notice. Two byte variants differ only by one trailing space on the contact line. Original bytes are preserved.",
+      "decision": "Accept notice identity and the counted documentation tags only. These checks establish neither full convention compliance nor review of function behavior. Full SR-15 acceptance is pending."
+    }
   },
   "design_review": {
     "basis": "Specification 1.0c and the December 2026 paper replace the July 2025 text for current correspondence. Retain the original PA-01 register.",
@@ -1510,7 +1682,21 @@
     "framing": "Section 5.7 agrees with the 21-byte header, 60-second tolerance, 65,472-byte application limit and 64-byte tag. The 65,536-byte application body excludes the header.",
     "paper_scope": "Sections 4, 6 and 8 describe the model, conditional arguments and implementation mapping. No product symbolic model or machine proof receipt was located in the public source tree. The PA-00 model files are controls.",
     "decision": "Retain the current contract correspondence. Formal acceptance, compromise assumptions and the complete design disposition remain open.",
-    "property_reference": "applicability.json"
+    "property_reference": "applicability.json",
+    "scope_correspondence": {
+      "criterion": "TM-09",
+      "evidence": [
+        "Specification 1.0c sections 1.1, 2.1–2.4, 8.2, 8.3 and 8.5",
+        "December 2026 paper sections 1.3–1.4",
+        "README.md",
+        "DKTP/doxymain.h",
+        "DKTP/client.h"
+      ],
+      "objective": "A provisioned pair communicates over TCP using a fixed common profile. The specification describes session establishment, two directional records and application data transfer.",
+      "prerequisites": "Consistent reciprocal records, exclusive relationship ownership, trusted credential provisioning, matching configuration and a trustworthy clock.",
+      "exclusions": "Application authorization, durable storage and recovery, availability and hiding traffic patterns are outside the native claim.",
+      "decision": "Accept the definition of objectives, prerequisites and exclusions. The paper assumes correct pairing and consistent state. This decision grants no implementation, deployment or proof verdict."
+    }
   },
   "stage_exit": {
     "accepted": false,
@@ -1523,7 +1709,7 @@
       "hosted_readiness": "blocked",
       "validated_execution_manifest": "blocked"
     },
-    "priority": "Implementation and formal reviewers must document their decisions on source and challenge review, design correspondence, outstanding observations and claim-specific evidence. The campaign lead must reconcile remaining configuration and readiness records before PA-03.",
+    "priority": "The remaining source, design and formal reviews need accepted dispositions. The historical interruption, analyzer diagnostics, coverage, target-specific conditions and configuration limits remain open. Keep PA-03 deferred.",
     "next_stage": "PA-03",
     "advance_authorized": false
   },

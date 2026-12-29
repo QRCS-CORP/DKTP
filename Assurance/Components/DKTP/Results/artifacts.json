@@ -133,6 +133,42 @@
       "media_type": "text/plain",
       "retention": "Selected public job log lines with LF endings",
       "source_url": "https://github.com/QRCS-CORP/DKTP/actions/runs/52224638519/job/161498311626"
+    },
+    {
+      "artifact_id": "qsc-offline-16849998651",
+      "path": "Components/DKTP/Results/Archives/qsc-49474615679-consolidated.json",
+      "sha256": "b03b5e53e535e33db62f5028231f3161823e751076fbe7f924a8451f2f9e4e36",
+      "bytes": 15417,
+      "media_type": "application/json",
+      "retention": "Verbatim public QSC artifact member. Dependency evidence only.",
+      "source_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49474615679/job/152314080834",
+      "github_artifact_id": 16849998651,
+      "archive_sha256": "d233b2770a6593003b3b70919cd0e805c635c685ce6b82fdf0c6632ad104c309",
+      "member": "consolidated.json"
+    },
+    {
+      "artifact_id": "qsc-offline-16848314049",
+      "path": "Components/DKTP/Results/Archives/qsc-152303219695-pq-results.json",
+      "sha256": "d04ad4c27b5578a9cec1f6140b1506b00e5df7d6b5f813be4fc7a96196f0cbb1",
+      "bytes": 1264,
+      "media_type": "application/json",
+      "retention": "Verbatim public QSC artifact member. Dependency evidence only.",
+      "source_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49474615679/job/152303219695",
+      "github_artifact_id": 16848314049,
+      "archive_sha256": "5abaf8bf7d1571f52239edc1a099fe49931a99efd9a98d72d4a47cbbe1b06874",
+      "member": "pq-results.json"
+    },
+    {
+      "artifact_id": "qsc-offline-16849973569",
+      "path": "Components/DKTP/Results/Archives/qsc-152303219536-pq-results.json",
+      "sha256": "528bd06339fbe662384a3a88acb2335df2c2ea130ab08e51996c6f965c7e0c70",
+      "bytes": 1331,
+      "media_type": "application/json",
+      "retention": "Verbatim public QSC artifact member. Dependency evidence only.",
+      "source_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49474615679/job/152303219536",
+      "github_artifact_id": 16849973569,
+      "archive_sha256": "26e77503c3990af92497066f1490acc134981b94e6526984aa1e367971af6897",
+      "member": "pq-results.json"
     }
   ],
   "path_base": "Assurance/"

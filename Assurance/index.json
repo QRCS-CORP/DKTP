@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "repository": "QRCS-CORP/DKTP",
-  "publication_id": "DKTP-ASSURANCE-20261228-R4",
+  "publication_id": "DKTP-ASSURANCE-20261228-R5",
   "publication_status": "consolidated_scoped_evidence_published",
   "path_base": "Assurance/",
   "source_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
@@ -62,7 +62,7 @@
     "integrity_manifest": "SHA256SUMS",
     "integrity_scope": "All files under Assurance except SHA256SUMS itself",
     "source_inventory": "../Release/manifest.json",
-    "current_source_review": "engineering_dispositions_mapped_full_review_open",
+    "current_source_review": "documentation_and_engineering_evidence_mapped_full_review_open",
     "current_hosted_regression": "verified_10_of_10",
     "current_codeql": "three_uploads_verified_diagnostic_disposition_open",
     "public_qualification": "scoped_accepted",
@@ -74,14 +74,15 @@
     "stage_exit": "blocked",
     "residual_manifest": "campaign.json#/residual_manifest",
     "residual_scope": "fixed",
-    "execution_ready": false
+    "execution_ready": false,
+    "dependency_evidence": "dependency-map.json#/offline_functional_reference"
   },
-  "supersedes": "DKTP-ASSURANCE-20261228-R3",
+  "supersedes": "DKTP-ASSURANCE-20261228-R4",
   "publication_date": "2026-12-28",
   "campaign_register": "campaign.json",
   "standard": "QRCS-PSAAS-1.1",
   "full_public_qualification": "blocked",
-  "acceptance_scope": "Public DKTP native C regression at the listed revisions and configurations. Commercial SDKs and gateway applications are outside this package.",
+  "acceptance_scope": "Public native DKTP functional results for the recorded revisions and configurations, documented operating scope, and the native credential validation and recovery contract. Application storage, commercial SDKs and gateways are outside this acceptance.",
   "historical_metric_scope": {
     "functional_group_executions": "Historical archive reconciled at 9586b3a37c9040e015f8496d38576f38588ac9d6",
     "hosted_ctest_executions": "Original hosted campaign at 99cea0d066253b541ef4b0f7c78a67d5b955fc14",

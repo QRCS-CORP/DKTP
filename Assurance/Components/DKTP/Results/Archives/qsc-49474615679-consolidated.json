@@ -1,0 +1,430 @@
+{
+  "success": true,
+  "missing": [],
+  "failed": [],
+  "unexpected": [],
+  "source_uniform": true,
+  "expected_qsc_sha": "0049add30e774eda6f4e6a38e5930ded142a036d",
+  "results": [
+    {
+      "type": "OFFLINE_CAVP_NOT_ACVTS",
+      "timestamp_utc": "2026-12-15T05:56:18.307198+00:00",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "security_class": "1",
+      "git_sha": "0049add30e774eda6f4e6a38e5930ded142a036d",
+      "qsc_git_sha": "0049add30e774eda6f4e6a38e5930ded142a036d",
+      "source_digest": "60caa08d63c15e713198157b88161ebc8e35117b89ff457a37e186718491fc43",
+      "harness_digest": "c7e6e0a207cb6a9e958dd6439b600023cc8b181e8c8822adb39828245c5f4abb",
+      "log_sha256": "d5aa07f8f7f06ef30fb20d3f34c70374f1bc6221d88adc772df0ca25d510aa21",
+      "suites": [
+        {
+          "name": "AES",
+          "status": "PASS",
+          "success_markers": 8,
+          "diagnostics": []
+        },
+        {
+          "name": "SHA-2 and HMAC",
+          "status": "PASS",
+          "success_markers": 3,
+          "diagnostics": []
+        },
+        {
+          "name": "SHA-3 and SHAKE",
+          "status": "PASS",
+          "success_markers": 4,
+          "diagnostics": []
+        },
+        {
+          "name": "ML-KEM legacy interface",
+          "status": "PASS",
+          "success_markers": 2,
+          "diagnostics": []
+        },
+        {
+          "name": "ML-DSA signature interfaces",
+          "status": "PASS",
+          "success_markers": 8,
+          "diagnostics": []
+        },
+        {
+          "name": "SLH-DSA signature interfaces",
+          "status": "PASS",
+          "success_markers": 12,
+          "diagnostics": []
+        }
+      ],
+      "not_run": [
+        "Full ECC ACVP server verdicts; selected ECDSA/EDDSA/XECDH/KAS adapters are offline-tested",
+        "NIST ACVP live verdicts for dedicated ML-KEM/ML-DSA/SLH-DSA APIs (offline vector adapters run separately)",
+        "KMAC/cSHAKE full ACVP coverage (offline AFT only); HKDF SP800-56C KDA (RFC 5869 primitive checks only); PBKDF full NIST server verdict",
+        "additional AES variable-tag and nonbyte-aligned configurations"
+      ],
+      "status": "PASS_WITH_COVERAGE_GAPS",
+      "job": "qsc-offline-ubuntu-24.04-class-1",
+      "stages_pass": true,
+      "legacy_evidence_pass": true,
+      "class_match": true,
+      "source_match": true,
+      "ecc_acvp_adapter_pass": true,
+      "aes_interoperability_pass": true,
+      "pq_signature_adapter_pass": true,
+      "mlkem_adapter_pass": true,
+      "local_sha_simulation_pass": true,
+      "xof_offline_adapter_pass": true,
+      "pbkdf_hkdf_adapter_pass": true,
+      "ecc_interoperability_pass": true,
+      "pq_smoke_pass": true
+    },
+    {
+      "type": "OFFLINE_CAVP_NOT_ACVTS",
+      "timestamp_utc": "2026-12-15T05:59:43.196557+00:00",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "security_class": "3",
+      "git_sha": "0049add30e774eda6f4e6a38e5930ded142a036d",
+      "qsc_git_sha": "0049add30e774eda6f4e6a38e5930ded142a036d",
+      "source_digest": "60caa08d63c15e713198157b88161ebc8e35117b89ff457a37e186718491fc43",
+      "harness_digest": "b4edfb51370138468ef2b6d958bb32b5a4cfc06abbbb0e3668ae48307f4455be",
+      "log_sha256": "54126d04ee2ea6eb80857bbe0121a0717b7bda9e7504241d82d010f413cc8132",
+      "suites": [
+        {
+          "name": "AES",
+          "status": "PASS",
+          "success_markers": 8,
+          "diagnostics": []
+        },
+        {
+          "name": "SHA-2 and HMAC",
+          "status": "PASS",
+          "success_markers": 3,
+          "diagnostics": []
+        },
+        {
+          "name": "SHA-3 and SHAKE",
+          "status": "PASS",
+          "success_markers": 4,
+          "diagnostics": []
+        },
+        {
+          "name": "ML-KEM legacy interface",
+          "status": "PASS",
+          "success_markers": 2,
+          "diagnostics": []
+        },
+        {
+          "name": "ML-DSA signature interfaces",
+          "status": "PASS",
+          "success_markers": 8,
+          "diagnostics": []
+        },
+        {
+          "name": "SLH-DSA signature interfaces",
+          "status": "PASS",
+          "success_markers": 12,
+          "diagnostics": []
+        }
+      ],
+      "not_run": [
+        "Full ECC ACVP server verdicts; selected ECDSA/EDDSA/XECDH/KAS adapters are offline-tested",
+        "NIST ACVP live verdicts for dedicated ML-KEM/ML-DSA/SLH-DSA APIs (offline vector adapters run separately)",
+        "KMAC/cSHAKE full ACVP coverage (offline AFT only); HKDF SP800-56C KDA (RFC 5869 primitive checks only); PBKDF full NIST server verdict",
+        "additional AES variable-tag and nonbyte-aligned configurations"
+      ],
+      "status": "PASS_WITH_COVERAGE_GAPS",
+      "job": "qsc-offline-ubuntu-24.04-class-3",
+      "stages_pass": true,
+      "legacy_evidence_pass": true,
+      "class_match": true,
+      "source_match": true,
+      "ecc_acvp_adapter_pass": true,
+      "aes_interoperability_pass": true,
+      "pq_signature_adapter_pass": true,
+      "mlkem_adapter_pass": true,
+      "local_sha_simulation_pass": true,
+      "xof_offline_adapter_pass": true,
+      "pbkdf_hkdf_adapter_pass": true,
+      "ecc_interoperability_pass": true,
+      "pq_smoke_pass": true
+    },
+    {
+      "type": "OFFLINE_CAVP_NOT_ACVTS",
+      "timestamp_utc": "2026-12-15T06:02:56.291082+00:00",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "security_class": "5",
+      "git_sha": "0049add30e774eda6f4e6a38e5930ded142a036d",
+      "qsc_git_sha": "0049add30e774eda6f4e6a38e5930ded142a036d",
+      "source_digest": "60caa08d63c15e713198157b88161ebc8e35117b89ff457a37e186718491fc43",
+      "harness_digest": "921a4b15aec33774fb82ad6fef03c6f9b3b7a4b0291dc47043c5418a983449b7",
+      "log_sha256": "9fb0ee5b7960a350e4f8b6bb992d032cd73314a1f27d77c446862d0fa989d09f",
+      "suites": [
+        {
+          "name": "AES",
+          "status": "PASS",
+          "success_markers": 8,
+          "diagnostics": []
+        },
+        {
+          "name": "SHA-2 and HMAC",
+          "status": "PASS",
+          "success_markers": 3,
+          "diagnostics": []
+        },
+        {
+          "name": "SHA-3 and SHAKE",
+          "status": "PASS",
+          "success_markers": 4,
+          "diagnostics": []
+        },
+        {
+          "name": "ML-KEM legacy interface",
+          "status": "PASS",
+          "success_markers": 2,
+          "diagnostics": []
+        },
+        {
+          "name": "ML-DSA signature interfaces",
+          "status": "PASS",
+          "success_markers": 8,
+          "diagnostics": []
+        },
+        {
+          "name": "SLH-DSA signature interfaces",
+          "status": "PASS",
+          "success_markers": 12,
+          "diagnostics": []
+        }
+      ],
+      "not_run": [
+        "Full ECC ACVP server verdicts; selected ECDSA/EDDSA/XECDH/KAS adapters are offline-tested",
+        "NIST ACVP live verdicts for dedicated ML-KEM/ML-DSA/SLH-DSA APIs (offline vector adapters run separately)",
+        "KMAC/cSHAKE full ACVP coverage (offline AFT only); HKDF SP800-56C KDA (RFC 5869 primitive checks only); PBKDF full NIST server verdict",
+        "additional AES variable-tag and nonbyte-aligned configurations"
+      ],
+      "status": "PASS_WITH_COVERAGE_GAPS",
+      "job": "qsc-offline-ubuntu-24.04-class-5",
+      "stages_pass": true,
+      "legacy_evidence_pass": true,
+      "class_match": true,
+      "source_match": true,
+      "ecc_acvp_adapter_pass": true,
+      "aes_interoperability_pass": true,
+      "pq_signature_adapter_pass": true,
+      "mlkem_adapter_pass": true,
+      "local_sha_simulation_pass": true,
+      "xof_offline_adapter_pass": true,
+      "pbkdf_hkdf_adapter_pass": true,
+      "ecc_interoperability_pass": true,
+      "pq_smoke_pass": true
+    },
+    {
+      "type": "OFFLINE_CAVP_NOT_ACVTS",
+      "timestamp_utc": "2026-12-15T06:07:45.621273+00:00",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "security_class": "1",
+      "git_sha": "0049add30e774eda6f4e6a38e5930ded142a036d",
+      "qsc_git_sha": "0049add30e774eda6f4e6a38e5930ded142a036d",
+      "source_digest": "2f6af1b5b73306842d3443b8e526aa3ddd9391f520e2cc6e50a8a22d1de2ce61",
+      "harness_digest": "ed7b5a53ee4d815dc3dd1dcb6b05753b8d50b60727c15fbd6d3b52ba7ab23a67",
+      "log_sha256": "bb9b0c46f4ebead2abbc6a0150b18f8096f0d50e62fc75da7bbcf7e7c00c66f1",
+      "suites": [
+        {
+          "name": "AES",
+          "status": "PASS",
+          "success_markers": 8,
+          "diagnostics": []
+        },
+        {
+          "name": "SHA-2 and HMAC",
+          "status": "PASS",
+          "success_markers": 3,
+          "diagnostics": []
+        },
+        {
+          "name": "SHA-3 and SHAKE",
+          "status": "PASS",
+          "success_markers": 4,
+          "diagnostics": []
+        },
+        {
+          "name": "ML-KEM legacy interface",
+          "status": "PASS",
+          "success_markers": 2,
+          "diagnostics": []
+        },
+        {
+          "name": "ML-DSA signature interfaces",
+          "status": "PASS",
+          "success_markers": 8,
+          "diagnostics": []
+        },
+        {
+          "name": "SLH-DSA signature interfaces",
+          "status": "PASS",
+          "success_markers": 12,
+          "diagnostics": []
+        }
+      ],
+      "not_run": [
+        "Full ECC ACVP server verdicts; selected ECDSA/EDDSA/XECDH/KAS adapters are offline-tested",
+        "NIST ACVP live verdicts for dedicated ML-KEM/ML-DSA/SLH-DSA APIs (offline vector adapters run separately)",
+        "KMAC/cSHAKE full ACVP coverage (offline AFT only); HKDF SP800-56C KDA (RFC 5869 primitive checks only); PBKDF full NIST server verdict",
+        "additional AES variable-tag and nonbyte-aligned configurations"
+      ],
+      "status": "PASS_WITH_COVERAGE_GAPS",
+      "job": "qsc-offline-windows-2022-class-1",
+      "stages_pass": true,
+      "legacy_evidence_pass": true,
+      "class_match": true,
+      "source_match": true,
+      "ecc_acvp_adapter_pass": true,
+      "aes_interoperability_pass": true,
+      "pq_signature_adapter_pass": true,
+      "mlkem_adapter_pass": true,
+      "local_sha_simulation_pass": true,
+      "xof_offline_adapter_pass": true,
+      "pbkdf_hkdf_adapter_pass": true,
+      "ecc_interoperability_pass": true,
+      "pq_smoke_pass": true
+    },
+    {
+      "type": "OFFLINE_CAVP_NOT_ACVTS",
+      "timestamp_utc": "2026-12-15T06:12:45.339063+00:00",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "security_class": "3",
+      "git_sha": "0049add30e774eda6f4e6a38e5930ded142a036d",
+      "qsc_git_sha": "0049add30e774eda6f4e6a38e5930ded142a036d",
+      "source_digest": "2f6af1b5b73306842d3443b8e526aa3ddd9391f520e2cc6e50a8a22d1de2ce61",
+      "harness_digest": "9111698044b9b7a61198c574e74e32c395c68b12af5960f73346a42f79f7e7ce",
+      "log_sha256": "962f9e583f5a5b755e15ccd422da78430c1ee206f72baeadb271e27b5a3ec2bc",
+      "suites": [
+        {
+          "name": "AES",
+          "status": "PASS",
+          "success_markers": 8,
+          "diagnostics": []
+        },
+        {
+          "name": "SHA-2 and HMAC",
+          "status": "PASS",
+          "success_markers": 3,
+          "diagnostics": []
+        },
+        {
+          "name": "SHA-3 and SHAKE",
+          "status": "PASS",
+          "success_markers": 4,
+          "diagnostics": []
+        },
+        {
+          "name": "ML-KEM legacy interface",
+          "status": "PASS",
+          "success_markers": 2,
+          "diagnostics": []
+        },
+        {
+          "name": "ML-DSA signature interfaces",
+          "status": "PASS",
+          "success_markers": 8,
+          "diagnostics": []
+        },
+        {
+          "name": "SLH-DSA signature interfaces",
+          "status": "PASS",
+          "success_markers": 12,
+          "diagnostics": []
+        }
+      ],
+      "not_run": [
+        "Full ECC ACVP server verdicts; selected ECDSA/EDDSA/XECDH/KAS adapters are offline-tested",
+        "NIST ACVP live verdicts for dedicated ML-KEM/ML-DSA/SLH-DSA APIs (offline vector adapters run separately)",
+        "KMAC/cSHAKE full ACVP coverage (offline AFT only); HKDF SP800-56C KDA (RFC 5869 primitive checks only); PBKDF full NIST server verdict",
+        "additional AES variable-tag and nonbyte-aligned configurations"
+      ],
+      "status": "PASS_WITH_COVERAGE_GAPS",
+      "job": "qsc-offline-windows-2022-class-3",
+      "stages_pass": true,
+      "legacy_evidence_pass": true,
+      "class_match": true,
+      "source_match": true,
+      "ecc_acvp_adapter_pass": true,
+      "aes_interoperability_pass": true,
+      "pq_signature_adapter_pass": true,
+      "mlkem_adapter_pass": true,
+      "local_sha_simulation_pass": true,
+      "xof_offline_adapter_pass": true,
+      "pbkdf_hkdf_adapter_pass": true,
+      "ecc_interoperability_pass": true,
+      "pq_smoke_pass": true
+    },
+    {
+      "type": "OFFLINE_CAVP_NOT_ACVTS",
+      "timestamp_utc": "2026-12-15T06:17:09.018676+00:00",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "security_class": "5",
+      "git_sha": "0049add30e774eda6f4e6a38e5930ded142a036d",
+      "qsc_git_sha": "0049add30e774eda6f4e6a38e5930ded142a036d",
+      "source_digest": "2f6af1b5b73306842d3443b8e526aa3ddd9391f520e2cc6e50a8a22d1de2ce61",
+      "harness_digest": "b375a9c5b0fda3cbe095ca41d48efda6575f10cfe9d79d45d8573c2ab15431e2",
+      "log_sha256": "8e35f3df45a50e3d294d4fed54c66e6640e0986ffca0a1cad1fa4b27e51ddcff",
+      "suites": [
+        {
+          "name": "AES",
+          "status": "PASS",
+          "success_markers": 8,
+          "diagnostics": []
+        },
+        {
+          "name": "SHA-2 and HMAC",
+          "status": "PASS",
+          "success_markers": 3,
+          "diagnostics": []
+        },
+        {
+          "name": "SHA-3 and SHAKE",
+          "status": "PASS",
+          "success_markers": 4,
+          "diagnostics": []
+        },
+        {
+          "name": "ML-KEM legacy interface",
+          "status": "PASS",
+          "success_markers": 2,
+          "diagnostics": []
+        },
+        {
+          "name": "ML-DSA signature interfaces",
+          "status": "PASS",
+          "success_markers": 8,
+          "diagnostics": []
+        },
+        {
+          "name": "SLH-DSA signature interfaces",
+          "status": "PASS",
+          "success_markers": 12,
+          "diagnostics": []
+        }
+      ],
+      "not_run": [
+        "Full ECC ACVP server verdicts; selected ECDSA/EDDSA/XECDH/KAS adapters are offline-tested",
+        "NIST ACVP live verdicts for dedicated ML-KEM/ML-DSA/SLH-DSA APIs (offline vector adapters run separately)",
+        "KMAC/cSHAKE full ACVP coverage (offline AFT only); HKDF SP800-56C KDA (RFC 5869 primitive checks only); PBKDF full NIST server verdict",
+        "additional AES variable-tag and nonbyte-aligned configurations"
+      ],
+      "status": "PASS_WITH_COVERAGE_GAPS",
+      "job": "qsc-offline-windows-2022-class-5",
+      "stages_pass": true,
+      "legacy_evidence_pass": true,
+      "class_match": true,
+      "source_match": true,
+      "ecc_acvp_adapter_pass": true,
+      "aes_interoperability_pass": true,
+      "pq_signature_adapter_pass": true,
+      "mlkem_adapter_pass": true,
+      "local_sha_simulation_pass": true,
+      "xof_offline_adapter_pass": true,
+      "pbkdf_hkdf_adapter_pass": true,
+      "ecc_interoperability_pass": true,
+      "pq_smoke_pass": true
+    }
+  ]
+}

@@ -187,7 +187,7 @@
       "status": "dedicated_campaign_deferred"
     },
     "inheritance": "partial",
-    "decision": "Preserve four raw differences and their Git identities. The SLH-DSA difference is editorial. Three ML-KEM and ML-DSA differences remain unresolved across four selectors. Each of the three SLH-DSA selectors retains partial inheritance under the published subject limits. The QSC Classic McEliece campaign remains deferred. RCS, Keccak, support files, FrodoKEM and HQC retain their recorded scope. No primitive campaign is repeated.",
+    "decision": "Accept selected functional correspondence to the recovered QSC offline record. The three differing ML-KEM and ML-DSA files match that run exactly. The original four differences against the separate component campaigns remain recorded, including one editorial SLH-DSA change. Existing component limits, deferred Classic McEliece scope and unresolved root checkout identity remain in force.",
     "selected_sources": {
       "catalogue_commit": "afa3f060f58397181ecb115b35e7ce38d414e0d4",
       "linux_pin": "022145f53b96213353856b753f03fdccd5ca6945",
@@ -491,14 +491,16 @@
               "at_pin": "bd7b3a8cecac3d034dc28659bdb856fc52c08c40",
               "at_reference": "899eb65ce301f4aec46cfc5fd3e4b29709741210",
               "classification": "impact_unresolved",
-              "impact": "The difference survives line-ending and blank-line normalization. Existing functional observations remain valid. Withhold whole-implementation transfer."
+              "impact": "The offline functional run contains the exact pinned blob. Broader transfer from the separate component baseline remains unresolved.",
+              "offline_reference_blob": "bd7b3a8cecac3d034dc28659bdb856fc52c08c40"
             },
             {
               "path": "kyberbase_avx2.c",
               "at_pin": "697587253896728269804a04fd5f91d8edbc1206",
               "at_reference": "e944d4d3bdefe1fdc2b38ee07d890708439e1b70",
               "classification": "impact_unresolved",
-              "impact": "The difference survives line-ending and blank-line normalization. Existing functional observations remain valid. Withhold whole-implementation transfer."
+              "impact": "The offline functional run contains the exact pinned blob. Broader transfer from the separate component baseline remains unresolved.",
+              "offline_reference_blob": "697587253896728269804a04fd5f91d8edbc1206"
             }
           ],
           "reuse": "partial_source_match",
@@ -529,7 +531,8 @@
               "at_pin": "4781f19009efd432d1225ebbdd67ac4e0fd89c1c",
               "at_reference": "be00588f439f3c6327fe54f8ba1219a35e1e85e7",
               "classification": "impact_unresolved",
-              "impact": "The difference survives line-ending and blank-line normalization. Existing functional observations remain valid. Withhold whole-implementation transfer."
+              "impact": "The offline functional run contains the exact pinned blob. Broader transfer from the separate component baseline remains unresolved.",
+              "offline_reference_blob": "4781f19009efd432d1225ebbdd67ac4e0fd89c1c"
             }
           ],
           "reuse": "partial_source_match",
@@ -691,7 +694,11 @@
         "ML-DSA",
         "ML-KEM"
       ],
-      "editorial_source_families": []
+      "editorial_source_families": [],
+      "offline_functional_subjects": [
+        "ML-DSA",
+        "ML-KEM"
+      ]
     },
     {
       "profile": "DILITHIUM_MCELIECE",
@@ -707,7 +714,10 @@
       "unresolved_source_families": [
         "ML-DSA"
       ],
-      "editorial_source_families": []
+      "editorial_source_families": [],
+      "offline_functional_subjects": [
+        "ML-DSA"
+      ]
     },
     {
       "profile": "SPHINCS_MCELIECE",
@@ -723,6 +733,9 @@
       "unresolved_source_families": [],
       "editorial_source_families": [
         "SLH-DSA"
+      ],
+      "offline_functional_subjects": [
+        "SLH-DSA"
       ]
     },
     {
@@ -737,7 +750,10 @@
       "unresolved_source_families": [
         "ML-DSA"
       ],
-      "editorial_source_families": []
+      "editorial_source_families": [],
+      "offline_functional_subjects": [
+        "ML-DSA"
+      ]
     },
     {
       "profile": "SPHINCS_HQC",
@@ -750,6 +766,9 @@
       "inheritance": "partial",
       "unresolved_source_families": [],
       "editorial_source_families": [
+        "SLH-DSA"
+      ],
+      "offline_functional_subjects": [
         "SLH-DSA"
       ]
     },
@@ -765,7 +784,10 @@
       "unresolved_source_families": [
         "ML-DSA"
       ],
-      "editorial_source_families": []
+      "editorial_source_families": [],
+      "offline_functional_subjects": [
+        "ML-DSA"
+      ]
     },
     {
       "profile": "SPHINCS_FRODO",
@@ -779,7 +801,103 @@
       "unresolved_source_families": [],
       "editorial_source_families": [
         "SLH-DSA"
+      ],
+      "offline_functional_subjects": [
+        "SLH-DSA"
       ]
     }
-  ]
+  ],
+  "offline_functional_reference": {
+    "repository": "QRCS-CORP/QSC",
+    "run_id": 49474615679,
+    "attempt": 1,
+    "workflow": ".github/workflows/qsc-acvp-offline.yml",
+    "source_job": 152303050171,
+    "commit": "0049add30e774eda6f4e6a38e5930ded142a036d",
+    "source_tree": "c2ef74bcd89dc0709f74650ac83fd413e7806257",
+    "path": "Source/QSC",
+    "compared_to": "022145f53b96213353856b753f03fdccd5ca6945",
+    "method": "Compare exact same-path Git blob identifiers for the existing family lists in catalogue_review.selected_sources.comparisons. Compare the full C, header and include inventory in the direction from the DKTP pin to the offline run.",
+    "inventory": {
+      "compared": 367,
+      "identical": 352
+    },
+    "selected_sources": {
+      "ML-KEM": {
+        "selected": 15,
+        "identical": 15,
+        "editorial": []
+      },
+      "ML-DSA": {
+        "selected": 10,
+        "identical": 10,
+        "editorial": []
+      },
+      "SLH-DSA": {
+        "selected": 15,
+        "identical": 14,
+        "editorial": [
+          "sphincsplus.c"
+        ]
+      }
+    },
+    "consolidated_evidence_id": "qsc-offline-16849998651",
+    "job_receipts": [
+      {
+        "job_id": 152303219593,
+        "job": "qsc-offline-ubuntu-24.04-class-1",
+        "artifact_id": 16848139402,
+        "archive_sha256": "21eefdd53c398248e8699be73ad003ff5748f62d87d4f95a32dc37f2f54eff9a",
+        "qualification_sha256": "7cc6f8818b5a08ee44ffb38b74ac593e23b1b88e6d959a3f54b5af0daced3c97",
+        "log_digests_verified": 11
+      },
+      {
+        "job_id": 152303219544,
+        "job": "qsc-offline-ubuntu-24.04-class-3",
+        "artifact_id": 16848149816,
+        "archive_sha256": "cfa383c64b49e7445ea9110b028beb83d1bdff02db9d8b6e3797601d9f5c803d",
+        "qualification_sha256": "84205a47f5bbbb1ca63022e25b304a222b5dfc998b4675c8cc9df5ac90ac0f8d",
+        "log_digests_verified": 11
+      },
+      {
+        "job_id": 152303219695,
+        "job": "qsc-offline-ubuntu-24.04-class-5",
+        "artifact_id": 16848314049,
+        "archive_sha256": "5abaf8bf7d1571f52239edc1a099fe49931a99efd9a98d72d4a47cbbe1b06874",
+        "qualification_sha256": "8d56ee24eee3188ae1c587cfa2a19cb511be56e2f6908305aff3adf34c6e515f",
+        "log_digests_verified": 11,
+        "retained_result": "qsc-offline-16848314049"
+      },
+      {
+        "job_id": 152303219528,
+        "job": "qsc-offline-windows-2022-class-3",
+        "artifact_id": 16848434289,
+        "archive_sha256": "d43024edf66afab401a7a9aed43eee563a35ca0562710b6db3ee7c6e819cb26c",
+        "qualification_sha256": "38505fb46a6630f5da1ba6ce292b980bfe2d12ee1ed519fa8122a2566452cd6e",
+        "log_digests_verified": 11
+      },
+      {
+        "job_id": 152303219607,
+        "job": "qsc-offline-windows-2022-class-1",
+        "artifact_id": 16848513558,
+        "archive_sha256": "3a9ddae572c533854ea7fc59d1f7acaea7b34a3cece7bb0dbbd6a54f8f4d4669",
+        "qualification_sha256": "a164eb2090db6c72207251ff2c92cbf044b6ce49bde9128ecc44ff6c26a2fedb",
+        "log_digests_verified": 11
+      },
+      {
+        "job_id": 152303219536,
+        "job": "qsc-offline-windows-2022-class-5",
+        "artifact_id": 16849973569,
+        "archive_sha256": "26e77503c3990af92497066f1490acc134981b94e6526984aa1e367971af6897",
+        "qualification_sha256": "4a87bf4ac39a7398b4f0e10f4bfa5690164b5fe3d6781c63e8ba6ff55e9db42e",
+        "log_digests_verified": 11,
+        "retained_result": "qsc-offline-16849973569"
+      }
+    ],
+    "archive_digests_verified": 7,
+    "stage_log_digests_verified": 66,
+    "verification": "All six result summaries match the consolidated record. Each stage log matched its SHA-256 digest. The catalogue retains the original consolidated JSON and both class 5 PQ summaries. The full archives remain subject to GitHub retention.",
+    "scope": "Offline interface and self-consistency evidence only. Both class 5 records report ML-KEM-1024, ML-DSA-87 and SLH-DSA-SHAKE-256s passes. The six summaries retain PASS_WITH_COVERAGE_GAPS. No live NIST verdict, machine-code equivalence, accelerated-path execution or additional DKTP test is credited.",
+    "reuse": "The unresolved_source_families field tracks the original component comparisons. The offline record supports functional reuse only for the listed subjects and leaves the other claims open."
+  }
 }

@@ -1,0 +1,67 @@
+{
+  "type": "OFFLINE_PQ_SELF_CONSISTENCY_NOT_ACVTS",
+  "timestamp_utc": "2026-12-15T06:01:55.081916+00:00",
+  "algorithms": [
+    {
+      "algorithm": "ML-KEM-512",
+      "status": "PASS",
+      "checks": 6
+    },
+    {
+      "algorithm": "ML-KEM-768",
+      "status": "PASS",
+      "checks": 6
+    },
+    {
+      "algorithm": "ML-KEM-1024",
+      "status": "PASS",
+      "checks": 6
+    },
+    {
+      "algorithm": "ML-DSA-44",
+      "status": "PASS",
+      "checks": 7
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "status": "PASS",
+      "checks": 7
+    },
+    {
+      "algorithm": "ML-DSA-87",
+      "status": "PASS",
+      "checks": 7
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-128s",
+      "status": "PASS",
+      "checks": 5
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "status": "PASS",
+      "checks": 5
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-192s",
+      "status": "PASS",
+      "checks": 5
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-192f",
+      "status": "PASS",
+      "checks": 5
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-256s",
+      "status": "PASS",
+      "checks": 5
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-256f",
+      "status": "PASS",
+      "checks": 5
+    }
+  ],
+  "status": "PASS_SMOKE_ONLY"
+}

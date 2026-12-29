@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "DKTP-source-2026.12.28.4",
+  "version": "DKTP-source-2026.12.28.5",
   "repository": "https://github.com/QRCS-CORP/DKTP",
   "classification": "public research and evaluation source",
   "audit_parent_commit": "47892be038c125136ff1e5289b71de796a471f18",
@@ -24,11 +24,11 @@
   ],
   "revision": "DKTPE-AUDIT-06",
   "overlays": [],
-  "payload_sha256": "b3212d4757998d9e17bcc4ca8976939e1b44ee2d3de37fbfbaebc6ae04ee92ae",
-  "payload_entries": 175,
+  "payload_sha256": "29c8cb8cb43303168f449f3cb5c8b383f5e52a5fb7dcc13e4bf02f6a0580ebbb",
+  "payload_entries": 178,
   "payload_scope": "SHA-256 of the UTF-8 SHA256SUMS.txt lines outside Release/ in canonical path order including LF endings.",
   "inventory": "Release/SHA256SUMS.txt",
-  "inventory_entries": 179,
+  "inventory_entries": 182,
   "inventory_exclusion": "Release/SHA256SUMS.txt",
   "sbom": "Release/sbom.spdx.json",
   "rights_record": "License.txt",
@@ -126,7 +126,7 @@
   "assurance_publication": {
     "date": "2026-12-28",
     "audited_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
-    "previous_inventory": "DKTP-source-2026.12.28.3",
-    "scope": "PA-02 retained evidence decisions and fixed candidate scope. Metadata and assessment only. No changes to source, tests, workflows, build definitions, dependencies or historical verdicts."
+    "previous_inventory": "DKTP-source-2026.12.28.4",
+    "scope": "Retained QSC receipts and PA-02 decisions on native credentials, documentation and dependency scope. No change to the execution manifest, production, tests, workflows or build inputs."
   }
 }

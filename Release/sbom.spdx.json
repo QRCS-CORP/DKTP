@@ -2,8 +2,8 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "DKTP-source-2026.12.28.4",
-  "documentNamespace": "https://www.qrcscorp.ca/spdx/DKTP-source-2026.12.28.4-b3212d4757998d9e17bcc4ca8976939e1b44ee2d3de37fbfbaebc6ae04ee92ae",
+  "name": "DKTP-source-2026.12.28.5",
+  "documentNamespace": "https://www.qrcscorp.ca/spdx/DKTP-source-2026.12.28.5-29c8cb8cb43303168f449f3cb5c8b383f5e52a5fb7dcc13e4bf02f6a0580ebbb",
   "creationInfo": {
     "created": "2026-12-28T00:00:00Z",
     "creators": [
@@ -14,14 +14,14 @@
     {
       "name": "DKTP",
       "SPDXID": "SPDXRef-Product",
-      "versionInfo": "DKTP-source-2026.12.28.4",
+      "versionInfo": "DKTP-source-2026.12.28.5",
       "downloadLocation": "NOASSERTION",
       "primaryPackagePurpose": "SOURCE",
       "filesAnalyzed": false,
       "licenseConcluded": "NOASSERTION",
       "licenseDeclared": "LicenseRef-QRCS-PREL-1.0",
       "copyrightText": "NOASSERTION",
-      "comment": "Source payload SHA-256 b3212d4757998d9e17bcc4ca8976939e1b44ee2d3de37fbfbaebc6ae04ee92ae. See Release/manifest.json for hash scope and external prerequisites. Rights record: License.txt."
+      "comment": "Source payload SHA-256 29c8cb8cb43303168f449f3cb5c8b383f5e52a5fb7dcc13e4bf02f6a0580ebbb. See Release/manifest.json for hash scope and external prerequisites. Rights record: License.txt."
     },
     {
       "name": "QSC",
