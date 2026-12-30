@@ -1,0 +1,340 @@
+/* 2025-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
+/*
+ * DKTP public native key exchange, 894eed4bc2163364b3d0cea212e1de3e5427f355.
+ * Specification 1.0c, sections 5-7. Program references are in DKTP/kex.c.
+ * Proof obligations only. See campaign.json for validation and execution status.
+ *
+ * Persistent provisioning permits independent sessions from one protected
+ * input snapshot. Per-session transitions are linear. The two role instances
+ * have different local handles. Neither handle is a field of any message.
+ * Agreement bundles are initiator-first. LocalI and LocalR are local-first.
+ * This theory stops before application callbacks, ratchets or storage.
+ */
+theory DKTP_KEX
+begin
+
+builtins: hashing, signing
+
+/* Perfect KEM, labeled cSHAKE and header-bound authenticated protection.
+ * The hidden encapsulated value represents an independent shared secret.
+ * A 64-byte key is modeled as two contiguous 32-byte portions. The PSK
+ * update deliberately uses the first portion of that very same key.
+ */
+functions: ek/1, kemct/2, kemopen/2, shake/3, first32/1, second32/1,
+           nonce32/1, seal/4, unseal/4
+equations:
+  kemopen(kemct(z,ek(d)),d) = z,
+  unseal(seal(m,k,n,ad),k,n,ad) = m
+
+/* A single pair can be used by concurrent instances. The profile is a
+ * public build parameter. The initiator knows the remote key ID. The
+ * responder selects the verification key from the pre-provisioned pair.
+ */
+rule Provision:
+  [ Fr(~a), Fr(~b), Fr(~sa), Fr(~sb), Fr(~x), Fr(~y) ]
+  --[ Provisioned(~a,~b,$p) ]->
+  [ !Initiator(~a,~b,$p,~sa,pk(~sb),~x,~y),
+    !Responder(~a,~b,$p,~sb,pk(~sa),~y,~x),
+    !SignMaterial(~a,~sa), !SignMaterial(~b,~sb),
+    !InputGeneration(~a,~b,~x,~y),
+    Out(<~a,~b,$p,pk(~sa),pk(~sb)>) ]
+
+/* Abstract compromise assumptions on symbolic inputs only. Long-term
+ * signing credentials and the starting PSK pair have independent events.
+ * The theorem boundary excludes live memory and ephemeral key disclosure.
+ */
+rule Signing_Exposure:
+  [ !SignMaterial(a,sa) ]
+  --[ SignExposure(a) ]->
+  [ Out(sa) ]
+
+rule Input_Pair_Exposure:
+  [ !InputGeneration(a,b,x,y) ]
+  --[ PairExposure(a,b) ]->
+  [ Out(<x,y>) ]
+
+/* Header tuple = flag, validated body length class, sequence, public UTC.
+ * Time atoms may repeat. The model uses no global clock or replay cache.
+ * Both confirmation bodies are 128 bytes. len1 to len4 are classes.
+ * Each signature carries the digest, as in DKTP signed-message encoding.
+ */
+rule I_M1:
+  let
+    hdr = <'connect_request','len1','seq0',$clock>
+    cfg = <$p,'zero_pad'>
+    d1 = h(<hdr,b,cfg>)
+  in
+  [ !Initiator(a,b,$p,sa,vb,x,y), Fr(~ii) ]
+  --[ BeginI(a,b,$p,~ii) ]->
+  [ WaitM2(a,b,$p,~ii,sa,vb,x,y,h(d1)),
+    Out(<hdr,b,cfg,<sign(d1,sa),d1>>) ]
+
+/* M1 covers the received identifier and all configuration bytes. Only
+ * the profile prefix is locally selected. Keep the received identifier
+ * as a variable until agreement is asserted in a lemma.
+ */
+rule R_M1_M2:
+  let
+    h1 = <'connect_request','len1','seq0',tm>
+    d1 = h(<h1,kid,<$p,pad>>)
+    h2 = <'connect_response','len2','seq0',$clock>
+    d2 = h(<h2,ek(~dr)>)
+    t2 = h(<h(d1),d2>)
+  in
+  [ !Responder(a,b,$p,sb,va,y,x), Fr(~rr), Fr(~dr),
+    In(<h1,kid,<$p,pad>,<sig1,d1>>) ]
+  --[ Eq(verify(sig1,d1,va),true), BeginR(a,b,$p,~rr,kid) ]->
+  [ WaitM3(a,b,$p,~rr,kid,sb,va,y,x,~dr,t2),
+    Out(<h2,<sign(d2,sb),d2>,ek(~dr)>) ]
+
+rule I_M2_M3:
+  let
+    h2 = <'connect_response','len2','seq0',tm>
+    d2 = h(<h2,er>)
+    h3 = <'exchange_request','len3','seq1',$clock>
+    ci = kemct(~zi,er)
+    d3 = h(<h3,ci,ek(~di)>)
+    t3 = h(<h(<t1,d2>),d3>)
+  in
+  [ WaitM2(a,b,p,ii,sa,vb,x,y,t1), Fr(~zi), Fr(~di),
+    In(<h2,<sig2,d2>,er>) ]
+  --[ Eq(verify(sig2,d2,vb),true), SentM3(a,b,p,ii,t3) ]->
+  [ WaitM4(a,b,p,ii,vb,x,y,~zi,~di,t3),
+    Out(<h3,ci,ek(~di),<sign(d3,sa),d3>>) ]
+
+/* R uses its local y for the first channel and updates its peer x.
+ * TX and RX name the two domains from the initiator's perspective.
+ * DKTP_TXKEY_V1 and DKTP_RXKEY_V1 denote DKTP:TXKEY:V1 and DKTP:RXKEY:V1.
+ * The labels exclude NUL. Key portions start at offsets 0 and 32.
+ * The 32-byte nonce starts at offset 64. The update uses the old PSK
+ * as input, an empty name, and the first key portion as customization.
+ */
+rule R_M3_M4:
+  let
+    h3 = <'exchange_request','len3','seq1',tm>
+    ci = kemct(zi,ek(dr))
+    d3 = h(<h3,ci,ei>)
+    t3 = h(<t2,d3>)
+    h4 = <'exchange_response','len4','seq1',$clock>
+    cr = kemct(~zr,ei)
+    d4 = h(<h4,cr>)
+    t4 = h(<t3,d4>)
+    txblock = shake(zi,'DKTP_TXKEY_V1',y)
+    kt = <first32(txblock),second32(txblock)>
+    nt = nonce32(txblock)
+    xn = first32(shake(x,'empty',first32(txblock)))
+    rxblock = shake(~zr,'DKTP_RXKEY_V1',xn)
+    kr = <first32(rxblock),second32(rxblock)>
+    nr = nonce32(rxblock)
+    yn = first32(shake(y,'empty',first32(rxblock)))
+  in
+  [ WaitM3(a,b,p,rr,kid,sb,va,y,x,dr,t2), Fr(~zr),
+    In(<h3,ci,ei,<sig3,d3>>) ]
+  --[ Eq(verify(sig3,d3,va),true), SentM4(a,b,p,rr,t4) ]->
+  [ WaitM5(a,b,p,rr,kid,t4,kt,nt,kr,nr,xn,yn),
+    Out(<h4,cr,<sign(d4,sb),d4>>) ]
+
+/* I computes both channels locally. M5 protects T4 with its header as
+ * associated data. T5 includes the complete protected body, including tag.
+ */
+rule I_M4_M5:
+  let
+    h4 = <'exchange_response','len4','seq1',tm>
+    cr = kemct(zr,ek(di))
+    d4 = h(<h4,cr>)
+    t4 = h(<t3,d4>)
+    txblock = shake(zi,'DKTP_TXKEY_V1',y)
+    kt = <first32(txblock),second32(txblock)>
+    nt = nonce32(txblock)
+    xn = first32(shake(x,'empty',first32(txblock)))
+    rxblock = shake(zr,'DKTP_RXKEY_V1',xn)
+    kr = <first32(rxblock),second32(rxblock)>
+    nr = nonce32(rxblock)
+    yn = first32(shake(y,'empty',first32(rxblock)))
+    h5 = <'establish_request','len128','seq2',$clock>
+    body = seal(t4,kt,nt,h5)
+    t5 = h(<t4,body>)
+    bundle = <kt,nt,kr,nr,xn,yn>
+  in
+  [ WaitM4(a,b,p,ii,vb,x,y,zi,di,t3),
+    In(<h4,cr,<sig4,d4>>) ]
+  --[ Eq(verify(sig4,d4,vb),true),
+      ProposedI(a,b,p,ii,t4,t5,bundle), Protected(kt,nt) ]->
+  [ WaitM6(a,b,p,ii,t4,t5,bundle), Out(<h5,body>) ]
+
+/* kex.c 938-1003. The successful local transform sets the responder
+ * flag. The enclosing driver checks the complete M6 send separately.
+ */
+rule R_M5_Prepare_M6:
+  let
+    h5 = <'establish_request','len128','seq2',tm>
+    body = seal(t4,kt,nt,h5)
+    t5 = h(<t4,body>)
+    h6 = <'establish_response','len128','seq2',$clock>
+    bundle = <kt,nt,kr,nr,xn,yn>
+  in
+  [ WaitM5(a,b,p,rr,kid,t4,kt,nt,kr,nr,xn,yn), In(<h5,body>) ]
+  --[ ConfirmedR(a,b,p,rr,kid,t4,t5,bundle), Protected(kr,nr) ]->
+  [ ReadyM6(a,b,p,rr,kid,t4,t5,bundle,<h6,seal(t5,kr,nr,h6)>) ]
+
+rule R_Send_M6:
+  [ ReadyM6(a,b,p,rr,kid,t4,t5,<kt,nt,kr,nr,xn,yn>,wire) ]
+  --[ SentM6(a,b,p,rr,kid,t4,t5,<kt,nt,kr,nr,xn,yn>),
+      Complete('R',a,b,p,rr,t4,t5,<kt,nt,kr,nr,xn,yn>),
+      Channel('R',a,b,rr,'I_to_R',kt), Channel('R',a,b,rr,'R_to_I',kr),
+      Directions(kt,nt,kr,nr) ]->
+  [ Out(wire), LocalR(a,b,rr,yn,xn) ]
+
+rule I_Verify_M6:
+  let
+    h6 = <'establish_response','len128','seq2',tm>
+    bundle = <kt,nt,kr,nr,xn,yn>
+  in
+  [ WaitM6(a,b,p,ii,t4,t5,bundle), In(<h6,seal(t5,kr,nr,h6)>) ]
+  --[ Complete('I',a,b,p,ii,t4,t5,bundle),
+      Channel('I',a,b,ii,'I_to_R',kt), Channel('I',a,b,ii,'R_to_I',kr),
+      Directions(kt,nt,kr,nr) ]->
+  [ LocalI(a,b,ii,xn,yn) ]
+
+/* The sole trace restriction implements the four signature verifications.
+ * No restriction asserts a peer event, secrecy, delivery or uniqueness.
+ */
+restriction VerifiedSignature:
+  "All x y #i. Eq(x,y) @i ==> x = y"
+
+/* FP-01. Require an ordered six-message run with both local results
+ * and no disclosure of this pair. Both witnesses require M6 receipt. No general delivery guarantee is assumed.
+ */
+lemma kex_honest_completion:
+  exists-trace
+  "Ex a b p ii rr t3 t4 t5 ks #i #r #u #v #w #x #y #z.
+      BeginI(a,b,p,ii) @i & BeginR(a,b,p,rr,b) @r
+    & SentM3(a,b,p,ii,t3) @u & SentM4(a,b,p,rr,t4) @v
+    & ProposedI(a,b,p,ii,t4,t5,ks) @w
+    & ConfirmedR(a,b,p,rr,b,t4,t5,ks) @x
+    & SentM6(a,b,p,rr,b,t4,t5,ks) @y
+    & Complete('I',a,b,p,ii,t4,t5,ks) @z
+    & i < r & r < u & u < v & v < w & w < x & x < y & y < z
+    & not (Ex #j. SignExposure(a) @j)
+    & not (Ex #j. SignExposure(b) @j)
+    & not (Ex #j. PairExposure(a,b) @j)"
+
+/* Check that the exposure policy permits old PSK disclosure before
+ * initiation and both signing credentials after local completion.
+ */
+lemma kex_exposure_order_reachable:
+  exists-trace
+  "Ex a b p ii rr t4 t5 ks #e #i #r #j #u #v.
+      PairExposure(a,b) @e & BeginI(a,b,p,ii) @i
+    & Complete('R',a,b,p,rr,t4,t5,ks) @r
+    & Complete('I',a,b,p,ii,t4,t5,ks) @j
+    & SignExposure(a) @u & SignExposure(b) @v
+    & e < i & i < r & r < j & j < u & j < v
+    & not (Ex #s. SignExposure(a) @s & s < j)
+    & not (Ex #s. SignExposure(b) @s & s < j)"
+
+/* FP-02/03/05/07/08/09/10/13/16/17. Ordered agreement includes peer
+ * identities, selected configuration, both transcript points, key/nonce
+ * pairs and staged secrets. Only earlier peer signing exposure is excepted.
+ * The responder can require an I proposal, never delivery of M6.
+ */
+lemma kex_initiator_agreement:
+  "All a b p ii t4 t5 ks #i.
+     Complete('I',a,b,p,ii,t4,t5,ks) @i
+     ==> (Ex rr #j. SentM6(a,b,p,rr,b,t4,t5,ks) @j & j < i)
+       | (Ex #e. SignExposure(b) @e & e < i)"
+
+lemma kex_responder_agreement:
+  "All a b p rr kid t4 t5 ks #i.
+     ConfirmedR(a,b,p,rr,kid,t4,t5,ks) @i
+     ==> (Ex ii #j. ProposedI(a,b,p,ii,t4,t5,ks) @j & j < i & kid = b)
+       | (Ex #e. SignExposure(a) @e & e < i)"
+
+/* FP-06. A role cannot complete twice for one confirmed exchange.
+ * Together with the two correspondence obligations this targets
+ * injectivity at confirmation, not suppression of duplicate first flights.
+ */
+lemma kex_unique_completion:
+  "All role a b p ii jj t4 t5 ks ls #i #j.
+     Complete(role,a,b,p,ii,t4,t5,ks) @i
+   & Complete(role,a,b,p,jj,t4,t5,ls) @j
+     ==> #i = #j"
+
+/* FP-04/11/12/19. Long-term signing exposure after completion and
+ * exposure of the starting pair remain in scope. This statement concerns
+ * the two traffic keys of a fresh exchange only.
+ */
+lemma kex_channel_secrecy:
+  "All role a b tid dir k #i #j.
+     Channel(role,a,b,tid,dir,k) @i & K(k) @j
+     ==> (Ex #e. SignExposure(a) @e & e < i)
+       | (Ex #e. SignExposure(b) @e & e < i)"
+
+/* FP-14. Separation applies to each locally established schedule. */
+lemma kex_directional_separation:
+  "All kt nt kr nr #i. Directions(kt,nt,kr,nr) @i
+     ==> not (kt = kr) & not (nt = nr)"
+
+/* FP-18. Opposite endpoints intentionally share each traffic key.
+ * Distinct sessions of a given role must not share a directional key.
+ */
+lemma kex_session_isolation:
+  "All role a b c d ii jj dir k #i #j.
+     Channel(role,a,b,ii,dir,k) @i & Channel(role,c,d,jj,dir,k) @j
+     ==> ii = jj"
+
+/* FP-20. Only M5 and M6 invoke protection inside this model. */
+lemma kex_confirmation_pair_unique:
+  "All k n #i #j. Protected(k,n) @i & Protected(k,n) @j ==> #i = #j"
+
+end

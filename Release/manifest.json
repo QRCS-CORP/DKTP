@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "DKTP-source-2026.12.28.8",
+  "version": "DKTP-source-2026.12.29.3",
   "repository": "https://github.com/QRCS-CORP/DKTP",
   "classification": "public research and evaluation source",
   "audit_parent_commit": "47892be038c125136ff1e5289b71de796a471f18",
@@ -23,12 +23,37 @@
     }
   ],
   "revision": "DKTPE-AUDIT-06",
-  "overlays": [],
-  "payload_sha256": "b14d04bd085e0db6a70e1f698e375b442594310d9a44b4f11c03bea4a4cc8821",
-  "payload_entries": 178,
+  "overlays": [
+    {
+      "id": "SR-15",
+      "date": "2026-12-29",
+      "base_commit": "a1ae86908cd09679c82fb40992ed19437d048b55",
+      "scope": "Owner-approved include guard documentation and legacy alias naming exceptions. Existing qualification results retain their original source identities.",
+      "guard_documentation": {
+        "DKTP/client.h": "DKTP_CLIENT_H",
+        "DKTP/dktpcommon.h": "DKTP_MASTER_COMMON_H",
+        "DKTP/kex.h": "DKTP_KEX_H"
+      },
+      "legacy_alias_exceptions": {
+        "header": "DKTP/dktp.h",
+        "names": [
+          "dktp_cipher_decapsulate",
+          "dktp_cipher_encapsulate",
+          "dktp_cipher_generate_keypair",
+          "dktp_signature_generate_keypair",
+          "dktp_signature_sign",
+          "dktp_signature_verify"
+        ],
+        "existing_profiles": 7,
+        "basis": "Preserve existing source callers and profile mappings. New macros remain subject to the naming standard."
+      }
+    }
+  ],
+  "payload_sha256": "7ce364703fa73d272928187796dfd97549514f30c1ca8a0f5c9dcae662738e2d",
+  "payload_entries": 180,
   "payload_scope": "SHA-256 of the UTF-8 SHA256SUMS.txt lines outside Release/ in canonical path order including LF endings.",
   "inventory": "Release/SHA256SUMS.txt",
-  "inventory_entries": 182,
+  "inventory_entries": 184,
   "inventory_exclusion": "Release/SHA256SUMS.txt",
   "sbom": "Release/sbom.spdx.json",
   "rights_record": "License.txt",
@@ -124,9 +149,9 @@
     "Root CMake master dependency path outside pinned build"
   ],
   "assurance_publication": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "audited_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
-    "previous_inventory": "DKTP-source-2026.12.28.7",
-    "scope": "Functional source review and separate claim challenge, native asset and trust inventories, and conditional source correspondence to the formal paper. No new execution, proof acceptance, release authorization or change to production inputs."
+    "previous_inventory": "DKTP-source-2026.12.28.8",
+    "scope": "PA-02 candidate. SR-12 covers the listed source contracts. SR-15 is resolved for the three guard descriptions and six approved legacy aliases. The exception covers their existing definitions across seven profiles only. One hosted parser operation succeeded. Previous measurements remain bound to their original inputs. Proof execution and AT-15 remain deferred. No release authorization."
   }
 }

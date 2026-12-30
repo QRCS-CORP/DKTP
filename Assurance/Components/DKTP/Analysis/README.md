@@ -1,6 +1,6 @@
 # DKTP public qualification assessment
 
-**28 December 2026 · QRCS-PSAAS 1.1 · Scoped acceptance**
+**29 December 2026 · QRCS-PSAAS 1.1 · Scoped acceptance**
 
 All ten hosted CTest executions passed on [the audited revision](../Results/README.md#audited-revision). Full public qualification remains blocked. The [campaign record](../../../campaign.json) separates the measurements by revision and records the source, toolchain and dependency comparisons. The [applicability register](../../../applicability.json) records 70 review decisions. Each criterion can cite several observations from the same execution.
 
@@ -29,16 +29,16 @@ The two incomplete profiles account for 18 historical groups without a completed
 
 ## PA-02 review decisions
 
-The [individual decisions](../../../applicability.json) cover the evidence available at [revision R7](https://github.com/QRCS-CORP/DKTP/tree/e9472bda97b89d8bd14b38f9a61b8a0b88a29ccc/Assurance) and the source and artifact comparisons below. Each entry identifies the evidence, its applicability to the audited revision and any remaining gap. A rejected submission means the evidence is insufficient for the claim. All recorded test results retain their original verdicts.
+The [individual decisions](../../../applicability.json) cover the evidence available at [revision R8](https://github.com/QRCS-CORP/DKTP/tree/a1ae86908cd09679c82fb40992ed19437d048b55/Assurance) and the source and artifact comparisons below. Each entry identifies the evidence, its applicability to the audited revision and any remaining gap. A rejected submission means the evidence is insufficient for the claim. All recorded test results retain their original verdicts.
 
 | Review area | Scoped acceptance | Insufficient evidence | Decision |
 |---|---:|---:|---|
 | Threat model | 3 | 6 | TM-01 and TM-02 establish the documented asset inventory and trust boundaries. TM-09 covers objectives, prerequisites and exclusions. |
 | Design | 0 | 11 | The [profile, framing and identity comparisons](../Design/README.md) stand. Broader design acceptance remains blocked. |
-| Production source | 0 | 15 | All nine files received a functional review. A separate reading challenged the conclusions. No SR category has complete security acceptance. |
+| Production source | 2 | 13 | SR-12 covers the listed comparison and diagnostic contracts. SR-15 covers the approved guard documentation and six existing alias exceptions. |
 | Protocol test groups | 2 | 13 | AT-01 covers measured lifecycle and size cases. AT-13 covers the native credential contract. |
-| Formal properties | 0 | 20 | The [paper](../../../../Documentation/dktp_formal.pdf) supplies conditional arguments. The records lack accepted product proofs with non-vacuity and implementation correspondence. |
-| **Total** | **5** | **65** | **All 70 evidence decisions are recorded. Full PA-02 acceptance is blocked.** |
+| Formal properties | 0 | 20 | The [paper](../../../../Documentation/dktp_formal.pdf) supplies conditional arguments. The [key-exchange theory](../Formal/Tamarin/DKTP_KEX.spthy) passed native parsing. All proof obligations remain open. |
+| **Total** | **7** | **63** | **All 70 evidence decisions are recorded. Full PA-02 acceptance is blocked.** |
 
 The [engineering record](../../../campaign.json) retains 13 public or shared decisions. Ten have 52 earlier citations across 20 finding and file pairs. Seven native files changed after that review. The two unchanged logger files have no direct citation in this subset. The other three decisions address native configuration policy, dependency identity and snapshot integrity. D07 retains the deployment sizing limitation. D16 accepts an exact checkout only for the pinned native Linux job.
 
@@ -59,9 +59,43 @@ The earlier engineering review identified a sender and receiver for each of six 
 
 The [original H-10 archive](../../../Toolchain/Archives/17741393680.zip) and the [replacement run](https://github.com/QRCS-CORP/SATP/actions/runs/52162003615/job/161296927025) contain the same two control models, verified by SHA-256. The replacement archive also contains a SATP model. None of these supplies a DKTP product witness or lemma verdict. The [earlier paper](https://github.com/QRCS-CORP/DKTP/blob/10e11916acecc906eefd2807be8112c0614c22d8/Documentation/dktp_formal.pdf) differs from the audited edition. The two current copies have the same digest and represent one analysis.
 
+## Manual source assessment
+
+The internal review covered the nine production files at `894eed4b`. The historical input digests retain that revision. The SR-15 record supplies both the audited and revised header digests. The [campaign register](../../../campaign.json) records source lines, conclusions and limits for all 15 categories under `source_review.manual_assessment`. A separate reading checked the cross-file conclusions against the source. These decisions concern the public native implementation. The source decisions below supplement the original receipt review. Historical measurements retain their original scope.
+
+| Source categories | Conclusion and boundary |
+|---|---|
+| SR-01–03 | The [checked decoder](../../../../DKTP/dktp.c#L1637) validates a temporary packet before assigning caller output. The driver owns the two exchange allocations. The receive callback borrows plaintext until return. Legacy codecs rely on the caller’s storage contract. |
+| SR-04–06 | [Credential generation](../../../../DKTP/dktp.c#L485) requires a usable clock and successful entropy and key generation. The caller checks expiration. Each role stages the updated secret pair in local and remote order. The source establishes specific erasure requests. |
+| SR-07–09 | Header acceptance and body verification are separate. The ordinary handshake advances transmit state after full send. The [application writer](../../../../DKTP/dktp.c#L1037) advances on successful transformation before checking the send count. Shutdown handling distinguishes an interrupted record from a boundary wake. |
+| SR-10–11 | The worker wait precedes caller handoff under the documented callback and synchronization assumptions. The handshake drivers request both timeout resets on success. Their return values do not confirm restoration. |
+| SR-12 | The [remote-record comparison](../../../../DKTP/dktp.c#L1368) checks public metadata first and tests 32-byte secret equality using zero. [Six KEX digest sites](../../../../DKTP/kex.c#L316) use Boolean equality. The [two client sites](../../../../DKTP/client.c#L350) use zero on equality. Both digest paths compare 64 bytes. [Diagnostic text](../../../../DKTP/logger.h#L52) must exclude secrets. Credit covers the named API calls and result contracts only. Complete observable equivalence and timing remain open. |
+| SR-13–14 | The frame bounds below apply to individual allocations. Caller stack sizing, OS synchronization and exclusive handle ownership remain prerequisites. |
+| SR-15 | **Resolved for the approved scope.** [client.h](../../../../DKTP/client.h#L51), [dktpcommon.h](../../../../DKTP/dktpcommon.h#L51) and [kex.h](../../../../DKTP/kex.h#L51) now document their guards. The owner approved the six existing lowercase callable aliases across the [seven profile branches](../../../../DKTP/dktp.h#L380). The [exact list](../../../../Release/manifest.json) excludes new macros. Notices, directives, declarations, targets and line numbers are unchanged. |
+
+## DKTP key-exchange theory
+
+[DKTP_KEX.spthy](../Formal/Tamarin/DKTP_KEX.spthy) covers M1 through M6 and initiator verification. The [register](../../../campaign.json) binds each statement to the model, its formula digest and the existing FP identifiers. Nineteen identifiers have a KEX mapping. FP-15 remains outside the theory.
+
+**Local syntax and structure checks passed.** The [SPTHY Tree-sitter grammar from Tamarin 1.12.0](https://github.com/tamarin-prover/tamarin-prover/tree/82780bbaf3328a45f624ddb41e51bf75425f851c/tree-sitter/tree-sitter-spthy) consumed all 13,597 bytes with zero errors and zero missing tokens. A separate traversal checked 11 rules, 53 let bindings, 37 action references, one restriction and all nine lemmas. Two comments changed since the first draft. The formal statements are unchanged.
+
+**[Native parser validation passed](https://github.com/QRCS-CORP/DKTP/actions/runs/52672109736/job/163005620067).** The isolated Ubuntu job ran Tamarin 1.12.0 with Maude 3.5.1 once in `--parse-only` mode. It returned zero. The [original archive](../Results/Archives/hosted-163005620067.zip) contains the exact theory, command, exit status, tool identities, checksums and both output streams. Its SHA-256 matches the hosted artifact.
+
+The [register](../../../campaign.json) links this receipt under `design_review.tamarin.validation.hosted_receipt`. The native output preserves all 11 rules, one restriction, two existential lemmas and seven universal lemmas. All nine proof bodies are placeholders. Semantic well-formedness, reachability and proof execution remain deferred.
+
+| Statements | Intended evidence |
+|---|---|
+| Two existence statements | Both require M6 receipt. The first requires ordered completion without disclosure. The second places starting-pair disclosure before initiator start and both signing disclosures after both completions. |
+| Two agreement statements | An initiator completion corresponds to a prior responder send. A responder confirmation corresponds to an initiator proposal. Both compare peers, profile, transcript points and the ordered key schedule under the stated exposure conditions. |
+| Unique completion and session isolation | Distinguish duplicate completion from concurrent role instances |
+| Channel secrecy and directional separation | Relate key knowledge to signing disclosure before the local channel event and distinguish the two directional keys and nonces. |
+| Confirmation uniqueness | Limit each key and initial nonce pair to one modeled confirmation operation |
+
+The theory keeps local session identifiers off the wire. It allows concurrent sessions from a common provisioning snapshot. The responder constructs M6 before the driver sends it. Successful send does not establish remote delivery. Each endpoint retains its own evolved pair. Application writeback, subsequent storage generations, record traffic and FP-15 ratchets remain outside this theory. These limits preserve the existing property inventory and AT-15 execution scope.
+
 ## Native source and paper correspondence
 
-The review covers [the audited revision](https://github.com/QRCS-CORP/DKTP/tree/894eed4bc2163364b3d0cea212e1de3e5427f355/DKTP) and the [pinned QSC sources](https://github.com/QRCS-CORP/QSC/tree/022145f53b96213353856b753f03fdccd5ca6945/Source/QSC). Separate AI-assisted readings covered the exchange, the record layer, the endpoint and the logger. A further pass challenged the conclusions against the source and the retained fixture. The [campaign register](../../../campaign.json) identifies the reviewed functions, source hashes, dependency contracts and limits. This is an internal functional review. The full SR security decision remains open.
+The review covers [the audited revision](https://github.com/QRCS-CORP/DKTP/tree/894eed4bc2163364b3d0cea212e1de3e5427f355/DKTP) and the [pinned QSC sources](https://github.com/QRCS-CORP/QSC/tree/022145f53b96213353856b753f03fdccd5ca6945/Source/QSC). Separate AI-assisted readings covered the exchange, the record layer, the endpoint and the logger. A further pass challenged the conclusions against the source and the retained fixture. The [campaign register](../../../campaign.json) identifies the reviewed functions, source hashes, dependency contracts and limits. The original functional reading and the subsequent manual assessment have distinct scopes. Full SR acceptance remains open.
 
 | Source | Definitions | Header declarations | Reviewed responsibility |
 |---|---:|---:|---|
@@ -132,7 +166,7 @@ The [session logger](../../../../DKTP/logger.c#L362) distinguishes explicit owne
 
 The second reading distinguished the socket reads from the header validations, compared transcript values at matching prefixes and checked the two local completion points. It also narrowed AT-09. The [connected fixtures](../../../../Tests/dktptest.c#L699) set up their own state and directly enter the exchange drivers. They check established flags, reciprocal evolved secrets, timeout restoration, binary transfers and sequential directional updates. The [worker fixture](../../../../Tests/dktptest_client.c#L261) requests non-notifying shutdown, joins both workers and checks that the handles remain assigned. These results establish neither an authenticated peer close nor the top-level caller handoff or reconnect.
 
-The constructive path supports the paper’s ordinary functional flow. There is no DKTP product-model run, verified reachability lemma or corresponding proof receipt here. All 20 formal security criteria retain their prior dispositions. The source review covers the named functions at the contract level. It does not establish exhaustive SR-01–15 security acceptance or independent third-party approval.
+The constructive path supports the paper’s ordinary functional flow. No native DKTP proof run, verified reachability lemma or proof receipt is recorded. All 20 formal security criteria retain their prior dispositions. The supplemental manual assessment above covers specific implementation obligations. Full security acceptance and independent approval remain open.
 
 ## Limits on full qualification
 
@@ -146,4 +180,4 @@ The constructive path supports the paper’s ordinary functional flow. There is 
 
 The [credential](../Results/Tests/QSA-DKTP-CORE-004.json) and [profile](../Results/Tests/QSA-DKTP-CORE-005.json) groups each passed 28 times in the archived matrix. The application remains responsible for durable storage, rollback prevention and recovery.
 
-The [AT-15 fixture](../Runners/endpoint.c) compiled and linked against pinned QSC. Its [manual workflow](../../../../.github/workflows/assurance-pa02-endpoint.yml) has no execution verdict. The [campaign register](../../../campaign.json) fixes the residual scope at this one job with two address families. All 13 remaining mandatory headings lack full acceptance. Four carry partial credit and nine have insufficient evidence for the heading. None authorizes dispatch. Public and private execution remain deferred.
+The [AT-15 fixture](../Runners/endpoint.c) compiled and linked against pinned QSC. Its [manual workflow](../../../../.github/workflows/assurance-pa02-endpoint.yml) has no execution verdict. The [campaign register](../../../campaign.json) fixes the residual scope at this one job with two address families. All 13 remaining mandatory headings lack full acceptance. Five carry partial credit and eight have insufficient evidence for the heading. None authorizes dispatch. Public and private execution remain deferred.

@@ -62,7 +62,7 @@
     "integrity_manifest": "SHA256SUMS",
     "integrity_scope": "All files under Assurance except SHA256SUMS itself",
     "source_inventory": "../Release/manifest.json",
-    "current_source_review": "functional_contracts_reviewed_security_acceptance_blocked",
+    "current_source_review": "scoped_manual_assessment_complete_full_acceptance_blocked",
     "current_hosted_regression": "verified_10_of_10",
     "current_codeql": "three_uploads_verified_diagnostic_disposition_open",
     "public_qualification": "scoped_accepted",
@@ -78,14 +78,29 @@
     "dependency_evidence": "dependency-map.json#/offline_functional_reference",
     "evidence_decisions": "campaign.json#/evidence_decisions",
     "functional_review": "campaign.json#/source_review/contract_review",
-    "conditional_derivation": "campaign.json#/design_review/conditional_derivation"
+    "conditional_derivation": "campaign.json#/design_review/conditional_derivation",
+    "receipt_review": "campaign.json#/evidence_decisions/receipt_review",
+    "receipt_review_date": "2026-12-29",
+    "manual_assessment": "campaign.json#/source_review/manual_assessment",
+    "key_exchange_model": "Components/DKTP/Formal/Tamarin/DKTP_KEX.spthy",
+    "key_exchange_lemmas": "campaign.json#/design_review/tamarin/lemmas",
+    "model_execution": "parse_only",
+    "key_exchange_validation": "campaign.json#/design_review/tamarin/validation",
+    "native_parser": "pass",
+    "model_syntax": "native_parse_accepted",
+    "scoped_source_criteria": [
+      "SR-12",
+      "SR-15"
+    ],
+    "product_proof_execution": "not_run",
+    "native_parser_receipt": "campaign.json#/design_review/tamarin/validation/hosted_receipt"
   },
   "supersedes": "DKTP-ASSURANCE-20261228-R7",
   "publication_date": "2026-12-28",
   "campaign_register": "campaign.json",
   "standard": "QRCS-PSAAS-1.1",
   "full_public_qualification": "blocked",
-  "acceptance_scope": "Recorded public native DKTP results, documented operating objectives, asset and trust boundaries, and the native credential validation and recovery contract. Enforcement in deployments, persistent storage, commercial SDKs and gateways are excluded.",
+  "acceptance_scope": "Recorded public native DKTP results, documented operating objectives, asset and trust boundaries, and the native credential validation and recovery contract. SR-12 receives scoped credit for the listed comparison and diagnostic contracts. SR-15 is resolved for the three guard descriptions and six approved legacy aliases. The exception covers their existing definitions across seven profiles only. Enforcement in deployments, persistent storage, commercial SDKs and gateways are excluded.",
   "historical_metric_scope": {
     "functional_group_executions": "Historical archive reconciled at 9586b3a37c9040e015f8496d38576f38588ac9d6",
     "hosted_ctest_executions": "Original hosted campaign at 99cea0d066253b541ef4b0f7c78a67d5b955fc14",
@@ -100,5 +115,11 @@
     "root_default_profile_platforms": 3,
     "codeql_uploads_completed": 3,
     "codeql_alert_count": null
+  },
+  "candidate": {
+    "date": "2026-12-29",
+    "base_commit": "a1ae86908cd09679c82fb40992ed19437d048b55",
+    "status": "unpublished",
+    "scope": "Approved SR-15 documentation and legacy naming decisions and the single hosted parser receipt. Prior publication fields identify the retained edition. No change to proof or dispatch status."
   }
 }

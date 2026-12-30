@@ -2,19 +2,23 @@
   "schema_version": "1.1",
   "campaign_id": "DKTP-PA",
   "repository": "QRCS-CORP/DKTP",
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "standard": "QRCS-PSAAS-1.1",
   "scope": "Public native DKTP functional results for the recorded revisions and configurations, documented operating scope, and the native credential validation and recovery contract. Application storage, commercial SDKs and gateways are outside this acceptance.",
   "path_base": "Assurance/",
   "record_type": "Retained evidence reconciliation",
-  "new_executions": 0,
+  "new_executions": 1,
   "review_status": {
     "engineering_audit": "complete_for_recorded_scope",
     "source_repairs": "integrated",
     "functional_regression": "verified_for_measured_configurations",
     "assurance_reconciliation": "retained_evidence_decisions_complete",
     "protocol_assurance": "scoped_accepted",
-    "functional_source_correspondence": "scoped_accepted"
+    "functional_source_correspondence": "scoped_accepted",
+    "manual_implementation_review": "complete_with_scope_limits",
+    "product_model": "native_parse_pass_proofs_deferred",
+    "technical_acceptance": "blocked",
+    "sr15": "resolved_in_candidate"
   },
   "baseline": {
     "public_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
@@ -103,7 +107,7 @@
     "coverage": "Components/DKTP/Results/coverage.json",
     "native_configurations": "Components/DKTP/Configurations/profiles.json"
   },
-  "execution_policy": "The jobs array records past execution. The dispatch set is empty. Preserve completed runs by job, profile and case. A blocked acceptance decision does not allocate a new job.",
+  "execution_policy": "The jobs array records past execution. The dispatch set is empty. Preserve completed runs by job, profile and case. A blocked acceptance decision does not allocate a new job. The isolated public parser operation was approved separately for this exact model. No subsequent dispatch is authorized.",
   "evidence_recovery": {
     "review_date": "2026-12-28",
     "audited_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
@@ -1150,14 +1154,14 @@
       "diagnostic_review": "unresolved"
     }
   ],
-  "counting": "One CTest entry per tested executable in its job. Three analysis uploads are counted separately. Seven native library builds are build outputs. No test count is inferred from an upload, build or control.",
+  "counting": "One CTest entry per tested executable in its job. Three analysis uploads are counted separately. Seven native library builds are build outputs. No test count is inferred from an upload, build or control. This supplement contains one parser invocation, zero product tests and zero proofs. Its identity is recorded only in design_review.tamarin.validation.hosted_receipt. The original jobs array and residual manifest are unchanged.",
   "acceptance": {
     "disposition": "scoped_accepted",
-    "basis": "Scope covers the native asset and trust inventory, published operating objectives, measured functional cases and native credential contract. The conditional derivation is supporting evidence. No risk waiver or full qualification decision.",
+    "basis": "Scope covers the native asset and trust inventory, published operating objectives, measured functional cases and native credential contract. The conditional derivation is supporting evidence. No risk waiver or full qualification decision. SR-12 receives scoped credit for the listed comparison and diagnostic contracts. SR-15 is resolved for the three guard descriptions and six approved legacy aliases. The exception covers their existing definitions across seven profiles only.",
     "full_public_qualification": "blocked",
     "full_acceptance_authority": null,
     "full_acceptance_date": null,
-    "scope": "Recorded public native DKTP results, documented operating objectives, asset and trust boundaries, and the native credential validation and recovery contract. Enforcement in deployments, persistent storage, commercial SDKs and gateways are excluded.",
+    "scope": "Recorded public native DKTP results, documented operating objectives, asset and trust boundaries, and the native credential validation and recovery contract. SR-12 receives scoped credit for the listed comparison and diagnostic contracts. SR-15 is resolved for the three guard descriptions and six approved legacy aliases. The exception covers their existing definitions across seven profiles only. Enforcement in deployments, persistent storage, commercial SDKs and gateways are excluded.",
     "remaining_requirements": [
       "Extended platform qualification",
       "ASan/UBSan and leak detection",
@@ -1175,12 +1179,14 @@
     ],
     "private_execution": "deferred",
     "commercial_release_authorized": false,
-    "interpretation": "Four of the 13 remaining mandatory headings have scoped credit. Nine submissions are insufficient for the requested heading. All 13 remain blocked for full qualification. The counts describe requirements and confer no dispatch authority.",
+    "interpretation": "Five of the 13 remaining mandatory headings have scoped credit. Eight submissions remain insufficient for the heading. All 13 remain blocked for full qualification. No dispatch authority is granted.",
     "findings": "Preserve the 13 public or shared engineering dispositions. Restrict D07 and D16 to recorded conditions. The historical interruption remains inconclusive. No independent finding closure or risk acceptance is recorded.",
     "criteria_accepted_within_scope": [
       "TM-01",
       "TM-02",
       "TM-09",
+      "SR-12",
+      "SR-15",
       "AT-01",
       "AT-13"
     ]
@@ -1190,7 +1196,7 @@
   "stage_dispositions": {
     "PA-00": "H-10 replacement controls verified. H-09 retains its original scope and unresolved solver identity.",
     "PA-01": "Retained records classified and original property IDs mapped. QSC inheritance and final configuration coverage remain partial.",
-    "PA-02": "Reviewed the nine native files and 100 definitions at contract level. A separate internal reading challenged the stated source conclusions. Full SR security acceptance, formal product proofs and execution readiness remain blocked.",
+    "PA-02": "SR-12 covers the listed source contracts. SR-15 is resolved for the three guard descriptions and six approved legacy aliases. The exception covers their existing definitions across seven profiles only. The isolated native parse succeeded. All proof obligations and full technical acceptance remain open.",
     "PA-03": "Deferred. No new product execution or infrastructure smoke run.",
     "PA-04": "Existing repairs preserved. Full finding and observation closure is unconfirmed.",
     "PA-05": "Scoped functional and documentary decisions only. Full public qualification remains blocked."
@@ -1200,7 +1206,7 @@
     "technical_dispositions": "Implementation and formal reviewers",
     "acceptance": "Acceptance authority",
     "authority_decision": null,
-    "review_arrangement": "Separate Codex readings of record handling, endpoints and logging, and exchange correspondence. A different Codex reading challenged the core deductions against the source, paper and test fixtures. Internal AI-assisted review only."
+    "review_arrangement": "Separate Codex readings of record handling, endpoints and logging, and exchange correspondence. A different Codex reading challenged the core deductions against the source, paper and test fixtures. Internal AI-assisted review only. Separate internal source and model readings checked the new manual assessment, grammar, event order and correspondence. No third-party approval."
   },
   "stage_status": {
     "PA-01": "complete",
@@ -2072,7 +2078,7 @@
       },
       "header_correspondence": "Of 58 declarations, 56 correspond by name to the retained default build. The KEX test is conditional. logger.h explicitly reserves dktp_logger_test for an external manual test. Neither test has execution credit.",
       "notice_scope": "All nine production files carry the project QRCS-PREL notice. Two byte variants differ only by one trailing space on the contact line. Original bytes are preserved.",
-      "decision": "Accept the notice and tag inventory at its stated scope. Withhold full SR-15 credit for coding-standard compliance."
+      "decision": "The inventory records the audited files. The subsequent documentation changes and narrow naming decision are recorded in manual_assessment.records.SR-15."
     },
     "reference_review": {
       "basis": "Only the 13 public or shared decisions are in scope. Counts refer to distinct earlier finding, file and line references matched by original file identity. A citation is historical provenance. It confers no current review or retest credit.",
@@ -2368,13 +2374,818 @@
       "native_handoff": "client.c 905–984, 1028–1042, 1189–1204 and 1349–1364. With exclusive records, returning callbacks and a successful join, both caller writes require the same final success condition. No persistence or bilateral commit is inferred.",
       "application": "dktp.c 892–910, 965–972 and client.c 799–828. Receive delivery follows a successful checked transform. The worker owns the message. The sender counter advances before the socket byte count is known.",
       "fixture": "Tests/dktptest.c 699–763 and Tests/dktptest_client.c 220–285. G08 and G09 exercise direct connected drivers and sequential directional updates. The worker fixture requests non-notifying shutdown, joins workers and checks assigned handles. No public entry-point handoff, authenticated peer-close, separate-process or reconnect verdict."
+    },
+    "citation_reconciliation": {
+      "date": "2026-12-29",
+      "basis_commit": "a1ae86908cd09679c82fb40992ed19437d048b55",
+      "scope": "Retained engineering evidence for the public native source. Review of the records only. No new security sign-off.",
+      "review": "Codex reconciled the citations to the public Git objects. A separate Codex reading checked the counts and file tags. This challenges evidence attribution only.",
+      "disposition_source": "campaign.json#/finding_dispositions/records",
+      "categories": "applicability.json#/review_dispositions",
+      "method": "Match each original cited range as complete consecutive lines in the same path, preserving whitespace and line endings. Count a citation once per decision, file and original range. Check each original file against its retained digest and the Git objects against the revision trees.",
+      "identity": {
+        "cited_files": 7,
+        "distinct_public_blobs": 27,
+        "cited_ranges": 52,
+        "distinct_byte_sequences": 47
+      },
+      "revision_counts": [
+        {
+          "commit": "10e11916acecc906eefd2807be8112c0614c22d8",
+          "unique": 42,
+          "multiple": 10,
+          "absent": 0
+        },
+        {
+          "commit": "4ed1a1cd6e7225ecc184d7b64cf7526ad0f7793c",
+          "unique": 34,
+          "multiple": 10,
+          "absent": 8
+        },
+        {
+          "commit": "3af216e61f3e51a62caa6cf6d5e7a747f409ebd9",
+          "unique": 20,
+          "multiple": 8,
+          "absent": 24
+        },
+        {
+          "commit": "4daf55c2b027ec07a0615f19a150d2fc1f83f9f5",
+          "unique": 20,
+          "multiple": 0,
+          "absent": 32
+        },
+        {
+          "commit": "47892be038c125136ff1e5289b71de796a471f18",
+          "unique": 20,
+          "multiple": 0,
+          "absent": 32
+        },
+        {
+          "commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
+          "unique": 17,
+          "multiple": 0,
+          "absent": 35
+        }
+      ],
+      "columns": [
+        "historical_citations",
+        "unique_matches_at_audited_revision"
+      ],
+      "by_decision": {
+        "D01": [
+          7,
+          1
+        ],
+        "D02": [
+          5,
+          4
+        ],
+        "D03": [
+          7,
+          2
+        ],
+        "D05": [
+          2,
+          0
+        ],
+        "D06": [
+          7,
+          0
+        ],
+        "D07": [
+          2,
+          2
+        ],
+        "D08": [
+          5,
+          1
+        ],
+        "D09": [
+          4,
+          0
+        ],
+        "D12": [
+          5,
+          3
+        ],
+        "D18": [
+          8,
+          4
+        ]
+      },
+      "anchor_columns": [
+        "decision",
+        "path",
+        "earlier_lines",
+        "audited_lines"
+      ],
+      "exact_relocations": [
+        [
+          "D01",
+          "DKTP/dktp.c",
+          "498-531",
+          "565-598"
+        ],
+        [
+          "D02",
+          "DKTP/client.c",
+          "119",
+          "242"
+        ],
+        [
+          "D02",
+          "DKTP/client.c",
+          "142",
+          "265"
+        ],
+        [
+          "D02",
+          "DKTP/kex.c",
+          "198-208",
+          "225-235"
+        ],
+        [
+          "D02",
+          "DKTP/dktp.c",
+          "1141",
+          "1208"
+        ],
+        [
+          "D03",
+          "DKTP/kex.c",
+          "110-123",
+          "175-188"
+        ],
+        [
+          "D03",
+          "DKTP/kex.c",
+          "1100-1116",
+          "1026-1042"
+        ],
+        [
+          "D07",
+          "DKTP/client.c",
+          "193-204",
+          "316-327"
+        ],
+        [
+          "D07",
+          "DKTP/client.c",
+          "1089-1102",
+          "1066-1079"
+        ],
+        [
+          "D08",
+          "DKTP/dktp.h",
+          "1125-1126",
+          "1136-1137"
+        ],
+        [
+          "D12",
+          "DKTP/dktp.c",
+          "1569-1590",
+          "1637-1658"
+        ],
+        [
+          "D12",
+          "DKTP/dktp.h",
+          "362-365",
+          "365-368"
+        ],
+        [
+          "D12",
+          "DKTP/dktp.h",
+          "875",
+          "878"
+        ],
+        [
+          "D18",
+          "DKTP/kex.c",
+          "475",
+          "456"
+        ],
+        [
+          "D18",
+          "DKTP/kex.c",
+          "492",
+          "473"
+        ],
+        [
+          "D18",
+          "DKTP/kex.c",
+          "925",
+          "855"
+        ],
+        [
+          "D18",
+          "DKTP/kex.c",
+          "942",
+          "872"
+        ]
+      ],
+      "interpretation": "All 17 exact matches moved. A byte match locates a passage and cannot establish control flow or present security coverage. The 35 absent ranges include edits and repairs. Absence does not reverse a correction. D10, D16 and D17 retain separate configuration, dependency and inventory records.",
+      "admissibility": "The 13 engineering decisions agree with the retained assessment at their existing scopes. No new reviewer decision or risk waiver was recovered. D07 remains deployment-specific. D16 accepts a pinned checkout for the native Linux job only."
+    },
+    "review_evidence_check": {
+      "date": "2026-12-29",
+      "basis_commit": "a1ae86908cd09679c82fb40992ed19437d048b55",
+      "source": "campaign.json#/source_review/files",
+      "method": "Count each existing file and category pair once. Use only the D references named by each SR row. A file tag records a functional topic, not full security coverage. No tags were added by inference.",
+      "file_topic_pairs": 73,
+      "topics_with_file_tags": 14,
+      "scope": "Manual source review under PSAAS 1.0 section 4.1 as retained by 1.1. Product measurement requirements remain separate from manual review.",
+      "records": {
+        "SR-01": {
+          "file_tags": 3,
+          "directly_cited_decisions": [
+            "D01",
+            "D12"
+          ],
+          "evidence_limit": "D01 covers the six receive stages and D12 covers checked record interfaces. These are separate contracts. Neither record assigns a verdict to the complete parsing category."
+        },
+        "SR-02": {
+          "file_tags": 4,
+          "directly_cited_decisions": [
+            "D12"
+          ],
+          "evidence_limit": "D12 addresses capacities. The seven profile calculations are evidence for the recorded sizes only. No complete arithmetic or conversion review was recovered."
+        },
+        "SR-03": {
+          "file_tags": 8,
+          "directly_cited_decisions": [
+            "D08"
+          ],
+          "evidence_limit": "D08 documents the named allocations. Callback lifetime and worker ownership are separate contractual observations. No all-path ownership sign-off was found."
+        },
+        "SR-04": {
+          "file_tags": 7,
+          "directly_cited_decisions": [],
+          "evidence_limit": "The asset inventory and reset references establish responsibility. A source reset and a log ownership record do not demonstrate erasure across all exits."
+        },
+        "SR-05": {
+          "file_tags": 2,
+          "directly_cited_decisions": [],
+          "evidence_limit": "The credential contract and randomness assumptions describe the intended interface. The records lack a source disposition for all relevant failure outcomes."
+        },
+        "SR-06": {
+          "file_tags": 4,
+          "directly_cited_decisions": [
+            "D10"
+          ],
+          "evidence_limit": "D10 establishes round policy. The QSC pin and contract list identify the reviewed interfaces. They do not establish a complete parameter and return-value review."
+        },
+        "SR-07": {
+          "file_tags": 4,
+          "directly_cited_decisions": [
+            "D05",
+            "D06"
+          ],
+          "evidence_limit": "D05 and D06 distinguish local receive completion from record handoff. The connected fixtures do not establish caller writeback or durable state."
+        },
+        "SR-08": {
+          "file_tags": 6,
+          "directly_cited_decisions": [],
+          "evidence_limit": "The ordinary exchange and recorded sequential updates cover specific transitions. They do not supply a complete transition and failure-atomicity decision."
+        },
+        "SR-09": {
+          "file_tags": 6,
+          "directly_cited_decisions": [
+            "D03",
+            "D05",
+            "D06",
+            "D09"
+          ],
+          "evidence_limit": "D03, D05, D06 and D09 concern separate corrections. Their scopes do not collectively establish all cancellation and cleanup outcomes."
+        },
+        "SR-10": {
+          "file_tags": 5,
+          "directly_cited_decisions": [],
+          "evidence_limit": "The worker fixture establishes local shutdown, join and handle observations only. The ownership review assumes a successful join."
+        },
+        "SR-11": {
+          "file_tags": 5,
+          "directly_cited_decisions": [
+            "D03",
+            "D05",
+            "D09"
+          ],
+          "evidence_limit": "The type, completion and socket decisions concern different parts of the stream contract. The records do not support a general partial-transfer and timeout decision."
+        },
+        "SR-12": {
+          "file_tags": 0,
+          "directly_cited_decisions": [],
+          "evidence_limit": "The blanket file-list reference supplies no SR-12 file tag. C10 and T12 define the objective and threat. Paper section 8.3 records assumptions. No source-level observable-behavior decision was recovered."
+        },
+        "SR-13": {
+          "file_tags": 5,
+          "directly_cited_decisions": [
+            "D07"
+          ],
+          "evidence_limit": "D07 documents caller sizing and two Linux observations. The allocation table supplies nominal sizes. Neither supplies a general resource bound."
+        },
+        "SR-14": {
+          "file_tags": 5,
+          "directly_cited_decisions": [
+            "D09",
+            "D16"
+          ],
+          "evidence_limit": "D09 concerns socket ownership. D16 concerns dependency identity. Their combined scope does not extend to all platforms or the commercial ABI."
+        },
+        "SR-15": {
+          "file_tags": 9,
+          "directly_cited_decisions": [
+            "D18"
+          ],
+          "evidence_limit": "D18 and the matching signature, notice and tag counts support document consistency. The retained review expressly withholds complete coding-standard conformity."
+        }
+      },
+      "security_dispositions_recovered": 0,
+      "complete_challenge_record": null,
+      "decision": "Retain the existing functional evidence and all 15 evidence rejections. Full acceptance requires a substantive review of the applicable categories across the nine files and a distinct challenge of those conclusions at the audited revision."
+    },
+    "manual_assessment": {
+      "date": "2026-12-29",
+      "source_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
+      "basis": "QRCS-PSAAS 1.1 PA-02 and the retained section 4.1 catalogue. QRCS Universal Coding Standard 1.0.",
+      "review_status": "complete",
+      "method": "Internal AI-assisted static implementation conformance review. Separate readings covered records, endpoint and logger, coding conventions, and exchange. The challenge pass checked the stated guards, transitions and scope against the implementation. No external review, risk approval or runtime conclusion.",
+      "source_root": "DKTP/",
+      "locations": "One-based inclusive source lines relative to source_root. File identities, declarations and definitions remain in source_review.files. Each file index below lists directly cited topics in this assessment, not an applicability exemption for other topics.",
+      "record_count": 15,
+      "files": {
+        "DKTP/client.c": [
+          "SR-01",
+          "SR-03",
+          "SR-04",
+          "SR-05",
+          "SR-07",
+          "SR-08",
+          "SR-09",
+          "SR-10",
+          "SR-11",
+          "SR-12",
+          "SR-13",
+          "SR-14",
+          "SR-15"
+        ],
+        "DKTP/client.h": [
+          "SR-03",
+          "SR-10",
+          "SR-15"
+        ],
+        "DKTP/dktp.c": [
+          "SR-01",
+          "SR-02",
+          "SR-03",
+          "SR-04",
+          "SR-05",
+          "SR-06",
+          "SR-07",
+          "SR-08",
+          "SR-09",
+          "SR-10",
+          "SR-12",
+          "SR-13",
+          "SR-14",
+          "SR-15"
+        ],
+        "DKTP/dktp.h": [
+          "SR-01",
+          "SR-02",
+          "SR-05",
+          "SR-06",
+          "SR-12",
+          "SR-15"
+        ],
+        "DKTP/dktpcommon.h": [
+          "SR-14",
+          "SR-15"
+        ],
+        "DKTP/kex.c": [
+          "SR-01",
+          "SR-02",
+          "SR-03",
+          "SR-04",
+          "SR-05",
+          "SR-06",
+          "SR-07",
+          "SR-08",
+          "SR-09",
+          "SR-11",
+          "SR-12",
+          "SR-13",
+          "SR-15"
+        ],
+        "DKTP/kex.h": [
+          "SR-03",
+          "SR-04",
+          "SR-06",
+          "SR-08",
+          "SR-11",
+          "SR-15"
+        ],
+        "DKTP/logger.c": [
+          "SR-10",
+          "SR-13",
+          "SR-14",
+          "SR-15"
+        ],
+        "DKTP/logger.h": [
+          "SR-04",
+          "SR-12",
+          "SR-15"
+        ]
+      },
+      "qsc": "campaign.json#/source_review/qsc_contracts",
+      "additional_contracts": [
+        "QSC intutils.h 658–668, qsc_intutils_verify indicates equality with zero.",
+        "QSC memutils.h 237–246, qsc_memutils_are_equal indicates equality with true.",
+        "QSC sha3.h 627–658, qsc_cshake512_compute separates input, name and customization.",
+        "QSC rcs.h 232–304, associated data precedes a checked transform."
+      ],
+      "records": {
+        "SR-01": {
+          "source": [
+            "dktp.h:1286-1332",
+            "dktp.c:768-844",
+            "dktp.c:1108-1150",
+            "dktp.c:1607-1664",
+            "kex.c:133-168",
+            "client.c:738-790"
+          ],
+          "observation": "The checked decoder reads a temporary header, requires exact remaining length and destination capacity, checks the payload rule, then copies and assigns the packet. A rejected frame leaves the output packet unchanged under the disjoint storage contract. The handshake reader selects the expected size or the one-byte error size and requires the entire body. Established traffic has a separate type check.",
+          "boundary": "The generic fallback is size-based. Its success alone cannot authorize a protocol transition. Legacy codecs assume complete storage.",
+          "review_status": "complete",
+          "scope_decision": "supported_within_stated_boundary"
+        },
+        "SR-02": {
+          "source": [
+            "dktp.h:215-224",
+            "dktp.h:862-881",
+            "dktp.c:485-530",
+            "dktp.c:1037-1053",
+            "dktp.c:1172-1195",
+            "dktp.c:1553-1599",
+            "kex.c:1017-1023",
+            "kex.c:1215-1226"
+          ],
+          "observation": "The send precondition reserves header and tag before subtracting either. The receive path checks the tag floor before deriving plaintext size. Clock validation bounds both ends of the UTC window. Credential creation checks room before adding the lifetime. The two driver maxima cover both request classes and both response classes. The seven exact calculations remain in reviewed_capacities.",
+          "boundary": "The arithmetic conclusions apply to published dimensions and representable, valid caller lengths. They do not cover every platform conversion or establish unbounded counter safety.",
+          "review_status": "complete",
+          "scope_decision": "supported_within_stated_boundary"
+        },
+        "SR-03": {
+          "source": [
+            "kex.h:122-154",
+            "client.h:60-81",
+            "client.c:738-790",
+            "client.c:799-828",
+            "client.c:878-884",
+            "client.c:1177-1242",
+            "kex.c:1038-1051",
+            "kex.c:1160-1169",
+            "kex.c:1355-1364",
+            "dktp.c:1637-1664"
+          ],
+          "observation": "The driver owns the two allocations. Each packet borrows the bytes after the header. Nested cleanup releases the request even when response allocation fails. The worker retains its frame until growth succeeds, lends plaintext only through the callback and releases its scratch. Aligned connection storage uses the aligned release family.",
+          "boundary": "Requires exclusive credential records, disjoint I/O, valid callbacks that return, and owners that outlive the joined worker. No transferred ownership of the callback message.",
+          "review_status": "complete",
+          "scope_decision": "supported_within_stated_boundary"
+        },
+        "SR-04": {
+          "source": [
+            "kex.h:76-120",
+            "client.c:238-279",
+            "client.c:656-708",
+            "client.c:905-914",
+            "client.c:1021-1043",
+            "dktp.c:360-384",
+            "dktp.c:697-759",
+            "kex.c:451-495",
+            "kex.c:813-898",
+            "logger.h:122-146"
+          ],
+          "observation": "Role initialization copies reciprocal record fields. The two channel derivations consume the peer-specific inputs in order. The endpoint stages the evolved pair on exchange success, resets exchange state before callbacks and disposes connection state at owner cleanup. The reviewed log calls select status, address or system text. They do not pass the plaintext or credential buffers.",
+          "boundary": "Applies to the named native paths and explicit source erasure requests. Callers control other log text, credential copies and durable replacement. No compiler-level erasure claim.",
+          "review_status": "complete",
+          "scope_decision": "supported_within_stated_boundary"
+        },
+        "SR-05": {
+          "source": [
+            "dktp.h:1223-1238",
+            "dktp.c:485-530",
+            "dktp.c:1204-1259",
+            "kex.c:327-339",
+            "kex.c:683-688",
+            "kex.c:813-825",
+            "client.c:1074-1121"
+          ],
+          "observation": "Generation checks a nonzero addition-safe UTC value, 32 bytes from ACP and key generation with the ACP callback before publishing the paired fields. A returning failure erases each supplied record. The void interface requires checking expiration. KEM generation and encapsulation failures stop advancement of the affected flight. Existing credentials undergo separate metadata and peer checks.",
+          "boundary": "Source-level result propagation only. Primitive randomness and operating-system entropy quality remain inherited assumptions.",
+          "review_status": "complete",
+          "scope_decision": "supported_within_stated_boundary"
+        },
+        "SR-06": {
+          "source": [
+            "kex.h:76-120",
+            "dktp.c:158-160",
+            "dktp.h:332-335",
+            "dktp.h:935-944",
+            "kex.c:111-120",
+            "kex.c:301-322",
+            "kex.c:428-516",
+            "kex.c:788-898",
+            "kex.c:960-988"
+          ],
+          "observation": "Verification requires a recovered 64-byte digest and comparison with the locally recomputed digest. Both roles check decapsulation before deriving. The 13-byte channel names exclude NUL. The first channel uses the responder PSK. Its key prefix customizes the initiator PSK update, which then feeds the reverse channel. Each key is 64 bytes followed by a 32-byte nonce. The local RCS type and configured rounds are checked. Confirmation associates the serialized header before transform.",
+          "boundary": "Uses the pinned QSC contract references and reciprocal records. The round policy is a build prerequisite. Symbolic constructors do not qualify the underlying implementation.",
+          "review_status": "complete",
+          "scope_decision": "supported_within_stated_boundary"
+        },
+        "SR-07": {
+          "source": [
+            "dktp.c:874-941",
+            "dktp.c:1579-1599",
+            "client.c:799-828",
+            "client.c:935-998",
+            "kex.c:574-594",
+            "kex.c:960-988",
+            "kex.c:1318-1332"
+          ],
+          "observation": "Checked delivery sets the output length to zero before validation. Only successful authenticated processing passes the worker plaintext to the callback. The worker requests scratch erasure on both transform outcomes. Both caller record assignments require the same final success after the worker wait. A pending update prevents successful handoff.",
+          "boundary": "A zero length identifies a status. Caller buffer contents require a separate guarantee. Local confirmation, send completion and durable peer commit are distinct.",
+          "review_status": "complete",
+          "scope_decision": "supported_within_stated_boundary"
+        },
+        "SR-08": {
+          "source": [
+            "kex.h:76-120",
+            "dktp.c:565-626",
+            "dktp.c:892-924",
+            "dktp.c:950-982",
+            "dktp.c:1054-1079",
+            "kex.c:1058-1079",
+            "kex.c:1125-1135",
+            "kex.c:1320-1332",
+            "client.c:850-871"
+          ],
+          "observation": "The complete handshake frame is read before ordinary header acceptance advances the receive counter. Body verification follows. The one-byte error takes a separate path. Handshake sends advance after the complete count. Application transmit advances on transform success before the socket count is known. A short live send requests shutdown. Checked application receive advances on successful transform.",
+          "boundary": "Separates phase-local acceptance from application publication. No general replay, counter exhaustion or rollback verdict.",
+          "review_status": "complete",
+          "scope_decision": "supported_within_stated_boundary"
+        },
+        "SR-09": {
+          "source": [
+            "dktp.c:169-254",
+            "dktp.c:256-327",
+            "dktp.c:345-384",
+            "client.c:935-998",
+            "kex.c:1030-1036",
+            "kex.c:1160-1202",
+            "kex.c:1355-1397"
+          ],
+          "observation": "Callback scope saves and restores the prior thread-local invocation. It captures the first matching close request. The non-notifying path can wake socket I/O without waiting on the writer lock. Worker creation failure bypasses callback handoff. Both handshake drivers erase the allocated request and response scratch before freeing them, then handle the result. A received peer error is distinguished from a local error.",
+          "boundary": "Assumes a coordinated owner, successful OS primitives and eventual callback return. Scratch cleanup does not assert erasure of every wire buffer or arbitrary process termination safety.",
+          "review_status": "complete",
+          "scope_decision": "supported_within_stated_boundary"
+        },
+        "SR-10": {
+          "source": [
+            "client.h:60-81",
+            "client.c:492-544",
+            "client.c:935-998",
+            "client.c:1074-1121",
+            "dktp.c:1037-1080",
+            "logger.c:62-97",
+            "logger.c:277-401"
+          ],
+          "observation": "With the ratchet option enabled, the live writer holds the transmit mutex through transformation, serialization and the full socket count. Requests check the pending slot while locked. Finalization clears the pending material. The callback path reads the worker result after waiting. Logger configuration, explicit ownership and session references share the platform lock.",
+          "boundary": "Application coordination and successful locks and wait are prerequisites. The wait interface supplies no completion status. No general scheduler, cross-process exclusion or race verdict.",
+          "review_status": "complete",
+          "scope_decision": "supported_within_stated_boundary"
+        },
+        "SR-11": {
+          "source": [
+            "kex.h:122-154",
+            "kex.c:67-76",
+            "kex.c:133-168",
+            "kex.c:1030-1036",
+            "kex.c:1176-1199",
+            "kex.c:1230-1235",
+            "kex.c:1371-1391",
+            "client.c:738-790",
+            "client.c:830-884",
+            "client.c:955-984"
+          ],
+          "observation": "Each driver requires installation of both inactivity options and requires exact transfer counts. On success it requests both resets to zero and discards their return values. McEliece uses 120 seconds and other builds use 30 seconds per option. At worker completion a local request can select the local result on worker success or a zero-progress boundary interruption. An interrupted record is distinct.",
+          "boundary": "These are per-socket inactivity settings. No total deadline, successful option restoration or general reconnect behavior follows.",
+          "review_status": "complete",
+          "scope_decision": "supported_within_stated_boundary"
+        },
+        "SR-12": {
+          "source": [
+            "dktp.h:197-200",
+            "dktp.h:332-335",
+            "dktp.h:1473-1480",
+            "dktp.c:1368-1383",
+            "dktp.c:697-759",
+            "kex.c:301-316",
+            "kex.c:438-443",
+            "kex.c:574-594",
+            "kex.c:666-672",
+            "kex.c:796-802",
+            "kex.c:960-999",
+            "client.c:342-350",
+            "client.c:450-458",
+            "logger.h:52-58",
+            "logger.h:122-146"
+          ],
+          "observation": "The DKTP call sites use the equality convention declared by each pinned API. The remote-record comparison checks public metadata before secret equality. The six KEX sites use Boolean equality. The two client digest sites use zero on equality. Diagnostic helpers expose named status classes and allow caller-provided nonsecret text.",
+          "boundary": "Only the listed inputs, lengths, equality predicates and public result interfaces receive credit. No universal branch or access equivalence, uniform errors, empirical timing, compiler or dependency implementation guarantee.",
+          "review_status": "complete",
+          "scope_decision": "scoped_accepted",
+          "contract_matrix": [
+            {
+              "subject": "Remote peer record",
+              "sites": [
+                "dktp.c:1374-1379"
+              ],
+              "inputs": "Borrowed synchronized records. Non-null, expiration, configuration, key ID and verification key precede the secret comparison.",
+              "length_bytes": 32,
+              "predicate": "qsc_intutils_verify == 0",
+              "result": "Boolean record equality. The caller synchronizes access."
+            },
+            {
+              "subject": "KEX digest checks",
+              "sites": [
+                "kex.c:316",
+                "kex.c:443",
+                "kex.c:580",
+                "kex.c:672",
+                "kex.c:802",
+                "kex.c:968"
+              ],
+              "length_bytes": 64,
+              "predicate": "qsc_memutils_are_equal == true",
+              "result": "The named digest equality condition permits the next processing step."
+            },
+            {
+              "subject": "Client digest checks",
+              "sites": [
+                "client.c:350",
+                "client.c:458"
+              ],
+              "length_bytes": 64,
+              "predicate": "qsc_intutils_verify == 0",
+              "result": "The named digest equality condition permits the next processing step."
+            },
+            {
+              "subject": "Diagnostic interface",
+              "sites": [
+                "dktp.c:697-759",
+                "logger.h:52-58",
+                "logger.h:122-146"
+              ],
+              "result": "Status descriptions and optional message text are observable. The caller must exclude keys, credentials and application plaintext. The caller is responsible for message content."
+            }
+          ],
+          "basis": "The cited call contracts support a source-level decision independent of the timing and binary analysis discipline. QSC intutils.h lines 658–668 and memutils.h lines 237–246 are pinned through source_review.qsc_contracts."
+        },
+        "SR-13": {
+          "source": [
+            "dktp.c:1037-1053",
+            "client.c:738-828",
+            "kex.c:1017-1051",
+            "kex.c:1215-1257",
+            "logger.c:104-198",
+            "logger.c:362-401",
+            "logger.c:506-555"
+          ],
+          "observation": "Application frames reserve 21 bytes for the header and 64 for the tag. Plaintext is 1 through 65,472 bytes, hence 86 through 65,557 bytes per frame. Control sizes are profile-specific. Each exchange driver reserves a request and response maximum separately. Logger acquisition guards the reference count before increment and release guards zero.",
+          "boundary": "The maxima describe individual buffers. D07 remains a deployment sizing responsibility. Total memory, concurrent load, worker stack and service duration require separate evidence.",
+          "review_status": "complete",
+          "scope_decision": "supported_within_stated_boundary"
+        },
+        "SR-14": {
+          "source": [
+            "dktpcommon.h:75-128",
+            "client.c:126-229",
+            "client.c:1177-1242",
+            "client.c:1485-1527",
+            "dktp.c:256-269",
+            "logger.c:62-97"
+          ],
+          "observation": "The common header separates visibility and debug assertion selection from ordinary runtime checks. Connection helpers distinguish the Windows invalid handle and QSC sentinel. Listener and accepted handles have distinct owners. Callback context uses compiler-specific thread-local storage. Logger serialization selects Windows SRW or POSIX mutex operations.",
+          "boundary": "Applies to the reviewed source branches. The default hosted platform observations retain their original configurations. No commercial ABI, extra ISA or unrestricted OS behavior is inferred.",
+          "review_status": "complete",
+          "scope_decision": "supported_within_stated_boundary"
+        },
+        "SR-15": {
+          "source": [
+            "dktp.c:1-50",
+            "kex.c:1-50",
+            "logger.c:1-50",
+            "client.h:51-53",
+            "dktpcommon.h:51-53",
+            "kex.h:51-53",
+            "dktp.h:52-56",
+            "dktp.h:380-820",
+            "logger.h:60-64",
+            "client.c:67-104",
+            "dktp.h:1154-1176"
+          ],
+          "observation": "The nine files retain their project notices. All 100 function definitions use separate opening braces. All 19 zero-argument definition and declaration occurrences use explicit void. The review counted 68 documented fields across 11 structures and 81 documented enumerators across four enumerations. All three formerly undescribed guards now have Doxygen descriptions. All six callable alias spellings and all 42 definitions remain unchanged.",
+          "boundary": "The naming exception preserves existing callers. It confers no exception for other macros, no general coding waiver and no additional runtime credit.",
+          "review_status": "complete",
+          "scope_decision": "scoped_accepted",
+          "conventions": {
+            "basis": "QRCS Universal Coding Standard 1.0, sections 3 and 6. Retain notices and the existing source interface.",
+            "guards": {
+              "client.h": "DKTP_CLIENT_H",
+              "dktpcommon.h": "DKTP_MASTER_COMMON_H",
+              "kex.h": "DKTP_KEX_H"
+            },
+            "guard_location": "Line 51 now documents each include guard immediately above its unchanged directive on line 52.",
+            "definition_counts": {
+              "dktp_cipher_decapsulate": 7,
+              "dktp_cipher_encapsulate": 7,
+              "dktp_cipher_generate_keypair": 7,
+              "dktp_signature_generate_keypair": 7,
+              "dktp_signature_sign": 7,
+              "dktp_signature_verify": 7
+            },
+            "alias_use": [
+              "dktp.c:503",
+              "client.c:342",
+              "client.c:364",
+              "client.c:375",
+              "client.c:463",
+              "client.c:1087"
+            ],
+            "compatibility": "Keep these six existing callable aliases to preserve source compatibility with their callers. The owner approved this fixed list for the seven existing branches.",
+            "impact": "Only the blank line after the notice changed in each header. All source coordinates, notices, preprocessing directives, declarations and replacement lists are unchanged. Original evidence remains tied to its measured revision.",
+            "guard_documentation": {
+              "client.h": "/*! \\def DKTP_CLIENT_H \\brief Include guard for client.h. */",
+              "dktpcommon.h": "/*! \\def DKTP_MASTER_COMMON_H \\brief Include guard for dktpcommon.h. */",
+              "kex.h": "/*! \\def DKTP_KEX_H \\brief Include guard for kex.h. */"
+            }
+          },
+          "maintenance": {
+            "status": "resolved_in_candidate",
+            "date": "2026-12-29",
+            "owner_decision": "Approved matching include guard documentation for DKTP and DKTPE and the six named legacy alias exceptions. No broader exception.",
+            "applied": true,
+            "header_changes": [
+              {
+                "path": "DKTP/client.h",
+                "macro": "DKTP_CLIENT_H",
+                "line": 51,
+                "baseline_sha256": "42dda8c9d39b06bc28dafc7b7cce4ccdea8f7df27ac229c5d14bb80f64b24eef",
+                "candidate_sha256": "ca4215b20f76c36c15247d9714ad3881708b4f82cb314c7fe9cd2aa1aa200cd0"
+              },
+              {
+                "path": "DKTP/dktpcommon.h",
+                "macro": "DKTP_MASTER_COMMON_H",
+                "line": 51,
+                "baseline_sha256": "a7d7b748fd76cbc67d451feacf23bdd22c5acc89fa47dd1b5244638a323271b2",
+                "candidate_sha256": "cc6f7b91bb4d7cda9b079f3e54c7e9432fddb09de1553d047e1033937ddb1b24"
+              },
+              {
+                "path": "DKTP/kex.h",
+                "macro": "DKTP_KEX_H",
+                "line": 51,
+                "baseline_sha256": "e891503c6de283ef635d9b5e3780be44b3af21fc6281ca487636271d5c91631a",
+                "candidate_sha256": "d1e9a4b1deb54f5caf7110222204ce5f982a061a7a8dd38d6fb00fef8b852048"
+              }
+            ],
+            "alias_edits": 0,
+            "source_reuse": "Use the original SR file and configuration hashes as the historical baseline. Candidate header hashes appear here and in the release inventory."
+          }
+        }
+      },
+      "challenge": {
+        "status": "complete",
+        "scope": "Independent internal readings of the cited implementation contracts and the limits of the deductions. No third-party sign-off.",
+        "resolutions": [
+          "Distinguish a complete read, ordinary header acceptance and later body verification. A generic decoded packet carries no phase authorization.",
+          "Credential generation creates the expiration. Validation checks existing records and permits equality with the UTC sample.",
+          "Application transmit increments after transformation. The handshake increments after the full send. The two observations must remain separate.",
+          "Erasure is recorded only for named allocations and states. A zero returned length alone says nothing about buffer contents.",
+          "The code requests both timeout resets. OS success is unconfirmed. The worker wait has a void interface.",
+          "Responder confirmation, successful M6 send, initiator acceptance and persistence are distinct. The model terminates before application writeback.",
+          "Release behavior relies on runtime checks. The approved SR-15 disposition preserves every existing alias target and the preprocessor input apart from three documentation lines."
+        ]
+      },
+      "acceptance": "The 15 internal dispositions apply to the nine audited files plus the SR-15 documentation overlay. SR-12 covers the listed source contracts. SR-15 is resolved for the three guard descriptions and six approved legacy aliases. The exception covers their existing definitions across seven profiles only. Complete source and independent security acceptance remain open.",
+      "full_acceptance": false,
+      "new_executions": 0
     }
   },
   "design_review": {
     "basis": "Specification 1.0c and the December 2026 paper replace the July 2025 text for current correspondence. Retain the original PA-01 register.",
     "profile_table": "All seven wire identifiers agree across specification section 5.1, the native definitions, profile catalogue and release manifest. The historical table discrepancy does not apply to this edition. The configuration field is 36 bytes. Selection is fixed at build time.",
     "framing": "Section 5.7 agrees with the 21-byte header, 60-second tolerance, 65,472-byte application limit and 64-byte tag. The 65,536-byte application body excludes the header.",
-    "paper_scope": "Sections 4, 6 and 8 describe the model, conditional arguments and implementation mapping. No product symbolic model or machine proof receipt was located in the public source tree. The PA-00 model files are controls.",
+    "paper_scope": "The paper and PA-00 controls supplied no DKTP product proof. All nine statements parsed with the native CLI. Their proof status is unchanged.",
     "decision": "TM-01, TM-02 and TM-09 are supported as the native inventory, trust boundaries and documented objectives. The paper-to-source derivation addresses one successful exchange. It supplies no full DR or FP acceptance.",
     "property_reference": "applicability.json",
     "scope_correspondence": {
@@ -2406,7 +3217,135 @@
       "earlier_revision": "10e11916acecc906eefd2807be8112c0614c22d8",
       "earlier_paper_sha256": "a42b6cc92319d6fee3773e2e4583df7c9704b6f00b7d338b477fe9889f419a5c",
       "audited_paper": "campaign.json#/baseline/current_specification/paper_sha256",
-      "edition_limit": "The earlier public paper matches the archived design copy. Its digest differs from the audited edition. No earlier editorial disposition supplies a product proof for the audited implementation."
+      "edition_limit": "The earlier public paper matches the archived design copy. Its digest differs from the audited edition. No earlier editorial disposition supplies a product proof for the audited implementation.",
+      "paper_result_index": {
+        "date": "2026-12-29",
+        "basis_commit": "a1ae86908cd09679c82fb40992ed19437d048b55",
+        "document": "campaign.json#/baseline/current_specification/paper",
+        "sha256": "06ab813e8deb438ff6e4f58de7832748939d7f97769e1a43b0d35004c56acf4a",
+        "review": "Codex matched the numbered headings and proof text locations to the FP reference fields. A separate Codex reading checked the printed pages and links. This is a citation review. Mathematical validity and product verification are outside this decision.",
+        "method": "Use the existing P references in applicability.json. Count a numbered result once even when several properties cite the section. A citation identifies a discussion and does not establish that its statement entails the entire property.",
+        "results": {
+          "P6.1": {
+            "paper_label": "Lemma 1",
+            "title": "Transcript Integrity",
+            "start_page": 23,
+            "cited_by": [
+              "FP-05",
+              "FP-13"
+            ]
+          },
+          "P6.2": {
+            "paper_label": "Theorem 1",
+            "title": "Mutual Authentication",
+            "start_page": 24,
+            "cited_by": [
+              "FP-02",
+              "FP-03",
+              "FP-05",
+              "FP-07",
+              "FP-08",
+              "FP-09"
+            ]
+          },
+          "P6.3": {
+            "paper_label": "Theorem 2",
+            "title": "Directional Key Indistinguishability",
+            "start_page": 25,
+            "cited_by": [
+              "FP-04",
+              "FP-14"
+            ]
+          },
+          "P6.4": {
+            "paper_label": "Theorem 3",
+            "title": "Ciphertext Integrity",
+            "start_page": 26,
+            "cited_by": []
+          },
+          "P6.5": {
+            "paper_label": "Theorem 4",
+            "title": "Replay and Reordering Rejection",
+            "start_page": 26,
+            "cited_by": [
+              "FP-06"
+            ]
+          },
+          "P6.6": {
+            "paper_label": "Theorem 5",
+            "title": "Forward Secrecy for Completed Sessions",
+            "start_page": 27,
+            "cited_by": [
+              "FP-11"
+            ]
+          },
+          "P6.7": {
+            "paper_label": "Theorem 6",
+            "title": "Post-Compromise Recovery",
+            "start_page": 27,
+            "cited_by": [
+              "FP-12"
+            ]
+          },
+          "P6.8": {
+            "paper_label": "Theorem 7",
+            "title": "Ratchet Key Independence",
+            "start_page": 28,
+            "cited_by": [
+              "FP-15"
+            ]
+          }
+        },
+        "composition": "Section 6.9 on page 28 gives an unnumbered composition corollary. It is outside the count of numbered results.",
+        "numbered_results": 8,
+        "distinct_numbered_results_cited": 7,
+        "section_links": 14,
+        "properties_citing_numbered_results": 13,
+        "properties_without_a_numbered_result_reference": [
+          "FP-01",
+          "FP-10",
+          "FP-16",
+          "FP-17",
+          "FP-18",
+          "FP-19",
+          "FP-20"
+        ],
+        "scope_notes": [
+          "FP-05 cites both the transcript lemma and the authentication theorem. FP-02, FP-03, FP-05, FP-07, FP-08 and FP-09 share the authentication reference. These links cannot be counted as separate proof runs.",
+          "Theorem 3 has no direct reference in the FP rows. Theorem 4 addresses replay and ordering. Keep their statements distinct.",
+          "FP-01 cites procedures and the ordinary source path. It has no product-model completion witness. FP-10 and FP-16 through FP-20 cite context only. No applicability decision changes."
+        ]
+      },
+      "product_record_check": {
+        "date": "2026-12-29",
+        "basis_commit": "a1ae86908cd09679c82fb40992ed19437d048b55",
+        "reviewed": "Available public branches, commit and review records, tags, releases, Actions listings and retained archive entries. Additional authorized engineering and manuscript records were checked for transferable evidence. The search excludes unavailable records.",
+        "public_snapshot": {
+          "branches": 2,
+          "commits_across_branches": 110,
+          "tags": 7,
+          "releases": 7,
+          "uploaded_release_assets": 0,
+          "visible_runs": 182,
+          "listed_artifacts": 32,
+          "toolchain_artifacts": 26,
+          "pages_artifacts": 6
+        },
+        "controls": {
+          "installation_artifact": 17739848455,
+          "control_artifact": 17741393680,
+          "replacement_artifact": 17996143174,
+          "dktp_product_credit": false
+        },
+        "source_mapping": "campaign.json#/design_review/source_key",
+        "paper_correspondence": "campaign.json#/design_review/conditional_derivation",
+        "properties": "applicability.json#/review_dispositions",
+        "product_model_hash": null,
+        "verified_product_lemma_receipts": 0,
+        "accepted_product_properties": 0,
+        "evidence_needed": "A DKTP model identity and source mapping, per-property lemma statements and assumptions, restrictions and compromise scope, primary verdict records and reachable completion for the relevant roles and transitions. Retain the model and run identifiers with the proof artifacts.",
+        "disposition": "No qualifying product receipt was recovered. All 20 proof statuses remain unverified. No failed proof is inferred. The controls, paper results and source derivation retain their existing roles."
+      }
     },
     "native_boundary": {
       "criteria": [
@@ -2431,7 +3370,7 @@
       "report": "Components/DKTP/Analysis/README.md#conditional-exchange-derivation",
       "source_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
       "paper_sha256": "06ab813e8deb438ff6e4f58de7832748939d7f97769e1a43b0d35004c56acf4a",
-      "method": "Manual functional derivation over the paper’s existing roles and Algorithms 1–7. No executable model was created or run.",
+      "method": "The original R8 derivation used the paper’s existing roles and Algorithms 1–7. The new Tamarin input is a separate record in design_review.tamarin.",
       "assumptions": "One reciprocal provisioned pair, matching profile and round policy, valid clocks and state, sufficient storage, successful system operations, complete ordinary delivery and correct primitive interfaces.",
       "transcript_lines": {
         "path": "DKTP/kex.c",
@@ -2481,11 +3420,438 @@
       "U": "client.c 288–545 and 1066–1125. Directional update and completion.",
       "W": "client.c 905–999. Staging, worker join and local handoff.",
       "E": "client.c 656–708 and dktp.c 360–384. Exchange reset and connection disposal."
+    },
+    "tamarin": {
+      "date": "2026-12-29",
+      "source_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
+      "model": "Components/DKTP/Formal/Tamarin/DKTP_KEX.spthy",
+      "sha256": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "theory": "DKTP_KEX",
+      "scope": "Six-message public key exchange only. The 20 FP identifiers retain their original applicability. A mapping identifies the relevant KEX portion only.",
+      "status": "native_parse_pass_proofs_deferred",
+      "execution": "parse_only",
+      "parser_status": "pass",
+      "proof_receipts": 0,
+      "accepted_properties": 0,
+      "non_vacuity_verified": false,
+      "dispatch_authorized": false,
+      "tool_reference": "Tamarin 1.12.0 and Maude 3.5.1. The hosted parse has its own receipt. H-10 remains a separate historical control.",
+      "input": "Specification 1.0c and December 2026 paper identified in baseline.current_specification. The source file index is relative to DKTP/. S and P use the applicability reference key.",
+      "assumptions": [
+        "One provisioned pair per fresh pair of identifiers, each with a distinct signing key and initial secret. Independent sessions may read the same starting snapshot. Local session handles are fresh and absent from the wire.",
+        "Public In and Out carry only the modeled messages and explicitly declared public or exposure values. Signature verification uses the sole equality restriction. The restriction does not assert the conclusion of any lemma.",
+        "Typed, unambiguous field sequences abstract the fixed serialization. Length classes represent validated sizes for one selected profile. Both roles use the same round policy. Configured name and padding are distinct in M1. UTC is public and may repeat. No time-window or clock claim.",
+        "Ideal signing and hashing. A valid KEM ciphertext binds an independent secret to its encapsulation key. Matching input terms abstract successful decapsulation. Public opening equations apply to matching keys. No computational or primitive result.",
+        "The two labeled derivations abstract cSHAKE. The first 32 bytes of the actual modeled directional key customize the corresponding PSK update. The second direction depends on the first updated PSK. The endpoints compute their own schedules.",
+        "M5 and M6 use ideal authenticated protection with the entire header as associated data. Both have 128-byte bodies. Matching a protected term models verification before state publication.",
+        "Separate symbolic events represent signing credentials and both starting PSKs. Live process memory, ephemeral disclosure and evolving records across restarts are excluded. Conditional agreement allows local signing exposure. Forward secrecy concerns completed exchanges under the recorded assumptions."
+      ],
+      "limits": [
+        "The role transitions describe successful processing. A missing transition permits incomplete delivery. No proof of liveness, error handling, rollback or repeated credential generations follows.",
+        "FP-06 concerns duplicate completion. FP-12 concerns fresh establishment following input exposure only. FP-16 concerns matching staged state. FP-17 concerns the selected profile in the signed exchange. FP-20 concerns only the two confirmation operations.",
+        "FP-15 remains an open ratchet requirement outside KEX. No transport, ratchet, persistent-store or separate profile campaign was introduced.",
+        "The two reachability statements are pending. Even a verified symbolic statement would need its assumptions, non-vacuity and implementation mapping assessed separately."
+      ],
+      "source_correspondence": {
+        "Provision": {
+          "line": 83,
+          "references": "S5.2–5.6, P2.1–2.2",
+          "source": [
+            "client.c:238-279",
+            "dktp.c:1204-1259"
+          ],
+          "interpretation": "One reciprocal snapshot. Distinct initiator and responder signing keys and independent initial PSKs. Configuration p is a public profile parameter."
+        },
+        "Signing_Exposure": {
+          "line": 96,
+          "references": "P3.5–3.6, P5.2",
+          "source": [],
+          "interpretation": "Abstract long-term signing exposure. No corresponding wire step or native API."
+        },
+        "Input_Pair_Exposure": {
+          "line": 101,
+          "references": "P3.4–3.6, P5.8",
+          "source": [],
+          "interpretation": "Exposure of the two starting PSKs. Live state and ephemeral secrets are outside the model."
+        },
+        "I_M1": {
+          "line": 111,
+          "references": "S6.1, P4.8",
+          "source": [
+            "kex.c:200-265",
+            "kex.c:1054-1067"
+          ],
+          "interpretation": "Signed digest of header, intended responder ID and full configuration. T1 hashes the digest."
+        },
+        "R_M1_M2": {
+          "line": 126,
+          "references": "S6.1–6.2, P4.8",
+          "source": [
+            "kex.c:614-751",
+            "kex.c:1253-1271"
+          ],
+          "interpretation": "Match the configured prefix. Verify M1 over the received identifier and configuration using the preselected peer key. Sign M2 header and responder encapsulation key."
+        },
+        "I_M2_M3": {
+          "line": 140,
+          "references": "S6.2–6.3, P4.8",
+          "source": [
+            "kex.c:279-392",
+            "kex.c:1070-1095"
+          ],
+          "interpretation": "Check signed M2 digest. Encapsulate the first secret to the responder. M3 carries ciphertext, initiator encapsulation key and signed digest in that order."
+        },
+        "R_M3_M4": {
+          "line": 162,
+          "references": "S6.3–6.4, S7, P4.8",
+          "source": [
+            "kex.c:765-924",
+            "kex.c:1279-1299"
+          ],
+          "interpretation": "Match first ciphertext to the local ephemeral key, then encapsulate a second secret. Sign M4 header and ciphertext. Derive the two directions and updated pair in sequence."
+        },
+        "I_M4_M5": {
+          "line": 190,
+          "references": "S6.4–6.5, S7, P4.8",
+          "source": [
+            "kex.c:406-545",
+            "kex.c:1098-1122"
+          ],
+          "interpretation": "Verify M4 and match reverse encapsulation. Derive both contexts independently. Protect T4 with the M5 header, then hash T4 and the full protected M5 body."
+        },
+        "R_M5_Prepare_M6": {
+          "line": 218,
+          "references": "S6.5–6.6, P4.8",
+          "source": [
+            "kex.c:938-1003",
+            "kex.c:1307-1318"
+          ],
+          "interpretation": "Check the M5 header-bound body against local T4, form T5 and protect it in the reverse direction. Set the local flag before send."
+        },
+        "R_Send_M6": {
+          "line": 230,
+          "references": "S6.6, P4.8",
+          "source": [
+            "kex.c:1320-1332",
+            "client.c:1021-1043"
+          ],
+          "interpretation": "Successful full send. The modeled local result orders responder then initiator PSK. No receipt by the remote endpoint is implied."
+        },
+        "I_Verify_M6": {
+          "line": 238,
+          "references": "S6.7, P4.8",
+          "source": [
+            "kex.c:556-600",
+            "kex.c:1125-1134",
+            "client.c:1189-1204"
+          ],
+          "interpretation": "Verify the reverse protected body against local T5. The modeled result orders initiator then responder PSK. No seventh wire message."
+        }
+      },
+      "lemmas": {
+        "kex_honest_completion": {
+          "line": 258,
+          "property_ids": [
+            "FP-01"
+          ],
+          "quantifier": "exists-trace",
+          "statement": "An ordered M1 through M6 exchange reaches both endpoints without signing or starting-pair disclosure.",
+          "formula": "Components/DKTP/Formal/Tamarin/DKTP_KEX.spthy#L258",
+          "proof_status": "unverified",
+          "execution": "not_run",
+          "artifact_ids": [],
+          "formula_sha256": "f35dcbbf7515d575548d64b84ed0f709047389dadb0535f246423ea503c85128",
+          "quantified_blocks": 4,
+          "native_parse": "pass",
+          "parser_evidence_id": "dktp-kex-parser-163005620067"
+        },
+        "kex_exposure_order_reachable": {
+          "line": 275,
+          "property_ids": [
+            "FP-01",
+            "FP-11",
+            "FP-12",
+            "FP-19"
+          ],
+          "quantifier": "exists-trace",
+          "statement": "Starting-pair disclosure precedes initiator start. Responder completion precedes initiator completion, then both signing disclosures follow. There is no earlier signing disclosure. This is an existence obligation only.",
+          "formula": "Components/DKTP/Formal/Tamarin/DKTP_KEX.spthy#L275",
+          "proof_status": "unverified",
+          "execution": "not_run",
+          "artifact_ids": [],
+          "formula_sha256": "e4aab59b873134bb8b3416c919c752c64ea7557ce7d8cab747e6cddc84de7573",
+          "quantified_blocks": 3,
+          "native_parse": "pass",
+          "parser_evidence_id": "dktp-kex-parser-163005620067"
+        },
+        "kex_initiator_agreement": {
+          "line": 291,
+          "property_ids": [
+            "FP-02",
+            "FP-03",
+            "FP-05",
+            "FP-07",
+            "FP-08",
+            "FP-09",
+            "FP-10",
+            "FP-13",
+            "FP-16",
+            "FP-17"
+          ],
+          "quantifier": "all-traces",
+          "statement": "Initiator completion requires an earlier matching responder send unless the responder signing key was exposed earlier.",
+          "formula": "Components/DKTP/Formal/Tamarin/DKTP_KEX.spthy#L291",
+          "proof_status": "unverified",
+          "execution": "not_run",
+          "artifact_ids": [],
+          "formula_sha256": "1bc1d1a7b719b2bec81c9ef5adbb5164caa16e075d939e0df9f3e1569054a5c5",
+          "quantified_blocks": 3,
+          "native_parse": "pass",
+          "parser_evidence_id": "dktp-kex-parser-163005620067"
+        },
+        "kex_responder_agreement": {
+          "line": 297,
+          "property_ids": [
+            "FP-02",
+            "FP-03",
+            "FP-05",
+            "FP-07",
+            "FP-08",
+            "FP-09",
+            "FP-10",
+            "FP-13",
+            "FP-16",
+            "FP-17"
+          ],
+          "quantifier": "all-traces",
+          "statement": "Responder confirmation requires an earlier matching initiator proposal and the intended identifier unless the initiator signing key was exposed earlier.",
+          "formula": "Components/DKTP/Formal/Tamarin/DKTP_KEX.spthy#L297",
+          "proof_status": "unverified",
+          "execution": "not_run",
+          "artifact_ids": [],
+          "formula_sha256": "2acbf7077396269831f9dd1d1fcc6d05da394b893f671294bbd935393aa1b214",
+          "quantified_blocks": 3,
+          "native_parse": "pass",
+          "parser_evidence_id": "dktp-kex-parser-163005620067"
+        },
+        "kex_unique_completion": {
+          "line": 307,
+          "property_ids": [
+            "FP-06",
+            "FP-18"
+          ],
+          "quantifier": "all-traces",
+          "statement": "One role has at most one completion for matching peers, profile and both confirmed transcript points.",
+          "formula": "Components/DKTP/Formal/Tamarin/DKTP_KEX.spthy#L307",
+          "proof_status": "unverified",
+          "execution": "not_run",
+          "artifact_ids": [],
+          "formula_sha256": "21449cd1d8a27bd89f0be710f162900ed61e573cbd68d91848ecd6eced887f70",
+          "quantified_blocks": 1,
+          "native_parse": "pass",
+          "parser_evidence_id": "dktp-kex-parser-163005620067"
+        },
+        "kex_channel_secrecy": {
+          "line": 317,
+          "property_ids": [
+            "FP-04",
+            "FP-11",
+            "FP-12",
+            "FP-19"
+          ],
+          "quantifier": "all-traces",
+          "statement": "For either directional key emitted by Channel, knowledge at any time requires a signing disclosure by one of the peers before that local Channel event.",
+          "formula": "Components/DKTP/Formal/Tamarin/DKTP_KEX.spthy#L317",
+          "proof_status": "unverified",
+          "execution": "not_run",
+          "artifact_ids": [],
+          "formula_sha256": "0b28b3ef68663ce9ef985d8d7a63cee66f2cd4e4b898b657bc33b1272171af67",
+          "quantified_blocks": 3,
+          "native_parse": "pass",
+          "parser_evidence_id": "dktp-kex-parser-163005620067"
+        },
+        "kex_directional_separation": {
+          "line": 324,
+          "property_ids": [
+            "FP-14"
+          ],
+          "quantifier": "all-traces",
+          "statement": "Each completed schedule has different keys and different initial nonces across directions.",
+          "formula": "Components/DKTP/Formal/Tamarin/DKTP_KEX.spthy#L324",
+          "proof_status": "unverified",
+          "execution": "not_run",
+          "artifact_ids": [],
+          "formula_sha256": "885bc818d5473e78ba1cd2064915122aabeda04e00adbef4f8369180819c54b1",
+          "quantified_blocks": 1,
+          "native_parse": "pass",
+          "parser_evidence_id": "dktp-kex-parser-163005620067"
+        },
+        "kex_session_isolation": {
+          "line": 331,
+          "property_ids": [
+            "FP-18"
+          ],
+          "quantifier": "all-traces",
+          "statement": "For a fixed endpoint role and channel direction a shared key implies the same local instance.",
+          "formula": "Components/DKTP/Formal/Tamarin/DKTP_KEX.spthy#L331",
+          "proof_status": "unverified",
+          "execution": "not_run",
+          "artifact_ids": [],
+          "formula_sha256": "27b46b2290660e73f08ac8bfe13984cafc27986e3da1a8ace6c3d066fa25349d",
+          "quantified_blocks": 1,
+          "native_parse": "pass",
+          "parser_evidence_id": "dktp-kex-parser-163005620067"
+        },
+        "kex_confirmation_pair_unique": {
+          "line": 337,
+          "property_ids": [
+            "FP-20"
+          ],
+          "quantifier": "all-traces",
+          "statement": "Each key and initial nonce pair protects at most one M5 or M6 in the model.",
+          "formula": "Components/DKTP/Formal/Tamarin/DKTP_KEX.spthy#L337",
+          "proof_status": "unverified",
+          "execution": "not_run",
+          "artifact_ids": [],
+          "formula_sha256": "6b0c0a5a2ff67af65a4ce4a01324dc49fbe6bab18ff61527ddc1a0d3aa80d7c4",
+          "quantified_blocks": 1,
+          "native_parse": "pass",
+          "parser_evidence_id": "dktp-kex-parser-163005620067"
+        }
+      },
+      "review": "The static review compared the message order, field order, confirmation lengths, channel labels, PSK truncation and endpoint-local outputs with the cited implementation. The retained local grammar check and hosted native parser agree on the input. No well-formedness check, precomputation, trace search or proof was requested.",
+      "manifest": "campaign.json#/residual_manifest",
+      "validation": {
+        "date": "2026-12-29",
+        "method": "Local offline Tree-sitter parse and a separate traversal of the resulting syntax tree. Internal engineering evidence only.",
+        "input_sha256": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+        "prior_input_sha256": "ad70811c9688c64ca34feb1778d10bd1e0be3cbeecd2926a699109735d126921",
+        "change": "Only two comments changed. Both witnesses require M6 receipt. The register tracks execution status. All rule, restriction and lemma texts are unchanged.",
+        "grammar": {
+          "name": "SPTHY",
+          "tamarin_release": "1.12.0",
+          "commit": "82780bbaf3328a45f624ddb41e51bf75425f851c",
+          "source": "https://github.com/tamarin-prover/tamarin-prover/tree/82780bbaf3328a45f624ddb41e51bf75425f851c/tree-sitter/tree-sitter-spthy",
+          "parser_c_sha256": "164e5b3e41a7aac0e0e70c64605e0cd55f98ad03aee0ab7475e29e9beec6e8de",
+          "scanner_c_sha256": "24c238317c15ec097ae85f665f0d2b11db671aa183a9cbe2b01a5bec33a16e21"
+        },
+        "runtime": {
+          "name": "Tree-sitter",
+          "version": "0.25.3",
+          "commit": "2a835ee029dca1c325e6f1c01dbce40396f6123e",
+          "source": "https://github.com/tree-sitter/tree-sitter/tree/2a835ee029dca1c325e6f1c01dbce40396f6123e/lib",
+          "language_abi": 15
+        },
+        "build": "GCC, GNU C11, shared PIC library at -O1 from Tree-sitter lib/src/lib.c and SPTHY src/parser.c and src/scanner.c, using the pinned include directories. Input supplied directly to ts_parser_parse_string with no previous tree.",
+        "syntax": {
+          "result": "pass",
+          "root": "theory",
+          "first_byte": 0,
+          "end_byte_exclusive": 13597,
+          "root_has_error": false,
+          "syntax_errors": 0,
+          "missing_tokens": 0
+        },
+        "structure": {
+          "result": "pass",
+          "complete_bytes": 13597,
+          "errors": 0,
+          "missing_tokens": 0,
+          "rules": 11,
+          "user_functions": 9,
+          "equations": 2,
+          "restriction": 1,
+          "let_bindings": 53,
+          "action_names": 15,
+          "action_references": 37,
+          "quantifiers": 21,
+          "lemmas": 9,
+          "existential": 2,
+          "universal": 7,
+          "restriction_name": "VerifiedSignature"
+        },
+        "checks": [
+          "Parse the complete UTF-8 file with the bundled grammar. Require a theory spanning the full input and zero error or missing nodes.",
+          "Check function arities and equation variable binding. Expand rule aliases in order. Check action and conclusion variables against the premises, state producers, fact arities and persistence.",
+          "Resolve each referenced action to a rule event of matching arity or built-in K. Check scoped variables and guard occurrences in the restriction and the nine statements for the forms used here.",
+          "Cross-reference rule and lemma names, trace quantifiers and lemma lines with this register. Each formula digest covers exactly the UTF-8 bytes inside the quotation marks, including whitespace."
+        ],
+        "native_parse": "pass",
+        "native_wellformedness": "not_run",
+        "proof_execution": "not_run",
+        "non_vacuity": "unverified",
+        "hosted_receipt": {
+          "run_id": 52672109736,
+          "job_id": 163005620067,
+          "attempt": 1,
+          "branch": "assurance/dktp-pa02-parse-20ea3136",
+          "commit": "9ecce6e164d1f85719020bf49fe6ce2c7739607c",
+          "workflow_path": ".github/workflows/dktp-pa02-parse.yml",
+          "workflow_url": "https://github.com/QRCS-CORP/DKTP/blob/9ecce6e164d1f85719020bf49fe6ce2c7739607c/.github/workflows/dktp-pa02-parse.yml",
+          "job_url": "https://github.com/QRCS-CORP/DKTP/actions/runs/52672109736/job/163005620067",
+          "os": "ubuntu-24.04",
+          "started_at": "2026-12-30T03:35:02Z",
+          "completed_at": "2026-12-30T03:35:12Z",
+          "job_conclusion": "success",
+          "branch_run_count": 1,
+          "archive_id": 18208681242,
+          "archive_name": "DKTP-PA-02-native-parse-52672109736",
+          "archive_bytes": 9732,
+          "archive_sha256": "385d241e5bfe4f1a9928236f175cb66dd3b5f61e428f6790e6d5d82493b4ec32",
+          "archive_url": "https://github.com/QRCS-CORP/DKTP/actions/runs/52672109736/artifacts/18208681242",
+          "artifact_id": "dktp-kex-parser-163005620067",
+          "archive_path": "Components/DKTP/Results/Archives/hosted-163005620067.zip",
+          "workflow_sha256": "fb26b3aee81670215f3e32d507a7d5c231f1aa7f9f7573c96b0584c1bc3f54ba",
+          "runner_version": "2.338.2",
+          "image_version": "20261129.29.1",
+          "mode": "parse_only",
+          "command": "tamarin-prover --parse-only DKTP_KEX.spthy",
+          "input_sha256": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+          "tools": {
+            "Tamarin": {
+              "version": "1.12.0",
+              "archive_sha256": "201be06f469e47cff554df6ca93db8366fc2c69d70c61fcbd1370a1074b469c6",
+              "binary_sha256": "9d3fcbaa65aeea244cff5b8074338d129427161cc8b02e5aee72d30ee072acc9"
+            },
+            "Maude": {
+              "version": "3.5.1",
+              "archive_sha256": "72ed1ca87e3b3d0dfc6ee1436baf154bf04c45ff97d521bec040c5e8dfc8f92c",
+              "binary_sha256": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+            }
+          },
+          "exit_code": 0,
+          "stderr": "[Theory DKTP_KEX] Theory loaded",
+          "stdout_sha256": "2ba62ab178b84b8de3e07d0b680b56fdddc206fed5b4f06c6ee52c60ba6af7b1",
+          "parsed_rules": 11,
+          "parsed_restrictions": [
+            "VerifiedSignature"
+          ],
+          "parsed_lemmas": {
+            "kex_honest_completion": "exists-trace",
+            "kex_exposure_order_reachable": "exists-trace",
+            "kex_initiator_agreement": "all-traces",
+            "kex_responder_agreement": "all-traces",
+            "kex_unique_completion": "all-traces",
+            "kex_channel_secrecy": "all-traces",
+            "kex_directional_separation": "all-traces",
+            "kex_session_isolation": "all-traces",
+            "kex_confirmation_pair_unique": "all-traces"
+          },
+          "existential": 2,
+          "universal": 7,
+          "proof_placeholders": 9,
+          "proofs_run": 0,
+          "result": "pass",
+          "scope": "Single authorized public parse. All emitted declarations and trace kinds match the registered input. All nine printed proof bodies are placeholders. The workflow is isolated on its own branch and does not enter the execution manifest."
+        },
+        "limit": "Parser acceptance is limited to the recorded input bytes. Semantic well-formedness, non-vacuity and proof obligations remain unverified."
+      },
+      "proof_execution": "not_run"
     }
   },
   "stage_exit": {
     "accepted": false,
-    "basis": "The retained submission has a decision for every criterion. The source and challenge reviews, complete design and proof evidence, mandatory qualification coverage and hosted readiness lack sufficient support. Only the candidate scope is fixed.",
+    "basis": "All 15 source categories have recorded implementation review conclusions. Full category acceptance, design and formal results, qualification coverage and hosted readiness remain unresolved.",
     "review_status": {
       "source_and_challenge": "blocked",
       "design_and_formal": "blocked",
@@ -2494,9 +3860,16 @@
       "hosted_readiness": "blocked",
       "validated_execution_manifest": "blocked",
       "technical_acceptance": "blocked",
-      "functional_source_correspondence": "complete"
+      "functional_source_correspondence": "complete",
+      "manual_implementation_assessment": "complete",
+      "challenge_of_scoped_claims": "complete",
+      "key_exchange_model_preparation": "complete",
+      "product_proof_execution": "not_run",
+      "local_grammar_and_structure": "complete",
+      "native_parser": "pass",
+      "sr15": "scoped_accepted"
     },
-    "priority": "Retain the scoped contract review. The outstanding security dispositions and proof receipts require substantive evidence beyond an ordinary exchange. All other discipline limits and the deferred execution decision stand.",
+    "priority": "Keep AT-15 frozen and proof execution deferred. The parser receipt cannot establish semantic well-formedness or a formal security result.",
     "next_stage": "PA-03",
     "advance_authorized": false
   },
@@ -2506,7 +3879,7 @@
         "Architecture, design and formal correspondence",
         "Production source review"
       ],
-      "decision": "The internal functional review covers the native sources and derives the ordinary exchange conditionally. Complete SR-01–15 security review, a security challenge beyond the functional claims, design acceptance and DKTP product-model proofs with correspondence remain unsupported."
+      "decision": "The other 13 source criteria and complete observable equivalence remain open. Native parsing is complete. Design acceptance, non-vacuity, proofs and security acceptance remain open."
     },
     {
       "disciplines": [
@@ -2682,14 +4055,14 @@
   },
   "stage_status_basis": "Status applies to the current residual work. PA-01 completion covers the public baseline, inventory, classification and identification of missing records. Prior runs, repairs and scoped publication retain their original dispositions. PA-03 execution is deferred.",
   "evidence_decisions": {
-    "reviewed_publication": "DKTP-ASSURANCE-20261228-R7",
-    "reviewed_commit": "e9472bda97b89d8bd14b38f9a61b8a0b88a29ccc",
-    "date": "2026-12-28",
+    "reviewed_publication": "DKTP-ASSURANCE-20261228-R8",
+    "reviewed_commit": "a1ae86908cd09679c82fb40992ed19437d048b55",
+    "date": "2026-12-29",
     "register": "applicability.json#/review_dispositions",
     "status": "complete",
     "criteria": 70,
-    "scoped_accepted": 5,
-    "rejected": 65,
+    "scoped_accepted": 7,
+    "rejected": 63,
     "pending": 0,
     "by_family": {
       "TM": {
@@ -2704,8 +4077,8 @@
       },
       "SR": {
         "criteria": 15,
-        "scoped_accepted": 0,
-        "rejected": 15
+        "scoped_accepted": 2,
+        "rejected": 13
       },
       "AT": {
         "criteria": 15,
@@ -2720,13 +4093,29 @@
     },
     "scope": "Sufficiency of retained evidence against the applicable criterion. A rejection means the submitted records do not establish the claim. No test result or engineering decision has been reversed.",
     "remaining_headings": {
-      "scoped_accepted": 4,
-      "rejected": 9,
+      "scoped_accepted": 5,
+      "rejected": 8,
       "full_acceptance_blocked": 13
     },
-    "source_review_credit": "functional_contracts_only",
+    "source_review_credit": "SR-12 covers the listed source contracts. SR-15 is resolved for the three guard descriptions and six approved legacy aliases. The exception covers their existing definitions across seven profiles only.",
     "formal_proof_credit": "withheld",
     "authority_decision": null,
-    "prior_decisions": "The current asset and trust review adds documentary credit for TM-01 and TM-02. TM-09, AT-01 and AT-13 retain scoped acceptance. AT-09 has a narrower fixture description. All original measurements are unchanged."
+    "prior_decisions": "The current asset and trust review adds documentary credit for TM-01 and TM-02. TM-09, AT-01 and AT-13 retain scoped acceptance. AT-09 has a narrower fixture description. All original measurements are unchanged. The R8 register preceded this supplement. The receipt review below reports the original evidence search. Any source credit here comes from the subsequent documented review. SR-15 supersedes the prior convention decision for the approved overlay only. The new parser receipt is distinct from the historical recovery record.",
+    "receipt_review": {
+      "date": "2026-12-29",
+      "reviewed_commit": "a1ae86908cd09679c82fb40992ed19437d048b55",
+      "reviewed_publication": "DKTP-ASSURANCE-20261228-R8",
+      "source": "campaign.json#/source_review/review_evidence_check",
+      "citations": "campaign.json#/source_review/citation_reconciliation",
+      "paper": "campaign.json#/design_review/formal_evidence/paper_result_index",
+      "product": "campaign.json#/design_review/formal_evidence/product_record_check",
+      "additional_acceptances": 0,
+      "additional_executions": 0,
+      "stage_exit": "blocked",
+      "decision": "No new acceptance evidence for SR-01 through SR-15 or FP-01 through FP-20. Preserve all execution identities, original decisions and the deferred AT-15 scope."
+    },
+    "manual_assessment": "campaign.json#/source_review/manual_assessment",
+    "formal_input": "campaign.json#/design_review/tamarin",
+    "native_parser_receipt": "campaign.json#/design_review/tamarin/validation/hosted_receipt"
   }
 }

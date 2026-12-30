@@ -79,7 +79,7 @@
       "discipline": "Architecture, design and formal correspondence",
       "applicability": "required",
       "status": "inconclusive",
-      "rationale": "TM-01, TM-02 and TM-09 cover the asset inventory, trust boundaries and objectives. The ordinary path derivation compares the current paper with the public source. The six remaining TM and all DR and FP obligations remain unaccepted.",
+      "rationale": "TM-01, TM-02 and TM-09 cover the asset inventory, trust boundaries and objectives. The ordinary path derivation compares the current paper with the public source. The six remaining TM and all DR and FP obligations remain unaccepted. The DKTP native parser receipt confirms that the nine statements parsed. It grants no proof credit.",
       "evidence": "Components/DKTP/Design/README.md",
       "analytical_disposition": "rejected",
       "residual_gap": "The retained record lacks full threat and design acceptance and product proofs with non-vacuity and implementation correspondence.",
@@ -103,10 +103,10 @@
       "discipline": "Production source review",
       "applicability": "required",
       "status": "partial",
-      "rationale": "Nine files, 100 definitions and 58 declarations were read. The separate contract challenge checked source correspondence and narrowed shutdown credit. Three definitions are conditional.",
+      "rationale": "SR-12 covers the listed source contracts. SR-15 is resolved for the three guard descriptions and six approved legacy aliases. The exception covers their existing definitions across seven profiles only.",
       "evidence": "campaign.json",
-      "analytical_disposition": "rejected",
-      "residual_gap": "Full security acceptance across SR-01 through SR-15 remains unsupported. The internal challenge covered the specific functional conclusions.",
+      "analytical_disposition": "scoped_accepted",
+      "residual_gap": "The other 13 source criteria and complete observable equivalence remain open.",
       "candidate_job_ids": [],
       "full_acceptance": "blocked"
     },
@@ -406,10 +406,8 @@
         "SR-09",
         "SR-10",
         "SR-11",
-        "SR-12",
         "SR-13",
-        "SR-14",
-        "SR-15"
+        "SR-14"
       ],
       "discipline": "Production source review",
       "evidence_ids": [
@@ -423,7 +421,6 @@
         "D10",
         "D12",
         "D16",
-        "D18",
         "DKTP-HOSTED-FUNC-02",
         "DKTP-PA01-C03",
         "DKTP-PA01-C04",
@@ -432,11 +429,8 @@
         "DKTP-PA01-C07",
         "DKTP-PA01-C08",
         "DKTP-PA01-C09",
-        "DKTP-PA01-C10",
         "DKTP-TM-10",
         "DKTP-TM-11",
-        "DKTP-TM-12",
-        "P8.3",
         "P8.4",
         "QSA-DKTP-CORE-001",
         "QSA-DKTP-CORE-002",
@@ -455,13 +449,25 @@
         "campaign.json#/evidence_recovery/platform_review/linux_stack",
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/delivery_review",
-        "campaign.json#/source_review/documentation_inventory",
         "campaign.json#/source_review/files",
         "campaign.json#/source_review/functional_traces/0",
         "campaign.json#/source_review/functional_traces/1",
         "campaign.json#/source_review/functional_traces/2",
         "campaign.json#/source_review/functional_traces/3",
         "campaign.json#/source_review/functional_traces/4",
+        "campaign.json#/source_review/manual_assessment/records/SR-01",
+        "campaign.json#/source_review/manual_assessment/records/SR-02",
+        "campaign.json#/source_review/manual_assessment/records/SR-03",
+        "campaign.json#/source_review/manual_assessment/records/SR-04",
+        "campaign.json#/source_review/manual_assessment/records/SR-05",
+        "campaign.json#/source_review/manual_assessment/records/SR-06",
+        "campaign.json#/source_review/manual_assessment/records/SR-07",
+        "campaign.json#/source_review/manual_assessment/records/SR-08",
+        "campaign.json#/source_review/manual_assessment/records/SR-09",
+        "campaign.json#/source_review/manual_assessment/records/SR-10",
+        "campaign.json#/source_review/manual_assessment/records/SR-11",
+        "campaign.json#/source_review/manual_assessment/records/SR-13",
+        "campaign.json#/source_review/manual_assessment/records/SR-14",
         "campaign.json#/source_review/message_trace",
         "campaign.json#/source_review/qsc_contracts",
         "campaign.json#/source_review/reviewed_capacities",
@@ -470,7 +476,32 @@
         "hosted-ctest-161498310471"
       ],
       "reuse": "partial",
-      "residual_obligation": "All nine files have a functional review. Full SR and security challenge acceptance remain blocked."
+      "residual_obligation": "The other 13 source criteria and complete observable equivalence remain open."
+    },
+    {
+      "property_ids": [
+        "SR-12",
+        "SR-15"
+      ],
+      "discipline": "Production source review",
+      "evidence_ids": [
+        "D18",
+        "DKTP-PA01-C10",
+        "DKTP-TM-12",
+        "P8.3",
+        "campaign.json#/source_review/contract_review",
+        "campaign.json#/source_review/documentation_inventory",
+        "campaign.json#/source_review/files",
+        "campaign.json#/source_review/manual_assessment/records/SR-12",
+        "campaign.json#/source_review/manual_assessment/records/SR-12/contract_matrix",
+        "campaign.json#/source_review/manual_assessment/records/SR-15",
+        "campaign.json#/source_review/manual_assessment/records/SR-15/conventions",
+        "campaign.json#/source_review/manual_assessment/records/SR-15/maintenance",
+        "campaign.json#/source_review/qsc_contracts"
+      ],
+      "reuse": "documented_scope_only",
+      "residual_obligation": null,
+      "scope_limit": "SR-12 covers the listed source contracts. SR-15 is resolved for the three guard descriptions and six approved legacy aliases. The exception covers their existing definitions across seven profiles only. No timing, binary or general compliance conclusion follows."
     },
     {
       "property_ids": [
@@ -626,6 +657,9 @@
         "campaign.json#/design_review/formal_evidence",
         "campaign.json#/design_review/source_key/H",
         "campaign.json#/design_review/source_key/K",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt",
         "campaign.json#/source_review/functional_traces/1"
       ],
       "reuse": "context_only",
@@ -670,6 +704,9 @@
         "campaign.json#/design_review/source_key/K",
         "campaign.json#/design_review/source_key/P",
         "campaign.json#/design_review/source_key/W",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt",
         "campaign.json#/source_review/functional_traces/0",
         "campaign.json#/source_review/functional_traces/1"
       ],
@@ -715,6 +752,9 @@
         "campaign.json#/design_review/source_key/T",
         "campaign.json#/design_review/source_key/U",
         "campaign.json#/design_review/source_key/W",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt",
         "campaign.json#/source_review/functional_traces/1",
         "campaign.json#/source_review/functional_traces/2",
         "campaign.json#/source_review/functional_traces/3"
@@ -751,6 +791,9 @@
         "campaign.json#/design_review/source_key/K",
         "campaign.json#/design_review/source_key/P",
         "campaign.json#/design_review/source_key/U",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt",
         "campaign.json#/source_review/functional_traces/0",
         "campaign.json#/source_review/functional_traces/1",
         "campaign.json#/source_review/functional_traces/2"
@@ -1403,11 +1446,14 @@
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/qsc_contracts",
         "campaign.json#/source_review/reviewed_capacities",
-        "campaign.json#/design_review/conditional_derivation"
+        "campaign.json#/design_review/conditional_derivation",
+        "campaign.json#/source_review/manual_assessment/records/SR-01"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
-      "residual_gap": "Complete parsing and validation assurance across all inputs remains open."
+      "residual_gap": "Complete parsing and validation assurance across all inputs remains open.",
+      "manual_review_status": "complete",
+      "manual_review_scope": "supported_within_stated_boundary"
     },
     {
       "property_id": "SR-02",
@@ -1430,11 +1476,14 @@
         "campaign.json#/source_review/files",
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/qsc_contracts",
-        "campaign.json#/source_review/reviewed_capacities"
+        "campaign.json#/source_review/reviewed_capacities",
+        "campaign.json#/source_review/manual_assessment/records/SR-02"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
-      "residual_gap": "The size calculations do not establish every integer conversion and arithmetic path."
+      "residual_gap": "The size calculations do not establish every integer conversion and arithmetic path.",
+      "manual_review_status": "complete",
+      "manual_review_scope": "supported_within_stated_boundary"
     },
     {
       "property_id": "SR-03",
@@ -1455,11 +1504,14 @@
         "campaign.json#/source_review/files",
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/qsc_contracts",
-        "campaign.json#/source_review/delivery_review"
+        "campaign.json#/source_review/delivery_review",
+        "campaign.json#/source_review/manual_assessment/records/SR-03"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
-      "residual_gap": "All ownership, aliasing and interruption paths are not covered by these assumptions."
+      "residual_gap": "All ownership, aliasing and interruption paths are not covered by these assumptions.",
+      "manual_review_status": "complete",
+      "manual_review_scope": "supported_within_stated_boundary"
     },
     {
       "property_id": "SR-04",
@@ -1485,11 +1537,14 @@
         "campaign.json#/source_review/files",
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/qsc_contracts",
-        "campaign.json#/source_review/delivery_review"
+        "campaign.json#/source_review/delivery_review",
+        "campaign.json#/source_review/manual_assessment/records/SR-04"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
-      "residual_gap": "Complete lifetime, exceptional-path and compiled erasure evidence remains unconfirmed."
+      "residual_gap": "Complete lifetime, exceptional-path and compiled erasure evidence remains unconfirmed.",
+      "manual_review_status": "complete",
+      "manual_review_scope": "supported_within_stated_boundary"
     },
     {
       "property_id": "SR-05",
@@ -1514,11 +1569,14 @@
         "campaign.json#/source_review/functional_traces/0",
         "campaign.json#/source_review/files",
         "campaign.json#/source_review/contract_review",
-        "campaign.json#/source_review/qsc_contracts"
+        "campaign.json#/source_review/qsc_contracts",
+        "campaign.json#/source_review/manual_assessment/records/SR-05"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
-      "residual_gap": "The pinned interface check does not qualify all entropy sources or integrated failure propagation."
+      "residual_gap": "The pinned interface check does not qualify all entropy sources or integrated failure propagation.",
+      "manual_review_status": "complete",
+      "manual_review_scope": "supported_within_stated_boundary"
     },
     {
       "property_id": "SR-06",
@@ -1541,11 +1599,14 @@
         "campaign.json#/source_review/files",
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/qsc_contracts",
-        "campaign.json#/design_review/conditional_derivation"
+        "campaign.json#/design_review/conditional_derivation",
+        "campaign.json#/source_review/manual_assessment/records/SR-06"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
-      "residual_gap": "Source argument correspondence does not settle every error path, profile or implementation assumption."
+      "residual_gap": "Source argument correspondence does not settle every error path, profile or implementation assumption.",
+      "manual_review_status": "complete",
+      "manual_review_scope": "supported_within_stated_boundary"
     },
     {
       "property_id": "SR-07",
@@ -1570,11 +1631,14 @@
         "campaign.json#/source_review/functional_traces/2",
         "campaign.json#/source_review/files",
         "campaign.json#/source_review/contract_review",
-        "campaign.json#/source_review/delivery_review"
+        "campaign.json#/source_review/delivery_review",
+        "campaign.json#/source_review/manual_assessment/records/SR-07"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
-      "residual_gap": "All-path authenticated publication, interruption and concurrency acceptance remain open."
+      "residual_gap": "All-path authenticated publication, interruption and concurrency acceptance remain open.",
+      "manual_review_status": "complete",
+      "manual_review_scope": "supported_within_stated_boundary"
     },
     {
       "property_id": "SR-08",
@@ -1601,11 +1665,14 @@
         "campaign.json#/source_review/functional_traces/2",
         "campaign.json#/source_review/files",
         "campaign.json#/source_review/contract_review",
-        "campaign.json#/design_review/conditional_derivation"
+        "campaign.json#/design_review/conditional_derivation",
+        "campaign.json#/source_review/manual_assessment/records/SR-08"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
-      "residual_gap": "No complete disposition of unsuccessful transitions, counter exhaustion or replay follows."
+      "residual_gap": "No complete disposition of unsuccessful transitions, counter exhaustion or replay follows.",
+      "manual_review_status": "complete",
+      "manual_review_scope": "supported_within_stated_boundary"
     },
     {
       "property_id": "SR-09",
@@ -1631,11 +1698,14 @@
         "campaign.json#/source_review/files",
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/qsc_contracts",
-        "campaign.json#/source_review/delivery_review"
+        "campaign.json#/source_review/delivery_review",
+        "campaign.json#/source_review/manual_assessment/records/SR-09"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
-      "residual_gap": "No complete cancellation and exceptional-exit assessment."
+      "residual_gap": "No complete cancellation and exceptional-exit assessment.",
+      "manual_review_status": "complete",
+      "manual_review_scope": "supported_within_stated_boundary"
     },
     {
       "property_id": "SR-10",
@@ -1657,11 +1727,14 @@
         "campaign.json#/source_review/files",
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/qsc_contracts",
-        "campaign.json#/source_review/delivery_review"
+        "campaign.json#/source_review/delivery_review",
+        "campaign.json#/source_review/manual_assessment/records/SR-10"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
-      "residual_gap": "No unrestricted scheduling, race or deadlock conclusion."
+      "residual_gap": "No unrestricted scheduling, race or deadlock conclusion.",
+      "manual_review_status": "complete",
+      "manual_review_scope": "supported_within_stated_boundary"
     },
     {
       "property_id": "SR-11",
@@ -1685,36 +1758,45 @@
         "campaign.json#/source_review/files",
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/qsc_contracts",
-        "campaign.json#/source_review/delivery_review"
+        "campaign.json#/source_review/delivery_review",
+        "campaign.json#/source_review/manual_assessment/records/SR-11"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
-      "residual_gap": "No full partial-transfer, timeout or peer-close qualification."
+      "residual_gap": "No full partial-transfer, timeout or peer-close qualification.",
+      "manual_review_status": "complete",
+      "manual_review_scope": "supported_within_stated_boundary"
     },
     {
       "property_id": "SR-12",
-      "scope": "Timing scope",
+      "scope": "Comparison and diagnostic contracts",
       "applicable": true,
       "reference": [
         "C10",
         "P8.3",
         "T12"
       ],
-      "disposition": "partial_source_record",
-      "basis": "The model states assumptions. No accepted product measurement is attached.",
-      "analytical_disposition": "rejected",
+      "disposition": "accepted_documented_scope",
+      "basis": "The cited call contracts support a source-level decision independent of the timing and binary analysis discipline. QSC intutils.h lines 658–668 and memutils.h lines 237–246 are pinned through source_review.qsc_contracts.",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §4.1 SR-12",
-      "rationale": "The paper states its timing assumptions. No timing conclusion was drawn from the functional reading.",
+      "rationale": "The DKTP call sites use the equality convention declared by each pinned API. The remote-record comparison checks public metadata before secret equality. The six KEX sites use Boolean equality. The two client digest sites use zero on equality. Diagnostic helpers expose named status classes and allow caller-provided nonsecret text.",
       "evidence_ids": [
         "DKTP-PA01-C10",
         "P8.3",
         "DKTP-TM-12",
         "campaign.json#/source_review/files",
-        "campaign.json#/source_review/contract_review"
+        "campaign.json#/source_review/contract_review",
+        "campaign.json#/source_review/manual_assessment/records/SR-12",
+        "campaign.json#/source_review/qsc_contracts",
+        "campaign.json#/source_review/manual_assessment/records/SR-12/contract_matrix"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
-      "residual_gap": "No product measurement or full observable-behavior disposition."
+      "residual_gap": null,
+      "manual_review_status": "complete",
+      "manual_review_scope": "scoped_accepted",
+      "scope_limit": "Only the listed inputs, lengths, equality predicates and public result interfaces receive credit. No universal branch or access equivalence, uniform errors, empirical timing, compiler or dependency implementation guarantee."
     },
     {
       "property_id": "SR-13",
@@ -1738,11 +1820,14 @@
         "hosted-ctest-161498310471",
         "campaign.json#/source_review/files",
         "campaign.json#/source_review/contract_review",
-        "campaign.json#/source_review/reviewed_capacities"
+        "campaign.json#/source_review/reviewed_capacities",
+        "campaign.json#/source_review/manual_assessment/records/SR-13"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
-      "residual_gap": "Sizing identities cannot establish peak consumption, stack margin or bounded service on each target."
+      "residual_gap": "Sizing identities cannot establish peak consumption, stack margin or bounded service on each target.",
+      "manual_review_status": "complete",
+      "manual_review_scope": "supported_within_stated_boundary"
     },
     {
       "property_id": "SR-14",
@@ -1763,11 +1848,14 @@
         "DKTP-HOSTED-FUNC-02",
         "campaign.json#/source_review/files",
         "campaign.json#/source_review/contract_review",
-        "campaign.json#/source_review/qsc_contracts"
+        "campaign.json#/source_review/qsc_contracts",
+        "campaign.json#/source_review/manual_assessment/records/SR-14"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
-      "residual_gap": "No universal platform or commercial ABI conclusion."
+      "residual_gap": "No universal platform or commercial ABI conclusion.",
+      "manual_review_status": "complete",
+      "manual_review_scope": "supported_within_stated_boundary"
     },
     {
       "property_id": "SR-15",
@@ -1776,20 +1864,26 @@
       "reference": [
         "D18"
       ],
-      "disposition": "partial_source_record",
-      "basis": "The nine native files share the project notice apart from one trailing space in two copies. Definition and declaration documentation tags were counted separately. Accept these observations only. Full coding-standard review remains open.",
-      "analytical_disposition": "rejected",
+      "disposition": "accepted_documented_scope",
+      "basis": "QRCS Universal Coding Standard 1.0 sections 3 and 6, with the owner-approved six-name compatibility exception and the guard documentation overlay.",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §4.1 SR-15",
-      "rationale": "The nine existing notice and documentation inventories were reconciled to all definitions and declarations. The 57 matched signatures agree in type and order.",
+      "rationale": "SR-15 is resolved for the three guard descriptions and six approved legacy aliases. The exception covers their existing definitions across seven profiles only.",
       "evidence_ids": [
         "D18",
         "campaign.json#/source_review/documentation_inventory",
         "campaign.json#/source_review/files",
-        "campaign.json#/source_review/contract_review"
+        "campaign.json#/source_review/contract_review",
+        "campaign.json#/source_review/manual_assessment/records/SR-15",
+        "campaign.json#/source_review/manual_assessment/records/SR-15/conventions",
+        "campaign.json#/source_review/manual_assessment/records/SR-15/maintenance"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
-      "residual_gap": "Full coding-standard conformity beyond these interface and documentation checks remains open."
+      "change_impact": "The three blank lines now carry guard descriptions. No original notice, identifier, line coordinate, executable statement or dependency selection changed.",
+      "residual_gap": null,
+      "manual_review_status": "complete",
+      "manual_review_scope": "scoped_accepted",
+      "scope_limit": "The naming exception preserves existing callers. It confers no exception for other macros, no general coding waiver and no additional runtime credit."
     },
     {
       "property_id": "AT-01",
@@ -2175,7 +2269,7 @@
         "P1.4",
         "S6.1–6.7"
       ],
-      "disposition": "paper_correspondence_only",
+      "disposition": "native_parse_pass_unverified",
       "basis": "A product witness and non-vacuity decision are unconfirmed.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-01",
@@ -2189,14 +2283,22 @@
         "campaign.json#/design_review/formal_evidence",
         "campaign.json#/design_review/source_key/K",
         "campaign.json#/design_review/source_key/H",
-        "campaign.json#/design_review/conditional_derivation"
+        "campaign.json#/design_review/conditional_derivation",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The hosted native parser accepted this exact input. No reachability, non-vacuity, well-formedness or proof verdict follows.",
       "residual_gap": "No accepted product witness or non-vacuity record.",
       "proof_status": "unverified",
-      "model_hash": null,
-      "lemma_id": null
+      "model_hash": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "lemma_id": "kex_honest_completion",
+      "lemma_ids": [
+        "kex_honest_completion",
+        "kex_exposure_order_reachable"
+      ],
+      "model_scope": "key_exchange_only"
     },
     {
       "property_id": "FP-02",
@@ -2208,7 +2310,7 @@
         "S6.1–6.7",
         "P5.3"
       ],
-      "disposition": "paper_correspondence_only",
+      "disposition": "native_parse_pass_unverified",
       "basis": "Conditional authentication argument.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-02",
@@ -2222,14 +2324,22 @@
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/source_key/P",
         "campaign.json#/design_review/source_key/K",
-        "campaign.json#/design_review/conditional_derivation"
+        "campaign.json#/design_review/conditional_derivation",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The hosted native parser accepted this exact input. No reachability, non-vacuity, well-formedness or proof verdict follows.",
       "residual_gap": "No accepted product proof of peer authentication.",
       "proof_status": "unverified",
-      "model_hash": null,
-      "lemma_id": null
+      "model_hash": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "lemma_id": "kex_initiator_agreement",
+      "lemma_ids": [
+        "kex_initiator_agreement",
+        "kex_responder_agreement"
+      ],
+      "model_scope": "key_exchange_only"
     },
     {
       "property_id": "FP-03",
@@ -2241,7 +2351,7 @@
         "S6.1–6.7",
         "P5.3"
       ],
-      "disposition": "paper_correspondence_only",
+      "disposition": "native_parse_pass_unverified",
       "basis": "Paired-role argument.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-03",
@@ -2255,14 +2365,22 @@
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/source_key/P",
         "campaign.json#/design_review/source_key/K",
-        "campaign.json#/design_review/conditional_derivation"
+        "campaign.json#/design_review/conditional_derivation",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The hosted native parser accepted this exact input. No reachability, non-vacuity, well-formedness or proof verdict follows.",
       "residual_gap": "No accepted proof covering both roles in the implemented exchange.",
       "proof_status": "unverified",
-      "model_hash": null,
-      "lemma_id": null
+      "model_hash": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "lemma_id": "kex_initiator_agreement",
+      "lemma_ids": [
+        "kex_initiator_agreement",
+        "kex_responder_agreement"
+      ],
+      "model_scope": "key_exchange_only"
     },
     {
       "property_id": "FP-04",
@@ -2274,7 +2392,7 @@
         "S7.4–7.6",
         "P5.4"
       ],
-      "disposition": "paper_correspondence_only",
+      "disposition": "native_parse_pass_unverified",
       "basis": "Conditional completed-session argument.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-04",
@@ -2287,14 +2405,21 @@
         "campaign.json#/source_review/functional_traces/1",
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/source_key/K",
-        "campaign.json#/design_review/source_key/D"
+        "campaign.json#/design_review/source_key/D",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The hosted native parser accepted this exact input. No reachability, non-vacuity, well-formedness or proof verdict follows.",
       "residual_gap": "No accepted session-secrecy result bound to the implemented session.",
       "proof_status": "unverified",
-      "model_hash": null,
-      "lemma_id": null
+      "model_hash": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "lemma_id": "kex_channel_secrecy",
+      "lemma_ids": [
+        "kex_channel_secrecy"
+      ],
+      "model_scope": "key_exchange_only"
     },
     {
       "property_id": "FP-05",
@@ -2307,7 +2432,7 @@
         "S6.5–6.7",
         "P5.1"
       ],
-      "disposition": "paper_correspondence_only",
+      "disposition": "native_parse_pass_unverified",
       "basis": "Transcript and agreement mapping.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-05",
@@ -2322,14 +2447,22 @@
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/source_key/K",
         "campaign.json#/design_review/source_key/D",
-        "campaign.json#/design_review/conditional_derivation"
+        "campaign.json#/design_review/conditional_derivation",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The hosted native parser accepted this exact input. No reachability, non-vacuity, well-formedness or proof verdict follows.",
       "residual_gap": "No accepted proof of agreement on the paired session.",
       "proof_status": "unverified",
-      "model_hash": null,
-      "lemma_id": null
+      "model_hash": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "lemma_id": "kex_initiator_agreement",
+      "lemma_ids": [
+        "kex_initiator_agreement",
+        "kex_responder_agreement"
+      ],
+      "model_scope": "key_exchange_only"
     },
     {
       "property_id": "FP-06",
@@ -2341,7 +2474,7 @@
         "S5.7",
         "P5.6"
       ],
-      "disposition": "paper_correspondence_only",
+      "disposition": "native_parse_pass_unverified",
       "basis": "Ordering argument.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-06",
@@ -2354,14 +2487,21 @@
         "campaign.json#/source_review/functional_traces/2",
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/source_key/H",
-        "campaign.json#/design_review/source_key/T"
+        "campaign.json#/design_review/source_key/T",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The hosted native parser accepted this exact input. No reachability, non-vacuity, well-formedness or proof verdict follows.",
       "residual_gap": "No accepted replay-resistance result for the native state transitions.",
       "proof_status": "unverified",
-      "model_hash": null,
-      "lemma_id": null
+      "model_hash": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "lemma_id": "kex_unique_completion",
+      "lemma_ids": [
+        "kex_unique_completion"
+      ],
+      "model_scope": "key_exchange_only"
     },
     {
       "property_id": "FP-07",
@@ -2373,7 +2513,7 @@
         "S6.1–6.7",
         "P5.3"
       ],
-      "disposition": "paper_correspondence_only",
+      "disposition": "native_parse_pass_unverified",
       "basis": "Authentication argument only.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-07",
@@ -2386,14 +2526,22 @@
         "campaign.json#/source_review/functional_traces/1",
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/source_key/P",
-        "campaign.json#/design_review/source_key/K"
+        "campaign.json#/design_review/source_key/K",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The hosted native parser accepted this exact input. No reachability, non-vacuity, well-formedness or proof verdict follows.",
       "residual_gap": "No accepted impersonation-resistance verdict for the implemented roles.",
       "proof_status": "unverified",
-      "model_hash": null,
-      "lemma_id": null
+      "model_hash": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "lemma_id": "kex_initiator_agreement",
+      "lemma_ids": [
+        "kex_initiator_agreement",
+        "kex_responder_agreement"
+      ],
+      "model_scope": "key_exchange_only"
     },
     {
       "property_id": "FP-08",
@@ -2405,7 +2553,7 @@
         "S6.1–6.7",
         "P3.5"
       ],
-      "disposition": "paper_correspondence_only",
+      "disposition": "native_parse_pass_unverified",
       "basis": "Authentication context only.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-08",
@@ -2418,14 +2566,22 @@
         "campaign.json#/source_review/functional_traces/1",
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/source_key/P",
-        "campaign.json#/design_review/source_key/K"
+        "campaign.json#/design_review/source_key/K",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The hosted native parser accepted this exact input. No reachability, non-vacuity, well-formedness or proof verdict follows.",
       "residual_gap": "No accepted product result for the active-intermediary claim.",
       "proof_status": "unverified",
-      "model_hash": null,
-      "lemma_id": null
+      "model_hash": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "lemma_id": "kex_initiator_agreement",
+      "lemma_ids": [
+        "kex_initiator_agreement",
+        "kex_responder_agreement"
+      ],
+      "model_scope": "key_exchange_only"
     },
     {
       "property_id": "FP-09",
@@ -2438,7 +2594,7 @@
         "S5.2–5.3",
         "S6.1"
       ],
-      "disposition": "paper_correspondence_only",
+      "disposition": "native_parse_pass_unverified",
       "basis": "Identity context only.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-09",
@@ -2452,14 +2608,22 @@
         "campaign.json#/source_review/functional_traces/0",
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/source_key/P",
-        "campaign.json#/design_review/source_key/K"
+        "campaign.json#/design_review/source_key/K",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The hosted native parser accepted this exact input. No reachability, non-vacuity, well-formedness or proof verdict follows.",
       "residual_gap": "No accepted key-share identity result linked to the implemented pairing.",
       "proof_status": "unverified",
-      "model_hash": null,
-      "lemma_id": null
+      "model_hash": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "lemma_id": "kex_initiator_agreement",
+      "lemma_ids": [
+        "kex_initiator_agreement",
+        "kex_responder_agreement"
+      ],
+      "model_scope": "key_exchange_only"
     },
     {
       "property_id": "FP-10",
@@ -2471,7 +2635,7 @@
         "C01",
         "S8.5"
       ],
-      "disposition": "paper_correspondence_only",
+      "disposition": "native_parse_pass_unverified",
       "basis": "Paper correspondence only. Independent acceptance and a corresponding product proof record remain unconfirmed.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-10",
@@ -2484,14 +2648,22 @@
         "campaign.json#/source_review/functional_traces/1",
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/source_key/P",
-        "campaign.json#/design_review/source_key/K"
+        "campaign.json#/design_review/source_key/K",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The hosted native parser accepted this exact input. No reachability, non-vacuity, well-formedness or proof verdict follows.",
       "residual_gap": "No accepted implementation correspondence and proof for the applicable exposure scope.",
       "proof_status": "unverified",
-      "model_hash": null,
-      "lemma_id": null
+      "model_hash": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "lemma_id": "kex_initiator_agreement",
+      "lemma_ids": [
+        "kex_initiator_agreement",
+        "kex_responder_agreement"
+      ],
+      "model_scope": "key_exchange_only"
     },
     {
       "property_id": "FP-11",
@@ -2503,7 +2675,7 @@
         "S8.2",
         "P5.7"
       ],
-      "disposition": "paper_correspondence_only",
+      "disposition": "native_parse_pass_unverified",
       "basis": "Retain the completed-session condition.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-11",
@@ -2516,14 +2688,22 @@
         "campaign.json#/source_review/functional_traces/1",
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/source_key/K",
-        "campaign.json#/design_review/source_key/E"
+        "campaign.json#/design_review/source_key/E",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The hosted native parser accepted this exact input. No reachability, non-vacuity, well-formedness or proof verdict follows.",
       "residual_gap": "No accepted product proof of forward secrecy under those conditions.",
       "proof_status": "unverified",
-      "model_hash": null,
-      "lemma_id": null
+      "model_hash": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "lemma_id": "kex_channel_secrecy",
+      "lemma_ids": [
+        "kex_exposure_order_reachable",
+        "kex_channel_secrecy"
+      ],
+      "model_scope": "key_exchange_only"
     },
     {
       "property_id": "FP-12",
@@ -2536,7 +2716,7 @@
         "P5.8",
         "S6.8"
       ],
-      "disposition": "paper_correspondence_only",
+      "disposition": "native_parse_pass_unverified",
       "basis": "Retain the endpoint restoration and state assumptions.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-12",
@@ -2550,14 +2730,22 @@
         "campaign.json#/source_review/functional_traces/2",
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/source_key/D",
-        "campaign.json#/design_review/source_key/U"
+        "campaign.json#/design_review/source_key/U",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The hosted native parser accepted this exact input. No reachability, non-vacuity, well-formedness or proof verdict follows.",
       "residual_gap": "No accepted proof for the implemented recovery boundary.",
       "proof_status": "unverified",
-      "model_hash": null,
-      "lemma_id": null
+      "model_hash": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "lemma_id": "kex_channel_secrecy",
+      "lemma_ids": [
+        "kex_exposure_order_reachable",
+        "kex_channel_secrecy"
+      ],
+      "model_scope": "key_exchange_only"
     },
     {
       "property_id": "FP-13",
@@ -2569,7 +2757,7 @@
         "S5.7",
         "S6.1–6.7"
       ],
-      "disposition": "paper_correspondence_only",
+      "disposition": "native_parse_pass_unverified",
       "basis": "Retain the transcript argument.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-13",
@@ -2583,14 +2771,22 @@
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/source_key/K",
         "campaign.json#/design_review/source_key/H",
-        "campaign.json#/design_review/conditional_derivation"
+        "campaign.json#/design_review/conditional_derivation",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The hosted native parser accepted this exact input. No reachability, non-vacuity, well-formedness or proof verdict follows.",
       "residual_gap": "No accepted transcript-integrity proof bound to the native exchange.",
       "proof_status": "unverified",
-      "model_hash": null,
-      "lemma_id": null
+      "model_hash": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "lemma_id": "kex_initiator_agreement",
+      "lemma_ids": [
+        "kex_initiator_agreement",
+        "kex_responder_agreement"
+      ],
+      "model_scope": "key_exchange_only"
     },
     {
       "property_id": "FP-14",
@@ -2602,7 +2798,7 @@
         "S7.4–7.6",
         "P2.5"
       ],
-      "disposition": "paper_correspondence_only",
+      "disposition": "native_parse_pass_unverified",
       "basis": "Retain direction-specific assumptions.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-14",
@@ -2615,14 +2811,21 @@
         "campaign.json#/source_review/functional_traces/1",
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/source_key/D",
-        "campaign.json#/design_review/conditional_derivation"
+        "campaign.json#/design_review/conditional_derivation",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The hosted native parser accepted this exact input. No reachability, non-vacuity, well-formedness or proof verdict follows.",
       "residual_gap": "No accepted product proof of directional separation.",
       "proof_status": "unverified",
-      "model_hash": null,
-      "lemma_id": null
+      "model_hash": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "lemma_id": "kex_directional_separation",
+      "lemma_ids": [
+        "kex_directional_separation"
+      ],
+      "model_scope": "key_exchange_only"
     },
     {
       "property_id": "FP-15",
@@ -2649,11 +2852,13 @@
         "campaign.json#/design_review/source_key/U"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The existing ratchet objective remains applicable outside the prepared key-exchange model. No ratchet lemma or execution was added.",
       "residual_gap": "No accepted ratchet proof for the implemented transitions.",
       "proof_status": "unverified",
       "model_hash": null,
-      "lemma_id": null
+      "lemma_id": null,
+      "lemma_ids": [],
+      "model_scope": "outside_key_exchange"
     },
     {
       "property_id": "FP-16",
@@ -2666,7 +2871,7 @@
         "S2.4",
         "P1.4"
       ],
-      "disposition": "paper_correspondence_only",
+      "disposition": "native_parse_pass_unverified",
       "basis": "Application persistence is outside the model boundary.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-16",
@@ -2681,14 +2886,22 @@
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/source_key/U",
         "campaign.json#/design_review/source_key/W",
-        "campaign.json#/design_review/conditional_derivation"
+        "campaign.json#/design_review/conditional_derivation",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The hosted native parser accepted this exact input. No reachability, non-vacuity, well-formedness or proof verdict follows.",
       "residual_gap": "No accepted state-transition proof within the native synchronization boundary.",
       "proof_status": "unverified",
-      "model_hash": null,
-      "lemma_id": null
+      "model_hash": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "lemma_id": "kex_initiator_agreement",
+      "lemma_ids": [
+        "kex_initiator_agreement",
+        "kex_responder_agreement"
+      ],
+      "model_scope": "key_exchange_only"
     },
     {
       "property_id": "FP-17",
@@ -2700,7 +2913,7 @@
         "S2.3",
         "P8.2"
       ],
-      "disposition": "paper_correspondence_only",
+      "disposition": "native_parse_pass_unverified",
       "basis": "Fixed selection applies. No negotiation claim.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-17",
@@ -2713,14 +2926,22 @@
         "campaign.json#/source_review/functional_traces/0",
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/source_key/P",
-        "campaign.json#/design_review/source_key/K"
+        "campaign.json#/design_review/source_key/K",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The hosted native parser accepted this exact input. No reachability, non-vacuity, well-formedness or proof verdict follows.",
       "residual_gap": "No accepted product proof of profile binding across the configured variants.",
       "proof_status": "unverified",
-      "model_hash": null,
-      "lemma_id": null
+      "model_hash": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "lemma_id": "kex_initiator_agreement",
+      "lemma_ids": [
+        "kex_initiator_agreement",
+        "kex_responder_agreement"
+      ],
+      "model_scope": "key_exchange_only"
     },
     {
       "property_id": "FP-18",
@@ -2732,7 +2953,7 @@
         "S5.4",
         "P5.1"
       ],
-      "disposition": "paper_correspondence_only",
+      "disposition": "native_parse_pass_unverified",
       "basis": "No independent implementation-level disposition.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-18",
@@ -2745,14 +2966,22 @@
         "campaign.json#/source_review/functional_traces/1",
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/source_key/P",
-        "campaign.json#/design_review/source_key/W"
+        "campaign.json#/design_review/source_key/W",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The hosted native parser accepted this exact input. No reachability, non-vacuity, well-formedness or proof verdict follows.",
       "residual_gap": "No accepted isolation proof for the implemented session boundary.",
       "proof_status": "unverified",
-      "model_hash": null,
-      "lemma_id": null
+      "model_hash": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "lemma_id": "kex_unique_completion",
+      "lemma_ids": [
+        "kex_unique_completion",
+        "kex_session_isolation"
+      ],
+      "model_scope": "key_exchange_only"
     },
     {
       "property_id": "FP-19",
@@ -2765,7 +2994,7 @@
         "S5.2–5.3",
         "P1.4"
       ],
-      "disposition": "paper_correspondence_only",
+      "disposition": "native_parse_pass_unverified",
       "basis": "External recovery is caller-owned.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-19",
@@ -2779,14 +3008,22 @@
         "campaign.json#/source_review/functional_traces/0",
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/source_key/P",
-        "campaign.json#/design_review/source_key/E"
+        "campaign.json#/design_review/source_key/E",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The hosted native parser accepted this exact input. No reachability, non-vacuity, well-formedness or proof verdict follows.",
       "residual_gap": "No accepted proof for the native credential-exposure boundary.",
       "proof_status": "unverified",
-      "model_hash": null,
-      "lemma_id": null
+      "model_hash": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "lemma_id": "kex_channel_secrecy",
+      "lemma_ids": [
+        "kex_exposure_order_reachable",
+        "kex_channel_secrecy"
+      ],
+      "model_scope": "key_exchange_only"
     },
     {
       "property_id": "FP-20",
@@ -2799,7 +3036,7 @@
         "S5.7",
         "S7.8"
       ],
-      "disposition": "paper_correspondence_only",
+      "disposition": "native_parse_pass_unverified",
       "basis": "Retain the documented lifecycle assumptions.",
       "analytical_disposition": "rejected",
       "requirement_id": "QRCS-PSAAS-1.0 §6.1 FP-20",
@@ -2814,22 +3051,30 @@
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/source_key/D",
         "campaign.json#/design_review/source_key/T",
-        "campaign.json#/design_review/conditional_derivation"
+        "campaign.json#/design_review/conditional_derivation",
+        "campaign.json#/design_review/tamarin",
+        "campaign.json#/design_review/tamarin/validation",
+        "campaign.json#/design_review/tamarin/validation/hosted_receipt"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The current paper supersedes earlier descriptions. No product proof transfers from the PA-00 controls.",
+      "change_impact": "The hosted native parser accepted this exact input. No reachability, non-vacuity, well-formedness or proof verdict follows.",
       "residual_gap": "No accepted lifecycle proof corresponding to the implemented key and nonce state.",
       "proof_status": "unverified",
-      "model_hash": null,
-      "lemma_id": null
+      "model_hash": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce",
+      "lemma_id": "kex_confirmation_pair_unique",
+      "lemma_ids": [
+        "kex_confirmation_pair_unique"
+      ],
+      "model_scope": "key_exchange_only"
     }
   ],
   "decision_key": {
-    "basis_commit": "e9472bda97b89d8bd14b38f9a61b8a0b88a29ccc",
+    "basis_commit": "a1ae86908cd09679c82fb40992ed19437d048b55",
     "standard": "QRCS-PSAAS-1.1 §4 retains the QRCS-PSAAS-1.0 catalogue identifiers.",
     "evidence_ids": "Use the individual row. Group lists are combined indexes. Section references use S and P. D identifiers refer to engineering decisions. Expanded objective, threat and native test IDs resolve through the reference key. Functional claims and hosted receipts resolve in claims.json and artifacts.json. Paths are relative to Assurance.",
     "disposition": "Describes the contribution of the retained material. The decision on sufficiency is analytical_disposition. Only that decision can confer scoped acceptance.",
     "correspondence": "Functional traces identify documented implementation locations. A paper section, source location, engineering change, objective or synthetic control does not establish a product proof or a group result.",
-    "formal": "Each FP entry records the current source context of the existing paper objective. Model and proof identifiers remain unknown where no product record exists. The manually derived ordinary path supplies no machine-verified non-vacuity or proof credit."
+    "formal": "The native receipt identifies the exact input and the printed declarations. lemma_id and lemma_ids map each applicable KEX portion to the registered formulae. FP-15 stays outside the model. All proof verdicts remain unverified.",
+    "manual": "The current dispositions distinguish an actual scoped decision from completion of a manual reading. See campaign.json#/source_review/manual_assessment. Historical receipt checks retain their original basis. No risk or release authority is implied."
   }
 }

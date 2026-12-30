@@ -48,7 +48,7 @@
  * Written by: John G. Underhill
  * Contact: contact@qrcscorp.ca
  */
-
+/*! \def DKTP_KEX_H \brief Include guard for kex.h. */
 #ifndef DKTP_KEX_H
 #define DKTP_KEX_H
 

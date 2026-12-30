@@ -48,7 +48,7 @@
  * Written by: John G. Underhill
  * Contact: contact@qrcscorp.ca
  */
-
+/*! \def DKTP_CLIENT_H \brief Include guard for client.h. */
 #ifndef DKTP_CLIENT_H
 #define DKTP_CLIENT_H
 

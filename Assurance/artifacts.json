@@ -169,6 +169,64 @@
       "github_artifact_id": 16849973569,
       "archive_sha256": "26e77503c3990af92497066f1490acc134981b94e6526984aa1e367971af6897",
       "member": "pq-results.json"
+    },
+    {
+      "artifact_id": "dktp-kex-parser-163005620067",
+      "path": "Components/DKTP/Results/Archives/hosted-163005620067.zip",
+      "sha256": "385d241e5bfe4f1a9928236f175cb66dd3b5f61e428f6790e6d5d82493b4ec32",
+      "bytes": 9732,
+      "media_type": "application/zip",
+      "retention": "Verbatim hosted ZIP. Native parsing only.",
+      "source_url": "https://github.com/QRCS-CORP/DKTP/actions/runs/52672109736/job/163005620067",
+      "github_artifact_id": 18208681242,
+      "archive_sha256": "385d241e5bfe4f1a9928236f175cb66dd3b5f61e428f6790e6d5d82493b4ec32",
+      "members": [
+        {
+          "path": "DKTP_KEX.spthy",
+          "bytes": 13597,
+          "sha256": "20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce"
+        },
+        {
+          "path": "binaries.sha256",
+          "bytes": 231,
+          "sha256": "60bbd07d22ecedd2bdb0896c8c42886fad7ece2295c2db1ae4e0437d12645c47"
+        },
+        {
+          "path": "command.txt",
+          "bytes": 43,
+          "sha256": "97faf744be7dcc5a61f27242fba190405927cbce71dc2b5e5ab50b4d1df6d7c9"
+        },
+        {
+          "path": "exit-code.txt",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "path": "identity.txt",
+          "bytes": 55,
+          "sha256": "56cdfda76e4a8e5f5195cf2ed1e9ef76b6dc131a639f8f2ef66b44736994349a"
+        },
+        {
+          "path": "parsed.txt",
+          "bytes": 18070,
+          "sha256": "2ba62ab178b84b8de3e07d0b680b56fdddc206fed5b4f06c6ee52c60ba6af7b1"
+        },
+        {
+          "path": "parser.stderr",
+          "bytes": 32,
+          "sha256": "0e78889455c7f0f044c902965566dda5ef626e995cca1bfdd91cc13a83b7cd60"
+        },
+        {
+          "path": "streams.sha256",
+          "bytes": 238,
+          "sha256": "6a74f15c8c39f6f2cf5c3666487e5de6b78f9b78e472b29c176dffa7191161d1"
+        },
+        {
+          "path": "tools.sha256",
+          "bytes": 165,
+          "sha256": "5fe16293b6c4e9181f442e0d4f89bd27634259799c913755a7e637863dca5d42"
+        }
+      ]
     }
   ],
   "path_base": "Assurance/"

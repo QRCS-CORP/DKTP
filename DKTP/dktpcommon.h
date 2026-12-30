@@ -48,7 +48,7 @@
  * Written by: John G. Underhill
  * Contact: contact@qrcscorp.ca
  */
-
+/*! \def DKTP_MASTER_COMMON_H \brief Include guard for dktpcommon.h. */
 #ifndef DKTP_MASTER_COMMON_H
 #define DKTP_MASTER_COMMON_H
 
