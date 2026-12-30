@@ -1,0 +1,86 @@
+name: DKTP PA-02 native parser only
+on:
+  push:
+    branches: ['assurance/dktp-pa02-parse-20ea3136']
+    paths: ['Assurance/Components/DKTP/Formal/Tamarin/DKTP_KEX.spthy']
+permissions:
+  contents: read
+jobs:
+  parse:
+    if: github.run_attempt == 1 && startsWith(github.event.head_commit.message, 'DKTP-PA-02 parse DKTP_KEX 20ea3136 only')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      THEORY: Assurance/Components/DKTP/Formal/Tamarin/DKTP_KEX.spthy
+      INPUT_SHA: 20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /${{ env.THEORY }}
+      - name: Pin input and parser toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence kit/maude kit/tamarin
+          echo "$INPUT_SHA  $THEORY" | sha256sum -c -
+          cp "$THEORY" evidence/DKTP_KEX.spthy
+          echo "$GITHUB_SHA $GITHUB_RUN_ID $GITHUB_RUN_ATTEMPT" > evidence/identity.txt
+          curl --fail --location --retry 3 -o kit/tamarin.tar.gz https://github.com/tamarin-prover/tamarin-prover/releases/download/1.12.0/tamarin-prover-1.12.0-linux64-ubuntu.tar.gz
+          curl --fail --location --retry 3 -o kit/maude.zip https://github.com/maude-lang/Maude/releases/download/Maude3.5.1/Maude-3.5.1-linux-x86_64.zip
+          echo '201be06f469e47cff554df6ca93db8366fc2c69d70c61fcbd1370a1074b469c6  kit/tamarin.tar.gz' > evidence/tools.sha256
+          echo '72ed1ca87e3b3d0dfc6ee1436baf154bf04c45ff97d521bec040c5e8dfc8f92c  kit/maude.zip' >> evidence/tools.sha256
+          sha256sum -c evidence/tools.sha256
+          tar -xzf kit/tamarin.tar.gz -C kit/tamarin
+          unzip -q kit/maude.zip -d kit/maude
+          tamarin=$(find "$PWD/kit/tamarin" -type f -name tamarin-prover -print -quit)
+          maude=$(find "$PWD/kit/maude" -type f -name maude -print -quit)
+          test -n "$tamarin" && test -n "$maude"
+          chmod +x "$tamarin" "$maude"
+          echo "TAMARIN=$tamarin" >> "$GITHUB_ENV"
+          echo "MAUDE_LIB=$(dirname "$maude")" >> "$GITHUB_ENV"
+          dirname "$maude" >> "$GITHUB_PATH"
+          sha256sum "$tamarin" "$maude" | tee evidence/binaries.sha256
+      - name: Parse the single pinned input and retain both streams
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd evidence
+          echo "$INPUT_SHA  DKTP_KEX.spthy" | sha256sum -c -
+          echo 'tamarin-prover --parse-only DKTP_KEX.spthy' | tee command.txt
+          code=0
+          timeout 120s "$TAMARIN" --parse-only DKTP_KEX.spthy > parsed.txt 2> parser.stderr || code=$?
+          echo "$code" | tee exit-code.txt
+          cat parser.stderr
+          sha256sum DKTP_KEX.spthy parsed.txt parser.stderr | tee streams.sha256
+          if [ "$code" -ne 0 ]; then
+            head -c 2000 parsed.txt
+            exit "$code"
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          source = Path("DKTP_KEX.spthy").read_text()
+          output = Path("parsed.txt").read_text()
+          if not re.search(r'\btheory\s+DKTP_KEX\b', output):
+              raise SystemExit("Missing theory in native output")
+          for kind, count in (("rule", 11), ("restriction", 1), ("lemma", 9)):
+              names = re.findall(r"^" + kind + r"\s+(\w+):", source, re.M)
+              if len(set(names)) != count:
+                  raise SystemExit("Input inventory differs for " + kind)
+              for name in names:
+                  if not re.search(r"\b" + name + r"\b", output):
+                      raise SystemExit("Inspect native output for " + name)
+              print(kind, len(names), *names)
+          print("DKTP_KEX native parse completed. No proof execution.")
+          PY
+      - name: Preserve parser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DKTP-PA-02-native-parse-${{ github.run_id }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
