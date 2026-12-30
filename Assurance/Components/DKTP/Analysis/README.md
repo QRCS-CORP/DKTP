@@ -29,16 +29,18 @@ The two incomplete profiles account for 18 historical groups without a completed
 
 ## PA-02 review decisions
 
-The [individual decisions](../../../applicability.json) cover the evidence available at [revision R8](https://github.com/QRCS-CORP/DKTP/tree/a1ae86908cd09679c82fb40992ed19437d048b55/Assurance) and the source and artifact comparisons below. Each entry identifies the evidence, its applicability to the audited revision and any remaining gap. A rejected submission means the evidence is insufficient for the claim. All recorded test results retain their original verdicts.
+The [applicability register](../../../applicability.json) reconciles the evidence retained at [f3d4d45](https://github.com/QRCS-CORP/DKTP/tree/f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae/Assurance). **30 of 70 criteria support a limited conclusion.** Seven already had credit. The additional 23 comprise one recovery contract, eight design correspondences, 13 source observations and one profile-import result. The [campaign register](../../../campaign.json) identifies the prior decisions and the added scope under `evidence_decisions.reconciliation`.
+
+Each scoped decision applies only to the named observation. A gap can remain within the same criterion. The remaining 40 submissions supply insufficient evidence for credit. No criterion was removed, no measured result changed and no test or proof ran during this reconciliation.
 
 | Review area | Scoped acceptance | Insufficient evidence | Decision |
 |---|---:|---:|---|
-| Threat model | 3 | 6 | TM-01 and TM-02 establish the documented asset inventory and trust boundaries. TM-09 covers objectives, prerequisites and exclusions. |
-| Design | 0 | 11 | The [profile, framing and identity comparisons](../Design/README.md) stand. Broader design acceptance remains blocked. |
-| Production source | 2 | 13 | SR-12 covers the listed comparison and diagnostic contracts. SR-15 covers the approved guard documentation and six existing alias exceptions. |
-| Protocol test groups | 2 | 13 | AT-01 covers measured lifecycle and size cases. AT-13 covers the native credential contract. |
+| Threat model | 4 | 5 | TM-01, TM-02 and TM-09 retain their prior scope. TM-08 identifies who withholds an uncertain pair and coordinates recovery. Durable rollback and restart behavior remain open. |
+| Design | 8 | 3 | DR-01 through DR-06, DR-09 and DR-11 cover the [documented mappings](../Design/README.md), ordinary exchange, local handoff and individual allocation bounds. Update recovery, combined freshness and composition remain open under DR-07, DR-08 and DR-10. |
+| Production source | 15 | 0 | Each category supports a specific source observation. Complete path coverage, compiled behavior and independent security sign-off remain open. |
+| Protocol test groups | 3 | 12 | AT-01 covers measured cases. AT-06 covers profile mismatches at credential import only. AT-13 covers the native validation and recovery contract. |
 | Formal properties | 0 | 20 | The [paper](../../../../Documentation/dktp_formal.pdf) supplies conditional arguments. The [key-exchange theory](../Formal/Tamarin/DKTP_KEX.spthy) passed native parsing. All proof obligations remain open. |
-| **Total** | **7** | **63** | **All 70 evidence decisions are recorded. Full PA-02 acceptance is blocked.** |
+| **Total** | **30** | **40** | **All 70 decisions are recorded. Full PA-02 acceptance remains blocked.** |
 
 The [engineering record](../../../campaign.json) retains 13 public or shared decisions. Ten have 52 earlier citations across 20 finding and file pairs. Seven native files changed after that review. The two unchanged logger files have no direct citation in this subset. The other three decisions address native configuration policy, dependency identity and snapshot integrity. D07 retains the deployment sizing limitation. D16 accepts an exact checkout only for the pinned native Linux job.
 
@@ -61,7 +63,9 @@ The [original H-10 archive](../../../Toolchain/Archives/17741393680.zip) and the
 
 ## Manual source assessment
 
-The internal review covered the nine production files at `894eed4b`. The historical input digests retain that revision. The SR-15 record supplies both the audited and revised header digests. The [campaign register](../../../campaign.json) records source lines, conclusions and limits for all 15 categories under `source_review.manual_assessment`. A separate reading checked the cross-file conclusions against the source. These decisions concern the public native implementation. The source decisions below supplement the original receipt review. Historical measurements retain their original scope.
+The retained review covers all nine production files, 100 function definitions and 58 header declarations. Fifty-seven declarations have matching definitions. The external logger test accounts for the other declaration. The [manual assessment](../../../campaign.json) cites 129 ranges across 64 file and category pairs. Seven challenge conclusions distinguish ordinary source behavior from exceptional paths and deployment assumptions.
+
+All 158 name and line references still resolve. Six files match the audited revision directly. Only the three documented SR-15 header comments differ in the other files. The earlier receipt search describes what was available before this manual assessment. The current decisions credit the cited contracts and retain the limits on full security acceptance.
 
 | Source categories | Conclusion and boundary |
 |---|---|
@@ -118,7 +122,7 @@ TM-01 and TM-02 cover the documented public native boundary in [specification 1.
 | Transport, metadata and plaintext | TCP supplies bytes. Framing uses a visible type, length, sequence and UTC time. A successful checked transform precedes application delivery. The receive callback borrows its buffer until return. | Clock quality, availability, traffic observability and application authorization are deployment concerns. The application owns any retained plaintext or metadata, including log files. |
 | State after completion | The owner receives a local in-memory update at the successful join boundary. Explicit erase and disposal calls cover the named native objects. | The owner protects backups, coordinates persistence, revocation and rollback policy, and withholds an uncertain pair until recovery or replacement. Local success cannot attest remote persistence. |
 
-The dependency comparison covers the pinned Linux source. Other root builds that track a moving checkout retain their original identity limits. The decisions accept the asset inventory and allocation of responsibilities only.
+The dependency comparison covers the pinned Linux source. Other root builds that track a moving checkout retain their original identity limits. The asset and trust decisions cover the inventory and allocation of responsibilities only.
 
 ### Frame and credential identities
 
@@ -178,6 +182,6 @@ The constructive path supports the paper’s ordinary functional flow. No native
 | Platforms and interoperability | The 648 recorded accelerated compile commands match the three historical Linux flag sets. Both McEliece executables passed in the [pinned Linux job](https://github.com/QRCS-CORP/DKTP/actions/runs/52224638485/job/161498310471) with an 8192 KiB shell stack limit. Target margins remain unmeasured. Windows, macOS ARM64 and the root Ubuntu job cover the default profile. Earlier independent-process records use older inputs. The current [loopback fixture](../../../../Tests/README.md#test-coverage) uses one process. The current separate-process fixture has no runtime verdict for either address family. |
 | Shared capabilities and QSC | The [recorded controls](../../../Toolchain/README.md#reuse-and-closure) retain their original scope. H-09 lacks a confirmed backend. H-10 covers a synthetic control. The four functional jobs agree on 181 QSC source names. Only the Linux native job verifies its checkout. An earlier [QSC offline run](https://github.com/QRCS-CORP/QSC/actions/runs/49474615679) matches all 25 selected ML-KEM and ML-DSA files, including the three differences from the component baselines. The [comparison](../../../dependency-map.json) also covers the single editorial SLH-DSA difference. The [Ubuntu](../Results/Archives/qsc-152303219695-pq-results.json) and [Windows](../Results/Archives/qsc-152303219536-pq-results.json) records establish offline functional results only. The [consolidated record](../Results/Archives/qsc-49474615679-consolidated.json) retains its coverage limits. The RCS reference has matching source and restricted scope. The QSC catalogue defers the dedicated Classic McEliece campaign. |
 
-The [credential](../Results/Tests/QSA-DKTP-CORE-004.json) and [profile](../Results/Tests/QSA-DKTP-CORE-005.json) groups each passed 28 times in the archived matrix. The application remains responsible for durable storage, rollback prevention and recovery.
+The [credential](../Results/Tests/QSA-DKTP-CORE-004.json) and [profile](../Results/Tests/QSA-DKTP-CORE-005.json) groups each passed 28 times. The [four original logs](../Results/Archives/core-release-logs.zip) record both import APIs rejecting all six other identifiers for each profile. AT-06 and AT-13 share these profile records. They are included in the original 252 group results. No peer identity, role mismatch or live negotiation verdict follows. Storage, rollback prevention and recovery remain application responsibilities.
 
-The [AT-15 fixture](../Runners/endpoint.c) compiled and linked against pinned QSC. Its [manual workflow](../../../../.github/workflows/assurance-pa02-endpoint.yml) has no execution verdict. The [campaign register](../../../campaign.json) fixes the residual scope at this one job with two address families. All 13 remaining mandatory headings lack full acceptance. Five carry partial credit and eight have insufficient evidence for the heading. None authorizes dispatch. Public and private execution remain deferred.
+The [AT-15 fixture](../Runners/endpoint.c) compiled and linked against pinned QSC. Its [manual workflow](../../../../.github/workflows/assurance-pa02-endpoint.yml) has no execution verdict. The [campaign register](../../../campaign.json) fixes the residual scope at this one job with two address families. All 13 remaining mandatory headings lack full acceptance. Six have partial credit and seven have insufficient evidence. The headings overlap the 70 criteria and do not define a test count. None authorizes dispatch. Public and private execution remain deferred.

@@ -5,7 +5,7 @@
   "publication_status": "consolidated_scoped_evidence_published",
   "path_base": "Assurance/",
   "source_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
-  "reconciled_repository_commit": "e9472bda97b89d8bd14b38f9a61b8a0b88a29ccc",
+  "reconciled_repository_commit": "f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae",
   "components": [
     {
       "id": "DKTP",
@@ -89,18 +89,32 @@
     "native_parser": "pass",
     "model_syntax": "native_parse_accepted",
     "scoped_source_criteria": [
+      "SR-01",
+      "SR-02",
+      "SR-03",
+      "SR-04",
+      "SR-05",
+      "SR-06",
+      "SR-07",
+      "SR-08",
+      "SR-09",
+      "SR-10",
+      "SR-11",
       "SR-12",
+      "SR-13",
+      "SR-14",
       "SR-15"
     ],
     "product_proof_execution": "not_run",
-    "native_parser_receipt": "campaign.json#/design_review/tamarin/validation/hosted_receipt"
+    "native_parser_receipt": "campaign.json#/design_review/tamarin/validation/hosted_receipt",
+    "retained_evidence_reconciliation": "campaign.json#/evidence_decisions/reconciliation"
   },
   "supersedes": "DKTP-ASSURANCE-20261228-R7",
   "publication_date": "2026-12-28",
   "campaign_register": "campaign.json",
   "standard": "QRCS-PSAAS-1.1",
   "full_public_qualification": "blocked",
-  "acceptance_scope": "Recorded public native DKTP results, documented operating objectives, asset and trust boundaries, and the native credential validation and recovery contract. SR-12 receives scoped credit for the listed comparison and diagnostic contracts. SR-15 is resolved for the three guard descriptions and six approved legacy aliases. The exception covers their existing definitions across seven profiles only. Enforcement in deployments, persistent storage, commercial SDKs and gateways are excluded.",
+  "acceptance_scope": "Public native DKTP only. Credit covers the documented trust and recovery boundaries, eight limited design correspondences, the named source contracts and the retained portions of AT-01, AT-06 and AT-13. No deployment, sustained-service, SDK, formal or release acceptance.",
   "historical_metric_scope": {
     "functional_group_executions": "Historical archive reconciled at 9586b3a37c9040e015f8496d38576f38588ac9d6",
     "hosted_ctest_executions": "Original hosted campaign at 99cea0d066253b541ef4b0f7c78a67d5b955fc14",
@@ -119,7 +133,8 @@
   "candidate": {
     "date": "2026-12-29",
     "base_commit": "a1ae86908cd09679c82fb40992ed19437d048b55",
-    "status": "unpublished",
-    "scope": "Approved SR-15 documentation and legacy naming decisions and the single hosted parser receipt. Prior publication fields identify the retained edition. No change to proof or dispatch status."
+    "status": "integrated",
+    "scope": "The prior SR-15 and native parser supplement was integrated on public main. The catalogue publication fields identify the earlier R8 edition. This records integration of the evidence only.",
+    "integrated_commit": "f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae"
   }
 }

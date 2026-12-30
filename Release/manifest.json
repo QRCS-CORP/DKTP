@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "DKTP-source-2026.12.29.3",
+  "version": "DKTP-source-2026.12.29.4",
   "repository": "https://github.com/QRCS-CORP/DKTP",
   "classification": "public research and evaluation source",
   "audit_parent_commit": "47892be038c125136ff1e5289b71de796a471f18",
@@ -49,7 +49,7 @@
       }
     }
   ],
-  "payload_sha256": "7ce364703fa73d272928187796dfd97549514f30c1ca8a0f5c9dcae662738e2d",
+  "payload_sha256": "6f849c8247612b057e7f9feca723a4ef057da4dba463650b3fde396708dfb6b7",
   "payload_entries": 180,
   "payload_scope": "SHA-256 of the UTF-8 SHA256SUMS.txt lines outside Release/ in canonical path order including LF endings.",
   "inventory": "Release/SHA256SUMS.txt",
@@ -151,7 +151,7 @@
   "assurance_publication": {
     "date": "2026-12-29",
     "audited_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
-    "previous_inventory": "DKTP-source-2026.12.28.8",
-    "scope": "PA-02 candidate. SR-12 covers the listed source contracts. SR-15 is resolved for the three guard descriptions and six approved legacy aliases. The exception covers their existing definitions across seven profiles only. One hosted parser operation succeeded. Previous measurements remain bound to their original inputs. Proof execution and AT-15 remain deferred. No release authorization."
+    "previous_inventory": "DKTP-source-2026.12.29.3",
+    "scope": "Retained PA-02 evidence at f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae. The reconciliation changes only assurance records and inventory metadata. No source, measurement, proof, dispatch or release decision changed."
   }
 }

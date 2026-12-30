@@ -18,7 +18,7 @@
     "manual_implementation_review": "complete_with_scope_limits",
     "product_model": "native_parse_pass_proofs_deferred",
     "technical_acceptance": "blocked",
-    "sr15": "resolved_in_candidate"
+    "sr15": "integrated_scoped_accepted"
   },
   "baseline": {
     "public_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
@@ -1154,14 +1154,14 @@
       "diagnostic_review": "unresolved"
     }
   ],
-  "counting": "One CTest entry per tested executable in its job. Three analysis uploads are counted separately. Seven native library builds are build outputs. No test count is inferred from an upload, build or control. This supplement contains one parser invocation, zero product tests and zero proofs. Its identity is recorded only in design_review.tamarin.validation.hosted_receipt. The original jobs array and residual manifest are unchanged.",
+  "counting": "One CTest entry per tested executable in its job. Three analysis uploads are counted separately. Seven native library builds are build outputs. No test count is inferred from an upload, build or control. The previously integrated supplement accounts for the one parser invocation in new_executions. This reconciliation adds zero executions. Its identity is recorded only in design_review.tamarin.validation.hosted_receipt. The original jobs array and residual manifest are unchanged.",
   "acceptance": {
     "disposition": "scoped_accepted",
-    "basis": "Scope covers the native asset and trust inventory, published operating objectives, measured functional cases and native credential contract. The conditional derivation is supporting evidence. No risk waiver or full qualification decision. SR-12 receives scoped credit for the listed comparison and diagnostic contracts. SR-15 is resolved for the three guard descriptions and six approved legacy aliases. The exception covers their existing definitions across seven profiles only.",
+    "basis": "Use the observation, exclusions and residual gap in each applicability row together. A direct match to a recorded contract or measured result can support that part of a criterion. Objectives, assumptions and capability controls alone do not qualify a product property.",
     "full_public_qualification": "blocked",
     "full_acceptance_authority": null,
     "full_acceptance_date": null,
-    "scope": "Recorded public native DKTP results, documented operating objectives, asset and trust boundaries, and the native credential validation and recovery contract. SR-12 receives scoped credit for the listed comparison and diagnostic contracts. SR-15 is resolved for the three guard descriptions and six approved legacy aliases. The exception covers their existing definitions across seven profiles only. Enforcement in deployments, persistent storage, commercial SDKs and gateways are excluded.",
+    "scope": "Public native DKTP only. Credit covers the documented trust and recovery boundaries, eight limited design correspondences, the named source contracts and the retained portions of AT-01, AT-06 and AT-13. No deployment, sustained-service, SDK, formal or release acceptance.",
     "remaining_requirements": [
       "Extended platform qualification",
       "ASan/UBSan and leak detection",
@@ -1179,15 +1179,38 @@
     ],
     "private_execution": "deferred",
     "commercial_release_authorized": false,
-    "interpretation": "Five of the 13 remaining mandatory headings have scoped credit. Eight submissions remain insufficient for the heading. All 13 remain blocked for full qualification. No dispatch authority is granted.",
+    "interpretation": "30 criteria carry limited credit and 40 have insufficient support. Six of 13 outstanding headings have partial credit and seven have insufficient evidence. All 13 remain blocked for full qualification. These counts overlap. They define no new tests or dispatch authority.",
     "findings": "Preserve the 13 public or shared engineering dispositions. Restrict D07 and D16 to recorded conditions. The historical interruption remains inconclusive. No independent finding closure or risk acceptance is recorded.",
     "criteria_accepted_within_scope": [
       "TM-01",
       "TM-02",
+      "TM-08",
       "TM-09",
+      "DR-01",
+      "DR-02",
+      "DR-03",
+      "DR-04",
+      "DR-05",
+      "DR-06",
+      "DR-09",
+      "DR-11",
+      "SR-01",
+      "SR-02",
+      "SR-03",
+      "SR-04",
+      "SR-05",
+      "SR-06",
+      "SR-07",
+      "SR-08",
+      "SR-09",
+      "SR-10",
+      "SR-11",
       "SR-12",
+      "SR-13",
+      "SR-14",
       "SR-15",
       "AT-01",
+      "AT-06",
       "AT-13"
     ]
   },
@@ -1196,7 +1219,7 @@
   "stage_dispositions": {
     "PA-00": "H-10 replacement controls verified. H-09 retains its original scope and unresolved solver identity.",
     "PA-01": "Retained records classified and original property IDs mapped. QSC inheritance and final configuration coverage remain partial.",
-    "PA-02": "SR-12 covers the listed source contracts. SR-15 is resolved for the three guard descriptions and six approved legacy aliases. The exception covers their existing definitions across seven profiles only. The isolated native parse succeeded. All proof obligations and full technical acceptance remain open.",
+    "PA-02": "The reconciliation of all 70 criteria records 30 scoped decisions. All 15 source categories have bounded review observations. The integrated SR-15 decision is preserved. Full source, design, product proof and readiness gates remain open.",
     "PA-03": "Deferred. No new product execution or infrastructure smoke run.",
     "PA-04": "Existing repairs preserved. Full finding and observation closure is unconfirmed.",
     "PA-05": "Scoped functional and documentary decisions only. Full public qualification remains blocked."
@@ -3186,7 +3209,7 @@
     "profile_table": "All seven wire identifiers agree across specification section 5.1, the native definitions, profile catalogue and release manifest. The historical table discrepancy does not apply to this edition. The configuration field is 36 bytes. Selection is fixed at build time.",
     "framing": "Section 5.7 agrees with the 21-byte header, 60-second tolerance, 65,472-byte application limit and 64-byte tag. The 65,536-byte application body excludes the header.",
     "paper_scope": "The paper and PA-00 controls supplied no DKTP product proof. All nine statements parsed with the native CLI. Their proof status is unchanged.",
-    "decision": "TM-01, TM-02 and TM-09 are supported as the native inventory, trust boundaries and documented objectives. The paper-to-source derivation addresses one successful exchange. It supplies no full DR or FP acceptance.",
+    "decision": "Credit covers four documented threat-model boundaries and eight design correspondences on the stated native paths. The nine parsed statements carry zero proof verdicts. TM-03 through TM-07 and DR-07, DR-08 and DR-10 lack sufficient direct support. Broader portions of the scoped decisions and all 20 formal objectives remain open.",
     "property_reference": "applicability.json",
     "scope_correspondence": {
       "criterion": "TM-09",
@@ -3851,7 +3874,7 @@
   },
   "stage_exit": {
     "accepted": false,
-    "basis": "All 15 source categories have recorded implementation review conclusions. Full category acceptance, design and formal results, qualification coverage and hosted readiness remain unresolved.",
+    "basis": "Review coverage and retained-evidence decisions are recorded. The full acceptance requirements for the 13 headings remain unsatisfied. The AT-15 candidate scope is fixed, with readiness unconfirmed and dispatch withheld.",
     "review_status": {
       "source_and_challenge": "blocked",
       "design_and_formal": "blocked",
@@ -3867,9 +3890,11 @@
       "product_proof_execution": "not_run",
       "local_grammar_and_structure": "complete",
       "native_parser": "pass",
-      "sr15": "scoped_accepted"
+      "sr15": "scoped_accepted",
+      "scoped_source_observations": "complete",
+      "scoped_design_correspondence": "partial"
     },
-    "priority": "Keep AT-15 frozen and proof execution deferred. The parser receipt cannot establish semantic well-formedness or a formal security result.",
+    "priority": "Maintain the AT-15 scope and the deferrals. Preserve the original acceptance thresholds. Limited source or design evidence cannot supply a missing execution or proof verdict.",
     "next_stage": "PA-03",
     "advance_authorized": false
   },
@@ -3879,7 +3904,7 @@
         "Architecture, design and formal correspondence",
         "Production source review"
       ],
-      "decision": "The other 13 source criteria and complete observable equivalence remain open. Native parsing is complete. Design acceptance, non-vacuity, proofs and security acceptance remain open."
+      "decision": "The retained review does not cover all exceptional paths, compiler effects, arbitrary scheduling, platform margins or observable equivalence. Full security sign-off remains open. TM-03 through TM-07 and DR-07, DR-08 and DR-10 lack sufficient direct support. Broader portions of the scoped decisions and all 20 formal objectives remain open."
     },
     {
       "disciplines": [
@@ -3888,7 +3913,7 @@
         "Concurrency and fault handling",
         "Required adversarial groups"
       ],
-      "decision": "Keep completed native observations and engineering decisions. Current integrated diagnostics, the interrupted observation, required group verdicts and concurrent lifecycle and fault dispositions lack accepted records."
+      "decision": "AT-06 adds only the archived credential-import mismatch result. Keep the instrumented interruption inconclusive, and retain earlier diagnostics and upload records without current clearance. The outstanding group, concurrency and fault outcomes remain unverified."
     },
     {
       "disciplines": [
@@ -4056,34 +4081,34 @@
   "stage_status_basis": "Status applies to the current residual work. PA-01 completion covers the public baseline, inventory, classification and identification of missing records. Prior runs, repairs and scoped publication retain their original dispositions. PA-03 execution is deferred.",
   "evidence_decisions": {
     "reviewed_publication": "DKTP-ASSURANCE-20261228-R8",
-    "reviewed_commit": "a1ae86908cd09679c82fb40992ed19437d048b55",
+    "reviewed_commit": "f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae",
     "date": "2026-12-29",
     "register": "applicability.json#/review_dispositions",
     "status": "complete",
     "criteria": 70,
-    "scoped_accepted": 7,
-    "rejected": 63,
+    "scoped_accepted": 30,
+    "rejected": 40,
     "pending": 0,
     "by_family": {
       "TM": {
         "criteria": 9,
-        "scoped_accepted": 3,
-        "rejected": 6
+        "scoped_accepted": 4,
+        "rejected": 5
       },
       "DR": {
         "criteria": 11,
-        "scoped_accepted": 0,
-        "rejected": 11
+        "scoped_accepted": 8,
+        "rejected": 3
       },
       "SR": {
         "criteria": 15,
-        "scoped_accepted": 2,
-        "rejected": 13
+        "scoped_accepted": 15,
+        "rejected": 0
       },
       "AT": {
         "criteria": 15,
-        "scoped_accepted": 2,
-        "rejected": 13
+        "scoped_accepted": 3,
+        "rejected": 12
       },
       "FP": {
         "criteria": 20,
@@ -4091,13 +4116,13 @@
         "rejected": 20
       }
     },
-    "scope": "Sufficiency of retained evidence against the applicable criterion. A rejection means the submitted records do not establish the claim. No test result or engineering decision has been reversed.",
+    "scope": "Internal sufficiency decisions on the retained public evidence. All verdicts remain bound to the measured configurations. A decision on a named observation grants no wider acceptance or risk waiver.",
     "remaining_headings": {
-      "scoped_accepted": 5,
-      "rejected": 8,
+      "scoped_accepted": 6,
+      "rejected": 7,
       "full_acceptance_blocked": 13
     },
-    "source_review_credit": "SR-12 covers the listed source contracts. SR-15 is resolved for the three guard descriptions and six approved legacy aliases. The exception covers their existing definitions across seven profiles only.",
+    "source_review_credit": "All 15 source categories have bounded observations across nine files. SR-12 covers the named comparisons and diagnostics. SR-15 covers the three guard descriptions and the six approved legacy alias exceptions only.",
     "formal_proof_credit": "withheld",
     "authority_decision": null,
     "prior_decisions": "The current asset and trust review adds documentary credit for TM-01 and TM-02. TM-09, AT-01 and AT-13 retain scoped acceptance. AT-09 has a narrower fixture description. All original measurements are unchanged. The R8 register preceded this supplement. The receipt review below reports the original evidence search. Any source credit here comes from the subsequent documented review. SR-15 supersedes the prior convention decision for the approved overlay only. The new parser receipt is distinct from the historical recovery record.",
@@ -4116,6 +4141,105 @@
     },
     "manual_assessment": "campaign.json#/source_review/manual_assessment",
     "formal_input": "campaign.json#/design_review/tamarin",
-    "native_parser_receipt": "campaign.json#/design_review/tamarin/validation/hosted_receipt"
+    "native_parser_receipt": "campaign.json#/design_review/tamarin/validation/hosted_receipt",
+    "reconciliation": {
+      "basis_commit": "f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae",
+      "prior_register": "https://github.com/QRCS-CORP/DKTP/tree/f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae/Assurance/applicability.json",
+      "prior_register_sha256": "1ca6ce859c26c618bdc00814fb798a14175497be4edc1c34e1694c198ef3139b",
+      "prior_campaign_sha256": "4c18599772af378b05baa320b9ec244973533a346938cd31b32a9f69f25b8ad5",
+      "prior_scoped_accepted": [
+        "TM-01",
+        "TM-02",
+        "TM-09",
+        "SR-12",
+        "SR-15",
+        "AT-01",
+        "AT-13"
+      ],
+      "added_scoped_accepted": [
+        "TM-08",
+        "DR-01",
+        "DR-02",
+        "DR-03",
+        "DR-04",
+        "DR-05",
+        "DR-06",
+        "DR-09",
+        "DR-11",
+        "SR-01",
+        "SR-02",
+        "SR-03",
+        "SR-04",
+        "SR-05",
+        "SR-06",
+        "SR-07",
+        "SR-08",
+        "SR-09",
+        "SR-10",
+        "SR-11",
+        "SR-13",
+        "SR-14",
+        "AT-06"
+      ],
+      "full_acceptances_added": 0,
+      "basis": "The original publication and receipt searches remain historical records. This assessment applies the later manual review, its challenge, the integrated SR-15 overlay, ordinary-path correspondence and retained import evidence to the same 70 criteria. No scope reduction, assumed deployment control or threshold change.",
+      "review": "Internal evidence reconciliation. Separate readings challenged the source coverage, documented design correspondences and measurement counts. No independent third-party or authority sign-off.",
+      "source_index": {
+        "baseline": "894eed4bc2163364b3d0cea212e1de3e5427f355",
+        "retained_files": "campaign.json#/source_review/files",
+        "manual_records": "campaign.json#/source_review/manual_assessment/records",
+        "challenge": "campaign.json#/source_review/manual_assessment/challenge",
+        "documented_overlay": "campaign.json#/source_review/manual_assessment/records/SR-15/maintenance",
+        "integrated_at": "f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae",
+        "audit_hashes_unchanged": 6,
+        "documentation_only_headers": [
+          "DKTP/client.h",
+          "DKTP/dktpcommon.h",
+          "DKTP/kex.h"
+        ],
+        "source_files": 9,
+        "function_definitions": 100,
+        "header_declarations": 58,
+        "matching_declarations": 57,
+        "external_declaration": "dktp_logger_test",
+        "file_category_pairs": 64,
+        "cited_ranges": 129,
+        "challenge_resolutions": 7,
+        "basis": "All 158 definition and declaration coordinates resolve to their recorded names. Six files match their audited digests directly. Replacing only the recorded guard comment with the original blank line reconstructs the audited digest of each other file. This ties the manual evidence to the current files without extending binary or runtime credit.",
+        "limit": "The earlier receipt check evaluated the older submission. Complete file-level security sign-off remains withheld. These counts describe review traceability, not code coverage or a claim that every criterion applies to every function."
+      },
+      "profile_import": {
+        "property": "AT-06",
+        "record": "Components/DKTP/Results/Tests/QSA-DKTP-CORE-005.json",
+        "artifact_id": "core-release-logs",
+        "artifact_sha256": "e6bb80be476c40f47d6bb6db3a914ef997dbfb781541b92e01315d58de4ea3ac",
+        "transfer": "campaign.json#/evidence_recovery/credential_contract",
+        "profiles": 7,
+        "historical_linux_configurations": 4,
+        "matched_unique_records": 28,
+        "additional_passes": 0,
+        "method": "Match each historical profile and configuration to the named import group in the four retained transcripts. All 28 execution IDs are present in the 252 original records. The credential-contract comparison covers the group and twelve credential functions. AT-13 cites the same records. No conversion of audited CTest totals to individual groups."
+      },
+      "formal": {
+        "parser_receipt": "campaign.json#/design_review/tamarin/validation/hosted_receipt",
+        "mapped_properties": 19,
+        "outside_model": [
+          "FP-15"
+        ],
+        "parsed_lemmas": 9,
+        "proof_verdicts": 0,
+        "unverified_properties": 20,
+        "decision": "Keep all 20 applicable. A partial mapping is not full correspondence. The parser result, paper and synthetic controls establish no product proof or non-vacuity."
+      },
+      "retained_only": {
+        "new_executions": 0,
+        "repeated_tests": 0,
+        "additional_jobs": 0,
+        "dispatch_authorized": false,
+        "proof_execution": "deferred",
+        "private_execution": "deferred",
+        "scope_sha256": "e5771ebd188341aed95f203185f5314a908a9c7f907f0926aa05db796c1e402e"
+      }
+    }
   }
 }

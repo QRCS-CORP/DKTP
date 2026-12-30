@@ -1,4 +1,4 @@
-6669c237682d076e2982e41d7a7b1c4edb09fb80e7bddb15c9657b2db9dfe881  ./Components/DKTP/Analysis/README.md
+0cc8ce341169adfcab0e2522bfcea2b204633ebd15f7aa503fa4d4b3f369b6eb  ./Components/DKTP/Analysis/README.md
 ad51ba8be5ebf646ab5164ba1f19767d8523cc562d394c3906c1ae01e667f272  ./Components/DKTP/Configurations/profiles.json
 f29cb930ca1ad262412ab5ef8916770b55b3d48acd746f6a0c33053ee877cb87  ./Components/DKTP/Configurations/source-sha256.txt
 39ace121957da4eb72c9fb815d9e05a094d8d0c0e66525f0bf0d9f64e60cc47d  ./Components/DKTP/Design/README.md
@@ -33,7 +33,7 @@ b03b5e53e535e33db62f5028231f3161823e751076fbe7f924a8451f2f9e4e36  ./Components/D
 e361f79c67b563d5616849e0caa92f91edf817e0d0d56d53084140f1c2553883  ./Components/DKTP/Results/Tests/QSA-DKTP-CORE-007.json
 b5a04201247eec6503e9399c713e6670c434b7c3e4ba41b81065eb09e7d04f7a  ./Components/DKTP/Results/Tests/QSA-DKTP-CORE-008.json
 1b873c487fbf2d8b2b762d468d6651785e28a871e25ca7877d4c71397c0f45d8  ./Components/DKTP/Results/Tests/QSA-DKTP-CORE-009.json
-1ca6ce859c26c618bdc00814fb798a14175497be4edc1c34e1694c198ef3139b  ./Components/DKTP/Results/applicability.json
+433d65db3ad1ebe6ec79818c734897bfbcb8faf66c23a4f69cbb92b1ff975762  ./Components/DKTP/Results/applicability.json
 331e0b88898d23c3fbd4841b4a30ee5862e74b4eab2c35912f97a4f403764a84  ./Components/DKTP/Results/artifacts.json
 78641c6c9e36a910baa273d179ac7afb015fa69fbb2b37a01eef52e9aa6a99c6  ./Components/DKTP/Results/claims.json
 882dced7b2cba331be60ea5ace969a92d3b41fe1eea557e5738850d9458eadc5  ./Components/DKTP/Results/coverage.json
@@ -72,9 +72,9 @@ a7594791eb381f6432a0939f59f7cbd377c628964a70b0292c910cb3e8e54a6b  ./Toolchain/Ar
 6ad0c5a1bedb78fa50ccfafd7f97a2ce9e74cdd7336cdae9374f0dfe9f838444  ./Toolchain/archive-verification.json
 d057250a301c8e981616c1e220ee37b7e11aa0f9e48995bf8ecab8695b4c755e  ./Toolchain/hosted-evidence.json
 01ffabf045c3d58baf35f131590c0e1dcde32aa70f4cb25c84944e6051e8eb9a  ./Toolchain/pa00_timing.c
-1ca6ce859c26c618bdc00814fb798a14175497be4edc1c34e1694c198ef3139b  ./applicability.json
+433d65db3ad1ebe6ec79818c734897bfbcb8faf66c23a4f69cbb92b1ff975762  ./applicability.json
 331e0b88898d23c3fbd4841b4a30ee5862e74b4eab2c35912f97a4f403764a84  ./artifacts.json
-4c18599772af378b05baa320b9ec244973533a346938cd31b32a9f69f25b8ad5  ./campaign.json
+12aa238d8cc8ad7179e1b3ac49f3dc5e9ce4eec49b15dce32e39cce76362313f  ./campaign.json
 78641c6c9e36a910baa273d179ac7afb015fa69fbb2b37a01eef52e9aa6a99c6  ./claims.json
 04614a9d40ccf4b0b1de6a1be86a2833e9e499e78fda27d0811cab95291f8af9  ./dependency-map.json
-dde4ce4e92618aab3d51ea2a86b7f744f0f90c9cc2a2284bd35423c78a182cd4  ./index.json
+48520562c1b795d68f4304408e64b6fd5626d76a78147fcaf8dda8b353f928a6  ./index.json

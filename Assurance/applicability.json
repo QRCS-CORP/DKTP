@@ -78,11 +78,11 @@
     {
       "discipline": "Architecture, design and formal correspondence",
       "applicability": "required",
-      "status": "inconclusive",
-      "rationale": "TM-01, TM-02 and TM-09 cover the asset inventory, trust boundaries and objectives. The ordinary path derivation compares the current paper with the public source. The six remaining TM and all DR and FP obligations remain unaccepted. The DKTP native parser receipt confirms that the nine statements parsed. It grants no proof credit.",
+      "status": "partial",
+      "rationale": "Credit covers four documented threat-model boundaries and eight design correspondences on the stated native paths. The nine parsed statements carry zero proof verdicts.",
       "evidence": "Components/DKTP/Design/README.md",
-      "analytical_disposition": "rejected",
-      "residual_gap": "The retained record lacks full threat and design acceptance and product proofs with non-vacuity and implementation correspondence.",
+      "analytical_disposition": "scoped_accepted",
+      "residual_gap": "TM-03 through TM-07 and DR-07, DR-08 and DR-10 lack sufficient direct support. Broader portions of the scoped decisions and all 20 formal objectives remain open.",
       "candidate_job_ids": [],
       "full_acceptance": "blocked"
     },
@@ -103,10 +103,10 @@
       "discipline": "Production source review",
       "applicability": "required",
       "status": "partial",
-      "rationale": "SR-12 covers the listed source contracts. SR-15 is resolved for the three guard descriptions and six approved legacy aliases. The exception covers their existing definitions across seven profiles only.",
+      "rationale": "All 15 source categories have bounded observations across nine files. SR-12 covers the named comparisons and diagnostics. SR-15 covers the three guard descriptions and the six approved legacy alias exceptions only.",
       "evidence": "campaign.json",
       "analytical_disposition": "scoped_accepted",
-      "residual_gap": "The other 13 source criteria and complete observable equivalence remain open.",
+      "residual_gap": "The retained review does not cover all exceptional paths, compiler effects, arbitrary scheduling, platform margins or observable equivalence. Full security sign-off remains open.",
       "candidate_job_ids": [],
       "full_acceptance": "blocked"
     },
@@ -195,9 +195,9 @@
       "applicability": "required",
       "status": "partial",
       "evidence": "Components/DKTP/Results/results.json",
-      "rationale": "Retain AT-01 for measured lifecycle and boundary cases. Accept AT-13 for the native validation and recovery contract. No additional execution credit.",
+      "rationale": "AT-01 covers the original measured cases, AT-06 the profile-import result and AT-13 the native credential contract. AT-06 and AT-13 reuse the same profile records.",
       "analytical_disposition": "scoped_accepted",
-      "residual_gap": "Thirteen AT criteria lack full verdicts. AT-10 belongs to concurrency and fault handling. AT-15 belongs to interoperability. Neither is counted twice.",
+      "residual_gap": "Twelve AT criteria receive no scoped credit. AT-06 still lacks peer and role outcomes. All scoped exclusions remain in force. AT-10 is indexed under concurrency and fault handling and AT-15 under interoperability.",
       "candidate_job_ids": [],
       "full_acceptance": "blocked"
     },
@@ -244,8 +244,7 @@
         "TM-04",
         "TM-05",
         "TM-06",
-        "TM-07",
-        "TM-08"
+        "TM-07"
       ],
       "discipline": "Architecture, design and formal correspondence",
       "evidence_ids": [
@@ -259,7 +258,6 @@
         "DKTP-TM-05",
         "DKTP-TM-06",
         "DKTP-TM-07",
-        "DKTP-TM-08",
         "DKTP-TM-09",
         "DKTP-TM-10",
         "DKTP-TM-11",
@@ -276,20 +274,18 @@
         "S5.7",
         "S6",
         "S8.5",
-        "S8.6",
         "campaign.json#/evidence_recovery/platform_review/linux_stack",
-        "campaign.json#/source_review/delivery_review",
-        "campaign.json#/source_review/functional_traces/3",
         "campaign.json#/source_review/reviewed_capacities",
         "hosted-ctest-161498310471"
       ],
       "reuse": "partial",
-      "residual_obligation": "The remaining exposure, environment, resource and recovery assessments lack full technical acceptance."
+      "residual_obligation": "Network control, joint peer and concurrency assumptions, exposure classes, environment and resource behavior remain insufficiently assessed."
     },
     {
       "property_ids": [
         "TM-01",
         "TM-02",
+        "TM-08",
         "TM-09"
       ],
       "discipline": "Architecture, design and formal correspondence",
@@ -301,6 +297,7 @@
         "DKTP-PA01-C06",
         "DKTP-PA01-C07",
         "DKTP-PA01-C09",
+        "DKTP-TM-08",
         "P1.3–1.4",
         "P1.4",
         "S1.1",
@@ -311,16 +308,53 @@
         "S5.2–5.6",
         "S8.2–8.3",
         "S8.5",
+        "S8.6",
         "campaign.json#/design_review/native_boundary",
         "campaign.json#/design_review/scope_correspondence",
+        "campaign.json#/evidence_recovery/credential_contract/recovery_scope",
         "campaign.json#/source_review/contract_review",
+        "campaign.json#/source_review/delivery_review",
+        "campaign.json#/source_review/delivery_review/native_handoff",
         "campaign.json#/source_review/functional_traces/0",
+        "campaign.json#/source_review/functional_traces/3",
+        "campaign.json#/source_review/manual_assessment/challenge",
+        "campaign.json#/source_review/manual_assessment/records/SR-07",
         "campaign.json#/source_review/qsc_contracts",
         "dependency-map.json#/native_linux"
       ],
       "reuse": "documented_scope_only",
-      "residual_obligation": null,
-      "scope_limit": "Native assets, trust allocation, objectives, exclusions and prerequisites only."
+      "residual_obligation": "Operational enforcement, restart and revocation remain outside the documented boundary.",
+      "scope_limit": "Native assets, trust allocation, recovery duties, objectives and prerequisites only."
+    },
+    {
+      "property_ids": [
+        "DR-07",
+        "DR-08",
+        "DR-10"
+      ],
+      "discipline": "Architecture, design and formal correspondence",
+      "evidence_ids": [
+        "DKTP-DESIGN-01",
+        "DKTP-PA01-C01",
+        "DKTP-PA01-C02",
+        "DKTP-PA01-C04",
+        "DKTP-PA01-C06",
+        "P6.8",
+        "P6.9",
+        "P8.1",
+        "QSA-DKTP-CORE-005",
+        "QSA-DKTP-CORE-008",
+        "QSA-DKTP-CORE-009",
+        "S2.3",
+        "S5.1",
+        "S5.7",
+        "S6.8",
+        "S8.5",
+        "campaign.json#/source_review/functional_traces/2",
+        "dependency-map.json#/profile_reuse"
+      ],
+      "reuse": "partial",
+      "residual_obligation": "Update synchronization and recovery, freshness across sessions and composition assumptions remain unsupported at the requested scope."
     },
     {
       "property_ids": [
@@ -330,10 +364,7 @@
         "DR-04",
         "DR-05",
         "DR-06",
-        "DR-07",
-        "DR-08",
         "DR-09",
-        "DR-10",
         "DR-11"
       ],
       "discipline": "Architecture, design and formal correspondence",
@@ -350,48 +381,59 @@
         "DKTP-PA01-C03",
         "DKTP-PA01-C04",
         "DKTP-PA01-C05",
-        "DKTP-PA01-C06",
         "DKTP-PA01-C07",
         "P2.5",
         "P6.1",
-        "P6.8",
-        "P6.9",
-        "P8.1",
         "P8.2",
         "P8.6",
         "QSA-DKTP-CORE-001",
         "QSA-DKTP-CORE-004",
         "QSA-DKTP-CORE-005",
-        "QSA-DKTP-CORE-008",
-        "QSA-DKTP-CORE-009",
         "S2.3",
         "S2.4",
         "S5.1",
         "S5.2–5.3",
         "S5.7",
         "S6.1–6.7",
-        "S6.8",
         "S7.4–7.6",
         "S8.5",
         "S8.6",
         "campaign.json#/design_review/conditional_derivation",
+        "campaign.json#/design_review/conditional_derivation/assumptions",
+        "campaign.json#/design_review/conditional_derivation/confirmation",
+        "campaign.json#/design_review/conditional_derivation/counter_argument",
+        "campaign.json#/design_review/conditional_derivation/result",
+        "campaign.json#/design_review/conditional_derivation/transcript_lines",
         "campaign.json#/design_review/framing",
         "campaign.json#/design_review/profile_table",
+        "campaign.json#/design_review/source_key/D",
+        "campaign.json#/design_review/source_key/P",
         "campaign.json#/evidence_recovery/credential_contract",
+        "campaign.json#/evidence_recovery/credential_contract/native_scope",
         "campaign.json#/evidence_recovery/platform_review/linux_stack",
         "campaign.json#/source_review/delivery_review",
+        "campaign.json#/source_review/delivery_review/application",
+        "campaign.json#/source_review/delivery_review/native_handoff",
         "campaign.json#/source_review/functional_traces/0",
         "campaign.json#/source_review/functional_traces/1",
-        "campaign.json#/source_review/functional_traces/2",
         "campaign.json#/source_review/functional_traces/3",
+        "campaign.json#/source_review/manual_assessment/challenge",
+        "campaign.json#/source_review/manual_assessment/records/SR-01",
+        "campaign.json#/source_review/manual_assessment/records/SR-05",
+        "campaign.json#/source_review/manual_assessment/records/SR-06",
+        "campaign.json#/source_review/manual_assessment/records/SR-07",
+        "campaign.json#/source_review/manual_assessment/records/SR-08",
+        "campaign.json#/source_review/manual_assessment/records/SR-13",
         "campaign.json#/source_review/message_trace",
         "campaign.json#/source_review/qsc_contracts",
         "campaign.json#/source_review/reviewed_capacities",
+        "campaign.json#/source_review/reviewed_capacities/profiles",
         "dependency-map.json#/profile_reuse",
         "hosted-ctest-161498310471"
       ],
-      "reuse": "partial",
-      "residual_obligation": "The identified contract correspondences leave the complete design and dependency assessment unsupported."
+      "reuse": "documented_scope_only",
+      "residual_obligation": "All listed scope limits and criterion-specific residuals remain in force.",
+      "scope_limit": "Profile and role mapping, ordinary directional parameters, transcript and counter correspondence, credential duties, local handoff and allocation limits."
     },
     {
       "property_ids": [
@@ -406,8 +448,10 @@
         "SR-09",
         "SR-10",
         "SR-11",
+        "SR-12",
         "SR-13",
-        "SR-14"
+        "SR-14",
+        "SR-15"
       ],
       "discipline": "Production source review",
       "evidence_ids": [
@@ -421,6 +465,7 @@
         "D10",
         "D12",
         "D16",
+        "D18",
         "DKTP-HOSTED-FUNC-02",
         "DKTP-PA01-C03",
         "DKTP-PA01-C04",
@@ -429,8 +474,11 @@
         "DKTP-PA01-C07",
         "DKTP-PA01-C08",
         "DKTP-PA01-C09",
+        "DKTP-PA01-C10",
         "DKTP-TM-10",
         "DKTP-TM-11",
+        "DKTP-TM-12",
+        "P8.3",
         "P8.4",
         "QSA-DKTP-CORE-001",
         "QSA-DKTP-CORE-002",
@@ -449,12 +497,14 @@
         "campaign.json#/evidence_recovery/platform_review/linux_stack",
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/delivery_review",
+        "campaign.json#/source_review/documentation_inventory",
         "campaign.json#/source_review/files",
         "campaign.json#/source_review/functional_traces/0",
         "campaign.json#/source_review/functional_traces/1",
         "campaign.json#/source_review/functional_traces/2",
         "campaign.json#/source_review/functional_traces/3",
         "campaign.json#/source_review/functional_traces/4",
+        "campaign.json#/source_review/manual_assessment/challenge",
         "campaign.json#/source_review/manual_assessment/records/SR-01",
         "campaign.json#/source_review/manual_assessment/records/SR-02",
         "campaign.json#/source_review/manual_assessment/records/SR-03",
@@ -466,8 +516,13 @@
         "campaign.json#/source_review/manual_assessment/records/SR-09",
         "campaign.json#/source_review/manual_assessment/records/SR-10",
         "campaign.json#/source_review/manual_assessment/records/SR-11",
+        "campaign.json#/source_review/manual_assessment/records/SR-12",
+        "campaign.json#/source_review/manual_assessment/records/SR-12/contract_matrix",
         "campaign.json#/source_review/manual_assessment/records/SR-13",
         "campaign.json#/source_review/manual_assessment/records/SR-14",
+        "campaign.json#/source_review/manual_assessment/records/SR-15",
+        "campaign.json#/source_review/manual_assessment/records/SR-15/conventions",
+        "campaign.json#/source_review/manual_assessment/records/SR-15/maintenance",
         "campaign.json#/source_review/message_trace",
         "campaign.json#/source_review/qsc_contracts",
         "campaign.json#/source_review/reviewed_capacities",
@@ -475,33 +530,9 @@
         "dependency-map.json#/root_cmake",
         "hosted-ctest-161498310471"
       ],
-      "reuse": "partial",
-      "residual_obligation": "The other 13 source criteria and complete observable equivalence remain open."
-    },
-    {
-      "property_ids": [
-        "SR-12",
-        "SR-15"
-      ],
-      "discipline": "Production source review",
-      "evidence_ids": [
-        "D18",
-        "DKTP-PA01-C10",
-        "DKTP-TM-12",
-        "P8.3",
-        "campaign.json#/source_review/contract_review",
-        "campaign.json#/source_review/documentation_inventory",
-        "campaign.json#/source_review/files",
-        "campaign.json#/source_review/manual_assessment/records/SR-12",
-        "campaign.json#/source_review/manual_assessment/records/SR-12/contract_matrix",
-        "campaign.json#/source_review/manual_assessment/records/SR-15",
-        "campaign.json#/source_review/manual_assessment/records/SR-15/conventions",
-        "campaign.json#/source_review/manual_assessment/records/SR-15/maintenance",
-        "campaign.json#/source_review/qsc_contracts"
-      ],
       "reuse": "documented_scope_only",
-      "residual_obligation": null,
-      "scope_limit": "SR-12 covers the listed source contracts. SR-15 is resolved for the three guard descriptions and six approved legacy aliases. The exception covers their existing definitions across seven profiles only. No timing, binary or general compliance conclusion follows."
+      "residual_obligation": "The retained review does not cover all exceptional paths, compiler effects, arbitrary scheduling, platform margins or observable equivalence. Full security sign-off remains open.",
+      "scope_limit": "All 15 source categories have bounded observations across nine files. SR-12 covers the named comparisons and diagnostics. SR-15 covers the three guard descriptions and the six approved legacy alias exceptions only."
     },
     {
       "property_ids": [
@@ -525,19 +556,36 @@
     },
     {
       "property_ids": [
-        "AT-03",
-        "AT-06"
+        "AT-03"
       ],
       "discipline": "Required adversarial groups",
       "evidence_ids": [
-        "DKTP-PA01-C05",
         "QSA-DKTP-CORE-004",
         "QSA-DKTP-CORE-005",
         "campaign.json#/evidence_recovery/credential_contract",
         "campaign.json#/source_review/functional_traces/0"
       ],
       "reuse": "partial",
-      "residual_obligation": "Credential observations do not settle the authentication, identity and role outcomes."
+      "residual_obligation": "Credential metadata observations do not settle the required authentication and delivery outcomes."
+    },
+    {
+      "property_ids": [
+        "AT-06"
+      ],
+      "discipline": "Required adversarial groups",
+      "evidence_ids": [
+        "DKTP-PA01-C05",
+        "QSA-DKTP-CORE-005",
+        "campaign.json#/evidence_recovery/credential_contract",
+        "campaign.json#/evidence_recovery/credential_contract/matched_function_sha256",
+        "campaign.json#/evidence_recovery/credential_contract/matched_test_sha256/dktptest_profile_isolation",
+        "campaign.json#/evidence_recovery/credential_contract/verdict_scope",
+        "campaign.json#/source_review/functional_traces/0",
+        "core-release-logs"
+      ],
+      "reuse": "full_within_measured_scope",
+      "residual_obligation": "Identity and role mismatch outcomes are outside that group.",
+      "scope_limit": "Credential import only. Peer identity, role mismatch and live wire behavior remain open. The 28 records already contribute to the 252 historical groups and AT-13. No extra execution count."
     },
     {
       "property_ids": [
@@ -1045,9 +1093,9 @@
         "P1.4",
         "S8.5"
       ],
-      "disposition": "scope_mapped",
+      "disposition": "accepted_documented_scope",
       "basis": "Native state handoff applies. Durable rollback policy and reprovisioning belong to the owner.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §3.2 TM-08",
       "rationale": "An uncertain pair must be withheld until common state is verified or the pair is replaced. The application owns storage and revocation.",
       "evidence_ids": [
@@ -1058,11 +1106,17 @@
         "S8.5",
         "campaign.json#/source_review/functional_traces/3",
         "DKTP-DESIGN-01",
-        "campaign.json#/source_review/delivery_review"
+        "campaign.json#/source_review/delivery_review",
+        "campaign.json#/evidence_recovery/credential_contract/recovery_scope",
+        "campaign.json#/source_review/delivery_review/native_handoff",
+        "campaign.json#/source_review/manual_assessment/records/SR-07",
+        "campaign.json#/source_review/manual_assessment/challenge"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The current specification defines the boundary. Historical threats remain context for that boundary.",
-      "residual_gap": "The written recovery rule does not establish the complete restart and divergence assessment."
+      "residual_gap": "The written recovery rule does not establish the complete restart and divergence assessment.",
+      "accepted_observation": "When the pair is uncertain, the owner must withhold it until the endpoints verify common state or obtain replacements. Both local assignments share a success condition after join.",
+      "scope_limit": "Recovery responsibilities only. Local success cannot certify durable peer state, rollback prevention, revocation enforcement or restart behavior."
     },
     {
       "property_id": "TM-09",
@@ -1107,9 +1161,9 @@
         "S2.3",
         "P8.2"
       ],
-      "disposition": "correspondence_only",
+      "disposition": "accepted_documented_scope",
       "basis": "Seven fixed selectors checked. Runtime negotiation and fallback are absent.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §3.3 DR-01",
       "rationale": "Seven wire names match the published selectors. Selection is fixed and the round policy must agree separately.",
       "evidence_ids": [
@@ -1120,11 +1174,15 @@
         "campaign.json#/design_review/profile_table",
         "dependency-map.json#/profile_reuse",
         "DKTP-DESIGN-01",
-        "campaign.json#/source_review/qsc_contracts"
+        "campaign.json#/source_review/qsc_contracts",
+        "campaign.json#/source_review/manual_assessment/records/SR-06",
+        "campaign.json#/source_review/reviewed_capacities"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The December specification and paper govern correspondence. Earlier objectives transfer only as references.",
-      "residual_gap": "Parameter suitability and configuration-specific dependency acceptance remain unsubstantiated."
+      "residual_gap": "Parameter suitability and configuration-specific dependency acceptance remain unsubstantiated.",
+      "accepted_observation": "The seven build selectors correspond to the documented wire identifiers. Selection is fixed. The 36-byte configuration field does not replace the separate round-policy agreement.",
+      "scope_limit": "Configuration correspondence only. Parameter suitability and dependency qualification retain their own limits."
     },
     {
       "property_id": "DR-02",
@@ -1136,9 +1194,9 @@
         "C01",
         "S8.5"
       ],
-      "disposition": "correspondence_only",
+      "disposition": "accepted_documented_scope",
       "basis": "The responder identifier and the provisioned verification key serve distinct roles.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §3.3 DR-02",
       "rationale": "D02 distinguishes the intended responder identifier from selection of the verification key. This settles the documentation question.",
       "evidence_ids": [
@@ -1148,11 +1206,18 @@
         "S8.5",
         "campaign.json#/source_review/functional_traces/1",
         "DKTP-DESIGN-01",
-        "campaign.json#/design_review/conditional_derivation"
+        "campaign.json#/design_review/conditional_derivation",
+        "campaign.json#/source_review/functional_traces/0",
+        "campaign.json#/design_review/source_key/P",
+        "campaign.json#/design_review/conditional_derivation/confirmation",
+        "campaign.json#/source_review/message_trace",
+        "campaign.json#/source_review/manual_assessment/challenge"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The December specification and paper govern correspondence. Earlier objectives transfer only as references.",
-      "residual_gap": "No accepted end-to-end correspondence for identity, role, confirmation and agreement."
+      "residual_gap": "No accepted end-to-end correspondence for identity, role, confirmation and agreement.",
+      "accepted_observation": "The first request names the intended responder. The responder uses the preselected initiator verification key. The ordinary trace distinguishes the responder send from the initiator check.",
+      "scope_limit": "Role and field assignment under reciprocal provisioning. No universal authentication, agreement or delivery verdict."
     },
     {
       "property_id": "DR-03",
@@ -1163,9 +1228,9 @@
         "C03",
         "P2.5"
       ],
-      "disposition": "correspondence_only",
+      "disposition": "accepted_documented_scope",
       "basis": "Retain the model mapping for the two directions.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §3.3 DR-03",
       "rationale": "The current call sites use the same two distinct labels in the same order. The updated first record supplies customization for the reverse direction. The functional derivation establishes matching role parameters only.",
       "evidence_ids": [
@@ -1175,11 +1240,17 @@
         "campaign.json#/source_review/functional_traces/1",
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/conditional_derivation",
-        "campaign.json#/source_review/qsc_contracts"
+        "campaign.json#/source_review/qsc_contracts",
+        "campaign.json#/design_review/conditional_derivation/assumptions",
+        "campaign.json#/design_review/conditional_derivation/result",
+        "campaign.json#/design_review/source_key/D",
+        "campaign.json#/source_review/manual_assessment/records/SR-06"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The December specification and paper govern correspondence. Earlier objectives transfer only as references.",
-      "residual_gap": "The conditional parameter identity does not establish cryptographic independence or full design acceptance."
+      "residual_gap": "The conditional parameter identity does not establish cryptographic independence or full design acceptance.",
+      "accepted_observation": "In the ordinary reciprocal-pair derivation, the two endpoint schedules correspond in complementary transmit and receive order. The review identifies the channel labels, parameter widths and update order.",
+      "scope_limit": "Conditional parameter correspondence requires matching configuration and round policy. It supplies no independence, secrecy or primitive guarantee."
     },
     {
       "property_id": "DR-04",
@@ -1192,9 +1263,9 @@
         "C02",
         "G01"
       ],
-      "disposition": "correspondence_only",
+      "disposition": "accepted_documented_scope",
       "basis": "The independent header vector is scoped to serialization.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §3.3 DR-04",
       "rationale": "The ordinary message and transcript trace checks the header, signed fields, digest updates and complete protected M5 body. The independent vector covers header serialization.",
       "evidence_ids": [
@@ -1207,11 +1278,18 @@
         "campaign.json#/source_review/functional_traces/1",
         "DKTP-DESIGN-01",
         "campaign.json#/source_review/message_trace",
-        "campaign.json#/design_review/conditional_derivation"
+        "campaign.json#/design_review/conditional_derivation",
+        "campaign.json#/design_review/conditional_derivation/transcript_lines",
+        "campaign.json#/design_review/conditional_derivation/confirmation",
+        "campaign.json#/design_review/conditional_derivation/assumptions",
+        "campaign.json#/source_review/manual_assessment/records/SR-01",
+        "campaign.json#/source_review/manual_assessment/challenge"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The December specification and paper govern correspondence. Earlier objectives transfer only as references.",
-      "residual_gap": "Honest prefix equality does not prove full transcript authentication and ordering properties."
+      "residual_gap": "Honest prefix equality does not prove full transcript authentication and ordering properties.",
+      "accepted_observation": "The independent header vector covers 21-byte serialization. The paired transcript locations identify the same ordinary prefixes through the protected fifth message. The sixth message uses that prefix.",
+      "scope_limit": "Only the recorded encoding and ordered ordinary path. No comprehensive transcript authentication or acceptance of other orderings."
     },
     {
       "property_id": "DR-05",
@@ -1223,9 +1301,9 @@
         "C04",
         "S2.4"
       ],
-      "disposition": "correspondence_only",
+      "disposition": "accepted_documented_scope",
       "basis": "Native sequence handling applies. Persistent recovery is application-owned.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §3.3 DR-05",
       "rationale": "At completed handshake turns corresponding counters agree. The first ordinary application header uses 4 without intervening control traffic.",
       "evidence_ids": [
@@ -1234,11 +1312,17 @@
         "DKTP-PA01-C04",
         "S2.4",
         "DKTP-DESIGN-01",
-        "campaign.json#/design_review/conditional_derivation"
+        "campaign.json#/design_review/conditional_derivation",
+        "campaign.json#/design_review/conditional_derivation/counter_argument",
+        "campaign.json#/design_review/conditional_derivation/assumptions",
+        "campaign.json#/source_review/manual_assessment/records/SR-08",
+        "campaign.json#/source_review/manual_assessment/challenge"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The December specification and paper govern correspondence. Earlier objectives transfer only as references.",
-      "residual_gap": "No accepted lifecycle assessment across initialization, exhaustion and restart."
+      "residual_gap": "No accepted lifecycle assessment across initialization, exhaustion and restart.",
+      "accepted_observation": "The six ordinary message headers carry 0, 0, 1, 1, 2, 2. Both counters at each endpoint finish at 3. The next data header uses 4 only when no control intervenes.",
+      "scope_limit": "Successful delivery at corresponding prefixes only. The record does not establish uniqueness across exhaustion, interrupted sends or restart."
     },
     {
       "property_id": "DR-06",
@@ -1251,9 +1335,9 @@
         "G05",
         "S8.5"
       ],
-      "disposition": "correspondence_only",
+      "disposition": "accepted_documented_scope",
       "basis": "Native import and binding apply. External trust issuance is excluded.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §3.3 DR-06",
       "rationale": "The native credential contract covers checked imports and profile metadata. Enrollment and revocation belong to the application.",
       "evidence_ids": [
@@ -1266,11 +1350,16 @@
         "campaign.json#/source_review/functional_traces/0",
         "DKTP-DESIGN-01",
         "campaign.json#/source_review/delivery_review",
-        "campaign.json#/source_review/qsc_contracts"
+        "campaign.json#/source_review/qsc_contracts",
+        "campaign.json#/evidence_recovery/credential_contract/native_scope",
+        "campaign.json#/design_review/source_key/P",
+        "campaign.json#/source_review/manual_assessment/records/SR-05"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The December specification and paper govern correspondence. Earlier objectives transfer only as references.",
-      "residual_gap": "No accepted correspondence across validation, trust decisions and retirement of credentials."
+      "residual_gap": "No accepted correspondence across validation, trust decisions and retirement of credentials.",
+      "accepted_observation": "Checked credential import covers record length and metadata. Pair validation is separate. The caller supplies the trusted reciprocal records and controls durable replacement.",
+      "scope_limit": "Native validation and assignment of trust responsibilities only. No external issuance, authorization, revocation or custody verdict."
     },
     {
       "property_id": "DR-07",
@@ -1342,9 +1431,9 @@
         "C07",
         "S2.4"
       ],
-      "disposition": "correspondence_only",
+      "disposition": "accepted_documented_scope",
       "basis": "The owner retains records following orderly completion. Reconnect remains unmeasured on this fixture.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §3.3 DR-09",
       "rationale": "The checked delivery and join guards are identified across the worker and record layer. Local record handoff and successful peer persistence are distinct.",
       "evidence_ids": [
@@ -1356,11 +1445,17 @@
         "campaign.json#/source_review/functional_traces/3",
         "DKTP-DESIGN-01",
         "campaign.json#/design_review/conditional_derivation",
-        "campaign.json#/source_review/delivery_review"
+        "campaign.json#/source_review/delivery_review",
+        "campaign.json#/source_review/manual_assessment/records/SR-07",
+        "campaign.json#/source_review/delivery_review/application",
+        "campaign.json#/source_review/delivery_review/native_handoff",
+        "campaign.json#/source_review/manual_assessment/challenge"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The December specification and paper govern correspondence. Earlier objectives transfer only as references.",
-      "residual_gap": "The existing records do not settle release ordering, failure atomicity and observable error behavior together."
+      "residual_gap": "The existing records do not settle release ordering, failure atomicity and observable error behavior together.",
+      "accepted_observation": "The worker delivers plaintext only after a successful checked transform. Both caller record writes require the same final success following the worker wait.",
+      "scope_limit": "Assumes valid exclusive records, returning callbacks and a successful join. No unrestricted failure atomicity, error equivalence or durable bilateral commit."
     },
     {
       "property_id": "DR-10",
@@ -1399,9 +1494,9 @@
         "D07",
         "S8.5"
       ],
-      "disposition": "correspondence_only",
+      "disposition": "accepted_documented_scope",
       "basis": "Separate per-target resources from general availability.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §3.3 DR-11",
       "rationale": "Application and control record limits differ. The Linux stack setting is a configuration observation.",
       "evidence_ids": [
@@ -1412,11 +1507,15 @@
         "campaign.json#/evidence_recovery/platform_review/linux_stack",
         "hosted-ctest-161498310471",
         "DKTP-DESIGN-01",
-        "campaign.json#/source_review/reviewed_capacities"
+        "campaign.json#/source_review/reviewed_capacities",
+        "campaign.json#/source_review/manual_assessment/records/SR-13",
+        "campaign.json#/source_review/reviewed_capacities/profiles"
       ],
       "reuse_decision": "inspection",
       "change_impact": "The December specification and paper govern correspondence. Earlier objectives transfer only as references.",
-      "residual_gap": "No accepted assessment of total work, resource bounds and availability limits for the applicable targets."
+      "residual_gap": "No accepted assessment of total work, resource bounds and availability limits for the applicable targets.",
+      "accepted_observation": "The capacity table accounts for separate request and response allocations in all seven profiles. The largest single allocation listed is 1,075,109 bytes.",
+      "scope_limit": "Per-buffer sizing only. The shell stack setting does not establish margins, total cost, rate limits or availability under load. D07 remains conditional."
     },
     {
       "property_id": "SR-01",
@@ -1429,9 +1528,9 @@
         "G02",
         "S5.7"
       ],
-      "disposition": "partial_source_record",
+      "disposition": "accepted_documented_scope",
       "basis": "Retain the public record API disposition.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §4.1 SR-01",
       "rationale": "The checked frame identity holds for permitted lengths, matching field values and disjoint live storage. The six socket reads are distinct from later validation.",
       "evidence_ids": [
@@ -1447,13 +1546,16 @@
         "campaign.json#/source_review/qsc_contracts",
         "campaign.json#/source_review/reviewed_capacities",
         "campaign.json#/design_review/conditional_derivation",
-        "campaign.json#/source_review/manual_assessment/records/SR-01"
+        "campaign.json#/source_review/manual_assessment/records/SR-01",
+        "campaign.json#/source_review/manual_assessment/challenge"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
+      "change_impact": "The recorded source coordinates and function inventory remain applicable. Only three header comments differ from the audited production files. Compiled behavior retains the original evidence limits.",
       "residual_gap": "Complete parsing and validation assurance across all inputs remains open.",
       "manual_review_status": "complete",
-      "manual_review_scope": "supported_within_stated_boundary"
+      "manual_review_scope": "supported_within_stated_boundary",
+      "accepted_observation": "The checked decoder validates the declared span and destination capacity before assigning the packet under the disjoint-storage contract.",
+      "scope_limit": "The generic fallback is size-based. Its success alone cannot authorize a protocol transition. Legacy codecs assume complete storage."
     },
     {
       "property_id": "SR-02",
@@ -1464,9 +1566,9 @@
         "G02",
         "G03"
       ],
-      "disposition": "partial_source_record",
+      "disposition": "accepted_documented_scope",
       "basis": "Existing size observations are scoped to named boundaries.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §4.1 SR-02",
       "rationale": "All seven ordinary handshake allocation pairs cover their message sizes. The application maximum is separate. The UTC comparison guards its 60-second window before addition and subtraction.",
       "evidence_ids": [
@@ -1477,13 +1579,16 @@
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/qsc_contracts",
         "campaign.json#/source_review/reviewed_capacities",
-        "campaign.json#/source_review/manual_assessment/records/SR-02"
+        "campaign.json#/source_review/manual_assessment/records/SR-02",
+        "campaign.json#/source_review/manual_assessment/challenge"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
+      "change_impact": "The recorded source coordinates and function inventory remain applicable. Only three header comments differ from the audited production files. Compiled behavior retains the original evidence limits.",
       "residual_gap": "The size calculations do not establish every integer conversion and arithmetic path.",
       "manual_review_status": "complete",
-      "manual_review_scope": "supported_within_stated_boundary"
+      "manual_review_scope": "supported_within_stated_boundary",
+      "accepted_observation": "The named framing and credential time calculations check their prerequisites before the recorded arithmetic. The seven allocation bounds use the published dimensions.",
+      "scope_limit": "The arithmetic conclusions apply to published dimensions and representable, valid caller lengths. They do not cover every platform conversion or establish unbounded counter safety."
     },
     {
       "property_id": "SR-03",
@@ -1493,9 +1598,9 @@
         "D08",
         "C08"
       ],
-      "disposition": "partial_source_record",
+      "disposition": "accepted_documented_scope",
       "basis": "Retain the storage alignment correction.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §4.1 SR-03",
       "rationale": "The endpoint owns aligned connection storage. The receiver owns scratch and lends the message only until callback return. Scoped copy arguments assume disjoint buffers.",
       "evidence_ids": [
@@ -1505,13 +1610,16 @@
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/qsc_contracts",
         "campaign.json#/source_review/delivery_review",
-        "campaign.json#/source_review/manual_assessment/records/SR-03"
+        "campaign.json#/source_review/manual_assessment/records/SR-03",
+        "campaign.json#/source_review/manual_assessment/challenge"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
+      "change_impact": "The recorded source coordinates and function inventory remain applicable. Only three header comments differ from the audited production files. Compiled behavior retains the original evidence limits.",
       "residual_gap": "All ownership, aliasing and interruption paths are not covered by these assumptions.",
       "manual_review_status": "complete",
-      "manual_review_scope": "supported_within_stated_boundary"
+      "manual_review_scope": "supported_within_stated_boundary",
+      "accepted_observation": "The two driver allocations, borrowed packet views, callback buffer lifetime and paired release operations have identified owners on the cited paths.",
+      "scope_limit": "Requires exclusive credential records, disjoint I/O, valid callbacks that return, and owners that outlive the joined worker. No transferred ownership of the callback message."
     },
     {
       "property_id": "SR-04",
@@ -1523,9 +1631,9 @@
         "G06",
         "S2.4"
       ],
-      "disposition": "partial_source_record",
+      "disposition": "accepted_documented_scope",
       "basis": "Retain the recorded erasure and logging observations.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §4.1 SR-04",
       "rationale": "The review traces session inputs, temporary exchange state, callback buffers, paired handoff and reset. The ledger distinguishes application-owned persistence and logs.",
       "evidence_ids": [
@@ -1538,13 +1646,16 @@
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/qsc_contracts",
         "campaign.json#/source_review/delivery_review",
-        "campaign.json#/source_review/manual_assessment/records/SR-04"
+        "campaign.json#/source_review/manual_assessment/records/SR-04",
+        "campaign.json#/source_review/manual_assessment/challenge"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
+      "change_impact": "The recorded source coordinates and function inventory remain applicable. Only three header comments differ from the audited production files. Compiled behavior retains the original evidence limits.",
       "residual_gap": "Complete lifetime, exceptional-path and compiled erasure evidence remains unconfirmed.",
       "manual_review_status": "complete",
-      "manual_review_scope": "supported_within_stated_boundary"
+      "manual_review_scope": "supported_within_stated_boundary",
+      "accepted_observation": "The named initialization, staging, reset, disposal and logger paths identify the values copied and the explicit cleanup requests.",
+      "scope_limit": "Applies to the named native paths and explicit source erasure requests. Callers control other log text, credential copies and durable replacement. No compiler-level erasure claim."
     },
     {
       "property_id": "SR-05",
@@ -1556,9 +1667,9 @@
         "P8.4",
         "G04"
       ],
-      "disposition": "partial_source_record",
+      "disposition": "accepted_documented_scope",
       "basis": "Dependency records do not settle integrated handling.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §4.1 SR-05",
       "rationale": "The credential generator combines QSC entropy and key generation and clears available records on failure. The successful exchange assumes valid randomness.",
       "evidence_ids": [
@@ -1570,13 +1681,16 @@
         "campaign.json#/source_review/files",
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/qsc_contracts",
-        "campaign.json#/source_review/manual_assessment/records/SR-05"
+        "campaign.json#/source_review/manual_assessment/records/SR-05",
+        "campaign.json#/source_review/manual_assessment/challenge"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
+      "change_impact": "The recorded source coordinates and function inventory remain applicable. Only three header comments differ from the audited production files. Compiled behavior retains the original evidence limits.",
       "residual_gap": "The pinned interface check does not qualify all entropy sources or integrated failure propagation.",
       "manual_review_status": "complete",
-      "manual_review_scope": "supported_within_stated_boundary"
+      "manual_review_scope": "supported_within_stated_boundary",
+      "accepted_observation": "The recorded generation paths check the random-source result and identify the failure indications the caller must observe.",
+      "scope_limit": "Source-level result propagation only. Primitive randomness and operating-system entropy quality remain inherited assumptions."
     },
     {
       "property_id": "SR-06",
@@ -1586,9 +1700,9 @@
         "D10",
         "C03"
       ],
-      "disposition": "partial_source_record",
+      "disposition": "accepted_documented_scope",
       "basis": "Profile policy is documented. Component applicability remains partial.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §4.1 SR-06",
       "rationale": "The pinned source resolves the direct calls and profile aliases. Selected contracts cover signing, derivation order, initialization parameters and transform lengths.",
       "evidence_ids": [
@@ -1600,13 +1714,16 @@
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/qsc_contracts",
         "campaign.json#/design_review/conditional_derivation",
-        "campaign.json#/source_review/manual_assessment/records/SR-06"
+        "campaign.json#/source_review/manual_assessment/records/SR-06",
+        "campaign.json#/source_review/manual_assessment/challenge"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
+      "change_impact": "The recorded source coordinates and function inventory remain applicable. Only three header comments differ from the audited production files. Compiled behavior retains the original evidence limits.",
       "residual_gap": "Source argument correspondence does not settle every error path, profile or implementation assumption.",
       "manual_review_status": "complete",
-      "manual_review_scope": "supported_within_stated_boundary"
+      "manual_review_scope": "supported_within_stated_boundary",
+      "accepted_observation": "The reviewed arguments, lengths, interface conventions and checked return values correspond to the pinned QSC declarations on the named paths.",
+      "scope_limit": "Uses the pinned QSC contract references and reciprocal records. The round policy is a build prerequisite. Symbolic constructors do not qualify the underlying implementation."
     },
     {
       "property_id": "SR-07",
@@ -1618,9 +1735,9 @@
         "C07",
         "S8.6"
       ],
-      "disposition": "partial_source_record",
+      "disposition": "accepted_documented_scope",
       "basis": "Retain the recorded callback contract.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §4.1 SR-07",
       "rationale": "Checked delivery follows transform success. Under a successful join both caller copies occur under one success condition.",
       "evidence_ids": [
@@ -1632,13 +1749,16 @@
         "campaign.json#/source_review/files",
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/delivery_review",
-        "campaign.json#/source_review/manual_assessment/records/SR-07"
+        "campaign.json#/source_review/manual_assessment/records/SR-07",
+        "campaign.json#/source_review/manual_assessment/challenge"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
+      "change_impact": "The recorded source coordinates and function inventory remain applicable. Only three header comments differ from the audited production files. Compiled behavior retains the original evidence limits.",
       "residual_gap": "All-path authenticated publication, interruption and concurrency acceptance remain open.",
       "manual_review_status": "complete",
-      "manual_review_scope": "supported_within_stated_boundary"
+      "manual_review_scope": "supported_within_stated_boundary",
+      "accepted_observation": "The documented worker callback follows successful checked processing. Local caller handoff requires successful completion under the recorded join assumptions.",
+      "scope_limit": "A zero length identifies a status. Caller buffer contents require a separate guarantee. Local confirmation, send completion and durable peer commit are distinct."
     },
     {
       "property_id": "SR-08",
@@ -1651,9 +1771,9 @@
         "G09",
         "S6.8"
       ],
-      "disposition": "partial_source_record",
+      "disposition": "accepted_documented_scope",
       "basis": "Retain the recorded positive transitions.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §4.1 SR-08",
       "rationale": "The ordinary path establishes the six counter values at matching prefixes. Header acceptance and body acceptance are distinct events.",
       "evidence_ids": [
@@ -1666,13 +1786,16 @@
         "campaign.json#/source_review/files",
         "campaign.json#/source_review/contract_review",
         "campaign.json#/design_review/conditional_derivation",
-        "campaign.json#/source_review/manual_assessment/records/SR-08"
+        "campaign.json#/source_review/manual_assessment/records/SR-08",
+        "campaign.json#/source_review/manual_assessment/challenge"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
+      "change_impact": "The recorded source coordinates and function inventory remain applicable. Only three header comments differ from the audited production files. Compiled behavior retains the original evidence limits.",
       "residual_gap": "No complete disposition of unsuccessful transitions, counter exhaustion or replay follows.",
       "manual_review_status": "complete",
-      "manual_review_scope": "supported_within_stated_boundary"
+      "manual_review_scope": "supported_within_stated_boundary",
+      "accepted_observation": "The review separates header acceptance from body verification and distinguishes handshake send completion from application transform completion.",
+      "scope_limit": "Separates phase-local acceptance from application publication. No general replay, counter exhaustion or rollback verdict."
     },
     {
       "property_id": "SR-09",
@@ -1684,9 +1807,9 @@
         "D06",
         "D09"
       ],
-      "disposition": "partial_source_record",
+      "disposition": "accepted_documented_scope",
       "basis": "Earlier correction records remain applicable at their documented boundary.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §4.1 SR-09",
       "rationale": "Exchange reset precedes callbacks. The review distinguishes join, socket shutdown, handle ownership and local record handoff.",
       "evidence_ids": [
@@ -1699,13 +1822,16 @@
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/qsc_contracts",
         "campaign.json#/source_review/delivery_review",
-        "campaign.json#/source_review/manual_assessment/records/SR-09"
+        "campaign.json#/source_review/manual_assessment/records/SR-09",
+        "campaign.json#/source_review/manual_assessment/challenge"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
+      "change_impact": "The recorded source coordinates and function inventory remain applicable. Only three header comments differ from the audited production files. Compiled behavior retains the original evidence limits.",
       "residual_gap": "No complete cancellation and exceptional-exit assessment.",
       "manual_review_status": "complete",
-      "manual_review_scope": "supported_within_stated_boundary"
+      "manual_review_scope": "supported_within_stated_boundary",
+      "accepted_observation": "The review identifies callback restoration, worker creation failure handling and ownership of the two exchange scratch allocations through cleanup.",
+      "scope_limit": "Assumes a coordinated owner, successful OS primitives and eventual callback return. Scratch cleanup does not assert erasure of every wire buffer or arbitrary process termination safety."
     },
     {
       "property_id": "SR-10",
@@ -1715,9 +1841,9 @@
         "T10",
         "G07"
       ],
-      "disposition": "partial_source_record",
+      "disposition": "accepted_documented_scope",
       "basis": "Logger evidence does not settle the complete worker lifecycle.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §4.1 SR-10",
       "rationale": "Under operating-system success the worker join and logger ownership gates have the stated effects. The fixture narrows the measured shutdown scope.",
       "evidence_ids": [
@@ -1728,13 +1854,16 @@
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/qsc_contracts",
         "campaign.json#/source_review/delivery_review",
-        "campaign.json#/source_review/manual_assessment/records/SR-10"
+        "campaign.json#/source_review/manual_assessment/records/SR-10",
+        "campaign.json#/source_review/manual_assessment/challenge"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
+      "change_impact": "The recorded source coordinates and function inventory remain applicable. Only three header comments differ from the audited production files. Compiled behavior retains the original evidence limits.",
       "residual_gap": "No unrestricted scheduling, race or deadlock conclusion.",
       "manual_review_status": "complete",
-      "manual_review_scope": "supported_within_stated_boundary"
+      "manual_review_scope": "supported_within_stated_boundary",
+      "accepted_observation": "The reviewed writer, pending-update and logger operations have identified lock scopes. The callback path reads the result after the worker wait.",
+      "scope_limit": "Application coordination and successful locks and wait are prerequisites. The wait interface supplies no completion status. No general scheduler, cross-process exclusion or race verdict."
     },
     {
       "property_id": "SR-11",
@@ -1745,9 +1874,9 @@
         "D05",
         "D09"
       ],
-      "disposition": "partial_source_record",
+      "disposition": "accepted_documented_scope",
       "basis": "Retain the recorded stream and ownership decisions.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §4.1 SR-11",
       "rationale": "The exchange checks the ordinary type and declared body length. The live receiver distinguishes header progress from full body reads. Success paths request restoration of blocking timeouts.",
       "evidence_ids": [
@@ -1759,13 +1888,16 @@
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/qsc_contracts",
         "campaign.json#/source_review/delivery_review",
-        "campaign.json#/source_review/manual_assessment/records/SR-11"
+        "campaign.json#/source_review/manual_assessment/records/SR-11",
+        "campaign.json#/source_review/manual_assessment/challenge"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
+      "change_impact": "The recorded source coordinates and function inventory remain applicable. Only three header comments differ from the audited production files. Compiled behavior retains the original evidence limits.",
       "residual_gap": "No full partial-transfer, timeout or peer-close qualification.",
       "manual_review_status": "complete",
-      "manual_review_scope": "supported_within_stated_boundary"
+      "manual_review_scope": "supported_within_stated_boundary",
+      "accepted_observation": "The drivers check the exact transfer counts and socket option installation. Successful exchange requests both timeout resets without confirming the results.",
+      "scope_limit": "These are per-socket inactivity settings. No total deadline, successful option restoration or general reconnect behavior follows."
     },
     {
       "property_id": "SR-12",
@@ -1807,9 +1939,9 @@
         "T11",
         "S2.4"
       ],
-      "disposition": "partial_source_record",
+      "disposition": "accepted_documented_scope",
       "basis": "Caller sizing remains specific to each deployment.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §4.1 SR-13",
       "rationale": "All seven exchange allocation sizes were derived. D07 still restricts the two ordinary Linux observations to their actual configurations.",
       "evidence_ids": [
@@ -1821,13 +1953,16 @@
         "campaign.json#/source_review/files",
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/reviewed_capacities",
-        "campaign.json#/source_review/manual_assessment/records/SR-13"
+        "campaign.json#/source_review/manual_assessment/records/SR-13",
+        "campaign.json#/source_review/manual_assessment/challenge"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
+      "change_impact": "The recorded source coordinates and function inventory remain applicable. Only three header comments differ from the audited production files. Compiled behavior retains the original evidence limits.",
       "residual_gap": "Sizing identities cannot establish peak consumption, stack margin or bounded service on each target.",
       "manual_review_status": "complete",
-      "manual_review_scope": "supported_within_stated_boundary"
+      "manual_review_scope": "supported_within_stated_boundary",
+      "accepted_observation": "Application frame sizes and separate exchange allocation limits are supported for the documented profiles. Reference-count guards are recorded.",
+      "scope_limit": "The maxima describe individual buffers. D07 remains a deployment sizing responsibility. Total memory, concurrent load, worker stack and service duration require separate evidence."
     },
     {
       "property_id": "SR-14",
@@ -1837,9 +1972,9 @@
         "D09",
         "D16"
       ],
-      "disposition": "partial_source_record",
+      "disposition": "accepted_documented_scope",
       "basis": "Retain actual compiler and target scope. Private ABI work is excluded.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §4.1 SR-14",
       "rationale": "The platform header and pinned allocation and worker interfaces were compared with the native paths. The named Windows and POSIX branches retain their evidence limits.",
       "evidence_ids": [
@@ -1849,13 +1984,16 @@
         "campaign.json#/source_review/files",
         "campaign.json#/source_review/contract_review",
         "campaign.json#/source_review/qsc_contracts",
-        "campaign.json#/source_review/manual_assessment/records/SR-14"
+        "campaign.json#/source_review/manual_assessment/records/SR-14",
+        "campaign.json#/source_review/manual_assessment/challenge"
       ],
       "reuse_decision": "inspection",
-      "change_impact": "The reading uses the nine audited source identities. Guarded code is inspected separately from the measured build.",
+      "change_impact": "The recorded source coordinates and function inventory remain applicable. Only three header comments differ from the audited production files. Compiled behavior retains the original evidence limits.",
       "residual_gap": "No universal platform or commercial ABI conclusion.",
       "manual_review_status": "complete",
-      "manual_review_scope": "supported_within_stated_boundary"
+      "manual_review_scope": "supported_within_stated_boundary",
+      "accepted_observation": "The reviewed Windows and POSIX branches identify visibility, thread-local context, handle conventions and logger synchronization.",
+      "scope_limit": "Applies to the reviewed source branches. The default hosted platform observations retain their original configurations. No commercial ABI, extra ISA or unrestricted OS behavior is inferred."
     },
     {
       "property_id": "SR-15",
@@ -2014,20 +2152,26 @@
         "C05",
         "G05"
       ],
-      "disposition": "partial",
+      "disposition": "accepted_recorded_scope",
       "basis": "Import-profile rejection established in the named group.",
-      "analytical_disposition": "rejected",
+      "analytical_disposition": "scoped_accepted",
       "requirement_id": "QRCS-PSAAS-1.0 §4.3 AT-06",
       "rationale": "Both import interfaces rejected the other six profile identifiers in the archived profile group.",
       "evidence_ids": [
         "DKTP-PA01-C05",
         "QSA-DKTP-CORE-005",
         "campaign.json#/evidence_recovery/credential_contract",
-        "campaign.json#/source_review/functional_traces/0"
+        "campaign.json#/source_review/functional_traces/0",
+        "campaign.json#/evidence_recovery/credential_contract/matched_test_sha256/dktptest_profile_isolation",
+        "campaign.json#/evidence_recovery/credential_contract/verdict_scope",
+        "campaign.json#/evidence_recovery/credential_contract/matched_function_sha256",
+        "core-release-logs"
       ],
       "reuse_decision": "inherited",
-      "change_impact": "The import group matches the audited definition. Its scope ends at profile rejection.",
-      "residual_gap": "Identity and role mismatch outcomes are outside that group."
+      "change_impact": "The recorded definition and credential-function comparison supports reuse of the historical profile-import observation. It gives no current binary or separate endpoint result.",
+      "residual_gap": "Identity and role mismatch outcomes are outside that group.",
+      "accepted_observation": "Both credential import interfaces rejected the six other profile identifiers in each of 28 archived profile and configuration combinations. The retained group definition and twelve credential functions match the audited revision.",
+      "scope_limit": "Credential import only. Peer identity, role mismatch and live wire behavior remain open. The 28 records already contribute to the 252 historical groups and AT-13. No extra execution count."
     },
     {
       "property_id": "AT-07",
@@ -3069,12 +3213,13 @@
     }
   ],
   "decision_key": {
-    "basis_commit": "a1ae86908cd09679c82fb40992ed19437d048b55",
+    "basis_commit": "f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae",
     "standard": "QRCS-PSAAS-1.1 §4 retains the QRCS-PSAAS-1.0 catalogue identifiers.",
     "evidence_ids": "Use the individual row. Group lists are combined indexes. Section references use S and P. D identifiers refer to engineering decisions. Expanded objective, threat and native test IDs resolve through the reference key. Functional claims and hosted receipts resolve in claims.json and artifacts.json. Paths are relative to Assurance.",
     "disposition": "Describes the contribution of the retained material. The decision on sufficiency is analytical_disposition. Only that decision can confer scoped acceptance.",
     "correspondence": "Functional traces identify documented implementation locations. A paper section, source location, engineering change, objective or synthetic control does not establish a product proof or a group result.",
-    "formal": "The native receipt identifies the exact input and the printed declarations. lemma_id and lemma_ids map each applicable KEX portion to the registered formulae. FP-15 stays outside the model. All proof verdicts remain unverified.",
-    "manual": "The current dispositions distinguish an actual scoped decision from completion of a manual reading. See campaign.json#/source_review/manual_assessment. Historical receipt checks retain their original basis. No risk or release authority is implied."
+    "formal": "The native receipt establishes parser acceptance only. Nineteen property identifiers map to some part of the nine KEX statements. FP-15 stays outside that model. No non-vacuity or proof credit.",
+    "manual": "Source credit requires an identified contract, citations, a documented boundary and the retained challenge. The manual review scope records the original reading. The analytical disposition evaluates what that reading supports. Full source acceptance is separate.",
+    "accepted_observation": "A supplemental decision names the supported part of a requirement. Its scope limit and residual gap apply together. Evidence may support multiple observations. Each underlying execution counts once."
   }
 }
