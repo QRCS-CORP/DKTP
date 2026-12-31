@@ -1,14 +1,25 @@
-# DKTP cryptographic assurance and verification
+# DKTP engineering assurance
 
-**Dual Key Tunneling Protocol · QRCS Corporation · 28 December 2026**
+**10/10 hosted CTest executions passed** on [the audited implementation](https://github.com/QRCS-CORP/DKTP/commit/894eed4bc2163364b3d0cea212e1de3e5427f355). The seven-profile Linux x64 job verified the QSC checkout. Three platform builds each exercised the default profile.
 
-[Implementation](../README.md) · [Results](Components/DKTP/Results/README.md) · [Campaign register](campaign.json) · [Catalogue](index.json) · [Checksums](SHA256SUMS)
+[Implementation](../README.md) · [Job records](Components/DKTP/Results/README.md#audited-revision) · [Campaign](campaign.json) · [Applicability](applicability.json) · [Index](index.json) · [Checksums](SHA256SUMS)
 
-## Public qualification decision
+## Engineering acceptance
 
-**All 10 hosted CTest executions passed on the [audited implementation](https://github.com/QRCS-CORP/DKTP/commit/894eed4bc2163364b3d0cea212e1de3e5427f355).** The Linux x64 job verified the pinned QSC checkout and passed all seven wire profiles. The default profile also passed on Ubuntu, macOS ARM64 and Windows. QRCS retains these results as functional evidence for the measured configurations. **Full public protocol qualification remains open.**
+**Closed by the QRCS project owner on 30 December 2026 under scoped engineering acceptance.** The decision covers the integrated repairs, documented source and design observations, functional results in their measured configurations and reconciliation of the retained evidence. No further execution is scheduled under this decision.
 
-The [source inventory](../Release/manifest.json) identifies the four repair revisions and the reviewed build inputs. The regression suite covers packet handling, credentials, logging, bidirectional messages and directional ratchets. The IPv4 and IPv6 fixtures use connected loopback sockets. They bypass the fixed-port listener and use the same implementation at both ends.
+| Decision | Scope and evidence |
+|---|---|
+| Engineering audit | The [13 public or shared dispositions](campaign.json) stand. D07 leaves McEliece stack sizing to each deployment. D16 confirms the exact QSC revision for the pinned Linux build only. |
+| Assurance reconciliation | The [70 criterion decisions](applicability.json) include 30 with scoped support and 40 with insufficient evidence. The 40 decisions limit the claims that the evidence supports. They carry no test verdict. |
+| Full public qualification | The [PA-02 assessment](Components/DKTP/Analysis/README.md#limits-on-full-qualification) retains 13 overlapping headings, six with partial support and seven with insufficient evidence. Full qualification remains blocked. The owner granted no waiver or release authorization. |
+| Deferred work | AT-15 for IPv4 and IPv6, product proofs and private execution remain deferred. The [original manifest](https://github.com/QRCS-CORP/DKTP/blob/681dff458cad0b3ed661cdececc0341de95d8ccc/Assurance/campaign.json) has an empty dispatch set. |
+
+The owner’s decision applies to [the 29 December evidence package](https://github.com/QRCS-CORP/DKTP/commit/681dff458cad0b3ed661cdececc0341de95d8ccc), `DKTP-source-2026.12.29.4`. OpenAI Codex reconciled the documentation on 30 December against QRCS-PSAAS 1.1 and the QRCS Assurance Project Template. The [campaign register](campaign.json) preserves the prior register digest, the AT-15 scope digest and the source, review and execution dates.
+
+## Audited implementation
+
+The [source inventory](../Release/manifest.json) identifies the four repairs and the later SR-15 documentation changes. The regression suite exercised packet handling, credentials, logging, binary messages and directional ratchets. The IPv4 and IPv6 fixtures use the same native implementation in one process and bypass the fixed-port listener.
 
 | Evidence at `894eed4b` | Recorded result | Scope |
 |---|---:|---|
@@ -16,7 +27,7 @@ The [source inventory](../Release/manifest.json) identifies the four repair revi
 | [Platform builds](https://github.com/QRCS-CORP/DKTP/actions/runs/52224638500) | 3/3 passed | One ML-DSA-87 / ML-KEM-1024 executable on each platform, QSC selected from `master` |
 | [CodeQL](https://github.com/QRCS-CORP/DKTP/actions/runs/52224638519) | 3/3 uploads completed | C/C++ analysis on all three platforms. The logs establish upload completion. Alert counts and review remain unconfirmed. |
 
-The [execution records](Components/DKTP/Results/README.md#audited-revision) link the seven jobs to their retained log excerpts. The [qualification assessment](Components/DKTP/Analysis/README.md) identifies outstanding requirements. The commercial SDK and gateway have separate qualification records.
+The [execution records](Components/DKTP/Results/README.md#audited-revision) link the seven jobs to their retained log excerpts. The [technical assessment](Components/DKTP/Analysis/README.md) maps these records to the supported claims. The commercial SDK and gateway have separate qualification records.
 
 ## Evidence by revision
 
@@ -28,6 +39,14 @@ The [execution records](Components/DKTP/Results/README.md#audited-revision) link
 | [Shared toolchain](Toolchain/README.md) | Hosted jobs and archived outputs | 26 successful jobs, 26 verified archives |
 
 The records describe different revisions and purposes. The 252 group verdicts belong to the historical matrix of four instruction-set configurations. The two hosted sets report executable verdicts. Infrastructure controls have their own register. Each execution contributes to its original record only.
+
+## Review and applicability
+
+The [implementation review](Components/DKTP/Analysis/README.md#manual-source-assessment) covers all nine production files, 100 definition sites and 58 header declarations. A separate internal challenge examined seven conclusions. The 15 source categories refer to specific contracts and observations. The [evidence decisions](Components/DKTP/Analysis/README.md#pa-02-review-decisions) also support four trust and recovery boundaries, eight design correspondences and portions of AT-01, AT-06 and AT-13. Shared observations count once.
+
+The [historical instrumented matrix](Components/DKTP/Analysis/README.md#historical-instrumentation) records 45 completed native groups and 18 without a verdict across the two McEliece profiles. The [coverage record](Components/DKTP/Results/coverage.json) reports functional group counts. Production line and branch measurements are unavailable. The full qualification targets remain 95% and 90%, respectively.
+
+The [hosted parser receipt](Components/DKTP/Results/Archives/hosted-163005620067.zip) records one [Tamarin 1.12.0 parser invocation](https://github.com/QRCS-CORP/DKTP/actions/runs/52672109736/job/163005620067). It accepted the [DKTP model](Components/DKTP/Formal/Tamarin/DKTP_KEX.spthy) with two existence statements and seven universal statements. No proof ran. The [model review](Components/DKTP/Analysis/README.md#dktp-key-exchange-theory) records its assumptions and source correspondence.
 
 ## Protocol security architecture
 
@@ -43,7 +62,7 @@ The records describe different revisions and purposes. The 252 group verdicts be
 | Profile consistency | Compile-time profile selection and credential profile validation |
 | Credential protection | Sensitive local and remote credential records, managed by the owning application |
 
-The protocol specification and formal analysis describe the design and its security assumptions. The implementation evidence demonstrates the corresponding native behavior in the tested configurations.
+Both credential records carry confidential material. Applications control trusted provisioning, exclusive use, durable replacement and rollback prevention. When peer state is uncertain, applications must withhold the pair until trusted recovery or reprovisioning. The [design assessment](Components/DKTP/Design/README.md) maps the specification and paper to the native interfaces.
 
 ## Archived regression methodology
 
@@ -141,9 +160,9 @@ All three leaking controls produced a leakage verdict. The fixed-workload contro
 
 BINSEC 0.11.3, using OCaml 4.14.2, analyzed two synthetic Intel 80386 ELF32 binaries. The fixed control returned secure, completing one path and three instructions. The secret-dependent control returned insecure, identifying a control-flow leak and completing two paths and five instructions. Both controls completed without pending paths. This establishes relational verifier functionality for the qualified architecture.
 
-### Symbolic protocol verification — Tamarin
+### Tamarin tool controls
 
-Tamarin evaluates security properties over symbolic protocol traces and adversarial interactions. The hosted qualification established honest-trace reachability, verification of a secrecy lemma and detection of a deliberate disclosure counterexample. The DKTP [design register](Components/DKTP/Design/pa01-register.json) tracks the separate protocol objectives.
+Tamarin evaluates security properties over symbolic protocol traces and adversarial interactions. The synthetic PA-00 models demonstrated reachability, a secrecy proof and detection of a deliberate disclosure counterexample. These controls qualify the tool. The [DKTP parser record](Components/DKTP/Analysis/README.md#dktp-key-exchange-theory) covers syntax only.
 
 ### Bounded implementation verification — CBMC
 
@@ -170,9 +189,7 @@ The pinned [QSC tree](https://github.com/QRCS-CORP/QSC/tree/022145f53b9621335385
 
 ## Technical security assessment
 
-The [design assessment](Components/DKTP/Design/README.md) relates the December 27 specification and formal analysis to the audited implementation. The [original register](Components/DKTP/Design/pa01-register.json) preserves its historical specification review. The paper describes a model with stated assumptions. The PA-00 archives preserve tool controls. Neither record supplies a complete protocol qualification decision.
-
-The [assessment by discipline](Components/DKTP/Analysis/README.md) covers the remaining evidence for source and design, instrumentation, measured coverage, analysis, interoperability and dependency inheritance. The [campaign register](campaign.json) records the scope of the accepted functional evidence and the unresolved requirements under QRCS-PSAAS 1.1.
+The [correspondence review](Components/DKTP/Analysis/README.md#native-source-and-paper-correspondence) uses the December specification and formal analysis. The [PA-01 inventory](Components/DKTP/Design/pa01-register.json) records the earlier specification. For the current decisions, use the top-level [claims](claims.json) and [applicability](applicability.json) registers. The copies under `Components/DKTP/Results/` preserve the previous publication.
 
 ## Evidence catalogue
 

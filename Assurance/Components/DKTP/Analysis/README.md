@@ -1,8 +1,9 @@
 # DKTP public qualification assessment
 
-**29 December 2026 · QRCS-PSAAS 1.1 · Scoped acceptance**
+**Evidence assessment · 29 December 2026**  
+**[Engineering acceptance](../../../README.md#engineering-acceptance) · Closed 30 December 2026**
 
-All ten hosted CTest executions passed on [the audited revision](../Results/README.md#audited-revision). Full public qualification remains blocked. The [campaign record](../../../campaign.json) separates the measurements by revision and records the source, toolchain and dependency comparisons. The [applicability register](../../../applicability.json) records 70 review decisions. Each criterion can cite several observations from the same execution.
+All ten hosted CTest executions passed on [the audited revision](../Results/README.md#audited-revision). The [campaign record](../../../campaign.json) separates native results, source review, design correspondence and tool controls. The [applicability register](../../../applicability.json) records 70 decisions. The limits on full qualification below preserve the PA-02 evidence ratings.
 
 ## Recovered native evidence
 
@@ -40,7 +41,7 @@ Each scoped decision applies only to the named observation. A gap can remain wit
 | Production source | 15 | 0 | Each category supports a specific source observation. Complete path coverage, compiled behavior and independent security sign-off remain open. |
 | Protocol test groups | 3 | 12 | AT-01 covers measured cases. AT-06 covers profile mismatches at credential import only. AT-13 covers the native validation and recovery contract. |
 | Formal properties | 0 | 20 | The [paper](../../../../Documentation/dktp_formal.pdf) supplies conditional arguments. The [key-exchange theory](../Formal/Tamarin/DKTP_KEX.spthy) passed native parsing. All proof obligations remain open. |
-| **Total** | **30** | **40** | **All 70 decisions are recorded. Full PA-02 acceptance remains blocked.** |
+| **Total** | **30** | **40** | **All 70 decisions are recorded. The full qualification criteria retain their original ratings.** |
 
 The [engineering record](../../../campaign.json) retains 13 public or shared decisions. Ten have 52 earlier citations across 20 finding and file pairs. Seven native files changed after that review. The two unchanged logger files have no direct citation in this subset. The other three decisions address native configuration policy, dependency identity and snapshot integrity. D07 retains the deployment sizing limitation. D16 accepts an exact checkout only for the pinned native Linux job.
 
@@ -184,4 +185,4 @@ The constructive path supports the paper’s ordinary functional flow. No native
 
 The [credential](../Results/Tests/QSA-DKTP-CORE-004.json) and [profile](../Results/Tests/QSA-DKTP-CORE-005.json) groups each passed 28 times. The [four original logs](../Results/Archives/core-release-logs.zip) record both import APIs rejecting all six other identifiers for each profile. AT-06 and AT-13 share these profile records. They are included in the original 252 group results. No peer identity, role mismatch or live negotiation verdict follows. Storage, rollback prevention and recovery remain application responsibilities.
 
-The [AT-15 fixture](../Runners/endpoint.c) compiled and linked against pinned QSC. Its [manual workflow](../../../../.github/workflows/assurance-pa02-endpoint.yml) has no execution verdict. The [campaign register](../../../campaign.json) fixes the residual scope at this one job with two address families. All 13 remaining mandatory headings lack full acceptance. Six have partial credit and seven have insufficient evidence. The headings overlap the 70 criteria and do not define a test count. None authorizes dispatch. Public and private execution remain deferred.
+The [AT-15 fixture](../Runners/endpoint.c) compiled and linked against pinned QSC. Its [manual workflow](../../../../.github/workflows/assurance-pa02-endpoint.yml) has no execution verdict. The [campaign register](../../../campaign.json) fixes the residual scope at this one job with two address families. The 13 full-qualification headings overlap the 70 criteria. Six have partial credit and seven have insufficient evidence. AT-15, proof execution and private execution remain deferred. The dispatch set is empty.

@@ -12,19 +12,23 @@
 [![Security Standard](https://img.shields.io/static/v1?label=Security%20Standard&message=MISRA%20Target&color=blue)](https://misra.org.uk/)
 [![Target Industry](https://img.shields.io/static/v1?label=Target%20Industry&message=Secure%20Communications&color=brightgreen)](#applications)
 
-**Post-quantum authenticated communications | Public research and evaluation edition**
+**Public research and evaluation edition**
 
-[QRCS Corporation](https://www.qrcscorp.ca) · [Security assurance](Assurance/README.md) · [License](License.txt) · [Commercial licensing](mailto:licensing@qrcscorp.ca)
+The Dual Key Tunneling Protocol (DKTP) establishes an authenticated, bidirectional channel between two provisioned peers. Each direction has its own evolving secret and RCS-512 state. This repository contains the native C implementation and regression harness.
+
+**All 10 hosted CTest executions passed** on [the audited revision](https://github.com/QRCS-CORP/DKTP/commit/894eed4bc2163364b3d0cea212e1de3e5427f355). Linux x64 passed all seven wire profiles with a pinned QSC checkout. The default profile also passed on Ubuntu, Windows and macOS ARM64.
+
+QRCS closed the [engineering audit and assurance reconciliation](Assurance/README.md#engineering-acceptance) on **30 December 2026** under scoped engineering acceptance.
+
+[Evaluation guide](#evaluate-dktp) · [Assurance](Assurance/README.md) · [Technical literature](#technical-literature) · [License](License.txt) · [QRCS Corporation](https://www.qrcscorp.ca)
 
 ## Overview
 
-The Dual Key Tunneling Protocol (DKTP) is an authenticated post-quantum communications protocol developed by Quantum Resistant Cryptographic Solutions Corporation (QRCS). DKTP combines mutual key establishment, independently evolving directional secrets and authenticated RCS communications to provide a cryptographic foundation for secure application-to-application connections.
-
-This repository contains the public native C proof-of-concept implementation and regression test harness. The separately licensed DKTP Extended SDK (DKTPE) provides the developer interfaces and integration resources for commercial applications.
+Each endpoint authenticates its peer through the provisioned credential pair. The key exchange combines fresh encapsulation material with persistent directional secrets. Applications control provisioning, credential storage and recovery. The separately licensed DKTP Extended SDK (DKTPE) supplies the integration interfaces.
 
 ## Key capabilities
 
-- Mutual authenticated key establishment using post-quantum asymmetric cryptography.
+- Mutually authenticated key establishment using post-quantum asymmetric cryptography.
 - Independent directional secret evolution and authenticated directional ratchets.
 - Authenticated binary application messages and authenticated connection closure.
 - Seven selectable asymmetric cryptographic profiles.
@@ -65,22 +69,16 @@ In a Linux x86-64 scalar build with GCC 14.2 and `-O3 -fstack-usage`, the reques
 
 ## Security assurance
 
-The [audited revision](https://github.com/QRCS-CORP/DKTP/commit/894eed4bc2163364b3d0cea212e1de3e5427f355) passed **10/10 hosted CTest executions**. The pinned Linux x64 build passed all seven profiles. The default profile also passed on Ubuntu, macOS ARM64 and Windows. The [assurance catalogue](Assurance/README.md) records the accepted functional scope and outstanding protocol requirements. [Job records and retained excerpts](Assurance/Components/DKTP/Results/README.md#audited-revision) identify the measured builds.
-
-| Archived native qualification | Result |
+| Evidence | Result and scope |
 |---|---|
-| Cryptographic profiles | 7 |
-| Linux x64 ISA configurations | Scalar, AVX-AESNI, AVX2-AESNI, AVX512-AESNI |
-| Named regression groups per profile | 9 |
-| Recorded functional group executions | 252/252 passed |
-| Recorded CTest executables | 28/28 passed |
+| [Audited native builds](Assurance/Components/DKTP/Results/README.md#audited-revision) | 10/10 CTest executions across four jobs. Only the seven-profile Linux job pinned QSC. |
+| [Archived Linux matrix](Assurance/Components/DKTP/Results/results.json) | 252/252 group executions. Nine groups ran in each of 28 combinations of seven profiles and four instruction-set configurations. |
+| [Source and design review](Assurance/Components/DKTP/Analysis/README.md#pa-02-review-decisions) | Nine production files, 15 source review categories and eight design correspondences within the recorded scope |
+| [Key-exchange model](Assurance/Components/DKTP/Analysis/README.md#dktp-key-exchange-theory) | The native Tamarin parser accepted all nine declarations. Proof execution is deferred. |
 
-The regression suite covers packet encoding and capacities, credential validation, profile rejection, logger operation, IPv4/IPv6 key establishment, binary message exchange, directional ratchets and orderly shutdown. The archived matrix retains its historical source and dependency identities.
+The regression cases cover packet handling, credential validation, rejection of mismatched profiles at import, logging, binary messages and directional ratchets. The IPv4 and IPv6 fixtures connect two roles of the same implementation on loopback. The separate AT-15 endpoint exercise remains deferred.
 
-- [Component assessment](Assurance/Components/DKTP/README.md)
-- [Test results](Assurance/Components/DKTP/Results/README.md)
-- [Machine-readable evidence catalogue](Assurance/index.json)
-- [QSC assurance programme](https://github.com/QRCS-CORP/QSC/tree/master/Assurance)
+[Engineering decision](Assurance/README.md#engineering-acceptance) · [Recorded results](Assurance/Components/DKTP/Results/README.md) · [Evidence index](Assurance/index.json) · [Source inventory](Release/README.md)
 
 ## Evaluate DKTP
 

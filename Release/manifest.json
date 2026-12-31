@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "DKTP-source-2026.12.29.4",
+  "version": "DKTP-source-2026.12.30.1",
   "repository": "https://github.com/QRCS-CORP/DKTP",
   "classification": "public research and evaluation source",
   "audit_parent_commit": "47892be038c125136ff1e5289b71de796a471f18",
@@ -49,7 +49,7 @@
       }
     }
   ],
-  "payload_sha256": "6f849c8247612b057e7f9feca723a4ef057da4dba463650b3fde396708dfb6b7",
+  "payload_sha256": "65517e300a62bd146222a507afb172e9bbb800be2301257e1de636da9e9ac1e6",
   "payload_entries": 180,
   "payload_scope": "SHA-256 of the UTF-8 SHA256SUMS.txt lines outside Release/ in canonical path order including LF endings.",
   "inventory": "Release/SHA256SUMS.txt",
@@ -149,9 +149,24 @@
     "Root CMake master dependency path outside pinned build"
   ],
   "assurance_publication": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
+    "previous_inventory": "DKTP-source-2026.12.29.4",
+    "base_commit": "681dff458cad0b3ed661cdececc0341de95d8ccc",
+    "prior_inventory_sha256": "cf7b7ea16f6a347535521e46ded144c85b5d7b02c2f90634915bce5de4a38e75",
+    "standard": "QRCS-PSAAS-1.1",
+    "companion": "QRCS Assurance Project Template, 30 December 2026",
+    "reviewer": "OpenAI Codex",
+    "new_executions": 0,
     "audited_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
-    "previous_inventory": "DKTP-source-2026.12.29.3",
-    "scope": "Retained PA-02 evidence at f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae. The reconciliation changes only assurance records and inventory metadata. No source, measurement, proof, dispatch or release decision changed."
+    "record": "Assurance/README.md#engineering-acceptance",
+    "scope": "Owner decision for the engineering audit and assurance reconciliation. The retained PA-02 ratings, frozen scope and execution deferrals stand.",
+    "engineering_decision": "closed_scoped_accepted",
+    "full_public_qualification": "blocked",
+    "register": "Assurance/campaign.json#/engineering_acceptance",
+    "inventory": {
+      "path": "Assurance/SHA256SUMS",
+      "bytes": 8664,
+      "sha256": "6aa32921181338b4abdb29e1d4a7b1882aa84aca2fabd986bb290efeebf5ff28"
+    }
   }
 }

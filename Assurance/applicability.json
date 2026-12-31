@@ -3221,5 +3221,13 @@
     "formal": "The native receipt establishes parser acceptance only. Nineteen property identifiers map to some part of the nine KEX statements. FP-15 stays outside that model. No non-vacuity or proof credit.",
     "manual": "Source credit requires an identified contract, citations, a documented boundary and the retained challenge. The manual review scope records the original reading. The analytical disposition evaluates what that reading supports. Full source acceptance is separate.",
     "accepted_observation": "A supplemental decision names the supported part of a requirement. Its scope limit and residual gap apply together. Evidence may support multiple observations. Each underlying execution counts once."
+  },
+  "engineering_acceptance": {
+    "status": "closed_scoped_accepted",
+    "date": "2026-12-30",
+    "record": "campaign.json#/engineering_acceptance",
+    "review_basis": "681dff458cad0b3ed661cdececc0341de95d8ccc",
+    "scope": "The 70 retained technical decisions are unchanged. The 13 full qualification headings overlap the criteria. No additional tests are scheduled.",
+    "archived_copy": "Components/DKTP/Results/applicability.json"
   }
 }

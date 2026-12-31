@@ -1,5 +1,7 @@
 # DKTP native regression test index
 
+The [engineering acceptance](../../../README.md#engineering-acceptance) covers the recorded configurations. The [current claims](../../../claims.json) and [current applicability decisions](../../../applicability.json) govern interpretation. This directory retains the [prior claims](claims.json), [prior applicability register](applicability.json) and [artifact snapshot](artifacts.json) for provenance.
+
 ## Audited revision
 
 The [December 27 source assessment](https://github.com/QRCS-CORP/DKTP/commit/894eed4bc2163364b3d0cea212e1de3e5427f355) identifies the implementation. GitHub recorded the following results on December 28 UTC. The [campaign register](../../../campaign.json) records the workflow, runner image version, job ID and source identity. Each job link opens GitHub Actions. The last column links to the retained excerpt.
@@ -16,7 +18,7 @@ The [December 27 source assessment](https://github.com/QRCS-CORP/DKTP/commit/894
 
 The [pinned build](../../../../.github/workflows/native-linux.yml) verified QSC `022145f53b96213353856b753f03fdccd5ca6945` and produced seven native libraries. Each CTest executable selected a different [wire profile](../../../../Tests/README.md#profiles). The [top-level build](../../../../CMakeLists.txt) exercised `DILITHIUM_KYBER` on three platforms. Those builds and the CodeQL workflow fetched QSC `master`. Their exact resolved dependency revisions are unknown.
 
-The three workflows published no downloadable Actions artifacts. The [artifact register](artifacts.json) identifies the retained log lines and SHA-256 values. The CodeQL records establish successful upload only. The [parent regression](https://github.com/QRCS-CORP/DKTP/actions/runs/52220344523) remains associated with `47892be0` and contributes no additional executions to the audited revision.
+The three workflows published no downloadable Actions artifacts. The [artifact register](../../../artifacts.json) identifies the retained log lines and SHA-256 values. The CodeQL records establish successful upload only. The [parent regression](https://github.com/QRCS-CORP/DKTP/actions/runs/52220344523) remains associated with `47892be0` and contributes no additional executions to the audited revision.
 
 ## Archived Linux matrix
 
@@ -34,7 +36,7 @@ All 252 group executions passed in 28 archived CTest runs. The nine catalogue id
 | [QSA-DKTP-CORE-008](Tests/QSA-DKTP-CORE-008.json) | IPv4 randomized KEX, bidirectional binary transfer and ratchets. | 28/28 PASS |
 | [QSA-DKTP-CORE-009](Tests/QSA-DKTP-CORE-009.json) | IPv6 randomized KEX, bidirectional binary transfer and ratchets. | 28/28 PASS |
 
-[Machine-readable results](results.json) | [Coverage](coverage.json) | [Claims](claims.json) | [Applicability](applicability.json) | [Artifact index](artifacts.json) | [Primary CTest logs](Archives/core-release-logs.zip).
+[Machine-readable results](results.json) | [Coverage](coverage.json) | [Claims](../../../claims.json) | [Applicability](../../../applicability.json) | [Artifact index](../../../artifacts.json) | [Primary CTest logs](Archives/core-release-logs.zip).
 
 | Profile | Scalar | AVX-AESNI | AVX2-AESNI | AVX512-AESNI |
 |---|---:|---:|---:|---:|

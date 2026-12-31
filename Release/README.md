@@ -1,6 +1,6 @@
 # DKTP source inventory
 
-**DKTP-source-2026.12.29.4** · Public research and evaluation edition · QRCS Corporation
+**DKTP-source-2026.12.30.1** · Public research and evaluation edition · QRCS Corporation
 
 [Manifest](manifest.json) · [SHA-256 inventory](SHA256SUMS.txt) · [SPDX 2.3 bill of materials](sbom.spdx.json) · [Verification utility](verify.py) · [Evidence catalogue](../Assurance/README.md)
 
@@ -45,7 +45,9 @@ Use the Tests entry point above for the pinned build. The top-level CMake integr
 
 ## Compatibility and changes
 
-The [manifest](manifest.json) records the four repairs and the SR-15 documentation overlay. The [prior inventory](https://github.com/QRCS-CORP/DKTP/tree/f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae/Release) identifies the integrated production files and [parser evidence](../Assurance/Components/DKTP/Analysis/README.md#dktp-key-exchange-theory). The [PA-02 assessment](../Assurance/Components/DKTP/Analysis/README.md#pa-02-review-decisions) reconciles retained evidence and explains each limit on acceptance. This revision changes only the assurance and inventory records. All prior measurements, execution limits and proof deferrals remain in force.
+The 30 December snapshot records the [engineering acceptance](../Assurance/README.md#engineering-acceptance). Changes since [DKTP-source-2026.12.29.4](https://github.com/QRCS-CORP/DKTP/tree/681dff458cad0b3ed661cdececc0341de95d8ccc/Release) cover the READMEs, assessment records and integrity metadata. All measurements retain their original revisions and configurations.
+
+The [manifest](manifest.json) preserves the four repair commits and the SR-15 record for three include guard descriptions and six approved legacy aliases. The source inventory version identifies this collection of files. The protocol and interface versions are unchanged.
 
 Both peers require the same wire configuration and RCS round policy. Record the exact dependency revision, architecture and build options. Changes to any of these require a fresh applicability review. Keep compatible previous binaries and libraries together. Before reverting software, confirm compatibility with the **current** credential pair. Never restore stale credential secrets to roll a deployment back. When peer agreement is uncertain, coordinate trusted recovery or reprovisioning.
 

@@ -1,29 +1,34 @@
 {
   "schema_version": "1.0",
   "repository": "QRCS-CORP/DKTP",
-  "publication_id": "DKTP-ASSURANCE-20261228-R8",
-  "publication_status": "consolidated_scoped_evidence_published",
+  "publication_id": "DKTP-ASSURANCE-20261230",
+  "publication_status": "closed_scoped_engineering_acceptance",
   "path_base": "Assurance/",
   "source_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
-  "reconciled_repository_commit": "f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae",
+  "reconciled_repository_commit": "681dff458cad0b3ed661cdececc0341de95d8ccc",
   "components": [
     {
       "id": "DKTP",
       "name": "Dual Key Tunneling Protocol",
       "aliases": "DKTP, post-quantum tunneling, authenticated directional ratchets",
-      "scope": "Historical seven-profile, four-ISA Linux matrix and two distinct hosted regression revisions.",
+      "scope": "Integrated repairs, documented design and source observations, measured native functional results and retained evidence reconciliation.",
       "readme": "Components/DKTP/README.md",
       "results": "Components/DKTP/Results/results.json",
       "test_index": "Components/DKTP/Results/README.md",
-      "claims": "Components/DKTP/Results/claims.json",
+      "claims": "claims.json",
       "coverage": "Components/DKTP/Results/coverage.json",
-      "artifacts": "Components/DKTP/Results/artifacts.json",
-      "applicability": "Components/DKTP/Results/applicability.json",
+      "artifacts": "artifacts.json",
+      "applicability": "applicability.json",
       "analysis": "Components/DKTP/Analysis/README.md",
       "design": "Components/DKTP/Design/README.md",
       "hosted_results": "Components/DKTP/Results/hosted-results.json",
       "design_register": "Components/DKTP/Design/pa01-register.json",
-      "audited_results": "campaign.json"
+      "audited_results": "campaign.json",
+      "archived_registers": {
+        "claims": "Components/DKTP/Results/claims.json",
+        "applicability": "Components/DKTP/Results/applicability.json",
+        "artifacts": "Components/DKTP/Results/artifacts.json"
+      }
     }
   ],
   "metrics": {
@@ -49,22 +54,25 @@
     ]
   },
   "design_review": {
-    "status": "open",
+    "status": "scoped_correspondence_recorded",
     "claims": 10,
-    "threats": 12
+    "threats": 12,
+    "historical_inventory": "Components/DKTP/Design/pa01-register.json",
+    "scope": "The 10 claims and 12 threats describe the original design inventory. The current analysis credits eight bounded design correspondences.",
+    "current_decisions": "applicability.json#/review_dispositions"
   },
   "consolidation": {
     "assessment": "README.md",
     "new_test_executions": 0,
     "native_functional_acceptance": "accepted_recorded_scope",
     "toolchain_archive_retention": "verified_26",
-    "protocol_analytical_acceptance": "incomplete_for_audited_configuration",
+    "protocol_analytical_acceptance": "scoped_accepted",
     "integrity_manifest": "SHA256SUMS",
     "integrity_scope": "All files under Assurance except SHA256SUMS itself",
     "source_inventory": "../Release/manifest.json",
-    "current_source_review": "scoped_manual_assessment_complete_full_acceptance_blocked",
+    "current_source_review": "scoped_manual_assessment_complete",
     "current_hosted_regression": "verified_10_of_10",
-    "current_codeql": "three_uploads_verified_diagnostic_disposition_open",
+    "current_codeql": "three_uploads_verified_alert_count_unknown",
     "public_qualification": "scoped_accepted",
     "private_execution": "deferred",
     "historical_native_instrumentation": "partial_historical_only",
@@ -107,10 +115,16 @@
     ],
     "product_proof_execution": "not_run",
     "native_parser_receipt": "campaign.json#/design_review/tamarin/validation/hosted_receipt",
-    "retained_evidence_reconciliation": "campaign.json#/evidence_decisions/reconciliation"
+    "retained_evidence_reconciliation": "campaign.json#/evidence_decisions/reconciliation",
+    "engineering_audit": "closed",
+    "assurance_reconciliation": "closed",
+    "stage_basis": "Stage and stage exit apply to full public qualification only.",
+    "product_proofs": "deferred",
+    "full_public_qualification": "blocked",
+    "analytical_scope": "Only the named observations. See claims.json for the broader design claim."
   },
-  "supersedes": "DKTP-ASSURANCE-20261228-R7",
-  "publication_date": "2026-12-28",
+  "supersedes": "DKTP-ASSURANCE-20261228-R8",
+  "publication_date": "2026-12-30",
   "campaign_register": "campaign.json",
   "standard": "QRCS-PSAAS-1.1",
   "full_public_qualification": "blocked",
@@ -130,11 +144,22 @@
     "codeql_uploads_completed": 3,
     "codeql_alert_count": null
   },
-  "candidate": {
-    "date": "2026-12-29",
-    "base_commit": "a1ae86908cd09679c82fb40992ed19437d048b55",
-    "status": "integrated",
-    "scope": "The prior SR-15 and native parser supplement was integrated on public main. The catalogue publication fields identify the earlier R8 edition. This records integration of the evidence only.",
-    "integrated_commit": "f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae"
+  "engineering_acceptance": "campaign.json#/engineering_acceptance",
+  "decision_record": "README.md#engineering-acceptance",
+  "companion": "QRCS Assurance Project Template, 30 December 2026",
+  "publication_history": {
+    "prior_catalogue": {
+      "publication_id": "DKTP-ASSURANCE-20261228-R8",
+      "date": "2026-12-28",
+      "url": "https://github.com/QRCS-CORP/DKTP/blob/681dff458cad0b3ed661cdececc0341de95d8ccc/Assurance/index.json"
+    },
+    "integrated_supplement": {
+      "date": "2026-12-29",
+      "base_commit": "a1ae86908cd09679c82fb40992ed19437d048b55",
+      "status": "integrated",
+      "scope": "The prior SR-15 and native parser supplement was integrated on public main. The catalogue publication fields identify the earlier R8 edition. This records integration of the evidence only.",
+      "integrated_commit": "f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae"
+    },
+    "retained_assessment": "https://github.com/QRCS-CORP/DKTP/blob/681dff458cad0b3ed661cdececc0341de95d8ccc/Assurance/campaign.json"
   }
 }

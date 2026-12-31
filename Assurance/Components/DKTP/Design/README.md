@@ -28,7 +28,7 @@ The [specification](../../../../docs/pdf/dktp_specification.pdf) and [formal ana
 | Record bounds | [Core definitions](../../../../DKTP/dktp.h) allow up to 65,472 plaintext bytes plus a 64-byte tag for an application body. The 21-byte header is separate. Control capacities depend on the profile. |
 | Operational scope | [Native TCP transport](../../../../DKTP/client.c) supports IPv4 and IPv6. Applications manage trust, durable record replacement, rollback protection, recovery and reprovisioning. A local send cannot confirm remote persistence. |
 
-These observations establish source correspondence for the listed contracts. The formal analysis describes a model with explicit assumptions. Analytical acceptance of the complete implementation remains open.
+These observations establish source correspondence for the listed contracts. The formal analysis describes a model with explicit assumptions. The [engineering decision](../../../README.md#engineering-acceptance) credits eight limited design correspondences. The [technical review](../Analysis/README.md#pa-02-review-decisions) identifies the boundaries on state recovery, freshness and composition.
 
 ## Threat model and verification
 
@@ -36,7 +36,7 @@ The assessment includes active network interference, replay, peer and profile su
 
 ## QSC inheritance
 
-The seven [wire profiles](../Configurations/profiles.json) share the protocol architecture. QSC evidence is inherited per exact revision, configuration and property. The Native Linux qualification selects QSC commit 022145f53b96213353856b753f03fdccd5ca6945; the ordinary CMake build selects master. The [dependency register](../../../dependency-map.json) records the QSC catalogue revision used for comparison and the verified RCS source-tree match. The observed master revision at the earlier review was afa3f060f58397181ecb115b35e7ce38d414e0d4. The latest top-level job logs do not identify their resolved commit. The historical archive and hosted pin differ. Per-component assurance applicability remains open. The [source inventory](../../../../Release/manifest.json) records the pinned configuration.
+The seven [wire profiles](../Configurations/profiles.json) share the protocol architecture. QSC evidence is inherited per exact revision, configuration and property. The Native Linux qualification selects QSC commit 022145f53b96213353856b753f03fdccd5ca6945; the ordinary CMake build selects master. The [dependency register](../../../dependency-map.json) records the QSC catalogue revision used for comparison and the verified RCS source-tree match. The observed master revision at the earlier review was afa3f060f58397181ecb115b35e7ce38d414e0d4. The audited top-level job logs do not identify their resolved commit. The historical archive and hosted pin differ. Per-component assurance applicability remains open. The [source inventory](../../../../Release/manifest.json) records the pinned configuration.
 
 ## Evidence and disposition
 

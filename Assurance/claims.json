@@ -33,7 +33,26 @@
       "evidence_class": "design assessment",
       "status": "inconclusive",
       "evidence": "Components/DKTP/Design/README.md",
-      "limitations": "Full stateful security argument, machine-code noninterference, inherited evidence reconciliation and residual instrumented qualification remain open."
+      "limitations": "Full stateful security argument, machine-code noninterference, inherited evidence reconciliation and residual instrumented qualification remain open.",
+      "engineering_correspondence": {
+        "statement": "The review records eight design correspondences for the native implementation under the documented assumptions.",
+        "status": "scoped_accepted",
+        "accepted_criteria": [
+          "DR-01",
+          "DR-02",
+          "DR-03",
+          "DR-04",
+          "DR-05",
+          "DR-06",
+          "DR-09",
+          "DR-11"
+        ],
+        "source_commit": "894eed4bc2163364b3d0cea212e1de3e5427f355",
+        "scope": "Implementation correspondence and conditional design reasoning",
+        "limitations": "The wider composition argument retains its inconclusive disposition. The model receipt establishes syntax only. See the individual applicability decisions.",
+        "applicability": "applicability.json#/review_dispositions",
+        "historical_record": "Components/DKTP/Results/claims.json"
+      }
     },
     {
       "claim_id": "DKTP-HOSTED-FUNC-01",
@@ -60,5 +79,13 @@
       "limitations": "Four jobs. The three top-level builds do not identify the resolved QSC revision. No per-group totals are inferred from CTest."
     }
   ],
-  "path_base": "Assurance/"
+  "path_base": "Assurance/",
+  "engineering_acceptance": "campaign.json#/engineering_acceptance",
+  "evidence_boundaries": {
+    "manual_assessment": "campaign.json#/source_review/manual_assessment",
+    "source_criteria": "SR-01 through SR-15 within their cited contracts",
+    "parser": "campaign.json#/design_review/tamarin/validation/hosted_receipt",
+    "proofs_run": 0,
+    "interpretation": "The protocol review covers native DKTP. PA-00 qualifies tool controls. Hosted CTest counts, archived group counts and proof declarations have distinct units."
+  }
 }
