@@ -1,6 +1,6 @@
 # DKTP source inventory
 
-**DKTP-source-2026.12.30.1** · Public research and evaluation edition · QRCS Corporation
+**DKTP-source-2027.01.01.1** · Public research and evaluation edition · QRCS Corporation
 
 [Manifest](manifest.json) · [SHA-256 inventory](SHA256SUMS.txt) · [SPDX 2.3 bill of materials](sbom.spdx.json) · [Verification utility](verify.py) · [Evidence catalogue](../Assurance/README.md)
 
@@ -44,6 +44,8 @@ python3 -I -B "$out/Release/verify.py"
 Use the Tests entry point above for the pinned build. The top-level CMake integration tracks QSC master and requires separate provenance. Use disposable credentials and loopback only. Remove the test archive, extraction and temporary build directories after evaluation.
 
 ## Compatibility and changes
+
+The 1 January 2027 editorial revision clarifies the protocol, test methods, observed results and limits of engineering acceptance. The [previous inventory](https://github.com/QRCS-CORP/DKTP/tree/472e07e27a1b64689d870c1be0416d7d5b499641/Release) identifies the preceding documentation. Source code, runtime evidence and release decisions are unchanged.
 
 The 30 December snapshot records the [engineering acceptance](../Assurance/README.md#engineering-acceptance). Changes since [DKTP-source-2026.12.29.4](https://github.com/QRCS-CORP/DKTP/tree/681dff458cad0b3ed661cdececc0341de95d8ccc/Release) cover the READMEs, assessment records and integrity metadata. All measurements retain their original revisions and configurations.
 

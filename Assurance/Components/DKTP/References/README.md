@@ -1,4 +1,6 @@
-# References
+# DKTP assurance references
+
+Use the specification to identify the expected wire behavior and the analysis to examine its assumptions. The [six-message comparison](../Analysis/README.md#message-correspondence) maps those expectations to the native implementation. The [job records](../Results/README.md#audited-revision) establish what ran. The [dependency map](../../../dependency-map.json) identifies which QSC code each build used.
 
 - [Protocol specification](../../../../Documentation/DKTP%20Specification.docx)
 - [Formal analysis](../../../../Documentation/dktp_formal.pdf)

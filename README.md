@@ -20,7 +20,7 @@ The Dual Key Tunneling Protocol (DKTP) establishes an authenticated, bidirection
 
 QRCS closed the [engineering audit and assurance reconciliation](Assurance/README.md#engineering-acceptance) on **30 December 2026** under scoped engineering acceptance.
 
-[Evaluation guide](#evaluate-dktp) · [Assurance](Assurance/README.md) · [Technical literature](#technical-literature) · [License](License.txt) · [QRCS Corporation](https://www.qrcscorp.ca)
+[Evaluation guide](#evaluate-dktp) · [Tests and results](#security-assurance) · [Assurance report](Assurance/README.md) · [Technical literature](#technical-literature) · [License](License.txt) · [QRCS Corporation](https://www.qrcscorp.ca)
 
 ## Overview
 
@@ -69,16 +69,20 @@ In a Linux x86-64 scalar build with GCC 14.2 and `-O3 -fstack-usage`, the reques
 
 ## Security assurance
 
-| Evidence | Result and scope |
+QRCS tested whether paired endpoints could establish a session, exchange exact binary messages and keep communicating after each direction changed keys. The [native suite](Tests/README.md#test-coverage) also checks how the implementation handles invalid input before a session begins.
+
+| What the harness checks | Expected behavior |
 |---|---|
-| [Audited native builds](Assurance/Components/DKTP/Results/README.md#audited-revision) | 10/10 CTest executions across four jobs. Only the seven-profile Linux job pinned QSC. |
-| [Archived Linux matrix](Assurance/Components/DKTP/Results/results.json) | 252/252 group executions. Nine groups ran in each of 28 combinations of seven profiles and four instruction-set configurations. |
-| [Source and design review](Assurance/Components/DKTP/Analysis/README.md#pa-02-review-decisions) | Nine production files, 15 source review categories and eight design correspondences within the recorded scope |
-| [Key-exchange model](Assurance/Components/DKTP/Analysis/README.md#dktp-key-exchange-theory) | The native Tamarin parser accepted all nine declarations. Proof execution is deferred. |
+| Packet encoding and limits | The 21-byte header matches a reference vector. Eight control formats fit their declared capacities. The decoder rejects short or overlong records and leaves the checked output intact. |
+| Credential import | Both import functions accept a matching record and reject each of the six other profile identifiers. The suite checks metadata and erasure of the disposable records. |
+| Logging | Writes respect the buffer limit and ownership rules. Concurrent writers produce 64 complete messages. |
+| IPv4 and IPv6 sessions | Peers agree on updated secrets and deliver 1-byte and 65,472-byte messages exactly in both directions. Each peer then initiates a key update, called a ratchet, and the fixture checks subsequent traffic. |
 
-The regression cases cover packet handling, credential validation, rejection of mismatched profiles at import, logging, binary messages and directional ratchets. The IPv4 and IPv6 fixtures connect two roles of the same implementation on loopback. The separate AT-15 endpoint exercise remains deferred.
+**Results.** At [revision `894eed4b`](Assurance/Components/DKTP/Results/README.md#audited-revision), all seven Linux x64 profiles passed with a fixed QSC revision. Three separate builds passed the default ML-KEM-1024 and ML-DSA-87 profile on Ubuntu, Windows and macOS ARM64. These are **10 executable passes in four jobs**. The [earlier Linux matrix](Assurance/Components/DKTP/Results/README.md#archived-linux-matrix) records **252 of 252 group passes** across 28 profile and processor combinations. Each executable ran nine groups.
 
-[Engineering decision](Assurance/README.md#engineering-acceptance) · [Recorded results](Assurance/Components/DKTP/Results/README.md) · [Evidence index](Assurance/index.json) · [Source inventory](Release/README.md)
+**Conclusion.** The results support the tested packet, credential and session behavior. Both endpoints ran in one process on the same host. The separate-process IPv4 and IPv6 exercise remains deferred. Tamarin parsed the [key-exchange model](Assurance/Components/DKTP/Analysis/README.md#dktp-key-exchange-theory). Its nine statements await proof. QRCS accepted the [documented engineering scope](Assurance/README.md#engineering-acceptance) and retains the [limits on full qualification](Assurance/Components/DKTP/Analysis/README.md#limits-on-full-qualification).
+
+[Read the assurance report](Assurance/README.md) · [Inspect the test records](Assurance/Components/DKTP/Results/README.md) · [Verify the source inventory](Release/README.md)
 
 ## Evaluate DKTP
 

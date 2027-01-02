@@ -1,25 +1,40 @@
 # DKTP engineering assurance
 
-**10/10 hosted CTest executions passed** on [the audited implementation](https://github.com/QRCS-CORP/DKTP/commit/894eed4bc2163364b3d0cea212e1de3e5427f355). The seven-profile Linux x64 job verified the QSC checkout. Three platform builds each exercised the default profile.
+**All ten native test executions passed on the [audited revision](https://github.com/QRCS-CORP/DKTP/commit/894eed4bc2163364b3d0cea212e1de3e5427f355).** QRCS tested seven cryptographic profiles on Linux x64 and the default profile on three operating systems. The tests exercised both directions of a connection over IPv4 and IPv6.
 
-[Implementation](../README.md) · [Job records](Components/DKTP/Results/README.md#audited-revision) · [Campaign](campaign.json) · [Applicability](applicability.json) · [Index](index.json) · [Checksums](SHA256SUMS)
+The Dual Key Tunneling Protocol (DKTP) connects two peers that already hold matching credentials for one another. The peers authenticate the exchange, derive a separate channel key for each direction and confirm the exchange before passing application data. Either peer can request a key update during the session. The receiver must recover the next message byte for byte after the change.
+
+[Project guide](../README.md) · [Test records](Components/DKTP/Results/README.md) · [Technical assessment](Components/DKTP/Analysis/README.md) · [Evidence catalogue](#evidence-catalogue) · [Reproduction](#independent-reproduction-and-evidence-integrity)
+
+## What the tests established
+
+| Question | Method and observation |
+|---|---|
+| Can a receiver distinguish a complete record from an invalid one? | The harness checked a known header, eight control sizes and the minimum and maximum data lengths. Exact records decoded correctly. Truncated inputs, trailing bytes and short output buffers met the rejection checks. |
+| Will a build accept credentials for another profile? | The harness generated a disposable pair and changed its profile identifier. Both import functions rejected all six alternatives. This checks stored credentials. Live negotiation between incompatible builds is a separate question. |
+| Can sessions share the logger? | The suite checked opening, bounded writes, ownership and disposal. The concurrent writers produced all 64 expected messages intact. |
+| Do the peers remain synchronized? | The two roles compared their updated secrets, transferred binary data both ways and initiated key updates in turn. The IPv4 and IPv6 fixtures checked the data delivered after each change. |
+
+The [nine test descriptions](Components/DKTP/Results/README.md#archived-linux-matrix) map these behaviors to the archived group records. The audited jobs report a pass or failure for each executable. The earlier matrix reports the individual groups inside each executable.
 
 ## Engineering acceptance
 
-**Closed by the QRCS project owner on 30 December 2026 under scoped engineering acceptance.** The decision covers the integrated repairs, documented source and design observations, functional results in their measured configurations and reconciliation of the retained evidence. No further execution is scheduled under this decision.
+On **30 December 2026**, the QRCS project owner accepted the integrated repairs, source and design observations, and functional behavior in the measured configurations. The [decision](campaign.json) closes the engineering review under QRCS-PSAAS 1.1. The [source inventory](../Release/manifest.json) preserves the reviewed revisions.
 
-| Decision | Scope and evidence |
+**Conclusion for integrators.** The tests show that the native implementation handles the exercised record boundaries and keeps both directions working through key changes. The loopback fixture connects two roles in one process, bypassing the fixed-port listener. Its shutdown check joins the local workers. It does not establish authenticated remote closure, recovery after a crash or interoperability with an independent implementation. Applications must protect both credential records, prevent rollback and coordinate recovery if the peers may disagree.
+
+| Decision | Meaning |
 |---|---|
-| Engineering audit | The [13 public or shared dispositions](campaign.json) stand. D07 leaves McEliece stack sizing to each deployment. D16 confirms the exact QSC revision for the pinned Linux build only. |
-| Assurance reconciliation | The [70 criterion decisions](applicability.json) include 30 with scoped support and 40 with insufficient evidence. The 40 decisions limit the claims that the evidence supports. They carry no test verdict. |
-| Full public qualification | The [PA-02 assessment](Components/DKTP/Analysis/README.md#limits-on-full-qualification) retains 13 overlapping headings, six with partial support and seven with insufficient evidence. Full qualification remains blocked. The owner granted no waiver or release authorization. |
-| Deferred work | AT-15 for IPv4 and IPv6, product proofs and private execution remain deferred. The [original manifest](https://github.com/QRCS-CORP/DKTP/blob/681dff458cad0b3ed661cdececc0341de95d8ccc/Assurance/campaign.json) has an empty dispatch set. |
+| [Engineering findings](campaign.json) | The 13 public or shared decisions stand. Applications must size McEliece thread stacks for their target. Only the seven-profile Linux job recorded the exact QSC checkout. |
+| [Review criteria](applicability.json) | Evidence supports a specific conclusion for 30 of 70 criteria. The other 40 lack sufficient evidence. These are review decisions, separate from runtime verdicts. |
+| [Full qualification](Components/DKTP/Analysis/README.md#limits-on-full-qualification) | Six of 13 overlapping areas have partial support and seven lack sufficient evidence. Full qualification remains blocked. The decision grants no waiver or release authorization. |
+| [Separate processes and proofs](Components/DKTP/Runners/README.md#independent-process-check) | The independent-process fixture (AT-15) compiled and linked. Both address families await execution. Tamarin accepted the model syntax. The nine statements remain unproved. |
 
-The owner’s decision applies to [the 29 December evidence package](https://github.com/QRCS-CORP/DKTP/commit/681dff458cad0b3ed661cdececc0341de95d8ccc), `DKTP-source-2026.12.29.4`. OpenAI Codex reconciled the documentation on 30 December against QRCS-PSAAS 1.1 and the QRCS Assurance Project Template. The [campaign register](campaign.json) preserves the prior register digest, the AT-15 scope digest and the source, review and execution dates.
+The owner assessed the [29 December evidence package](https://github.com/QRCS-CORP/DKTP/commit/681dff458cad0b3ed661cdececc0341de95d8ccc). Its [frozen execution plan](https://github.com/QRCS-CORP/DKTP/blob/681dff458cad0b3ed661cdececc0341de95d8ccc/Assurance/campaign.json) schedules no further jobs. The SDK and gateway maintain separate evidence.
 
 ## Audited implementation
 
-The [source inventory](../Release/manifest.json) identifies the four repairs and the later SR-15 documentation changes. The regression suite exercised packet handling, credentials, logging, binary messages and directional ratchets. The IPv4 and IPv6 fixtures use the same native implementation in one process and bypass the fixed-port listener.
+CTest reports one result for each profile executable. The seven-profile job used Ubuntu 24.04. A second Ubuntu build, Windows and macOS ARM64 each ran the default profile. CodeQL reports are listed separately.
 
 | Evidence at `894eed4b` | Recorded result | Scope |
 |---|---:|---|
@@ -27,7 +42,7 @@ The [source inventory](../Release/manifest.json) identifies the four repairs and
 | [Platform builds](https://github.com/QRCS-CORP/DKTP/actions/runs/52224638500) | 3/3 passed | One ML-DSA-87 / ML-KEM-1024 executable on each platform, QSC selected from `master` |
 | [CodeQL](https://github.com/QRCS-CORP/DKTP/actions/runs/52224638519) | 3/3 uploads completed | C/C++ analysis on all three platforms. The logs establish upload completion. Alert counts and review remain unconfirmed. |
 
-The [execution records](Components/DKTP/Results/README.md#audited-revision) link the seven jobs to their retained log excerpts. The [technical assessment](Components/DKTP/Analysis/README.md) maps these records to the supported claims. The commercial SDK and gateway have separate qualification records.
+The [execution records](Components/DKTP/Results/README.md#audited-revision) link the four functional jobs and three analysis jobs to their log excerpts.
 
 ## Evidence by revision
 
@@ -44,7 +59,7 @@ The records describe different revisions and purposes. The 252 group verdicts be
 
 The [implementation review](Components/DKTP/Analysis/README.md#manual-source-assessment) covers all nine production files, 100 definition sites and 58 header declarations. A separate internal challenge examined seven conclusions. The 15 source categories refer to specific contracts and observations. The [evidence decisions](Components/DKTP/Analysis/README.md#pa-02-review-decisions) also support four trust and recovery boundaries, eight design correspondences and portions of AT-01, AT-06 and AT-13. Shared observations count once.
 
-The [historical instrumented matrix](Components/DKTP/Analysis/README.md#historical-instrumentation) records 45 completed native groups and 18 without a verdict across the two McEliece profiles. The [coverage record](Components/DKTP/Results/coverage.json) reports functional group counts. Production line and branch measurements are unavailable. The full qualification targets remain 95% and 90%, respectively.
+The [historical instrumented matrix](Components/DKTP/Analysis/README.md#historical-instrumentation) records 45 native group passes across five profiles. The two McEliece profiles account for all 18 groups without a completed verdict. The [coverage record](Components/DKTP/Results/coverage.json) reports functional group counts. Production line and branch measurements are unavailable. The full qualification targets remain 95% and 90%, respectively.
 
 The [hosted parser receipt](Components/DKTP/Results/Archives/hosted-163005620067.zip) records one [Tamarin 1.12.0 parser invocation](https://github.com/QRCS-CORP/DKTP/actions/runs/52672109736/job/163005620067). It accepted the [DKTP model](Components/DKTP/Formal/Tamarin/DKTP_KEX.spthy) with two existence statements and seven universal statements. No proof ran. The [model review](Components/DKTP/Analysis/README.md#dktp-key-exchange-theory) records its assumptions and source correspondence.
 
@@ -71,6 +86,9 @@ The archived campaign used GCC 14.2.0, CMake 3.31.6 and an AMD EPYC 9V74 Linux x
 Each of the seven cryptographic profiles was executed under each of the four instruction-set configurations. Each executable exercised nine named functional groups, yielding 28 executable runs and 252 group executions.
 
 [Configuration register](Components/DKTP/Configurations/profiles.json) · [Test methodology and reproduction](Components/DKTP/Runners/README.md) · [Original execution transcripts](Components/DKTP/Results/Archives/core-release-logs.zip)
+
+<details>
+<summary>Profile matrix, individual verdicts and earlier hosted builds</summary>
 
 ## Archived cryptographic profile qualification
 
@@ -101,13 +119,11 @@ All profiles use the DKTP native protocol and authenticated RCS communication. B
 | [QSA-DKTP-CORE-008](Components/DKTP/Results/Tests/QSA-DKTP-CORE-008.json) | IPv4 randomized key exchange, bidirectional binary transfer and ratchets | 28/28 PASS |
 | [QSA-DKTP-CORE-009](Components/DKTP/Results/Tests/QSA-DKTP-CORE-009.json) | IPv6 randomized key exchange, bidirectional binary transfer and ratchets | 28/28 PASS |
 
-The complete test matrix demonstrates consistent packet handling, credential processing, logging and authenticated communication behavior across the evaluated profiles and instruction-set configurations. The IPv4 and IPv6 tests exercise key establishment, bidirectional binary transfer and directional state evolution.
-
 [Detailed test index](Components/DKTP/Results/README.md) · [Structured results](Components/DKTP/Results/results.json) · [Functional coverage record](Components/DKTP/Results/coverage.json)
 
 ## Earlier hosted platform qualification
 
-The following GitHub Actions executions are associated with [source commit 99cea0d066253b541ef4b0f7c78a67d5b955fc14](https://github.com/QRCS-CORP/DKTP/commit/99cea0d066253b541ef4b0f7c78a67d5b955fc14). Both workflow conclusions and the CTest verdicts were inspected.
+GitHub Actions recorded these executions at [source commit 99cea0d066253b541ef4b0f7c78a67d5b955fc14](https://github.com/QRCS-CORP/DKTP/commit/99cea0d066253b541ef4b0f7c78a67d5b955fc14). Both workflow conclusions and the CTest verdicts were inspected.
 
 | Platform | Executed profiles | CTest result | Evidence |
 |---|---|---:|---|
@@ -121,9 +137,16 @@ The following GitHub Actions executions are associated with [source commit 99cea
 
 The hosted executions supplement the archived Linux matrix. Their [machine-readable execution register](Components/DKTP/Results/hosted-results.json) links retained CTest verdict excerpts and original GitHub Actions jobs. The archived 252-execution totals retain their original campaign scope.
 
+</details>
+
 ## Hosted security verification infrastructure
 
-The hosted assurance toolchain campaign (PA-00) established the execution environment for runtime instrumentation, static analysis, coverage, fuzzing, bounded verification, statistical timing analysis, relational binary verification and symbolic protocol modelling. Seven registered qualification workflows completed 26/26 jobs. The [evidence seal](https://github.com/QRCS-CORP/DKTP/actions/runs/51694721938) verified and retained 26 artifact archives against their original SHA-256 digests.
+The control programs deliberately include known faults and known good cases. Their purpose is to show that a tool can distinguish the cases. For example, a timing detector can recognize an intentionally variable workload without measuring any DKTP operation.
+
+Seven workflows completed all 26 jobs. The [evidence seal](https://github.com/QRCS-CORP/DKTP/actions/runs/51694721938) verified and retained 26 artifact archives against their original SHA-256 digests.
+
+<details>
+<summary>Control fixtures, recorded measurements and original archives</summary>
 
 The table identifies the original tool controls. The [shared control decisions](Toolchain/README.md#reuse-and-closure) document five supplementary archive references and their limits. DKTP-specific properties require corresponding primary protocol evidence.
 
@@ -169,6 +192,8 @@ Tamarin evaluates security properties over symbolic protocol traces and adversar
 CBMC checks C-model assertions over bounded executions and produces counterexamples for violated properties. The hosted controls exercised a safe bounded buffer operation and an intentional out-of-bounds access. These two controls establish tool behavior on the recorded C fixtures.
 
 [Detailed toolchain assessment](Toolchain/README.md) · [Machine-readable execution register](Toolchain/hosted-evidence.json) · [Verified archive register](Toolchain/archive-verification.json)
+
+</details>
 
 ## Cryptographic dependencies
 

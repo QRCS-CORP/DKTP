@@ -1,5 +1,11 @@
 # Native regression reproduction
 
+For the [audited revision](../Results/README.md#audited-revision), follow the [pinned Linux instructions](../../../../Tests/README.md#linux-with-cmake-and-ctest). The expected result is seven passing profile executables. Compare like configurations and retain each executable summary.
+
+## Historical four-configuration matrix
+
+The archived Linux run produced 28 executable passes and 252 individual group passes. Its original dependency came from a source archive. Substituting a later checkout changes the experiment.
+
 The permanent test harness is [Tests/dktptest.c](https://github.com/QRCS-CORP/DKTP/blob/9586b3a37c9040e015f8496d38576f38588ac9d6/Tests/dktptest.c); the [original CMake test runner](https://github.com/QRCS-CORP/DKTP/blob/9586b3a37c9040e015f8496d38576f38588ac9d6/Tests/CMakeLists.txt) and [test bridge](https://github.com/QRCS-CORP/DKTP/blob/9586b3a37c9040e015f8496d38576f38588ac9d6/Tests/dktptest_client.c) are retained at the reconciled commit. The historical execution used a local source archive. All 17 retained historical library/test files match. Use the [source digest register](../Configurations/source-sha256.txt), the QSC archive identity in [dependencies](../../../dependency-map.json), and the exact [configuration register](../Configurations/profiles.json).
 
 Run the following commands from the historical checkout at `9586b3a37c9040e015f8496d38576f38588ac9d6` with the historical QSC directory containing QSC.vcxproj. Replace the digest-list path with the absolute path in the current catalogue. For a current build use the [current test guide](../../../../Tests/README.md) and [current file inventory](../../../../Release/README.md).

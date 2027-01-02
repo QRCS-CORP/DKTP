@@ -1,5 +1,7 @@
 # DKTP native qualification tests
 
+DKTP tests the channel between two paired peers, including how the connection behaves after either peer changes keys. The [audited Linux job](../Assurance/Components/DKTP/Results/README.md#audited-revision) passed all seven profiles.
+
 The native suite runs nine groups per profile. The seven-profile Linux build exercises 63 groups. It uses disposable credentials, ephemeral loopback ports and a noninteractive runner. Expect a per-group result, a final summary and zero exit status only when every group passes.
 
 ## Windows and Visual Studio 2022

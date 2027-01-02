@@ -1,9 +1,12 @@
 # DKTP public qualification assessment
 
-**Evidence assessment · 29 December 2026**  
-**[Engineering acceptance](../../../README.md#engineering-acceptance) · Closed 30 December 2026**
+**Evidence review of 29 December 2026 · [Engineering acceptance of 30 December 2026](../../../README.md#engineering-acceptance)**
 
-All ten hosted CTest executions passed on [the audited revision](../Results/README.md#audited-revision). The [campaign record](../../../campaign.json) separates native results, source review, design correspondence and tool controls. The [applicability register](../../../applicability.json) records 70 decisions. The limits on full qualification below preserve the PA-02 evidence ratings.
+The Dual Key Tunneling Protocol authenticates provisioned peers and updates each direction of their connection separately. All ten [hosted regression executions](../Results/README.md#audited-revision) passed. The tests checked that the endpoints could exchange data after key updates. The source review followed the same exchange through the six handshake messages, the receive worker and the point where updated credentials return to the application.
+
+**What that means.** A successful local exchange establishes agreement in the measured session. A process could stop before both applications save the latest credentials. The application must protect both records and arrange trusted recovery when the peer's state is uncertain.
+
+The [decision table](#pa-02-review-decisions) explains which claims those observations support. The [model review](#dktp-key-exchange-theory) distinguishes parser acceptance from proof. The [qualification limits](#limits-on-full-qualification) identify the open requirements.
 
 ## Recovered native evidence
 
@@ -66,7 +69,7 @@ The [original H-10 archive](../../../Toolchain/Archives/17741393680.zip) and the
 
 The retained review covers all nine production files, 100 function definitions and 58 header declarations. Fifty-seven declarations have matching definitions. The external logger test accounts for the other declaration. The [manual assessment](../../../campaign.json) cites 129 ranges across 64 file and category pairs. Seven challenge conclusions distinguish ordinary source behavior from exceptional paths and deployment assumptions.
 
-All 158 name and line references still resolve. Six files match the audited revision directly. Only the three documented SR-15 header comments differ in the other files. The earlier receipt search describes what was available before this manual assessment. The current decisions credit the cited contracts and retain the limits on full security acceptance.
+At the source review, all 158 name and line references resolved. Six files match the audited revision directly. Only the three documented SR-15 header comments differ in the other files. The earlier receipt search describes what was available before this manual assessment. The current decisions credit the cited contracts and retain the limits on full security acceptance.
 
 | Source categories | Conclusion and boundary |
 |---|---|
@@ -185,4 +188,9 @@ The constructive path supports the paper’s ordinary functional flow. No native
 
 The [credential](../Results/Tests/QSA-DKTP-CORE-004.json) and [profile](../Results/Tests/QSA-DKTP-CORE-005.json) groups each passed 28 times. The [four original logs](../Results/Archives/core-release-logs.zip) record both import APIs rejecting all six other identifiers for each profile. AT-06 and AT-13 share these profile records. They are included in the original 252 group results. No peer identity, role mismatch or live negotiation verdict follows. Storage, rollback prevention and recovery remain application responsibilities.
 
-The [AT-15 fixture](../Runners/endpoint.c) compiled and linked against pinned QSC. Its [manual workflow](../../../../.github/workflows/assurance-pa02-endpoint.yml) has no execution verdict. The [campaign register](../../../campaign.json) fixes the residual scope at this one job with two address families. The 13 full-qualification headings overlap the 70 criteria. Six have partial credit and seven have insufficient evidence. AT-15, proof execution and private execution remain deferred. The dispatch set is empty.
+The [AT-15 fixture](../Runners/endpoint.c) compiled and linked against pinned QSC. Its [manual workflow](../../../../.github/workflows/assurance-pa02-endpoint.yml) has no execution verdict. The [campaign register](../../../campaign.json) fixes the residual scope at this one job with two address families. The 13 full-qualification headings overlap the 70 criteria. Six have partial credit and seven have insufficient evidence. The public plan defers AT-15 and proof execution. Its dispatch set is empty. Commercial SDK tests have a separate record.
+
+
+## Conclusion
+
+The accepted observations cover the ordinary paired exchange, the measured packet and credential checks, and the local state transitions described above. The evidence supports engineering acceptance within those bounds. Full qualification remains open. The [campaign record](../../../campaign.json) preserves the criteria, revisions and responsible reviewers.

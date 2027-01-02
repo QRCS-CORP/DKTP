@@ -1,12 +1,12 @@
-895fbfc3338f1a51f0e8f679b76b8955ba9267b8c324ed4c494d8d256fe0cfac  ./Components/DKTP/Analysis/README.md
+513fb15fbc519ca707248ac5ac79db79a99544348378c83efb5831f4aeace870  ./Components/DKTP/Analysis/README.md
 ad51ba8be5ebf646ab5164ba1f19767d8523cc562d394c3906c1ae01e667f272  ./Components/DKTP/Configurations/profiles.json
 f29cb930ca1ad262412ab5ef8916770b55b3d48acd746f6a0c33053ee877cb87  ./Components/DKTP/Configurations/source-sha256.txt
-ef1cf93d557b6aaa27727fbcdddb214e0528d4eaf9264f6c58de2767b9b65e51  ./Components/DKTP/Design/README.md
+ae0e1ed8499a1988a017590985b568c9a9574152adf6db6b744a9f97700c1db4  ./Components/DKTP/Design/README.md
 fcb29a6e9cf3cf88f04dad626c7433ce0ec787e617c9892a92bef5a27135fcad  ./Components/DKTP/Design/pa01-register.json
 20ea313608872ecd05a1554787a5765160abb154b5850a04bb13c894f5e913ce  ./Components/DKTP/Formal/Tamarin/DKTP_KEX.spthy
-b9d3c83d27cbeb42cd83247104b9179a0f7f8b83e13ec72b373df157524b086b  ./Components/DKTP/Harness/README.md
-4da5d38ab4b007a05a5b880a611cd4da163deb4fc1073bc2ec38d43b15b46c56  ./Components/DKTP/README.md
-194dced5d66f1207afadb107b1888f05ff600abc7cfe8344b7f7cdc193777d97  ./Components/DKTP/References/README.md
+458199bb94a70129ba45c4b78d446b880973de686fc98d629a4cabf234b1d05a  ./Components/DKTP/Harness/README.md
+99a3f47c308619ae1103659346a05bd2eb1544bb77774bdad07ba784ede80b44  ./Components/DKTP/README.md
+7fbdeceb90beb8f49191554f7da16ac65ec949a6502fdb190e6d6d006fcb02aa  ./Components/DKTP/References/README.md
 e6bb80be476c40f47d6bb6db3a914ef997dbfb781541b92e01315d58de4ea3ac  ./Components/DKTP/Results/Archives/core-release-logs.zip
 a042e0c58899826152b06303463d2cbf3ffd68d948f2483802fb2ab8343bb55f  ./Components/DKTP/Results/Archives/hosted-159142085425.log
 f36550f24547a94568a4f689ce4f0d59b519ea9e318dcf6e5143a105526ccc43  ./Components/DKTP/Results/Archives/hosted-159142085476.log
@@ -23,7 +23,7 @@ ff0b1afb99acc46864b6c4743bf8a5837637e83dcbf29416cc35265da241f6e3  ./Components/D
 528bd06339fbe662384a3a88acb2335df2c2ea130ab08e51996c6f965c7e0c70  ./Components/DKTP/Results/Archives/qsc-152303219536-pq-results.json
 d04ad4c27b5578a9cec1f6140b1506b00e5df7d6b5f813be4fc7a96196f0cbb1  ./Components/DKTP/Results/Archives/qsc-152303219695-pq-results.json
 b03b5e53e535e33db62f5028231f3161823e751076fbe7f924a8451f2f9e4e36  ./Components/DKTP/Results/Archives/qsc-49474615679-consolidated.json
-efe7324f04fbae016b846b1342cfc6afb6adec9c41e81f85a80f389da655e24f  ./Components/DKTP/Results/README.md
+7c8a294ffd82e2e9825adc5fca240fef655bb9dc79dfd147e65596d5f837089b  ./Components/DKTP/Results/README.md
 0c35065f5b35bbc097d7cf0a3c79d58a783fec53175bb8cfad2beb41a420982d  ./Components/DKTP/Results/Tests/QSA-DKTP-CORE-001.json
 09f4f19e154efeea5981ae02cc2035be0c92032d607e29f89a7a3268d3252067  ./Components/DKTP/Results/Tests/QSA-DKTP-CORE-002.json
 194a8081a4ebdf601cf9079c318da336d67194bbf927ea8a7003e53ad1ba6ea3  ./Components/DKTP/Results/Tests/QSA-DKTP-CORE-003.json
@@ -39,9 +39,9 @@ b5a04201247eec6503e9399c713e6670c434b7c3e4ba41b81065eb09e7d04f7a  ./Components/D
 882dced7b2cba331be60ea5ace969a92d3b41fe1eea557e5738850d9458eadc5  ./Components/DKTP/Results/coverage.json
 fd882748a8fff5fa50e9d47ed22a8bcb70f6c2bb9057b3599af52f88a0024ef0  ./Components/DKTP/Results/hosted-results.json
 7715caf956623b6b1db3b14f063c4c5110b1ec9140fd6400be89d8991ae2447c  ./Components/DKTP/Results/results.json
-17df6f36dff11702cb83b56e60faafa87df5d5b26556926485dca21b8410ab2f  ./Components/DKTP/Runners/README.md
+939e8163b1a181bf56c33ee01190c4dafa36e8c8b1080c24a82ce982ad22ee0e  ./Components/DKTP/Runners/README.md
 89bedaf326bf94783ade2cc2d789a9f009728240de6ad791b9a0619bd48bc3e9  ./Components/DKTP/Runners/endpoint.c
-9007bb7138d707ea610f9c6a1da4c9fe544dd08128606f47e4838a1d72c79964  ./README.md
+5c5ba1abe970393ba959e19164a796da6d7a1a6802c38c053635a6d902e69633  ./README.md
 8d7c4509f775b3214b27ffa37d407230e9683658b74243c81fa8e90670543138  ./Toolchain/Archives/17735969860.zip
 6f366bfd2b78169a23fcb7824162269f8657ffec6fdc96e867581d2e4c57aeeb  ./Toolchain/Archives/17736654492.zip
 3a823d90f9be667907880c17735e4d1d7e756dc309948756a511cdda5bb4a3b6  ./Toolchain/Archives/17737521776.zip
@@ -68,7 +68,7 @@ a7594791eb381f6432a0939f59f7cbd377c628964a70b0292c910cb3e8e54a6b  ./Toolchain/Ar
 310c3c2cd9a3dc8ab64ba8b3c31b8a3255b8ac584129b16e1cc4d39c6a6a3a14  ./Toolchain/Archives/17744985192.zip
 59482a5c5a0efbf31e73dc8fb2a9d7d2caae90e553f8e358eea12149a9bf7161  ./Toolchain/Archives/17799679433.zip
 1bde2c91b0b060dc539c22300f3acb7408ac539baf396de067047297331ed4f2  ./Toolchain/Archives/17799801787.zip
-04bca8ee2d0a63dde3e8cf4240026fbc511896c14a54dadd1d5bff60dde8093f  ./Toolchain/README.md
+e286b89dde2423ea109287d1a277f1a2d7d6717a094fbf295caf7d0eba46e1b9  ./Toolchain/README.md
 6ad0c5a1bedb78fa50ccfafd7f97a2ce9e74cdd7336cdae9374f0dfe9f838444  ./Toolchain/archive-verification.json
 d057250a301c8e981616c1e220ee37b7e11aa0f9e48995bf8ecab8695b4c755e  ./Toolchain/hosted-evidence.json
 01ffabf045c3d58baf35f131590c0e1dcde32aa70f4cb25c84944e6051e8eb9a  ./Toolchain/pa00_timing.c

@@ -2,7 +2,15 @@
 
 ## Architecture and security objectives
 
-DKTP establishes authenticated bidirectional communication between explicitly paired peers. Its implementation combines signed ephemeral post-quantum encapsulation exchanges, SHA3-512 transcript accumulation, cSHAKE512 directional derivation using persistent peer secrets, and independent authenticated RCS channel states. The establishment messages confirm the accumulated transcript using the derived channel states.
+The Dual Key Tunneling Protocol (DKTP) lets two previously paired endpoints authenticate one another and exchange binary messages. QRCS compared the specification with the native code at three points in the session.
+
+| Stage | What the reviewers traced |
+|---|---|
+| Connect | Each peer starts with a local credential and a confidential record for the other peer. The initiator signs a request that identifies the intended responder. |
+| Exchange | The peers accumulate the exchange in a SHA3-512 digest. Each combines fresh key encapsulation material with persistent secrets through cSHAKE512 to derive matching transmit and receive states. |
+| Confirm and update | Each peer checks the protected transcript using its RCS channel state. Later, a ratchet updates one direction. The [runtime tests](../Results/README.md) check that subsequent messages arrive intact. |
+
+The [six-message trace](../Analysis/README.md#message-correspondence) identifies the matching sender and receiver checks. The design review supports eight specific mappings. It also identifies an important application responsibility. Neither endpoint can infer from a successful send that the other has saved its new credentials.
 
 ## Source correspondence inventory
 

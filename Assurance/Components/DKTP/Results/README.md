@@ -2,6 +2,8 @@
 
 The [engineering acceptance](../../../README.md#engineering-acceptance) covers the recorded configurations. The [current claims](../../../claims.json) and [current applicability decisions](../../../applicability.json) govern interpretation. This directory retains the [prior claims](claims.json), [prior applicability register](applicability.json) and [artifact snapshot](artifacts.json) for provenance.
 
+**Ten of ten executables passed on the audited implementation.** Each DKTP executable runs a named set of checks for one cryptographic profile. CTest records the executable outcome. The archived Linux transcripts also report each individual group, so their totals use a different unit.
+
 ## Audited revision
 
 The [December 27 source assessment](https://github.com/QRCS-CORP/DKTP/commit/894eed4bc2163364b3d0cea212e1de3e5427f355) identifies the implementation. GitHub recorded the following results on December 28 UTC. The [campaign register](../../../campaign.json) records the workflow, runner image version, job ID and source identity. Each job link opens GitHub Actions. The last column links to the retained excerpt.
@@ -19,6 +21,19 @@ The [December 27 source assessment](https://github.com/QRCS-CORP/DKTP/commit/894
 The [pinned build](../../../../.github/workflows/native-linux.yml) verified QSC `022145f53b96213353856b753f03fdccd5ca6945` and produced seven native libraries. Each CTest executable selected a different [wire profile](../../../../Tests/README.md#profiles). The [top-level build](../../../../CMakeLists.txt) exercised `DILITHIUM_KYBER` on three platforms. Those builds and the CodeQL workflow fetched QSC `master`. Their exact resolved dependency revisions are unknown.
 
 The three workflows published no downloadable Actions artifacts. The [artifact register](../../../artifacts.json) identifies the retained log lines and SHA-256 values. The CodeQL records establish successful upload only. The [parent regression](https://github.com/QRCS-CORP/DKTP/actions/runs/52220344523) remains associated with `47892be0` and contributes no additional executions to the audited revision.
+
+## How to interpret a pass
+
+The [native harness](../../../../Tests/dktptest.c) uses a fresh credential pair and local sockets. Each group has its own failure message. The executable returns success only when all nine groups pass.
+
+| Groups | What constitutes a pass |
+|---|---|
+| 001–003 · Packet format | Match the independent 21-byte header vector. Encode and decode the six handshake and two ratchet formats at exact capacity. Reject truncated records, trailing bytes, insufficient capacity, empty plaintext and an oversized body. |
+| 004–005 · Credentials | Round-trip both records. Reject wrong lengths, clear the affected outputs and detect identity or expiry errors. Check all six incompatible identifiers through each import function. |
+| 006–007 · Logger | Respect ownership across open and close operations, enforce write bounds and recover all 64 complete messages from concurrent writers. |
+| 008–009 · Connections | Establish both endpoint roles on IPv4 and IPv6. Compare the updated secrets and the exact payloads at both size limits. Request each directional key update in turn and verify subsequent delivery. |
+
+The [worker review](../Analysis/README.md#separate-review-of-the-claims) explains why the local shutdown check cannot answer whether a remote peer authenticated closure. The [separate-process exercise](../Runners/README.md#independent-process-check) has no runtime result.
 
 ## Archived Linux matrix
 
@@ -61,3 +76,8 @@ Each per-test JSON links its campaign, profile, ISA and exact original log archi
 | Linux x64, all profiles | 7/7 PASS |
 
 [Hosted execution register](hosted-results.json) links each job to its retained CTest verdict excerpt and original workflow. These ten executable runs are recorded separately from the archived 252 group executions.
+
+
+## Conclusion
+
+All seven profiles completed the pinned Linux regression. The other three platform builds exercised only the default profile. The archived results establish the additional processor coverage for the older inputs. The [dependency map](../../../dependency-map.json) identifies the differences between those builds.

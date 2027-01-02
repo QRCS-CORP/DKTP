@@ -2,7 +2,11 @@
 
 [Assurance catalogue](../../README.md) · [Test index](Results/README.md) · [Campaign register](../../campaign.json) · [Reproduction](Runners/README.md)
 
-DKTP combines explicitly paired peer identities, signed asymmetric key establishment, independently evolving directional secrets and authenticated RCS communication.
+The Dual Key Tunneling Protocol gives paired peers a protected channel in each direction. Each peer can update its sending key during a session. QRCS checked the exchange in three ways.
+
+1. The [design review](Design/README.md) traces the messages from paired credentials through key confirmation. It identifies which state the application must save.
+2. The [native tests](Results/README.md#audited-revision) establish two local endpoints, transfer binary data both ways and check traffic after each key update. They also exercise malformed records and mismatched credentials.
+3. The [source and model assessment](Analysis/README.md) identifies what the implementation checks before it releases data or updated credentials. It distinguishes reviewed code paths from behavior observed at runtime.
 
 The [owner’s decision](../../README.md#engineering-acceptance) closed the engineering audit and assurance reconciliation on 30 December 2026. The [current applicability register](../../applicability.json) retains the scope of each observation.
 
@@ -10,8 +14,7 @@ The [owner’s decision](../../README.md#engineering-acceptance) closed the engi
 
 | Discipline | Recorded result |
 |---|---|
-| Native functional regression | 252/252 groups across seven profiles and four Linux x86-64 ISA tiers |
-| Archived executable runs | 28/28 passed |
+| Archived Linux regression | 28/28 executables passed. Their 252/252 group passes cover seven profiles and four processor configurations. |
 | Earlier hosted regression | [10/10 executables](Results/hosted-results.json) at `99cea0d0` |
 | Audited revision | [10/10 executables](Results/README.md#audited-revision) at `894eed4b` across four jobs |
 | DKTP model | The [native parser](Analysis/README.md#dktp-key-exchange-theory) accepted nine declarations. No proof ran. |

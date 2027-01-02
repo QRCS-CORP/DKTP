@@ -1,5 +1,7 @@
 # Hosted assurance toolchain qualification (PA-00)
 
+The hosted checks establish whether the build, analysis and evidence collection tools behave as expected. A deliberately faulty example should trigger the intended diagnostic. A clean example should complete under its specified conditions. These observations let reviewers interpret an instrumented run of the protocol. The [DKTP product assessment](../Components/DKTP/Analysis/README.md#limits-on-full-qualification) records the separate product conclusions.
+
 ## Qualification disposition
 
 All 26 hosted jobs completed successfully. QRCS retained all 26 archives and verified them against their registered SHA-256 digests. The [campaign record](../campaign.json) links five shared synthetic control references and records runner images, workflow revisions and resolved actions. The original job and archive counts are unchanged.

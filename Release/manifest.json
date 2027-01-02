@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "DKTP-source-2026.12.30.1",
+  "version": "DKTP-source-2027.01.01.1",
   "repository": "https://github.com/QRCS-CORP/DKTP",
   "classification": "public research and evaluation source",
   "audit_parent_commit": "47892be038c125136ff1e5289b71de796a471f18",
@@ -49,7 +49,7 @@
       }
     }
   ],
-  "payload_sha256": "65517e300a62bd146222a507afb172e9bbb800be2301257e1de636da9e9ac1e6",
+  "payload_sha256": "78870c1ac4ea6bcd86565c9bf37df13d19a1d48e424226307bfa8b79b0270fc0",
   "payload_entries": 180,
   "payload_scope": "SHA-256 of the UTF-8 SHA256SUMS.txt lines outside Release/ in canonical path order including LF endings.",
   "inventory": "Release/SHA256SUMS.txt",
@@ -164,6 +164,20 @@
     "full_public_qualification": "blocked",
     "register": "Assurance/campaign.json#/engineering_acceptance",
     "inventory": {
+      "path": "Assurance/SHA256SUMS",
+      "bytes": 8664,
+      "sha256": "b78ed7e16813c2231716dd74114c4e1f9c739cb2ffc196af97eb71fb7912c8d8"
+    }
+  },
+  "editorial_review": {
+    "date": "2027-01-01",
+    "standard": "QRCS-CLIPS-1.0",
+    "base_commit": "472e07e27a1b64689d870c1be0416d7d5b499641",
+    "previous_inventory": "DKTP-source-2026.12.30.1",
+    "prior_inventory_sha256": "421926b42577e307d8fead902132d58db0fdf511316e042a62a78a4c3e621c14",
+    "new_executions": 0,
+    "scope": "Assurance documentation, project and test guides and source inventory metadata. Existing technical decisions and release restrictions stand.",
+    "previous_assurance_inventory": {
       "path": "Assurance/SHA256SUMS",
       "bytes": 8664,
       "sha256": "6aa32921181338b4abdb29e1d4a7b1882aa84aca2fabd986bb290efeebf5ff28"
